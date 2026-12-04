@@ -7,7 +7,7 @@ import { LayoutDashboard, ShoppingCart, DollarSign, Heart } from 'lucide-react'
 import { LockKeyhole } from 'lucide-react'
 import { LockKeyholeOpen } from 'lucide-react'
 import { BookUser } from 'lucide-react'
-import { Album } from 'lucide-react'
+import { Album, BookOpen } from 'lucide-react'
 
 interface SidebarProps {
   show: boolean;
@@ -97,10 +97,16 @@ const Sidebar: FC<SidebarProps> = ({ show, setter }) => {
             icon={<BookUser/>}
             setter={setter}
           />
+          <MenuItem
+            name="Pensumhjelp"
+            route="/pensum"
+            icon={<BookOpen/>}
+            setter={setter}
+          />
           <br/>
           <MenuItem
             name="Login for elev"
-            route="login"
+            route="/login"
             icon={<LockKeyholeOpen/>}
             setter={setter}
           />

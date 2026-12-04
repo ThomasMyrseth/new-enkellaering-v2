@@ -18,9 +18,11 @@ import AttributionTracker from '@/components/attributionTracker';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const protectedPaths = ['/min-side', '/min-side-laerer', '/profil', '/admin', '/admin/manual-submit'];
+  const protectedPaths = ['/min-side', '/min-side-laerer', '/min-side/ai', '/profil', '/admin', '/admin/manual-submit'];
 
   const isProtected = protectedPaths.includes(pathname);
+  // Pensumhjelp is a full-screen workspace: no site sidebar or mobile menubar, it has its own top bar.
+  const isFullscreen = pathname === '/min-side/ai';
 
     // Mobile sidebar visibility state
     const [showSidebar, setShowSidebar] = useState(false);  
@@ -43,15 +45,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           <div className="flex h-full w-screen">
             {/* Render MenuBarMobile only on mobile screens */}
-            <div className="md:hidden">
-              <MenuBarMobile setter={setShowSidebar} />
-            </div>
+            {!isFullscreen && (
+              <div className="md:hidden">
+                <MenuBarMobile setter={setShowSidebar} />
+              </div>
+            )}
 
             {/* Sidebar for both desktop and mobile */}
-            <Sidebar show={showSidebar} setter={setShowSidebar} />
+            {!isFullscreen && <Sidebar show={showSidebar} setter={setShowSidebar} />}
 
             {/* Main content area */}
-            <div className="flex-1 flex mt-[60px] md:mt-0">
+            <div className={`flex-1 flex min-w-0 ${isFullscreen ? '' : 'mt-[60px] md:mt-0'}`}>
               <AuthProvider>
                 {isProtected ? <ProtectedRoute>{children}</ProtectedRoute> : children}
                 <FacebookPixel/>

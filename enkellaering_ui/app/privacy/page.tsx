@@ -68,7 +68,25 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-black dark:text-white">5. Dine rettigheter</h2>
+          <h2 className="text-2xl font-semibold text-black dark:text-white">5. Pensumhjelp (KI-assistent)</h2>
+          <p>
+            Innloggede lærere og elever kan stille spørsmål om matematikk i Pensumhjelp. Spørsmålene og svarene lagres i
+            vår database, knyttet til kontoen din, til du sletter chatten. Vi lagrer også hvor mange spørsmål som er stilt,
+            for å begrense bruken.
+          </p>
+          <p>
+            For å lage et svar sender vi spørsmålet, de siste meldingene i chatten og innhold fra pensumbasen til OpenAI,
+            som lager svaret. Vi sender ikke navn, e-post eller andre kontoopplysninger, og vi ber OpenAI om ikke å lagre
+            samtalene. Ikke skriv navn eller andre personopplysninger i chatten.
+          </p>
+          <p>
+            Lærere kan dele en chat med en lenke. Alle som har lenken, kan lese chatten, men ikke se hvem som har skrevet den.
+            Læreren kan når som helst slutte å dele, og da virker lenken ikke lenger.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold text-black dark:text-white">6. Dine rettigheter</h2>
           <p>Som registrert bruker har du rett til å:</p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>Be om innsyn i de personopplysningene vi har om deg</li>
@@ -80,7 +98,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-black dark:text-white">6. Kontakt oss</h2>
+          <h2 className="text-2xl font-semibold text-black dark:text-white">7. Kontakt oss</h2>
           <p>
             Dersom du har spørsmål om denne personvernerklæringen, eller ønsker å utøve dine rettigheter, kan 
             du kontakte oss.

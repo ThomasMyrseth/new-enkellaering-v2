@@ -13,7 +13,7 @@ const MenuBarMobile: FC<MenuBarMobileProps> = ({ setter }) => {
     <nav className="md:hidden z-20 justify-between fixed top-0 left-0 right-0 h-[60px] bg-amber-300 dark:bg-amber-950 flex [&>*]:my-auto px-2 rounded-b-lg">
        
         < button
-            className="text-4xl flex text-white"
+            className="text-4xl flex text-white" aria-label="Meny"
             onClick={() => {
                 setter((oldVal) => !oldVal);
             }}
