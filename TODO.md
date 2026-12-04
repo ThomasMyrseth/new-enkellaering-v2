@@ -19,12 +19,14 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] Upgrade the Supabase CLI (installed v2.75, current v3.x). Then set `[api] auto_expose_new_tables = false` in `supabase/config.toml` so the local stack matches production's grant behaviour.
 
 - [ ] `npm run lint` is broken: `next lint` was removed in Next 16 (`enkellaering_ui/package.json`). Switch the script to `eslint .`, and bump `eslint-config-next` to match Next 16.
+- [ ] `npm run build` logs `ReferenceError: location is not defined` while prerendering `/logout`: `enkellaering_ui/app/logout/page.tsx` calls `router.push('/')` during render as well as in `useEffect`. Drop the render-time call.
 
 ## Pensumhjelp (AI curriculum assistant)
 
 - [ ] Stream chat answers (SSE) instead of waiting for the whole answer. Put it behind the `AssistantModel` port.
 - [ ] Admin editor for the knowledge base. Today, every change is a git edit to `server/knowledge_base/`.
 - [ ] Competitors can read the public KB pages. This was accepted for SEO; revisit if it becomes a problem.
+- [ ] Chat quota is check-then-act (`SendMessage` in `server/pensum/tutoring/application/use_cases.py`): the count runs before the seconds-long model call and the usage row is written after it, so parallel sends from one user can all pass the hourly cap (bounded by in-flight requests: 16 per Cloud Run instance). Accepted in the design to keep DB transactions out of the model call. Fix: reserve a 0-token usage row first under `pg_advisory_xact_lock(hashtext(user_id))` (count + insert in one short transaction), update it with real tokens after, and allow one request in flight per user.
 - [ ] No cap on creating or copying chats (`start_chat`, `copy_shared` in `server/pensum/tutoring/application/use_cases.py`). Only logged-in active users can, so the risk is low; add a per-user cap if it is abused.
 - [ ] Long display equations in some KB solutions (e.g. R2) scroll sideways inside their box on phones. Consider breaking long chains with `aligned` when editing those topics.
 - [ ] Sign OpenAI's Data Processing Addendum (DPA) in the OpenAI dashboard before launch (we send students' chat messages to OpenAI).
