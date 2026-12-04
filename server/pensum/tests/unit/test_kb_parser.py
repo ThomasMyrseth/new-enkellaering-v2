@@ -1,0 +1,319 @@
+"""FileKnowledgeBase / parse_* on small fixture KBs written to tmp_path."""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from pensum.curriculum.model import SLUG_RE, ExamSource, Figure, RuleItem, slugify
+from pensum.infrastructure.file_knowledge_base import EXAM_KEYS, FileKnowledgeBase, KnowledgeBaseError, parse_rules
+from pensum.tests.kb_builder import FIGURE, KAPITTEL, practice_task, topic, valid_files, write
+
+FAG = "fag/_fag.md"
+KAP = "fag/integrasjon/_kapittel.md"
+TOPIC = "fag/integrasjon/bestemt-integral.md"  # has eksamen-1 (2 parts) and oving-1
+TOPIC_B = "fag/integrasjon/areal.md"  # has oving-2 and oving-3
+
+
+# --- valid KB ----------------------------------------------------------------------------
+
+
+@pytest.fixture
+def subject(tmp_path):
+    (s,) = FileKnowledgeBase(write(tmp_path, valid_files())).subjects()
+    return s
+
+
+def test_subject_frontmatter(subject):
+    assert (subject.id, subject.name, subject.stage) == ("fag", "Matematikk T", "VG3")
+    assert (subject.curriculum_code, subject.exam_code, subject.order) == ("MAT04-02", "REA3062", 1)
+    assert subject.published is True
+    assert subject.description_md == "Et testfag om Matematikk T."
+
+
+def test_chapter_metadata_and_aims(subject):
+    (c,) = subject.chapters
+    assert (c.id, c.title, c.order) == ("integrasjon", "Integrasjon", 1)
+    assert c.intro_md == "Intro til kapittelet."
+    assert c.aims == (
+        "forstå definisjonen av det bestemte integralet",
+        "gjøre rede for analysens fundamentalteorem",
+    )
+
+
+def test_topics_sorted_by_rekkefolge_not_name(subject):
+    assert [t.id for t in subject.chapters[0].topics] == ["bestemt-integral", "areal"]
+
+
+def test_topic_sections(subject):
+    t = subject.chapters[0].topic("bestemt-integral")
+    assert t.title == "Bestemt integral" and t.order == 1
+    assert t.intro_md == "Intro om Bestemt integral."
+    assert t.rules_md.startswith("- **Regel**: $$")
+    assert t.key_points_md == "- Husk konstanten."
+    assert "## Regler" in t.body_md and "## Øvingsoppgaver" in t.body_md
+    assert [k.id for k in t.tasks] == ["eksamen-1", "oving-1"]
+
+
+def test_exam_task_metadata_and_parts(subject):
+    k = subject.chapters[0].topic("bestemt-integral").task("eksamen-1")
+    assert (k.title, k.kind, k.level) == ("Regn ut integralet", "eksamen", None)
+    assert k.source == ExamSource(
+        exam="S2 vår 2025",
+        date="2025-05-14",
+        part="1",
+        task="1c",
+        points="4",
+        pdf_url="https://example.no/s2.pdf",
+        pdf_page=12,
+        solution_url="https://example.no/losning",
+    )
+    assert [p.label for p in k.parts] == ["a)", "b)"]
+    a, b = k.parts
+    assert a.prompt_md == r"Regn ut $\int_0^1 x\,dx$."
+    assert a.hint_md == "Bruk potensregelen."
+    assert a.solution_md == r"$\frac{1}{2}$"
+    assert (b.prompt_md, b.hint_md, b.solution_md) == ("Tolk svaret.", "Tenk areal.", "Arealet under grafen.")
+
+
+def test_exam_points_are_optional(tmp_path):
+    files = valid_files()
+    files[TOPIC] = _sub(files[TOPIC], "- poeng: 4\n", "")
+    (s,) = FileKnowledgeBase(write(tmp_path, files)).subjects()
+    assert s.chapters[0].topic("bestemt-integral").task("eksamen-1").source.points is None
+
+
+def test_practice_levels(subject):
+    levels = {k.id: (k.kind, k.level, k.source) for t in subject.chapters[0].topics for k in t.tasks}
+    assert levels["oving-1"] == ("oving", "lett", None)
+    assert levels["oving-2"] == ("oving", "middels", None)
+    assert levels["oving-3"] == ("oving", "vanskelig", None)
+
+
+def test_figures_use_html_title(subject):
+    assert subject.chapters[0].figures == (Figure(id="graf", title="En graf"),)
+
+
+def test_ignores_folders_without_metadata_and_underscore_files(tmp_path):
+    files = valid_files()
+    files["notater/les-meg.md"] = "ikke et fag"  # no _fag.md: not a subject
+    files["fag/utkast/tema.md"] = "ikke et kapittel"  # no _kapittel.md: not a chapter
+    files["fag/integrasjon/_notat.md"] = "ikke et tema"  # _-prefixed: not a topic
+    subjects = FileKnowledgeBase(write(tmp_path, files)).subjects()
+    assert [s.id for s in subjects] == ["fag"]
+    assert [c.id for c in subjects[0].chapters] == ["integrasjon"]
+    assert [t.id for t in subjects[0].chapters[0].topics] == ["bestemt-integral", "areal"]
+
+
+def test_figure_html_reads_only_slug_figures(tmp_path):
+    files = valid_files()
+    files["fag/integrasjon/hemmelig.html"] = "<title>utenfor figurer</title>"
+    kb = FileKnowledgeBase(write(tmp_path, files))
+    assert kb.figure_html("fag", "integrasjon", "graf") == FIGURE
+    assert kb.figure_html("fag", "integrasjon", "finnes-ikke") is None
+    for bad in ("../hemmelig", "..", "Graf", "graf.html", "", "graf/../graf"):
+        assert kb.figure_html("fag", "integrasjon", bad) is None, bad
+    assert kb.figure_html("..", "fag", "graf") is None
+    assert kb.figure_html("fag", "../fag/integrasjon", "graf") is None
+
+
+# --- rules: the checklist items teachers tick for a lesson ------------------------------------
+
+
+def test_topic_carries_its_rules(subject):
+    t = subject.chapters[0].topic("bestemt-integral")
+    assert t.rules == (RuleItem("regel", "Regel"),)
+    assert t.rule("regel") == RuleItem("regel", "Regel") and t.rule("nope") is None
+
+
+RULES_MD = r"""- **Delbrøkoppspalting**: $$\frac{1}{x(x+1)} = \frac{1}{x} - \frac{1}{x+1}$$
+  Fortsettelse av forklaringen, ikke en egen regel.
+  - **Underpunkt**: innrykket, hører til regelen over
+- **$x$ på begge sider**: trekk fra $x$ på begge sider
+- **Bare én lengde ganges med $k$**: arealet ganges med $k$
+- **Ærlig, åpen, Øst**: æøå blir ae, o, a
+"""
+
+
+def test_rules_are_bold_labels_with_ascii_slugs(tmp_path):
+    assert parse_rules(tmp_path / "t.md", RULES_MD) == (
+        RuleItem("delbrokoppspalting", "Delbrøkoppspalting"),
+        RuleItem("x-pa-begge-sider", "$x$ på begge sider"),
+        RuleItem("bare-en-lengde-ganges-med-k", "Bare én lengde ganges med $k$"),
+        RuleItem("aerlig-apen-ost", "Ærlig, åpen, Øst"),
+    )
+
+
+@pytest.mark.parametrize(
+    "label, slug",
+    [
+        ("Delbrøkoppspalting", "delbrokoppspalting"),
+        ("Tilfellet $n = -1$", "tilfellet-n-1"),
+        (r"Typen $\frac{0}{0}$", "typen-frac-0-0"),
+        (r"Når $x \to \infty$", "nar-x-to-infty"),
+        ("Æ Ø Å æ ø å", "ae-o-a-ae-o-a"),
+        ("Bare én", "bare-en"),
+        ("  --Hei,  verden!--  ", "hei-verden"),
+        ("???", ""),
+    ],
+)
+def test_slugify(label, slug):
+    assert slugify(label) == slug
+    assert slug == "" or SLUG_RE.fullmatch(slug)  # a rule id is always a clean slug, never a path part
+
+
+@pytest.mark.parametrize(
+    "md, message",
+    [
+        ("- Regel uten fet skrift: $x$", "rule must start with '- **Navn**'"),
+        ("- **Regel**: a\n- ingen navn", "rule must start with '- **Navn**'"),
+        ("- ** **: tomt navn", "rule must start with '- **Navn**'"),
+        ("- ****: tomt navn", "rule must start with '- **Navn**'"),
+        ("- **???**: bare tegn", "rule name '???' gives an empty id"),
+        ("- **Delvis integrasjon**: a\n- **Delvis-integrasjon!**: b", "two rules share the id 'delvis-integrasjon'"),
+        ("- **Ære**: a\n- **aere**: b", "two rules share the id 'aere'"),
+        ("Bare tekst, ingen punkter.\n  - **Innrykket**: teller ikke", "needs at least one '- **Navn**: …' bullet"),
+        ("", "needs at least one"),
+    ],
+)
+def test_bad_rules_raise_naming_the_file(tmp_path, md, message):
+    with pytest.raises(KnowledgeBaseError) as e:
+        parse_rules(tmp_path / "t.md", md)
+    assert message in str(e.value) and e.value.path == tmp_path / "t.md"
+
+
+# --- malformed KB: every case raises KnowledgeBaseError naming the file ---------------------
+
+
+def _sub(text: str, old: str, new: str, count: int = 1) -> str:
+    assert text.count(old) >= count, f"fixture edit did not apply: {old!r}"
+    return text.replace(old, new, count)
+
+
+def _replace(rel: str, old: str, new: str):
+    def edit(files):
+        files[rel] = _sub(files[rel], old, new)
+
+    return edit
+
+
+def _set(rel: str, text: str):
+    return lambda files: files.update({rel: text})
+
+
+def _rename(old_rel: str, new_rel: str):
+    return lambda files: files.update({new_rel: files.pop(old_rel)})
+
+
+def _drop_meta(rel: str, key: str):
+    def edit(files):
+        files[rel], n = re.subn(rf"^- {key}:.*\n", "", files[rel], flags=re.M)
+        assert n == 1, key
+
+    return edit
+
+
+def _rename_chapter(new: str):
+    def edit(files):
+        for rel in [r for r in files if r.startswith("fag/integrasjon/")]:
+            files[rel.replace("fag/integrasjon/", f"fag/{new}/")] = files.pop(rel)
+
+    return edit
+
+
+def _rename_subject(new: str):
+    def edit(files):
+        for rel in list(files):
+            files[rel.replace("fag/", f"{new}/", 1)] = files.pop(rel)
+
+    return edit
+
+
+MALFORMED = [
+    # frontmatter
+    ("no-frontmatter", _set(TOPIC, "Bare tekst\n"), TOPIC, "missing frontmatter"),
+    ("unclosed-frontmatter", _set(TOPIC, "---\ntittel: X\nrekkefølge: 1\n"), TOPIC, "not closed"),
+    ("frontmatter-line-without-colon", _replace(TOPIC, "rekkefølge: 1", "rekkefølge 1"), TOPIC, "bad frontmatter line"),
+    ("topic-missing-tittel", _replace(TOPIC, "tittel: Bestemt integral\n", ""), TOPIC, "missing 'tittel'"),
+    ("topic-order-not-int", _replace(TOPIC, "rekkefølge: 1", "rekkefølge: først"), TOPIC, "'rekkefølge' must be a whole number"),
+    ("chapter-missing-tittel", _replace(KAP, "tittel: Integrasjon\n", ""), KAP, "missing 'tittel'"),
+    ("fag-missing-navn", _replace(FAG, "navn: Matematikk T\n", ""), FAG, "missing 'navn'"),
+    ("fag-missing-laereplan", _replace(FAG, "læreplan: MAT04-02\n", ""), FAG, "missing 'læreplan'"),
+    ("fag-bad-trinn", _replace(FAG, "trinn: VG3", "trinn: VG4"), FAG, "'trinn' must be one of"),
+    ("fag-bad-publisert", _replace(FAG, "publisert: ja", "publisert: kanskje"), FAG, "'publisert' must be 'ja' or 'nei'"),
+    # topic sections
+    (
+        "sections-out-of-order",
+        _replace(TOPIC, "## Regler\n- **Regel**: $$\\int_a^b f(x)\\,dx = F(b) - F(a)$$\n\n## Nøkkelpunkter\n- Husk konstanten.",
+                 "## Nøkkelpunkter\n- Husk konstanten.\n\n## Regler\n- **Regel**: $$x$$"),
+        TOPIC,
+        "sections must be exactly",
+    ),
+    ("section-missing", _replace(TOPIC, "## Eksamensoppgaver\n", ""), TOPIC, "sections must be exactly"),
+    ("extra-section", _replace(TOPIC, "## Øvingsoppgaver", "## Ekstra\nx\n\n## Øvingsoppgaver"), TOPIC, "sections must be exactly"),
+    ("stray-text-in-task-section", _replace(TOPIC, "## Øvingsoppgaver\n", "## Øvingsoppgaver\nLøs disse.\n"), TOPIC, "may only contain"),
+    # task heading and metadata
+    ("task-heading-without-colon", _replace(TOPIC, "### oving-1: Øving oving-1", "### oving-1 Øving"), TOPIC, "task heading must be"),
+    ("task-heading-without-title", _replace(TOPIC, "### oving-1: Øving oving-1", "### oving-1:"), TOPIC, "task heading must be"),
+    ("task-id-not-slug", _replace(TOPIC, "### oving-1:", "### Oving_1:"), TOPIC, "task id 'Oving_1' is not a valid slug"),
+    ("task-id-reserved", _replace(TOPIC, "### oving-1:", "### oppgave:"), TOPIC, "task id 'oppgave' is not a valid slug"),
+    ("text-before-first-part", _replace(TOPIC, "- nivå: lett\n", "- nivå: lett\nLøs oppgaven.\n"), TOPIC, "only '- key: value' lines"),
+    ("task-without-parts", _set(TOPIC, topic("Bestemt integral", 1, practice="### oving-1: Tom\n- nivå: lett\n")), TOPIC, "needs at least one '#### a)' part"),
+    # parts with Hint / Løsning
+    ("part-missing-hint", _replace(TOPIC, "##### Hint\nTenk areal.\n\n", ""), TOPIC, "eksamen-1 b): needs '##### Hint' then '##### Løsning'"),
+    ("part-missing-solution", _replace(TOPIC, "\n##### Løsning\nArealet under grafen.\n", ""), TOPIC, "eksamen-1 b): needs '##### Hint' then"),
+    (
+        "solution-before-hint",
+        _replace(TOPIC, "##### Hint\nPotensregelen.\n\n##### Løsning\n$x^2 + C$", "##### Løsning\n$x^2 + C$\n\n##### Hint\nPotensregelen."),
+        TOPIC,
+        "oving-1 a): needs '##### Hint' then '##### Løsning'",
+    ),
+    ("extra-subsection", _replace(TOPIC, "##### Løsning\n$x^2 + C$", "##### Løsning\n$x^2 + C$\n\n##### Svar\n2"), TOPIC, "needs '##### Hint' then"),
+    ("empty-hint", _replace(TOPIC, "##### Hint\nPotensregelen.\n", "##### Hint\n"), TOPIC, "oving-1 a): task text, hint and solution must not be empty"),
+    ("empty-solution", _replace(TOPIC, "##### Løsning\n$x^2 + C$\n", "##### Løsning\n"), TOPIC, "must not be empty"),
+    ("empty-prompt", _replace(TOPIC, "#### a)\nFinn $\\int 2x\\,dx$.\n", "#### a)\n"), TOPIC, "must not be empty"),
+    # exam source
+    *[(f"exam-missing-{key}", _drop_meta(TOPIC, key), TOPIC, f"missing '{key}'") for key in EXAM_KEYS],
+    ("exam-pdf-http", _replace(TOPIC, "pdf: https://", "pdf: http://"), TOPIC, "eksamen-1: 'pdf' must be an https URL"),
+    ("exam-solution-http", _replace(TOPIC, "løsningsforslag: https://", "løsningsforslag: http://"), TOPIC, "'løsningsforslag' must be an https URL"),
+    ("exam-side-not-int", _replace(TOPIC, "side: 12", "side: tolv"), TOPIC, "'side' must be a whole number, got 'tolv'"),
+    # practice level
+    ("practice-missing-niva", _drop_meta(TOPIC, "nivå"), TOPIC, "missing 'nivå'"),
+    ("practice-bad-niva", _replace(TOPIC, "nivå: lett", "nivå: enkel"), TOPIC, "oving-1: 'nivå' must be one of"),
+    # ## Regler bullets (the lesson checklist items)
+    ("rule-without-bold-name", _replace(TOPIC, "- **Regel**: $$", "- Regel: $$"), TOPIC, "rule must start with '- **Navn**'"),
+    ("rule-duplicate-id", _replace(TOPIC, "- **Regel**: $$", "- **Regel**: a\n- **REGEL**: $$"), TOPIC, "two rules share the id 'regel'"),
+    ("rule-empty-id", _replace(TOPIC, "- **Regel**: $$", "- **…**: $$"), TOPIC, "gives an empty id"),
+    ("rules-without-bullets", _replace(TOPIC, "- **Regel**: $$", "Regel: $$"), TOPIC, "'## Regler' needs at least one"),
+    # chapter-level rules
+    ("duplicate-task-id", _replace(TOPIC_B, "### oving-2:", "### oving-1:"), KAP, "task ids must be unique within the chapter: ['oving-1']"),
+    ("missing-aims-section", _set(KAP, KAPITTEL.split("## Kompetansemål")[0]), KAP, "needs a '## Kompetansemål' bullet list"),
+    ("aims-section-without-bullets", _set(KAP, KAPITTEL.replace("- ", "")), KAP, "needs a '## Kompetansemål' bullet list"),
+    (
+        "chapter-without-topics",
+        lambda f: [f.pop(r) for r in (TOPIC, TOPIC_B)],
+        KAP,
+        "chapter has no topic files",
+    ),
+    ("figure-without-title", _set("fag/integrasjon/figurer/graf.html", "<html><body>x</body></html>"), "fag/integrasjon/figurer/graf.html", "figure needs a <title>"),
+    # slugs: invalid and reserved
+    ("topic-file-uppercase", _rename(TOPIC, "fag/integrasjon/Tema.md"), "fag/integrasjon/Tema.md", "topic 'Tema' is not a valid slug"),
+    ("topic-file-reserved", _rename(TOPIC, "fag/integrasjon/oppgave.md"), "fag/integrasjon/oppgave.md", "topic 'oppgave' is not a valid slug"),
+    ("figure-reserved", _rename("fag/integrasjon/figurer/graf.html", "fag/integrasjon/figurer/figur.html"), "fag/integrasjon/figurer/figur.html", "figure 'figur' is not a valid slug"),
+    ("chapter-reserved", _rename_chapter("figur"), "fag/figur/_kapittel.md", "chapter 'figur' is not a valid slug"),
+    ("chapter-with-ae", _rename_chapter("økonomi"), "fag/økonomi/_kapittel.md", "chapter 'økonomi' is not a valid slug"),
+    ("subject-reserved", _rename_subject("oppgave"), "oppgave/_fag.md", "subject 'oppgave' is not a valid slug"),
+]
+
+
+@pytest.mark.parametrize("edit, rel, message", [m[1:] for m in MALFORMED], ids=[m[0] for m in MALFORMED])
+def test_malformed_kb_raises_helpful_error(tmp_path, edit, rel, message):
+    files = valid_files()
+    edit(files)
+    write(tmp_path, files)
+    with pytest.raises(KnowledgeBaseError) as e:
+        FileKnowledgeBase(tmp_path).subjects()
+    assert message in str(e.value)
+    assert str(e.value).startswith(f"{tmp_path / rel}: "), str(e.value)
+    assert e.value.path == tmp_path / rel

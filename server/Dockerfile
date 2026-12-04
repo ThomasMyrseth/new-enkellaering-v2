@@ -15,4 +15,6 @@ COPY . .
 EXPOSE 8080
 
 # Define the command to run your app with Gunicorn
-CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:8080", "--timeout", "300", "app:app"]
+# gthread: Pensumhjelp chat requests wait 5-30 s on the model; threads keep the other routes responsive.
+# 2 workers: each loads pensum + PydanticAI (~150 MB), and the Cloud Run instance has 512Mi.
+CMD ["gunicorn", "-w", "2", "--worker-class", "gthread", "--threads", "8", "-b", "0.0.0.0:8080", "--timeout", "300", "app:app"]

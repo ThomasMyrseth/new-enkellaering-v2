@@ -3,4 +3,5 @@ __pycache__
 *.pyo
 *.pyd
 venv
-.env
+# Never ship env files: .env is production, .env.local holds local keys
+.env*

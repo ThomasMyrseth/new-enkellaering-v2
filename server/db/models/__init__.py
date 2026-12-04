@@ -11,6 +11,7 @@ from db.models.misc import (
     TeacherReferral,
     Waitlist,
 )
+from db.models.pensum import PensumChat, PensumChatMessage, PensumUsage
 from db.models.quiz import Question, Quiz, QuizResult
 from db.models.student import Student
 from db.models.teacher import Teacher
@@ -36,4 +37,7 @@ __all__ = [
     "NewStudent",
     "TeacherReferral",
     "Waitlist",
+    "PensumChat",
+    "PensumChatMessage",
+    "PensumUsage",
 ]
