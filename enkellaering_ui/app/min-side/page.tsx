@@ -112,6 +112,8 @@ export default function MinSideStudentPage() {
 
     return (
         <div className="flex flex-col items-center justify-center  w-full min-h-screen bg-slate-200 dark:bg-slate-900">
+            {/* React 19 hoists this into <head>; the root layout uses next/head, which does nothing in the app router. */}
+            <title>Min side | Enkel Læring</title>
             <StudentName student={student} />
             <div className="flex flex-col items-center justify-center m-4 w-full md:w-4/5 px-4 md:px-0 space-y-4">
                 <OrderCardsCarouselDemo/>

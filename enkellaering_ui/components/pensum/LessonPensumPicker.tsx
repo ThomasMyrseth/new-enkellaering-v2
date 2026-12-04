@@ -155,9 +155,10 @@ export function LessonPensumPicker({ value, onChange }: { value: LessonRule[]; o
                     </span>
                     <ul className="flex flex-wrap gap-1.5">
                         {value.map((r) => (
-                            <li key={key(r)} className="flex min-w-0 items-center gap-1 rounded-full border border-yellow-500 bg-yellow-50 py-0.5 pl-3 pr-1 text-sm text-yellow-950 dark:bg-yellow-950 dark:text-yellow-50">
-                                <div id={`chip-${key(r).replaceAll("/", "-")}`} className="flex min-w-0 items-baseline gap-1">
-                                    <span className="shrink-0">{r.chapter} › {r.topic}:</span>
+                            <li key={key(r)} className="flex min-w-0 items-center gap-1 rounded-2xl border border-yellow-500 bg-yellow-50 py-0.5 pl-3 pr-1 text-sm text-yellow-950 dark:bg-yellow-950 dark:text-yellow-50">
+                                {/* Long chapter › topic names must wrap inside the chip, or the chip widens the page on phones. */}
+                                <div id={`chip-${key(r).replaceAll("/", "-")}`} className="flex min-w-0 flex-wrap items-baseline gap-x-1">
+                                    <span>{r.chapter} › {r.topic}:</span>
                                     <Markdown className="min-w-0 text-sm font-medium">{r.rule}</Markdown>
                                 </div>
                                 {/* The label is plain "Fjern": r.rule is raw LaTeX; the description reads the rendered chip (KaTeX MathML).

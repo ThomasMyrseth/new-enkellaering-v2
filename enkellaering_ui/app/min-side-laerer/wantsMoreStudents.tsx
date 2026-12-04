@@ -38,11 +38,11 @@ export const WantMoreStudents = ({teacher} : {teacher :Teacher}) => {
       </CardHeader>
       <CardContent>
         <div className="flex items-center mt-2 space-x-1">
-          <Switch checked={digitalTutoring} onCheckedChange={handleDigital}/>
+          <Switch aria-label="Jeg ønsker flere digitale elever" checked={digitalTutoring} onCheckedChange={handleDigital}/>
           <Label>Jeg ønsker flere digitale elever</Label>
         </div>
         <div className="flex items-center mt-2 space-x-1">
-          <Switch checked={physicalTutoring} onCheckedChange={handlePhysical}/>
+          <Switch aria-label="Jeg ønsker flere fysiske elever" checked={physicalTutoring} onCheckedChange={handlePhysical}/>
           <Label>Jeg ønsker flere fysiske elever</Label>
         </div>            
       </CardContent>

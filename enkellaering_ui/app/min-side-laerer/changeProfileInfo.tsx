@@ -168,11 +168,11 @@ export function ProfileForm( {teacher} : {teacher : Teacher}) {
         {/* Tutoring Options */}
         <div className="mb-4">
           <div className="flex items-center mt-2 space-x-1">
-            <Switch checked={digitalTutoring} onCheckedChange={() => setDigitalTutoring(!digitalTutoring)}/>
+            <Switch aria-label="Jeg ønsker flere digitale elever" checked={digitalTutoring} onCheckedChange={() => setDigitalTutoring(!digitalTutoring)}/>
             <Label>Jeg ønsker flere digitale elever</Label>
           </div>
           <div className="flex items-center mt-2 space-x-1">
-            <Switch checked={physicalTutoring} onCheckedChange={() => setPhysicalTutoring(!physicalTutoring)}/>
+            <Switch aria-label="Jeg ønsker flere fysiske elever" checked={physicalTutoring} onCheckedChange={() => setPhysicalTutoring(!physicalTutoring)}/>
             <Label>Jeg ønsker flere fysiske elever</Label>
           </div>
         </div>

@@ -238,6 +238,8 @@ export default function LaererPage() {
     }
 
     return (<div className="flex flex-col items-center justify-center w-full min-h-screen bg-slate-200 dark:bg-slate-900">
+            {/* React 19 hoists this into <head>; the root layout uses next/head, which does nothing in the app router. */}
+            <title>Min side | Enkel Læring</title>
             <TeacherName teacher={teacher}/>
             <div className="w-full md:w-4/5 flex flex-col space-y-4 mt-4">
                 <DailyRevenueChart teacher={teacher}/>

@@ -266,8 +266,8 @@ function WasCanselled({onWasCanselled} : {onWasCanselled: (wasCanselled: boolean
     return(<>
         <div className="w-full flex flex-col items-center space-x-2">
             <div className="flex items-center space-x-2">
-                <Switch id="more-students" checked={wasCanselled} onCheckedChange={handleToggle}/>
-                <Label htmlFor="more-students" className={`${wasCanselled ? '' : 'text-neutral-400'}`}>Timen var avbestilt mindre enn 24h før</Label>
+                <Switch id="was-cancelled" checked={wasCanselled} onCheckedChange={handleToggle}/>
+                <Label htmlFor="was-cancelled" className={`${wasCanselled ? '' : 'text-neutral-400'}`}>Timen var avbestilt mindre enn 24h før</Label>
             </div>
     </div>
   </>)
@@ -284,8 +284,8 @@ function GroupClass({onGroupClass} : {onGroupClass: (onGroupClass: boolean) => v
     return(<>
         <div className="w-full flex flex-col items-center space-x-2">
             <div className="flex items-center space-x-2">
-                <Switch id="more-students" checked={groupClass} onCheckedChange={handleToggle}/>
-                <Label htmlFor="more-students" className={`${groupClass ? '' : 'text-neutral-400'}`}>Dette var en gruppetime</Label>
+                <Switch id="group-class" checked={groupClass} onCheckedChange={handleToggle}/>
+                <Label htmlFor="group-class" className={`${groupClass ? '' : 'text-neutral-400'}`}>Dette var en gruppetime</Label>
             </div>
     </div>
   </>)
