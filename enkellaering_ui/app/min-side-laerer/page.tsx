@@ -3,7 +3,8 @@ import { useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { Classes, Student } from "../admin/types";
+import { Classes, ClassesJoinTeacher, Student } from "../admin/types";
+import { apiFetch } from "@/lib/api";
 import { TeacherStudent } from "@/types/teacher-student";
 import { AddNewClass } from "./addNewClass";
 
@@ -25,6 +26,7 @@ import { DailyRevenueChart } from "./revenueChart";
 import { ProfileForm } from "./changeProfileInfo";
 import TeacherReferalForm from "@/components/teacherReferalForm";
 import { TeacherHelpDashboard } from "./helpDashboard";
+import { PensumAiButton } from "@/components/pensum/PensumAiButton";
 
 export default function LaererPage() {
     const router = useRouter()
@@ -35,6 +37,12 @@ export default function LaererPage() {
     const [classes, classesLoading, classesError, setClasses] = useClassesForTeacher()
     const [rawStudents, studentsLoading, studentsError] = useMyStudents()
     const [teacherStudentsRaw, teacherStudentsLoading, teacherStudentsError] = useTeacherStudent()
+
+    const reloadClasses = () => {
+        apiFetch<{ classes: ClassesJoinTeacher[] }>("/get-classes-for-teacher")
+            .then((json) => setClasses(json.classes ?? []))
+            .catch(() => toast.error("Kunne ikke oppdatere timene. Last siden på nytt."))
+    }
 
     const loading = teacherLoading || classesLoading || studentsLoading || teacherStudentsLoading
 
@@ -234,7 +242,8 @@ export default function LaererPage() {
             <div className="w-full md:w-4/5 flex flex-col space-y-4 mt-4">
                 <DailyRevenueChart teacher={teacher}/>
                 <WantMoreStudents teacher={teacher}/>
-                <AddNewClass teacher={teacher} students={students}/>
+                <AddNewClass teacher={teacher} students={students} onUploaded={reloadClasses}/>
+                <PensumAiButton />
                 <YourStudent teacher={teacher} classes={classes as unknown as Classes[]} students={students} teacherStudents={teacherStudents} onClassDeleted={(classId) => setClasses(prev => prev.filter(c => c.class_id !== classId))}/>
                 <TeacherReferalForm token={token}/>
                 <NewStudentsWithPreferredTeacherWorkflowActions/>

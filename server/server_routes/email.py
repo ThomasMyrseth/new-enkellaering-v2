@@ -4,7 +4,9 @@ from dotenv import load_dotenv
 import resend
 from typing import List
 load_dotenv()
+import html
 import logging
+import re
 from zoneinfo import ZoneInfo
 from datetime import datetime, time
 from babel.dates import format_datetime
@@ -42,7 +44,49 @@ def send_hello_email_route():
 
 
 
-def send_email_for_new_class(classes, students, teacher, groupclass, number_of_students):
+# --- "what we worked on" block for the new-lesson emails ------------------------------------------
+
+_FRAC = re.compile(r"\\frac\{([^{}]*)\}\{([^{}]*)\}")
+_LATEX_SYMBOLS = {r"\to": "→", r"\infty": "∞", r"\geq": "≥", r"\leq": "≤", r"\neq": "≠", r"\cdot": "·", r"\pi": "π"}
+
+
+def _latex_to_text(text: str) -> str:
+    """Email can't render KaTeX. Rule names hold only light inline math ($n$, $x \\to \\infty$, one \\frac), so write it
+    as plain text. Fractions become "a delt på b": no slash fractions anywhere (house rule)."""
+    def math(m: re.Match) -> str:
+        def part(x: str) -> str:
+            x = x.strip()
+            return f"({x})" if re.search(r"[\s+\-]", x) else x
+
+        t = _FRAC.sub(lambda f: f"{part(f[1])} delt på {part(f[2])}", m[1])
+        for cmd, sym in _LATEX_SYMBOLS.items():
+            t = t.replace(cmd, sym)
+        t = re.sub(r"\\[A-Za-z]+", "", t).replace("{", "").replace("}", "")
+        return re.sub(r"\s+", " ", t).strip()
+
+    return re.sub(r"\$([^$]+)\$", math, text)
+
+
+def _pensum_email_html(items) -> str:
+    """'Dette jobbet dere med i timen' as an HTML list grouped by chapter › topic, or "" when nothing was ticked
+    (older lessons, or none ticked)."""
+    groups: dict[tuple[str, str], list[str]] = {}
+    for item in items or []:
+        if not isinstance(item, dict) or not item.get("rule"):
+            continue
+        key = (str(item.get("chapter", "")), str(item.get("topic", "")))
+        groups.setdefault(key, []).append(_latex_to_text(str(item["rule"])))
+    if not groups:
+        return ""
+    rows = "".join(
+        f"<li><strong>{html.escape(chapter)} › {html.escape(topic)}:</strong> {html.escape(', '.join(rules))}</li>"
+        for (chapter, topic), rules in groups.items()
+    )
+    return f"""<p><strong>Dette jobbet dere med i timen:</strong></p>
+                <ul style="color: #555;">{rows}</ul>"""
+
+
+def send_email_for_new_class(classes, students, teacher, groupclass, number_of_students, pensum=None):
     """
     Send emails to students and teacher about the new class.
     Now accepts pre-fetched students instead of student_ids.
@@ -61,7 +105,8 @@ def send_email_for_new_class(classes, students, teacher, groupclass, number_of_s
                     parentName=student['firstname_parent'],
                     comment=classes[0].get('comment'),
                     classDate=classes[0].get('started_at'),
-                    receipientStudentMail=student['email_parent']
+                    receipientStudentMail=student['email_parent'],
+                    pensum=pensum,
                 )
                 logging.info(f"Student email sent successfully to {student['email_parent']}")
             except Exception as e:
@@ -81,7 +126,8 @@ def send_email_for_new_class(classes, students, teacher, groupclass, number_of_s
                 comment=classes[0].get('comment'),
                 recipientTeacherEmail=teacher['email'],
                 groupClass=groupclass,
-                numberOfStudents=number_of_students if number_of_students else len(students)
+                numberOfStudents=number_of_students if number_of_students else len(students),
+                pensum=pensum,
             )
             logging.info(f"Teacher email sent successfully to {teacher['email']}")
         except Exception as e:
@@ -193,7 +239,7 @@ def sendSingupTeacherEmailToTeacher(receipientTeacherMail: str, teachername :str
         print("❌ Failed to send email:", e)
         raise e
 
-def sendNewClassToStudentMail(studentName: str, teacherName: str, parentName :str, comment :str, classDate: str, receipientStudentMail: str):
+def sendNewClassToStudentMail(studentName: str, teacherName: str, parentName :str, comment :str, classDate: str, receipientStudentMail: str, pensum=None):
     try:
         try:
             # Parse ISO string with 'Z' suffix as UTC
@@ -223,6 +269,7 @@ def sendNewClassToStudentMail(studentName: str, teacherName: str, parentName :st
                 <br/>
                 <p>{studentName} har hatt en time med {teacherName} {formatted_classDate}.</p>
                 <p>Kommentar fra lærer: <br/><strong>{comment}</strong></p>
+                {_pensum_email_html(pensum)}
                 <br/>
                 <p>Du kan se flere timer og kontakt info til din lærer på <a href='https://enkellaering.no/min-side'>Min Side</a>.
                 Ta gjerne kontakt om du lurer på noe eller ønsker en oppfølging fra læreren din!</p>
@@ -246,7 +293,7 @@ def sendNewClassToStudentMail(studentName: str, teacherName: str, parentName :st
         print("❌ Failed to send email:", e)
         raise e
 
-def sendNewClassToTeacherMail(teacherName: str, studentNames: str, startedAt: str, endedAt: str, comment: str, recipientTeacherEmail: str, groupClass: bool = False, numberOfStudents: int = 1):
+def sendNewClassToTeacherMail(teacherName: str, studentNames: str, startedAt: str, endedAt: str, comment: str, recipientTeacherEmail: str, groupClass: bool = False, numberOfStudents: int = 1, pensum=None):
     """
     Send confirmation email to teacher after they upload a new class.
 
@@ -323,6 +370,7 @@ def sendNewClassToTeacherMail(teacherName: str, studentNames: str, startedAt: st
                 <br/>
                 <p><strong>Din kommentar:</strong></p>
                 <p style="color: #555; font-style: italic;">"{comment}"</p>
+                {_pensum_email_html(pensum)}
                 <br/>
                 <p style="color: #777; font-size: 14px;">
                     Eleven(e) har mottatt en bekreftelse med din kommentar. Du kan se alle dine timer på Min Side.
@@ -1094,6 +1142,7 @@ def send_class_email_task():
         teacher = data.get("teacher")
         groupclass = data.get("groupclass", False)
         number_of_students = data.get("number_of_students", 1)
+        pensum = data.get("pensum") or []  # absent in tasks queued before the checklist existed
 
         logging.info(f"Extracted - classes: {classes}, students: {students}, teacher: {teacher}")
 
@@ -1108,7 +1157,8 @@ def send_class_email_task():
             students=students,
             teacher=teacher,
             groupclass=groupclass,
-            number_of_students=number_of_students
+            number_of_students=number_of_students,
+            pensum=pensum,
         )
 
         logging.info(f"Successfully sent emails for {len(classes)} class(es)")

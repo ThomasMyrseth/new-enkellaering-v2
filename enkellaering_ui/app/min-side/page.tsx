@@ -11,6 +11,8 @@ import { useRouter } from "next/navigation";
 import { useStudent } from "@/hooks/use-student";
 import { useTeachersForStudent } from "@/hooks/use-teachers-for-student";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PensumAiButton } from "@/components/pensum/PensumAiButton";
+import { StudentPensumProgress } from "./pensumProgress";
 
 const BASEURL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:8080/server";
 
@@ -111,9 +113,11 @@ export default function MinSideStudentPage() {
     return (
         <div className="flex flex-col items-center justify-center  w-full min-h-screen bg-slate-200 dark:bg-slate-900">
             <StudentName student={student} />
-            <div className="flex flex-col items-center justify-center m-4">
+            <div className="flex flex-col items-center justify-center m-4 w-full md:w-4/5 px-4 md:px-0 space-y-4">
                 <OrderCardsCarouselDemo/>
                 <MyTeachers teachers={teachers} />
+                <PensumAiButton />
+                <StudentPensumProgress />
                 <PreviousClasses student={student} />
                 <LeaveReview baseUrl={BASEURL} token={token} teachers={teachers} student={student} />
             </div>

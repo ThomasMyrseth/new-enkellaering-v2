@@ -24,6 +24,8 @@ from db.deletes import delete_class
 classes_bp = Blueprint('classes', __name__)
 
 from db.sql_types import Classes
+from pensum import container as pensum_container
+from pensum.curriculum.queries import InvalidRulePick
 import uuid
 
 @classes_bp.route('/get-classes-for-student', methods=["GET"])
@@ -106,6 +108,15 @@ def upload_new_class(user_id):
     if not (student_ids and started_at and ended_at):
         return jsonify({"message": "Missing required fields"}), 400
 
+    # Optional: the rules the teacher ticked for this lesson. Names are taken from the KB, never from the client.
+    # Only touch the KB when something was ticked, so a KB problem can't block registering lessons.
+    pensum = None
+    if data.get("pensum"):
+        try:
+            pensum = pensum_container.curriculum().resolve_rules(data["pensum"]) or None
+        except InvalidRulePick as e:
+            return jsonify({"message": str(e)}), 400
+
     classes = []
     for sid in student_ids:
         classes.append(Classes(
@@ -122,7 +133,8 @@ def upload_new_class(user_id):
             invoiced_student_at=None,
             was_canselled=was_canselled,
             groupclass=groupclass,
-            number_of_students=number_of_students
+            number_of_students=number_of_students,
+            pensum=pensum,
         ))
 
 
@@ -197,7 +209,8 @@ def upload_new_class(user_id):
             "students": students_data,
             "teacher": teacher_data,
             "groupclass": bool(groupclass),
-            "number_of_students": int(number_of_students) if number_of_students else 1
+            "number_of_students": int(number_of_students) if number_of_students else 1,
+            "pensum": pensum or [],
         }
 
         logging.info(f"Enqueuing message: {message}")

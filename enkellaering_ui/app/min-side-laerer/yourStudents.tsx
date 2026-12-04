@@ -101,6 +101,7 @@ export function YourStudent( {teacher, classes, students, teacherStudents, onCla
                         </p>
                       </div>
 
+                        <PensumProgressOverview lessons={classes.filter((c) => c.student_user_id === student.user_id)} title="Dette har dere jobbet med så langt" description="Fra timene du har registrert med denne eleven." />
                         <PreviousClasses student={student} teacher={teacher} allClasses={classes} teacherStudent={teacherStudent || null} onClassDeleted={onClassDeleted}/>
                     </AccordionContent>
                 </AccordionItem>
@@ -149,6 +150,7 @@ import {
 } from "@/components/ui/table"
 import { useMemo } from "react"
 import { DeleteClass } from "./deleteClass"
+import { PensumProgressOverview } from "@/components/pensum/PensumProgressOverview"
 
 
 const PreviousClasses =  ({student, teacher, allClasses, teacherStudent, onClassDeleted}  : {student :FullStudent, teacher :Teacher, allClasses :Classes[], teacherStudent :TeacherStudent | null, onClassDeleted: (classId: string) => void})  => {

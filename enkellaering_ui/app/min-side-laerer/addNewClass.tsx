@@ -21,11 +21,13 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Checkbox } from "@/components/ui/checkbox"
 import { SessionDateTimePicker } from "./datePicker";
+import { LessonPensumPicker } from "@/components/pensum/LessonPensumPicker";
+import type { LessonRule } from "@/types/pensum";
 
 
 const BASEURL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:8080';
 
-export function AddNewClass({teacher, students}: {teacher: Teacher, students :Student[]}) {
+export function AddNewClass({teacher, students, onUploaded}: {teacher: Teacher, students :Student[], onUploaded?: () => void}) {
     const [selectedStudentUserIds, setSelectedStudentUserIds] = useState<string[]>([])
     const [startedAt, setStartedAt] = useState<Date>()
     const [endedAt, setEndedAt] = useState<Date>()
@@ -34,6 +36,7 @@ export function AddNewClass({teacher, students}: {teacher: Teacher, students :St
     const [wasCanselled, setWasCanselled] = useState<boolean>(false)
     const [groupClass, setGroupClass] = useState<boolean>(false)
     const [numberOfStudents, setNumberOfStudents] = useState<number>(1)
+    const [pensum, setPensum] = useState<LessonRule[]>([])
 
 
     const handleStudentSelect = (userId: string) => {
@@ -66,6 +69,10 @@ export function AddNewClass({teacher, students}: {teacher: Teacher, students :St
 
     const handleSetSucces = (s :boolean) => {
         setSuccess(s)
+        if (s) {
+            setPensum([]) // the next lesson starts with nothing ticked
+            onUploaded?.() // so «Dine elever» shows the new lesson and its pensum without a reload
+        }
         // setSelectedStudentUserId('')
         // setStartedAt(undefined)
         // setEndedAt(undefined)
@@ -111,8 +118,11 @@ export function AddNewClass({teacher, students}: {teacher: Teacher, students :St
             <br />
             <AddComment onAddComment={handleSetComment}/>
             <br />
+            <LessonPensumPicker value={pensum} onChange={setPensum}/>
+            <br />
             <SendButton 
                 teacher={teacher}
+                pensum={pensum}
                 started_at={startedAt}
                 ended_at={endedAt}
                 comment={comment}
@@ -284,7 +294,7 @@ function GroupClass({onGroupClass} : {onGroupClass: (onGroupClass: boolean) => v
 
 
 
-function SendButton( {teacher, started_at, ended_at, comment, selectedStudentUserIds, wasCanselled, groupClass, numberOfStudents, setUploadSuccessfull} : {teacher: Teacher; started_at?: Date; ended_at?: Date; comment?: string, selectedStudentUserIds: string[], wasCanselled :boolean, groupClass :boolean, numberOfStudents :number, setUploadSuccessfull: (success: boolean) => void}) {
+function SendButton( {teacher, pensum, started_at, ended_at, comment, selectedStudentUserIds, wasCanselled, groupClass, numberOfStudents, setUploadSuccessfull} : {teacher: Teacher; pensum: LessonRule[]; started_at?: Date; ended_at?: Date; comment?: string, selectedStudentUserIds: string[], wasCanselled :boolean, groupClass :boolean, numberOfStudents :number, setUploadSuccessfull: (success: boolean) => void}) {
     const token = localStorage.getItem('token')
     const [durationInHours, setDurationInHours] = useState<number | undefined>()
     const [allValid, setAllValid] = useState<boolean>(false)
@@ -361,6 +371,8 @@ function SendButton( {teacher, started_at, ended_at, comment, selectedStudentUse
                 was_canselled: wasCanselled,
                 groupclass : groupClass,
                 number_of_students: numberOfStudents,
+                // only ids: the server takes the names from the knowledge base
+                pensum: pensum.map(({ subject_id, chapter_id, topic_id, rule_id }) => ({ subject_id, chapter_id, topic_id, rule_id })),
             }),
             signal: controller.signal, // Add timeout signal
             });
@@ -368,7 +380,9 @@ function SendButton( {teacher, started_at, ended_at, comment, selectedStudentUse
             clearTimeout(timeoutId); // Clear timeout if request completes
 
             if (!response.ok) {
-                toast.error("En feil skjedde prøv igjen");
+                // 400 carries a readable reason (e.g. a ticked rule that no longer exists); other errors stay generic
+                const body = response.status === 400 ? await response.json().catch(() => null) : null;
+                toast.error(body?.message ?? "En feil skjedde prøv igjen");
                 setUploadSuccessfull(false);
                 setIsSendButtonDisabled(false)
                 return true;

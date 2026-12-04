@@ -1,3 +1,4 @@
+import type { LessonRule } from "@/types/pensum";
 
 
 export type Student = {
@@ -126,6 +127,8 @@ export type Classes = {
     was_canselled :boolean;
     groupclass :boolean;
     number_of_students :number | null;
+    /** What the lesson covered (ticked by the teacher). null for older lessons. */
+    pensum? : LessonRule[] | null;
     students? : {
         discount? :number
     }
@@ -147,6 +150,7 @@ export type ClassesJoinTeacher = {
     was_canselled: boolean;
     groupclass :boolean;
     number_of_students :number | null;
+    pensum?: LessonRule[] | null;
 
     // Fields from the Teacher table
     // Note: In your join result, "user_id" is the teacher id (same as teacher_user_id)

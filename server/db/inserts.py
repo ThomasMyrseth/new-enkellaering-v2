@@ -138,6 +138,7 @@ def insert_classes(classes: list[Classes]):
                 was_canselled=cls.was_canselled,
                 groupclass=cls.groupclass,
                 number_of_students=cls.number_of_students,
+                pensum=cls.pensum,
             )
         )
     session.commit()

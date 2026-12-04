@@ -12,6 +12,7 @@ from sqlalchemy import (
     Uuid,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.models.base import Base
@@ -48,6 +49,9 @@ class Classes(Base):
     paid_teacher_at: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True))
     groupclass: Mapped[bool | None] = mapped_column(Boolean, comment="TRUE/FALSE string - is this a group session")
     number_of_students: Mapped[int | None] = mapped_column(Integer)
+    # What the lesson covered, ticked by the teacher: [{subject_id, chapter_id, topic_id, rule_id, subject, chapter,
+    # topic, rule}]. NULL for lessons registered before this existed, or with nothing ticked.
+    pensum: Mapped[list | None] = mapped_column(JSONB(none_as_null=True))  # None -> SQL NULL, not JSON null
 
     teacher = relationship("Teacher", foreign_keys=[teacher_user_id])
     student = relationship("Student", foreign_keys=[student_user_id])

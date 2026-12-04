@@ -79,6 +79,7 @@ class Classes:
         paid_teacher_at: Optional[str] = None,
         invoiced_student: Optional[bool] = None,
         invoiced_student_at: Optional[str] = None,
+        pensum: Optional[list] = None,
     ):
         self.class_id = class_id
         self.teacher_user_id = teacher_user_id
@@ -94,3 +95,4 @@ class Classes:
         self.invoiced_student_at = invoiced_student_at
         self.paid_teacher_at = paid_teacher_at
         self.was_canselled = was_canselled
+        self.pensum = pensum
