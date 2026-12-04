@@ -9,6 +9,7 @@ It also blanks the production-only settings first (see below), so no test can re
 
 import os
 import sys
+from urllib.parse import urlsplit
 
 # Must run before ANY server import. app.py, server_routes/email.py and others call load_dotenv(), which fills every
 # unset key from server/.env (production). An explicitly set key, even an empty one, is never overwritten. Without this,
@@ -27,7 +28,8 @@ os.environ.setdefault("SUPABASE_URL", "http://127.0.0.1:54321")
 # production service-role key.
 os.environ.setdefault("SUPABASE_SERVICE_ROLE_KEY", "local-tests-dummy-key")
 for _key in ("POSTGRES_URL", "SUPABASE_URL"):
-    if not any(h in os.environ[_key] for h in ("127.0.0.1", "localhost")):
+    # the parsed host, not a substring: "…@prod-host/db?x=127.0.0.1" must not pass
+    if urlsplit(os.environ[_key]).hostname not in ("127.0.0.1", "localhost"):
         raise RuntimeError(f"REFUSING to run tests: {_key} is not local. Unset it or point it at the local Supabase.")
 
 if "server_routes.config" not in sys.modules:

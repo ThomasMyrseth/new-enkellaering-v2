@@ -104,8 +104,6 @@ class CurriculumQueries:
                 "subject_id": s.id, "chapter_id": c.id, "topic_id": t.id, "rule_id": rule.id,
                 "subject": s.name, "chapter": c.title, "topic": t.title, "rule": rule.label_md,
             })
-        if len(out) > MAX_LESSON_RULES:
-            raise InvalidRulePick(f"maks {MAX_LESSON_RULES} pensumvalg per time")
         return out
 
     # --- refs, search, documents for the AI ------------------------------------------
