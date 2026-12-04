@@ -45,3 +45,7 @@ firebase_service_account.json
 # Ignore Python cache files
 __pycache__/
 *.pyc
+# Supabase local dev
+supabase/.dumps/
+supabase/.temp/
+supabase/.branches/

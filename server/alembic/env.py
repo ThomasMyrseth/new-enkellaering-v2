@@ -1,6 +1,7 @@
 import os
 import sys
 from logging.config import fileConfig
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, pool
@@ -25,6 +26,15 @@ if config.config_file_name is not None:
 # config.set_main_option — configparser interprets "%" in the ini value as
 # interpolation syntax, which breaks on the URL-encoded password.
 DATABASE_URL = os.environ["POSTGRES_URL"]
+
+# Guard: server/.env points at production, and load_dotenv() above silently fills POSTGRES_URL from it.
+# Migrating production must be a deliberate choice, so it needs ALEMBIC_ALLOW_REMOTE=1.
+_db_host = urlparse(DATABASE_URL).hostname or ""
+if _db_host not in ("127.0.0.1", "localhost") and os.environ.get("ALEMBIC_ALLOW_REMOTE") != "1":
+    raise SystemExit(
+        f"Refusing to run migrations against remote database host {_db_host!r}. "
+        "Use scripts/alembic-local.sh for the local DB, or set ALEMBIC_ALLOW_REMOTE=1 to migrate production on purpose."
+    )
 
 target_metadata = Base.metadata
 

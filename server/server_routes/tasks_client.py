@@ -19,6 +19,10 @@ def enqueue_email_task(route_path: str, payload: dict):
     Best-effort: failures are logged, never raised, since the caller has
     typically already committed a DB write it must not roll back.
     """
+    if not SERVICE_URL or not CLOUD_TASKS_QUEUE:
+        # Local dev (server/.env.local) leaves these empty so nothing reaches production.
+        logging.info(f"Cloud Tasks disabled (no SERVICE_URL/CLOUD_TASKS_QUEUE); skipped {route_path}")
+        return
     try:
         queue_path = tasks_client.queue_path(GCP_PROJECT_ID, GCP_LOCATION, CLOUD_TASKS_QUEUE)
 
