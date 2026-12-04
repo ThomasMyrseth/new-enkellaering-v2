@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosinussetningen og arealsetningen</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 16px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trekant med to sider og vinkelen mellom</h1>
+  <p>Når du kjenner sidene b og c og vinkelen A mellom dem, gir cosinussetningen den tredje siden a, og arealsetningen gir arealet. Prøv A = 90° og se at cosinussetningen blir Pytagoras.</p>
+  <svg id="fig" viewBox="0 0 520 300" role="img" aria-label="Trekant ABC der sidene b og c og vinkelen A kan endres">
+    <polygon id="tri" fill="#fde68a" stroke="#1c1917" stroke-width="2"/>
+    <path id="arc" fill="none" stroke="#ca8a04" stroke-width="2"/>
+    <g id="labels" font-size="15" fill="#1c1917"></g>
+  </svg>
+  <label for="b">b = AC = <span id="bv"></span></label>
+  <input id="b" type="range" min="2" max="10" step="0.5" value="6">
+  <label for="c">c = AB = <span id="cv"></span></label>
+  <input id="c" type="range" min="2" max="10" step="0.5" value="8">
+  <label for="A">Vinkel A = <span id="Av"></span>°</label>
+  <input id="A" type="range" min="10" max="170" step="5" value="60">
+  <div class="result" aria-live="polite">
+    <div>a² = b² + c² − 2bc · cos A = <span id="a2"></span></div>
+    <div>a = BC ≈ <span id="a"></span></div>
+    <div>Areal = ½ · b · c · sin A ≈ <span id="T"></span></div>
+  </div>
+</main>
+<script>
+  const comma = (n, d) => n.toFixed(d).replace(".", ",").replace("-", "−");
+  function draw() {
+    const b = parseFloat(document.getElementById("b").value);
+    const c = parseFloat(document.getElementById("c").value);
+    const Adeg = parseFloat(document.getElementById("A").value);
+    const A = Adeg * Math.PI / 180;
+    const pts = [[0, 0], [c, 0], [b * Math.cos(A), b * Math.sin(A)]];
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), maxY = Math.max(...ys);
+    const s = Math.min(440 / (maxX - minX), 230 / Math.max(maxY, 1));
+    const tx = (p) => [40 + (p[0] - minX) * s, 270 - p[1] * s];
+    const P = pts.map(tx);
+    document.getElementById("tri").setAttribute("points", P.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" "));
+    const r = 28;
+    const end = [P[0][0] + r * Math.cos(A), P[0][1] - r * Math.sin(A)];
+    document.getElementById("arc").setAttribute("d", `M ${P[0][0] + r} ${P[0][1]} A ${r} ${r} 0 0 0 ${end[0].toFixed(1)} ${end[1].toFixed(1)}`);
+    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const mAB = mid(P[0], P[1]), mAC = mid(P[0], P[2]), mBC = mid(P[1], P[2]);
+    document.getElementById("labels").innerHTML =
+      `<text x="${P[0][0] - 18}" y="${P[0][1] + 4}">A</text>` +
+      `<text x="${P[1][0] + 6}" y="${P[1][1] + 4}">B</text>` +
+      `<text x="${P[2][0] - 4}" y="${P[2][1] - 8}">C</text>` +
+      `<text x="${mAB[0]}" y="${mAB[1] + 18}" fill="#57534e">c</text>` +
+      `<text x="${mAC[0] - 16}" y="${mAC[1]}" fill="#57534e">b</text>` +
+      `<text x="${mBC[0] + 8}" y="${mBC[1]}" fill="#ca8a04" font-weight="700">a</text>`;
+    const a2 = b * b + c * c - 2 * b * c * Math.cos(A);
+    document.getElementById("bv").textContent = comma(b, 1);
+    document.getElementById("cv").textContent = comma(c, 1);
+    document.getElementById("Av").textContent = Adeg;
+    document.getElementById("a2").textContent = comma(a2, 2);
+    document.getElementById("a").textContent = comma(Math.sqrt(a2), 2);
+    document.getElementById("T").textContent = comma(0.5 * b * c * Math.sin(A), 2);
+  }
+  ["b", "c", "A"].forEach((id) => document.getElementById(id).addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

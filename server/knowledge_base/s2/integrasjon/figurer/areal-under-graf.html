@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areal under grafen</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 22px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+  .int { display: inline-flex; align-items: center; }
+  .int .sign { font-size: 1.4em; }
+  .int .lim { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: 0.55em; height: 2.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Areal under grafen til f(x) = x²</h1>
+  <p>Arealet mellom grafen og x-aksen fra 0 til b er det bestemte integralet. Dra i glideren og se hvordan arealet vokser med b.</p>
+  <svg id="graph" viewBox="0 0 520 260" role="img" aria-label="Graf av f(x) = x i andre med skravert areal fra 0 til b">
+    <line x1="48" y1="162" x2="498" y2="162" stroke="#f5f5f4"/>
+    <line x1="48" y1="96" x2="498" y2="96" stroke="#f5f5f4"/>
+    <line x1="48" y1="30" x2="498" y2="30" stroke="#f5f5f4"/>
+    <polygon id="area" fill="#fde68a"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line id="marker" y1="228" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="48" y1="228" x2="506" y2="228" stroke="#78716c"/>
+    <line x1="48" y1="228" x2="48" y2="22" stroke="#78716c"/>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="48" y="248">0</text><text x="198" y="248">1</text><text x="348" y="248">2</text><text x="498" y="248">3</text>
+    </g>
+    <g font-size="12" fill="#57534e" text-anchor="end">
+      <text x="40" y="166">3</text><text x="40" y="100">6</text><text x="40" y="34">9</text>
+    </g>
+  </svg>
+  <label for="b">Øvre grense b = <span id="bval">2,0</span></label>
+  <input id="b" type="range" min="0.5" max="3" step="0.1" value="2">
+  <div class="result" aria-live="polite">
+    <span class="int"><span class="sign">∫</span><span class="lim"><span id="up">2,0</span><span>0</span></span></span>
+    <span>x² dx =</span>
+    <span class="frac"><span>b³</span><span>3</span></span>
+    <span>≈ <span id="area-val">2,67</span></span>
+  </div>
+</main>
+<script>
+  const sx = (x) => 48 + x * 150;
+  const sy = (y) => 228 - y * 22;
+  const pt = (x) => `${sx(x).toFixed(1)},${sy(x * x).toFixed(1)}`;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const curve = [];
+  for (let i = 0; i <= 60; i++) curve.push(pt(i * 0.05));
+  document.getElementById("curve").setAttribute("points", curve.join(" "));
+  function draw(b) {
+    const area = [`${sx(0)},228`];
+    for (let x = 0; x < b; x += 0.05) area.push(pt(x));
+    area.push(pt(b), `${sx(b).toFixed(1)},228`);
+    document.getElementById("area").setAttribute("points", area.join(" "));
+    const m = document.getElementById("marker");
+    m.setAttribute("x1", sx(b)); m.setAttribute("x2", sx(b)); m.setAttribute("y2", sy(b * b));
+    document.getElementById("bval").textContent = comma(b, 1);
+    document.getElementById("up").textContent = comma(b, 1);
+    document.getElementById("area-val").textContent = comma((b * b * b) / 3, 2);
+  }
+  const input = document.getElementById("b");
+  input.addEventListener("input", () => draw(parseFloat(input.value)));
+  draw(parseFloat(input.value));
+</script>
+</body>
+</html>

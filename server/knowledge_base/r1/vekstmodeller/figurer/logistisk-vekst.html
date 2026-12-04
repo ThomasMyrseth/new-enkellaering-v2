@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistisk vekst</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: grid; gap: 6px; }
+  .formula { font-family: "Times New Roman", serif; font-size: 22px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Logistisk vekst</h1>
+  <p>Endre bæreevnen C, konstanten a og vekstraten k. Den gule prikken er vendepunktet, der veksten er størst og N er halvparten av C.</p>
+  <div class="formula" aria-label="N av t er C delt på 1 pluss a ganger e opphøyd i minus k t">
+    <span>N(t) =</span>
+    <span class="frac"><span id="f-c">600</span><span>1 + <span id="f-a">39</span> · e<sup>−<span id="f-k">0,25</span>t</sup></span></span>
+  </div>
+  <svg id="graph" viewBox="0 0 520 280" role="img" aria-label="Graf av en logistisk funksjon med markert vendepunkt og asymptote y lik C">
+    <line x1="48" y1="194" x2="498" y2="194" stroke="#f5f5f4"/>
+    <line x1="48" y1="140" x2="498" y2="140" stroke="#f5f5f4"/>
+    <line x1="48" y1="86" x2="498" y2="86" stroke="#f5f5f4"/>
+    <line x1="48" y1="32" x2="498" y2="32" stroke="#f5f5f4"/>
+    <line id="asym" x1="48" x2="498" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line id="vx" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle id="vp" r="6" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+    <line x1="48" y1="248" x2="506" y2="248" stroke="#78716c"/>
+    <line x1="48" y1="248" x2="48" y2="20" stroke="#78716c"/>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="48" y="266">0</text><text x="160.5" y="266">10</text><text x="273" y="266">20</text><text x="385.5" y="266">30</text><text x="498" y="266">40</text>
+    </g>
+    <g font-size="12" fill="#57534e" text-anchor="end">
+      <text x="40" y="198">250</text><text x="40" y="144">500</text><text x="40" y="90">750</text><text x="40" y="36">1000</text>
+    </g>
+    <text x="506" y="244" font-size="12" fill="#57534e">t</text>
+  </svg>
+  <label for="c">Bæreevne C = <span id="cval">600</span></label>
+  <input id="c" type="range" min="100" max="1000" step="50" value="600">
+  <label for="a">a = <span id="aval">39</span></label>
+  <input id="a" type="range" min="1" max="100" step="1" value="39">
+  <label for="k">k = <span id="kval">0,25</span></label>
+  <input id="k" type="range" min="0.05" max="1" step="0.05" value="0.25">
+  <div class="result" aria-live="polite">
+    <div>Startverdi N(0) ≈ <strong id="n0">15,0</strong></div>
+    <div>Størst vekst ved t ≈ <strong id="tv">14,7</strong>, da er N = <strong id="half">300</strong></div>
+    <div>Største vekstfart ≈ <strong id="maxv">37,5</strong> per tidsenhet</div>
+  </div>
+</main>
+<script>
+  const sx = (t) => 48 + t * 11.25;
+  const sy = (y) => 248 - y * 0.216;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const ids = ["c", "a", "k"].map((id) => document.getElementById(id));
+  function draw() {
+    const C = parseFloat(ids[0].value), a = parseFloat(ids[1].value), k = parseFloat(ids[2].value);
+    const N = (t) => C / (1 + a * Math.exp(-k * t));
+    const pts = [];
+    for (let i = 0; i <= 200; i++) { const t = i * 0.2; pts.push(`${sx(t).toFixed(1)},${sy(N(t)).toFixed(1)}`); }
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const asym = document.getElementById("asym");
+    asym.setAttribute("y1", sy(C)); asym.setAttribute("y2", sy(C));
+    const tv = Math.log(a) / k;
+    const vp = document.getElementById("vp"), vx = document.getElementById("vx");
+    const inside = tv >= 0 && tv <= 40;
+    vp.style.display = inside ? "" : "none"; vx.style.display = inside ? "" : "none";
+    vp.setAttribute("cx", sx(tv)); vp.setAttribute("cy", sy(C / 2));
+    vx.setAttribute("x1", sx(tv)); vx.setAttribute("x2", sx(tv)); vx.setAttribute("y1", 248); vx.setAttribute("y2", sy(C / 2));
+    document.getElementById("cval").textContent = C;
+    document.getElementById("aval").textContent = a;
+    document.getElementById("kval").textContent = comma(k, 2);
+    document.getElementById("f-c").textContent = C;
+    document.getElementById("f-a").textContent = a;
+    document.getElementById("f-k").textContent = comma(k, 2);
+    document.getElementById("n0").textContent = comma(C / (1 + a), 1);
+    document.getElementById("tv").textContent = comma(tv, 1) + (inside ? "" : " (utenfor figuren)");
+    document.getElementById("half").textContent = comma(C / 2, 0);
+    document.getElementById("maxv").textContent = comma(k * C / 4, 1);
+  }
+  ids.forEach((el) => el.addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

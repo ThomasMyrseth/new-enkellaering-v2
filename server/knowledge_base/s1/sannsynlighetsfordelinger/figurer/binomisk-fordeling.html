@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomisk fordeling</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 16px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Binomisk fordeling: P(X = k) for n forsøk</h1>
+  <p>Hvert søyle viser sannsynligheten for nøyaktig k suksesser når vi gjør n uavhengige forsøk med sannsynlighet p for suksess hver gang. De gule søylene er med i P(X ≥ m).</p>
+  <svg id="chart" viewBox="0 0 520 260" role="img" aria-label="Søylediagram for en binomisk fordeling med valgt n og p">
+    <line x1="40" y1="220" x2="510" y2="220" stroke="#78716c"/>
+    <line x1="40" y1="220" x2="40" y2="20" stroke="#78716c"/>
+    <g id="bars"></g>
+    <g id="ticks" font-size="11" fill="#57534e" text-anchor="middle"></g>
+    <g id="yt" font-size="11" fill="#57534e" text-anchor="end"></g>
+  </svg>
+  <label for="n">Antall forsøk n = <span id="nv"></span></label>
+  <input id="n" type="range" min="1" max="30" step="1" value="10">
+  <label for="p">Sannsynlighet for suksess p = <span id="pv"></span></label>
+  <input id="p" type="range" min="0.05" max="0.95" step="0.05" value="0.3">
+  <label for="m">Minst m suksesser, m = <span id="mv"></span></label>
+  <input id="m" type="range" min="0" max="10" step="1" value="4">
+  <div class="result" aria-live="polite">
+    <div>P(X ≥ m) ≈ <span id="ge"></span></div>
+    <div>P(X ≤ m − 1) = 1 − P(X ≥ m) ≈ <span id="lt"></span></div>
+  </div>
+</main>
+<script>
+  const comma = (v, d) => v.toFixed(d).replace(".", ",");
+  function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
+  function draw() {
+    const n = parseInt(document.getElementById("n").value, 10);
+    const p = parseFloat(document.getElementById("p").value);
+    const mIn = document.getElementById("m");
+    mIn.max = n; if (parseInt(mIn.value, 10) > n) mIn.value = n;
+    const m = parseInt(mIn.value, 10);
+    const probs = [];
+    for (let k = 0; k <= n; k++) probs.push(binom(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k));
+    const maxP = Math.max(...probs);
+    const top = Math.ceil(maxP * 10) / 10 || 0.1;
+    const w = 460 / (n + 1);
+    let bars = "", ticks = "";
+    probs.forEach((q, k) => {
+      const hgt = q / top * 190;
+      const x = 45 + k * w;
+      bars += `<rect x="${(x + w * 0.1).toFixed(1)}" y="${(220 - hgt).toFixed(1)}" width="${(w * 0.8).toFixed(1)}" height="${hgt.toFixed(1)}" fill="${k >= m ? "#fde68a" : "#e7e5e4"}" stroke="${k >= m ? "#ca8a04" : "#a8a29e"}"/>`;
+      if (n <= 15 || k % 2 === 0) ticks += `<text x="${(x + w / 2).toFixed(1)}" y="236">${k}</text>`;
+    });
+    document.getElementById("bars").innerHTML = bars;
+    document.getElementById("ticks").innerHTML = ticks;
+    document.getElementById("yt").innerHTML = `<text x="34" y="34">${comma(top, 1)}</text><text x="34" y="224">0</text>`;
+    const ge = probs.slice(m).reduce((s, v) => s + v, 0);
+    document.getElementById("nv").textContent = n;
+    document.getElementById("pv").textContent = comma(p, 2);
+    document.getElementById("mv").textContent = m;
+    document.getElementById("ge").textContent = comma(ge, 4);
+    document.getElementById("lt").textContent = comma(1 - ge, 4);
+  }
+  ["n", "p", "m"].forEach((id) => document.getElementById(id).addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

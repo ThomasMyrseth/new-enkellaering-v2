@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhetssirkelen</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Enhetssirkelen og sinusgrafen</h1>
+  <p>Punktet på enhetssirkelen har koordinatene (cos v, sin v). Dra i glideren og se at andrekoordinaten tegner grafen til sin v til høyre.</p>
+  <svg id="graph" viewBox="0 0 560 240" role="img" aria-label="Enhetssirkel med et punkt for vinkelen v, og grafen til sinus der samme vinkel er markert">
+    <circle cx="110" cy="120" r="90" fill="none" stroke="#78716c" stroke-width="1.5"/>
+    <line x1="10" y1="120" x2="210" y2="120" stroke="#78716c"/>
+    <line x1="110" y1="20" x2="110" y2="220" stroke="#78716c"/>
+    <path id="arc" fill="#fde68a" stroke="none"/>
+    <line id="radius" x1="110" y1="120" stroke="#1c1917" stroke-width="2"/>
+    <line id="sinline" stroke="#ca8a04" stroke-width="3"/>
+    <line id="cosline" x1="110" y1="120" y2="120" stroke="#57534e" stroke-width="3"/>
+    <circle id="pt" r="6" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+    <line x1="240" y1="120" x2="550" y2="120" stroke="#78716c"/>
+    <line x1="240" y1="20" x2="240" y2="220" stroke="#78716c"/>
+    <polyline id="sinus" fill="none" stroke="#1c1917" stroke-width="2"/>
+    <line id="link" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4 3"/>
+    <circle id="pt2" r="5" fill="#ca8a04"/>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="317" y="136">π/2</text><text x="394" y="136">π</text><text x="471" y="136">3π/2</text><text x="548" y="136">2π</text>
+    </g>
+    <g font-size="12" fill="#57534e" text-anchor="end">
+      <text x="236" y="34">1</text><text x="236" y="214">−1</text>
+    </g>
+  </svg>
+  <label for="v">Vinkel v = <span id="vval">0,79</span> radianer</label>
+  <input id="v" type="range" min="0" max="6.28" step="0.01" value="0.79">
+  <div class="result" aria-live="polite">
+    <div>v ≈ <strong id="deg">45</strong>°</div>
+    <div>cos v ≈ <strong id="cos">0,70</strong></div>
+    <div>sin v ≈ <strong id="sin">0,71</strong></div>
+  </div>
+</main>
+<script>
+  const cx = 110, cy = 120, R = 90;
+  const gx = (v) => 240 + v * (308 / (2 * Math.PI));
+  const gy = (s) => 120 - s * 90;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",").replace("-", "−");
+  const pts = [];
+  for (let i = 0; i <= 200; i++) { const v = (i / 200) * 2 * Math.PI; pts.push(`${gx(v).toFixed(1)},${gy(Math.sin(v)).toFixed(1)}`); }
+  document.getElementById("sinus").setAttribute("points", pts.join(" "));
+  const set = (id, attrs) => { const el = document.getElementById(id); for (const k in attrs) el.setAttribute(k, attrs[k]); };
+  function draw(v) {
+    const px = cx + R * Math.cos(v), py = cy - R * Math.sin(v);
+    const r = 28, large = v > Math.PI ? 1 : 0;
+    const ax = cx + r * Math.cos(v), ay = cy - r * Math.sin(v);
+    set("arc", { d: v < 0.005 ? "" : `M ${cx} ${cy} L ${cx + r} ${cy} A ${r} ${r} 0 ${large} 0 ${ax.toFixed(1)} ${ay.toFixed(1)} Z` });
+    set("radius", { x2: px, y2: py });
+    set("sinline", { x1: px, y1: cy, x2: px, y2: py });
+    set("cosline", { x2: px });
+    set("pt", { cx: px, cy: py });
+    set("pt2", { cx: gx(v), cy: gy(Math.sin(v)) });
+    set("link", { x1: px, y1: py, x2: gx(v), y2: gy(Math.sin(v)) });
+    document.getElementById("vval").textContent = comma(v, 2);
+    document.getElementById("deg").textContent = Math.round((v * 180) / Math.PI);
+    document.getElementById("cos").textContent = comma(Math.cos(v), 2);
+    document.getElementById("sin").textContent = comma(Math.sin(v), 2);
+  }
+  const input = document.getElementById("v");
+  input.addEventListener("input", () => draw(parseFloat(input.value)));
+  draw(parseFloat(input.value));
+</script>
+</body>
+</html>

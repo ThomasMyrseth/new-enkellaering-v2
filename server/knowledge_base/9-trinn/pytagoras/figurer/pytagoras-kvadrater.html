@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pytagoras med kvadrater</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 20px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pytagoras’ læresetning med kvadrater</h1>
+  <p>Trekanten er rettvinklet. Kvadratet på hver side har areal lik sidelengden i andre. Dra i gliderne og se at de to gule kvadratene til sammen alltid har like stort areal som kvadratet på hypotenusen.</p>
+  <svg id="fig" viewBox="0 0 400 400" role="img" aria-label="Rettvinklet trekant med kvadrater tegnet på alle tre sidene">
+    <g id="grid" stroke="#ca8a04" stroke-opacity="0.35" stroke-width="1"></g>
+    <polygon id="sqA" fill="#fde68a" fill-opacity="0.75" stroke="#ca8a04" stroke-width="2"/>
+    <polygon id="sqB" fill="#fde68a" fill-opacity="0.75" stroke="#ca8a04" stroke-width="2"/>
+    <polygon id="sqC" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>
+    <polygon id="tri" fill="#ffffff" stroke="#1c1917" stroke-width="2.5"/>
+    <polyline id="right" fill="none" stroke="#1c1917" stroke-width="1.5"/>
+    <g font-size="15" fill="#1c1917" text-anchor="middle" font-weight="bold">
+      <text id="tA"></text><text id="tB"></text><text id="tC"></text>
+    </g>
+    <g font-size="14" fill="#57534e" text-anchor="middle">
+      <text id="la">a</text><text id="lb">b</text><text id="lc">c</text>
+    </g>
+  </svg>
+  <label for="a">Katet a = <span id="aval">3</span></label>
+  <input id="a" type="range" min="1" max="8" step="1" value="3">
+  <label for="b">Katet b = <span id="bval">4</span></label>
+  <input id="b" type="range" min="1" max="8" step="1" value="4">
+  <div class="result" aria-live="polite">
+    <div>a² + b² = <span id="sum"></span></div>
+    <div>c = √<span id="c2"></span> ≈ <span id="cval"></span></div>
+  </div>
+</main>
+<script>
+  const S = 15;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  function draw(a, b) {
+    // math coords: C=(0,0), B=(a,0), A=(0,b); y up
+    const minX = -b, maxX = a + b, minY = -a, maxY = a + b;
+    const ox = 200 - ((minX + maxX) / 2) * S;
+    const oy = 200 + ((minY + maxY) / 2) * S;
+    const P = (x, y) => `${(ox + x * S).toFixed(1)},${(oy - y * S).toFixed(1)}`;
+    const set = (id, attr, val) => document.getElementById(id).setAttribute(attr, val);
+    set("sqA", "points", [P(0, 0), P(a, 0), P(a, -a), P(0, -a)].join(" "));
+    set("sqB", "points", [P(0, 0), P(0, b), P(-b, b), P(-b, 0)].join(" "));
+    set("sqC", "points", [P(a, 0), P(0, b), P(b, b + a), P(a + b, a)].join(" "));
+    set("tri", "points", [P(0, 0), P(a, 0), P(0, b)].join(" "));
+    const r = 0.5;
+    set("right", "points", [P(r, 0), P(r, r), P(0, r)].join(" "));
+    let g = "";
+    for (let i = 1; i < a; i++) g += `<line x1="${ox + i * S}" y1="${oy}" x2="${ox + i * S}" y2="${oy + a * S}"/><line x1="${ox}" y1="${oy + i * S}" x2="${ox + a * S}" y2="${oy + i * S}"/>`;
+    for (let i = 1; i < b; i++) g += `<line x1="${ox - i * S}" y1="${oy}" x2="${ox - i * S}" y2="${oy - b * S}"/><line x1="${ox}" y1="${oy - i * S}" x2="${ox - b * S}" y2="${oy - i * S}"/>`;
+    document.getElementById("grid").innerHTML = g;
+    const place = (id, x, y, txt) => { const t = document.getElementById(id); t.setAttribute("x", ox + x * S); t.setAttribute("y", oy - y * S + 5); t.textContent = txt; };
+    place("tA", a / 2, -a / 2, `a² = ${a * a}`);
+    place("tB", -b / 2, b / 2, `b² = ${b * b}`);
+    place("tC", (a + b) / 2, (a + b) / 2, `c² = ${a * a + b * b}`);
+    place("la", a / 2, 0.45, "a");
+    place("lb", 0.45, b / 2, "b");
+    place("lc", a / 2 - 0.35, b / 2 - 0.35, "c");
+    document.getElementById("aval").textContent = a;
+    document.getElementById("bval").textContent = b;
+    document.getElementById("sum").textContent = `${a * a} + ${b * b} = ${a * a + b * b}`;
+    document.getElementById("c2").textContent = a * a + b * b;
+    document.getElementById("cval").textContent = comma(Math.sqrt(a * a + b * b), 2);
+  }
+  const ia = document.getElementById("a"), ib = document.getElementById("b");
+  const update = () => draw(parseInt(ia.value, 10), parseInt(ib.value, 10));
+  ia.addEventListener("input", update);
+  ib.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

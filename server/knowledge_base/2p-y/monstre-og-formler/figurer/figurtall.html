@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurtall</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; max-height: 360px; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; border: 1px solid #78716c; }
+  .result { font-size: 18px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+  .result b { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Figurtall: kvadrat med en ekstra rad</h1>
+  <p>Figur n er et kvadrat med n · n sirkler og en rad med n + 2 sirkler under. Dra i glideren og se hvordan formelen n² + n + 2 passer med figuren.</p>
+  <svg id="fig" viewBox="0 0 320 320" role="img" aria-label="Figur n med et kvadrat av sirkler og en rad med n pluss 2 sirkler under"></svg>
+  <div class="legend"><span><span class="sw" style="background:#fde68a"></span>Kvadratet: n · n</span><span><span class="sw" style="background:#ca8a04"></span>Raden under: n + 2</span></div>
+  <label for="n">Figur n = <span id="nval">3</span></label>
+  <input id="n" type="range" min="1" max="10" step="1" value="3">
+  <div class="result" aria-live="polite">
+    <span id="sq">3 · 3</span> + <span id="row">5</span> = <b id="sum">14</b> sirkler
+  </div>
+</main>
+<script>
+  function draw() {
+    const n = parseInt(document.getElementById("n").value, 10);
+    const cols = n + 2, rows = n + 1;
+    const cell = Math.min(300 / cols, 300 / rows);
+    const r = cell * 0.4;
+    const ox = (320 - cols * cell) / 2, oy = (320 - rows * cell) / 2;
+    let html = "";
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++)
+        html += `<circle cx="${ox + (j + 0.5) * cell}" cy="${oy + (i + 0.5) * cell}" r="${r}" fill="#fde68a" stroke="#78716c"/>`;
+    for (let j = 0; j < n + 2; j++)
+      html += `<circle cx="${ox + (j + 0.5) * cell}" cy="${oy + (n + 0.5) * cell}" r="${r}" fill="#ca8a04" stroke="#78716c"/>`;
+    document.getElementById("fig").innerHTML = html;
+    document.getElementById("nval").textContent = n;
+    document.getElementById("sq").textContent = `${n} · ${n}`;
+    document.getElementById("row").textContent = n + 2;
+    document.getElementById("sum").textContent = n * n + n + 2;
+  }
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

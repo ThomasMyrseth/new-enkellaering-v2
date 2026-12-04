@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineær funksjon</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+  .formula { font-family: "Times New Roman", serif; font-size: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stigningstall og konstantledd</h1>
+  <p>Grafen til f(x) = ax + b er en rett linje. Stigningstallet a er hvor mye y endrer seg når x øker med 1 (den gule trekanten). Konstantleddet b er der linjen skjærer y-aksen.</p>
+  <svg viewBox="0 0 400 400" role="img" aria-label="Rett linje i et koordinatsystem med stigningstrekant og markert skjæringspunkt med y-aksen">
+    <g id="grid"></g>
+    <polygon id="tri" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+    <line id="graph" stroke="#1c1917" stroke-width="2.5"/>
+    <circle id="bpt" r="5" fill="#ca8a04"/>
+    <g font-size="13" fill="#a16207" font-weight="bold">
+      <text id="dx" text-anchor="middle">1</text>
+      <text id="dy"></text>
+    </g>
+  </svg>
+  <label for="a">Stigningstall a = <span id="aval">1</span></label>
+  <input id="a" type="range" min="-3" max="3" step="0.5" value="1">
+  <label for="b">Konstantledd b = <span id="bval">2</span></label>
+  <input id="b" type="range" min="-5" max="5" step="1" value="2">
+  <div class="result" aria-live="polite">
+    <div class="formula">f(x) = <span id="expr"></span></div>
+    <div id="text"></div>
+  </div>
+</main>
+<script>
+  const S = 25, O = 200; // 25 px per unit, origin in the middle, x and y from -8 to 8
+  const X = (x) => O + x * S, Y = (y) => O - y * S;
+  const comma = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(".", ","));
+  let g = "";
+  for (let i = -8; i <= 8; i++) {
+    const c = i === 0 ? "#78716c" : "#f5f5f4";
+    g += `<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="400" stroke="${c}"/><line x1="0" y1="${Y(i)}" x2="400" y2="${Y(i)}" stroke="${c}"/>`;
+    if (i !== 0 && i % 2 === 0) g += `<text x="${X(i)}" y="${O + 16}" font-size="11" fill="#57534e" text-anchor="middle">${i}</text><text x="${O - 6}" y="${Y(i) + 4}" font-size="11" fill="#57534e" text-anchor="end">${i}</text>`;
+  }
+  g += `<text x="392" y="${O - 6}" font-size="13" fill="#57534e" text-anchor="end">x</text><text x="${O + 8}" y="14" font-size="13" fill="#57534e">y</text>`;
+  document.getElementById("grid").innerHTML = g;
+  function draw(a, b) {
+    const f = (x) => a * x + b;
+    const line = document.getElementById("graph");
+    line.setAttribute("x1", X(-8)); line.setAttribute("y1", Y(f(-8)));
+    line.setAttribute("x2", X(8)); line.setAttribute("y2", Y(f(8)));
+    document.getElementById("bpt").setAttribute("cx", X(0));
+    document.getElementById("bpt").setAttribute("cy", Y(b));
+    const x0 = 1;
+    document.getElementById("tri").setAttribute("points", `${X(x0)},${Y(f(x0))} ${X(x0 + 1)},${Y(f(x0))} ${X(x0 + 1)},${Y(f(x0 + 1))}`);
+    const dx = document.getElementById("dx");
+    dx.setAttribute("x", X(x0 + 0.5)); dx.setAttribute("y", Y(f(x0)) + (a >= 0 ? 16 : -6));
+    const dy = document.getElementById("dy");
+    dy.setAttribute("x", X(x0 + 1) + 6); dy.setAttribute("y", Y(f(x0) + a / 2) + 4); dy.textContent = comma(a);
+    document.getElementById("aval").textContent = comma(a);
+    document.getElementById("bval").textContent = comma(b);
+    const ax = a === 0 ? "" : a === 1 ? "x" : a === -1 ? "−x" : `${comma(a).replace("-", "−")}x`;
+    const bs = b === 0 ? (ax ? "" : "0") : (ax ? (b > 0 ? ` + ${b}` : ` − ${-b}`) : String(b).replace("-", "−"));
+    document.getElementById("expr").textContent = ax + bs;
+    const verb = a > 0 ? `øker y med ${comma(a)}` : a < 0 ? `synker y med ${comma(-a)}` : "endrer ikke y seg";
+    document.getElementById("text").textContent = `Når x øker med 1, ${verb}. Linjen skjærer y-aksen i (0, ${comma(b)}).`;
+  }
+  const ia = document.getElementById("a"), ib = document.getElementById("b");
+  const update = () => draw(parseFloat(ia.value), parseInt(ib.value, 10));
+  ia.addEventListener("input", update);
+  ib.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

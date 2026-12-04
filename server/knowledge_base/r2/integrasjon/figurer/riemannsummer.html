@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemannsummer</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .modes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modes button { min-height: 36px; padding: 0 14px; border: 1px solid #d6d3d1; border-radius: 6px; background: #fff; font: inherit; font-size: 14px; color: var(--fg); cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--fill); border-color: var(--accent); font-weight: 600; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: grid; gap: 6px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Riemannsummer for f(x) = x²/4 + 1 på [0, 4]</h1>
+  <p>Summen av rektanglene nærmer seg det bestemte integralet når antall rektangler n øker. Velg om høyden skal tas i venstre endepunkt, høyre endepunkt eller midtpunktet.</p>
+  <div class="modes" role="group" aria-label="Type sum">
+    <button type="button" data-mode="left" aria-pressed="true">Venstresum</button>
+    <button type="button" data-mode="right" aria-pressed="false">Høyresum</button>
+    <button type="button" data-mode="mid" aria-pressed="false">Midtpunkt</button>
+  </div>
+  <svg id="graph" viewBox="0 0 520 280" role="img" aria-label="Graf av f med rektangler under grafen som viser en riemannsum">
+    <line x1="48" y1="168" x2="498" y2="168" stroke="#f5f5f4"/>
+    <line x1="48" y1="108" x2="498" y2="108" stroke="#f5f5f4"/>
+    <line x1="48" y1="48" x2="498" y2="48" stroke="#f5f5f4"/>
+    <g id="rects"></g>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line x1="48" y1="228" x2="506" y2="228" stroke="#78716c"/>
+    <line x1="48" y1="228" x2="48" y2="20" stroke="#78716c"/>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="48" y="248">0</text><text x="160.5" y="248">1</text><text x="273" y="248">2</text><text x="385.5" y="248">3</text><text x="498" y="248">4</text>
+    </g>
+    <g font-size="12" fill="#57534e" text-anchor="end">
+      <text x="40" y="172">2</text><text x="40" y="112">4</text><text x="40" y="52">6</text>
+    </g>
+  </svg>
+  <label for="n">Antall rektangler n = <span id="nval">4</span></label>
+  <input id="n" type="range" min="1" max="50" step="1" value="4">
+  <div class="result" aria-live="polite">
+    <div>Sum av rektanglene ≈ <strong id="sum">7,500</strong></div>
+    <div>Eksakt integral = <span class="frac"><span>28</span><span>3</span></span> ≈ <strong>9,33</strong></div>
+    <div>Feil ≈ <strong id="err">−1,833</strong></div>
+  </div>
+</main>
+<script>
+  const sx = (x) => 48 + x * 112.5;
+  const sy = (y) => 228 - y * 30;
+  const f = (x) => x * x / 4 + 1;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",").replace("-", "−");
+  const exact = 28 / 3;
+  let mode = "left";
+  const curve = [];
+  for (let i = 0; i <= 160; i++) { const x = i * 0.025; curve.push(`${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)}`); }
+  document.getElementById("curve").setAttribute("points", curve.join(" "));
+  function draw() {
+    const n = parseInt(document.getElementById("n").value, 10);
+    const dx = 4 / n;
+    const g = document.getElementById("rects");
+    g.textContent = "";
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const xs = mode === "left" ? i * dx : mode === "right" ? (i + 1) * dx : (i + 0.5) * dx;
+      const h = f(xs);
+      sum += h * dx;
+      const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      r.setAttribute("x", sx(i * dx)); r.setAttribute("width", sx(dx) - 48);
+      r.setAttribute("y", sy(h)); r.setAttribute("height", 228 - sy(h));
+      r.setAttribute("fill", "#fde68a"); r.setAttribute("stroke", "#ca8a04"); r.setAttribute("stroke-width", n > 30 ? "0.5" : "1");
+      g.appendChild(r);
+    }
+    document.getElementById("nval").textContent = n;
+    document.getElementById("sum").textContent = comma(sum, 3);
+    document.getElementById("err").textContent = comma(sum - exact, 3);
+  }
+  document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".modes button").forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+    draw();
+  }));
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

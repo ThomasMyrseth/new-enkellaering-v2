@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rettvinklet trekant</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  table { border-collapse: collapse; font-size: 16px; width: 100%; }
+  td { border-top: 1px solid var(--line); padding: 8px 6px; }
+  td.v { text-align: right; font-weight: 600; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sinus, cosinus og tangens i en rettvinklet trekant</h1>
+  <p>Hypotenusen er alltid 1. Da er den loddrette kateten lik sin v og den vannrette lik cos v. Dra i glideren og se hvordan sidene og forholdene endres med vinkelen.</p>
+  <svg id="fig" viewBox="0 0 520 300" role="img" aria-label="Rettvinklet trekant med hypotenus 1 og vinkel v nede til venstre. Den loddrette kateten er sinus v og den vannrette er cosinus v.">
+    <path id="arc-circle" fill="none" stroke="#e7e5e4" stroke-dasharray="4 4"/>
+    <polygon id="tri" fill="#fde68a" stroke="#1c1917" stroke-width="2"/>
+    <polyline id="right" fill="none" stroke="#1c1917" stroke-width="1.5"/>
+    <path id="arc" fill="none" stroke="#ca8a04" stroke-width="2.5"/>
+    <text id="vlab" font-size="15" fill="#ca8a04">v</text>
+    <text id="hyp" font-size="14" fill="#1c1917">1</text>
+    <text id="opp" font-size="14" fill="#1c1917">sin v</text>
+    <text id="adj" font-size="14" fill="#1c1917" text-anchor="middle">cos v</text>
+  </svg>
+  <label for="ang">Vinkel v = <span id="aval">35</span>°</label>
+  <input id="ang" type="range" min="5" max="85" step="1" value="35">
+  <table aria-live="polite">
+    <tr><td>sin v = <span class="frac"><span>motstående</span><span>hypotenus</span></span></td><td class="v" id="s">0,574</td></tr>
+    <tr><td>cos v = <span class="frac"><span>hosliggende</span><span>hypotenus</span></span></td><td class="v" id="c">0,819</td></tr>
+    <tr><td>tan v = <span class="frac"><span>motstående</span><span>hosliggende</span></span></td><td class="v" id="t">0,700</td></tr>
+  </table>
+</main>
+<script>
+  const O = { x: 60, y: 270 };
+  const R = 240;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const arcPath = (r, a) => `M ${O.x + r} ${O.y} A ${r} ${r} 0 0 0 ${(O.x + r * Math.cos(a)).toFixed(1)} ${(O.y - r * Math.sin(a)).toFixed(1)}`;
+  document.getElementById("arc-circle").setAttribute("d", arcPath(R, Math.PI / 2));
+  function draw(deg) {
+    const a = deg * Math.PI / 180;
+    const cx = O.x + R * Math.cos(a), cy = O.y - R * Math.sin(a);
+    document.getElementById("tri").setAttribute("points", `${O.x},${O.y} ${cx.toFixed(1)},${O.y} ${cx.toFixed(1)},${cy.toFixed(1)}`);
+    const k = 14;
+    document.getElementById("right").setAttribute("points", `${(cx - k).toFixed(1)},${O.y} ${(cx - k).toFixed(1)},${O.y - k} ${cx.toFixed(1)},${O.y - k}`);
+    document.getElementById("arc").setAttribute("d", arcPath(36, a));
+    const vl = document.getElementById("vlab");
+    vl.setAttribute("x", O.x + 44 * Math.cos(a / 2)); vl.setAttribute("y", O.y - 44 * Math.sin(a / 2) + 5);
+    const h = document.getElementById("hyp");
+    h.setAttribute("x", (O.x + cx) / 2 - 16 * Math.sin(a)); h.setAttribute("y", (O.y + cy) / 2 - 10 * Math.cos(a));
+    const op = document.getElementById("opp");
+    op.setAttribute("x", cx + 8); op.setAttribute("y", (O.y + cy) / 2 + 5);
+    const ad = document.getElementById("adj");
+    ad.setAttribute("x", (O.x + cx) / 2); ad.setAttribute("y", O.y + 20);
+    document.getElementById("aval").textContent = deg;
+    document.getElementById("s").textContent = comma(Math.sin(a), 3);
+    document.getElementById("c").textContent = comma(Math.cos(a), 3);
+    document.getElementById("t").textContent = comma(Math.tan(a), 3);
+  }
+  const input = document.getElementById("ang");
+  input.addEventListener("input", () => draw(parseInt(input.value, 10)));
+  draw(parseInt(input.value, 10));
+</script>
+</body>
+</html>

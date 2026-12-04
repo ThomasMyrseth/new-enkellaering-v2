@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistisk vekst</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 20px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Logistisk vekst</h1>
+  <p>Grafen viser f(t) = B / (1 + a·e<sup>−kt</sup>). Det gule feltet er området under bæreevnen B. Det oransje punktet er vendepunktet, der veksten er størst og f(t) er halvparten av B.</p>
+  <svg id="graph" viewBox="0 0 520 280" role="img" aria-label="Logistisk kurve med bæreevne og vendepunkt markert">
+    <rect id="band" x="48" width="450" fill="#fde68a" opacity="0.45"/>
+    <line id="cap" x1="48" x2="498" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line id="half" x1="48" x2="498" stroke="#d6d3d1" stroke-dasharray="3 3"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line id="vline" y1="248" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle id="dot" r="5" fill="#ca8a04"/>
+    <line x1="48" y1="248" x2="506" y2="248" stroke="#78716c"/>
+    <line x1="48" y1="248" x2="48" y2="18" stroke="#78716c"/>
+    <g id="xt" font-size="12" fill="#57534e" text-anchor="middle"></g>
+    <g id="yt" font-size="12" fill="#57534e" text-anchor="end"></g>
+    <text x="500" y="268" font-size="12" fill="#57534e" text-anchor="end">t</text>
+  </svg>
+  <label for="B">Bæreevne B = <span id="Bval">1000</span></label>
+  <input id="B" type="range" min="200" max="1000" step="50" value="1000">
+  <label for="a">a = <span id="aval">50</span></label>
+  <input id="a" type="range" min="2" max="200" step="1" value="50">
+  <label for="k">k = <span id="kval">0,20</span></label>
+  <input id="k" type="range" min="0.05" max="0.6" step="0.01" value="0.2">
+  <div class="result" aria-live="polite">
+    <span>Vendepunkt: t =</span>
+    <span class="frac"><span>ln a</span><span>k</span></span>
+    <span>≈ <span id="tv">19,6</span>,</span>
+    <span>størst vekstfart</span>
+    <span class="frac"><span>kB</span><span>4</span></span>
+    <span>= <span id="rv">50,0</span></span>
+  </div>
+</main>
+<script>
+  const T = 60, YMAX = 1000;
+  const sx = (t) => 48 + t * (450 / T);
+  const sy = (y) => 248 - y * (220 / YMAX);
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const xt = document.getElementById("xt"), yt = document.getElementById("yt");
+  for (let t = 0; t <= T; t += 10) xt.insertAdjacentHTML("beforeend", `<text x="${sx(t)}" y="266">${t}</text>`);
+  for (let y = 250; y <= YMAX; y += 250) yt.insertAdjacentHTML("beforeend", `<text x="40" y="${sy(y) + 4}">${y}</text>`);
+  const inputs = ["B", "a", "k"].map((id) => document.getElementById(id));
+  function draw() {
+    const [B, a, k] = inputs.map((el) => parseFloat(el.value));
+    const f = (t) => B / (1 + a * Math.exp(-k * t));
+    const pts = [];
+    for (let i = 0; i <= 240; i++) { const t = (i * T) / 240; pts.push(`${sx(t).toFixed(1)},${sy(f(t)).toFixed(1)}`); }
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const band = document.getElementById("band");
+    band.setAttribute("y", sy(B)); band.setAttribute("height", 248 - sy(B));
+    const cap = document.getElementById("cap"); cap.setAttribute("y1", sy(B)); cap.setAttribute("y2", sy(B));
+    const half = document.getElementById("half"); half.setAttribute("y1", sy(B / 2)); half.setAttribute("y2", sy(B / 2));
+    const tv = Math.log(a) / k;
+    const dot = document.getElementById("dot"), v = document.getElementById("vline");
+    const inside = tv <= T;
+    dot.style.display = v.style.display = inside ? "" : "none";
+    if (inside) {
+      dot.setAttribute("cx", sx(tv)); dot.setAttribute("cy", sy(B / 2));
+      v.setAttribute("x1", sx(tv)); v.setAttribute("x2", sx(tv)); v.setAttribute("y2", sy(B / 2));
+    }
+    document.getElementById("Bval").textContent = B;
+    document.getElementById("aval").textContent = a;
+    document.getElementById("kval").textContent = comma(k, 2);
+    document.getElementById("tv").textContent = comma(tv, 1);
+    document.getElementById("rv").textContent = comma((k * B) / 4, 1);
+  }
+  inputs.forEach((el) => el.addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

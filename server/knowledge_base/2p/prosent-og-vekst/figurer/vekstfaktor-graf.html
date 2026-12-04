@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vekstfaktor og vekst over tid</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 18px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+  .result b { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vekstfaktor og vekst over tid</h1>
+  <p>Startverdien er 1000. Velg prosentvis endring per år og antall år. Grafen viser 1000 · V<sup>x</sup>, og den gule søylen viser verdien etter n år.</p>
+  <svg id="graph" viewBox="0 0 520 280" role="img" aria-label="Graf av 1000 ganger vekstfaktoren opphøyd i x for x fra 0 til 20 år">
+    <g id="grid" stroke="#f5f5f4"></g>
+    <rect id="bar" fill="#fde68a"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <circle id="dot" r="5" fill="#ca8a04"/>
+    <line x1="48" y1="240" x2="506" y2="240" stroke="#78716c"/>
+    <line x1="48" y1="240" x2="48" y2="16" stroke="#78716c"/>
+    <g id="xlabels" font-size="12" fill="#57534e" text-anchor="middle"></g>
+    <g id="ylabels" font-size="12" fill="#57534e" text-anchor="end"></g>
+    <text x="500" y="262" font-size="12" fill="#57534e" text-anchor="end">år</text>
+  </svg>
+  <label for="p">Prosentvis endring per år: <span id="pval">+5</span> %</label>
+  <input id="p" type="range" min="-30" max="30" step="1" value="5">
+  <label for="n">Antall år n = <span id="nval">10</span></label>
+  <input id="n" type="range" min="0" max="20" step="1" value="10">
+  <div class="result" aria-live="polite">
+    Vekstfaktor V = <b id="v">1,05</b><br>
+    Verdi etter <span id="n2">10</span> år: 1000 · <span id="v2">1,05</span><sup id="n3">10</sup> ≈ <b id="val">1629</b>
+  </div>
+</main>
+<script>
+  const YMAX = 6000;
+  const sx = (x) => 48 + x * 22.5;
+  const sy = (y) => 240 - (Math.min(y, YMAX) / YMAX) * 220;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const grid = document.getElementById("grid");
+  const yl = document.getElementById("ylabels");
+  for (let y = 1000; y <= YMAX; y += 1000) {
+    grid.insertAdjacentHTML("beforeend", `<line x1="48" x2="506" y1="${sy(y)}" y2="${sy(y)}"/>`);
+    yl.insertAdjacentHTML("beforeend", `<text x="42" y="${sy(y) + 4}">${y}</text>`);
+  }
+  const xl = document.getElementById("xlabels");
+  for (let x = 0; x <= 20; x += 5) xl.insertAdjacentHTML("beforeend", `<text x="${sx(x)}" y="258">${x}</text>`);
+  function draw() {
+    const p = parseInt(document.getElementById("p").value, 10);
+    const n = parseInt(document.getElementById("n").value, 10);
+    const V = 1 + p / 100;
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = i * 0.25; pts.push(`${sx(x).toFixed(1)},${sy(1000 * Math.pow(V, x)).toFixed(1)}`); }
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const val = 1000 * Math.pow(V, n);
+    const bar = document.getElementById("bar");
+    bar.setAttribute("x", sx(n) - 8); bar.setAttribute("width", 16);
+    bar.setAttribute("y", sy(val)); bar.setAttribute("height", 240 - sy(val));
+    const dot = document.getElementById("dot");
+    dot.setAttribute("cx", sx(n)); dot.setAttribute("cy", sy(val));
+    document.getElementById("pval").textContent = (p > 0 ? "+" : "") + p;
+    document.getElementById("nval").textContent = n;
+    document.getElementById("n2").textContent = n;
+    document.getElementById("n3").textContent = n;
+    document.getElementById("v").textContent = comma(V, 2);
+    document.getElementById("v2").textContent = comma(V, 2);
+    document.getElementById("val").textContent = val > YMAX ? Math.round(val) + " (utenfor grafen)" : Math.round(val);
+  }
+  document.getElementById("p").addEventListener("input", draw);
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

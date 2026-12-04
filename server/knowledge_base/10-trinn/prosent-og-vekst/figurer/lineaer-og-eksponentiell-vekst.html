@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineær og eksponentiell vekst</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+  .key { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fast tillegg eller fast prosent?</h1>
+  <p>Begge kontoene starter med 1000 kroner. Konto A får et fast tillegg i kroner hvert år (lineær vekst). Konto B får en fast prosent i rente hvert år (eksponentiell vekst). Endre tallene og se når konto B går forbi.</p>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Graf som sammenligner lineær og eksponentiell vekst over 30 år">
+    <g id="axes" font-size="12" fill="#57534e"></g>
+    <polyline id="lin" fill="none" stroke="#78716c" stroke-width="2.5"/>
+    <polyline id="exp" fill="none" stroke="#ca8a04" stroke-width="3"/>
+    <line id="cross" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </svg>
+  <label for="d">Konto A: tillegg per år = <span id="dval">100</span> kr</label>
+  <input id="d" type="range" min="50" max="300" step="10" value="100">
+  <label for="p">Konto B: rente per år = <span id="pval">5</span> %</label>
+  <input id="p" type="range" min="1" max="15" step="1" value="5">
+  <div class="result" aria-live="polite">
+    <div><span class="key" style="background:#78716c"></span>A: f(x) = 1000 + <span id="fd">100</span>x</div>
+    <div><span class="key" style="background:#ca8a04"></span>B: g(x) = 1000 · <span id="fa">1,05</span><sup>x</sup></div>
+    <div id="msg"></div>
+  </div>
+</main>
+<script>
+  const L = 60, R = 500, T = 20, B = 260, YEARS = 30;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const kr = (n) => Math.round(n).toLocaleString("nb-NO");
+  function draw(d, p) {
+    const a = 1 + p / 100;
+    const f = (x) => 1000 + d * x, g = (x) => 1000 * Math.pow(a, x);
+    const ymax = Math.max(f(YEARS), Math.min(g(YEARS), 4 * f(YEARS)));
+    const step = Math.pow(10, Math.floor(Math.log10(ymax))) * (ymax / Math.pow(10, Math.floor(Math.log10(ymax))) > 5 ? 2 : 1);
+    const top = Math.ceil(ymax / step) * step;
+    const X = (x) => L + (x / YEARS) * (R - L), Y = (y) => B - (Math.min(y, top) / top) * (B - T);
+    let ax = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#78716c"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#78716c"/>`;
+    for (let v = 0; v <= top; v += step) ax += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f5f5f4"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${kr(v)}</text>`;
+    for (let x = 0; x <= YEARS; x += 5) ax += `<text x="${X(x)}" y="${B + 16}" text-anchor="middle">${x}</text>`;
+    ax += `<text x="${R}" y="${B + 32}" text-anchor="end">år</text><text x="${L}" y="${T - 6}" text-anchor="middle">kr</text>`;
+    document.getElementById("axes").innerHTML = ax;
+    const pts = (h) => { const s = []; for (let i = 0; i <= 120; i++) { const x = (i * YEARS) / 120; if (h(x) <= top) s.push(`${X(x).toFixed(1)},${Y(h(x)).toFixed(1)}`); } return s.join(" "); };
+    document.getElementById("lin").setAttribute("points", pts(f));
+    document.getElementById("exp").setAttribute("points", pts(g));
+    let n = 1;
+    while (n <= 200 && g(n) <= f(n)) n++;
+    const c = document.getElementById("cross");
+    if (n <= YEARS) { c.setAttribute("x1", X(n)); c.setAttribute("x2", X(n)); c.setAttribute("y1", B); c.setAttribute("y2", T); c.style.display = ""; }
+    else c.style.display = "none";
+    document.getElementById("dval").textContent = d;
+    document.getElementById("pval").textContent = p;
+    document.getElementById("fd").textContent = d;
+    document.getElementById("fa").textContent = comma(a, 2);
+    document.getElementById("msg").textContent = n <= 200
+      ? `Konto B har mer enn konto A for første gang etter ${n} år (A: ${kr(f(n))} kr, B: ${kr(g(n))} kr).`
+      : "Konto B går ikke forbi konto A de første 200 årene.";
+  }
+  const id = document.getElementById("d"), ip = document.getElementById("p");
+  const update = () => draw(parseInt(id.value, 10), parseInt(ip.value, 10));
+  id.addEventListener("input", update);
+  ip.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

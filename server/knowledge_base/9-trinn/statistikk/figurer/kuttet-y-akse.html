@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuttet y-akse</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 15px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+  .result b { color: #a16207; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Samme tall, ulikt inntrykk</h1>
+  <p>Diagrammet viser antall solgte sykler i en butikk. Flytt startverdien på y-aksen og se hvordan forskjellen mellom søylene ser ut til å vokse, selv om tallene er de samme.</p>
+  <svg viewBox="0 0 520 280" role="img" aria-label="Søylediagram over solgte sykler 2022 til 2025 med justerbar startverdi på y-aksen">
+    <g id="ticks" font-size="12" fill="#57534e" text-anchor="end"></g>
+    <g id="bars"></g>
+    <line x1="60" y1="230" x2="500" y2="230" stroke="#78716c"/>
+    <line x1="60" y1="230" x2="60" y2="24" stroke="#78716c"/>
+    <path id="cut" d="" stroke="#78716c" fill="none" stroke-width="1.5"/>
+    <g id="labels" font-size="13" fill="#57534e" text-anchor="middle"></g>
+  </svg>
+  <label for="y0">y-aksen starter på <span id="y0val">0</span></label>
+  <input id="y0" type="range" min="0" max="470" step="10" value="0">
+  <div class="result" aria-live="polite">
+    Søylen for 2025 ser ut til å være <b id="ratio">1,08</b> ganger så høy som søylen for 2024.<br>
+    Den faktiske økningen fra 2024 til 2025 er bare <b>8,3 %</b>.
+  </div>
+</main>
+<script>
+  const data = [["2022", 490], ["2023", 500], ["2024", 480], ["2025", 520]];
+  const top = 540, base = 230, height = 200;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  function draw(y0) {
+    const sy = (v) => base - ((v - y0) / (top - y0)) * height;
+    let ticks = "", bars = "", labels = "";
+    const step = (top - y0) > 200 ? 100 : (top - y0) > 80 ? 20 : 10;
+    for (let v = Math.ceil(y0 / step) * step; v <= top; v += step) {
+      ticks += `<text x="52" y="${sy(v) + 4}">${v}</text><line x1="60" x2="500" y1="${sy(v)}" y2="${sy(v)}" stroke="#f5f5f4"/>`;
+    }
+    data.forEach(([year, v], i) => {
+      const x = 90 + i * 105;
+      const fill = year === "2025" ? "#ca8a04" : "#fde68a";
+      bars += `<rect x="${x}" y="${sy(v)}" width="70" height="${base - sy(v)}" fill="${fill}" stroke="#a16207"/>`;
+      labels += `<text x="${x + 35}" y="250">${year}</text><text x="${x + 35}" y="${sy(v) - 6}">${v}</text>`;
+    });
+    document.getElementById("ticks").innerHTML = ticks;
+    document.getElementById("bars").innerHTML = bars;
+    document.getElementById("labels").innerHTML = labels;
+    document.getElementById("cut").setAttribute("d", y0 > 0 ? "M54 222 L66 216 M54 228 L66 222" : "");
+    document.getElementById("y0val").textContent = y0;
+    document.getElementById("ratio").textContent = comma((520 - y0) / (480 - y0), 2);
+  }
+  const input = document.getElementById("y0");
+  input.addEventListener("input", () => draw(parseInt(input.value, 10)));
+  draw(parseInt(input.value, 10));
+</script>
+</body>
+</html>

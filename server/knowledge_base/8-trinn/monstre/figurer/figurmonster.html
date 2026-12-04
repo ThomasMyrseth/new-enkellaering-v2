@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurmønster med fyrstikker</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 22px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; }
+  table { border-collapse: collapse; font-size: 14px; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 4px; text-align: center; }
+  th { background: #f5f5f4; font-weight: 600; text-align: left; padding-left: 8px; }
+  td.now { background: var(--fill); font-weight: 700; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Figurmønster med fyrstikker</h1>
+  <p>Figur n er n kvadrater på rekke. Det første kvadratet bruker 4 fyrstikker, og hvert nytt kvadrat bruker 3 nye (gule). Dra i glideren og se at antallet blir 3n + 1.</p>
+  <svg id="fig" viewBox="0 0 520 130" role="img" aria-label="Kvadrater på rekke laget av fyrstikker, der de nyeste fyrstikkene er markert"></svg>
+  <label for="n">Figurnummer n = <span id="nval">3</span></label>
+  <input id="n" type="range" min="1" max="10" step="1" value="3">
+  <div class="result" aria-live="polite" id="eq">F(3) = 3 · 3 + 1 = 10</div>
+  <div class="scroll">
+    <table aria-label="Tabell over figurnummer og antall fyrstikker">
+      <tr id="row-n"><th>Figur n</th></tr>
+      <tr id="row-f"><th>Fyrstikker</th></tr>
+    </table>
+  </div>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function stick(svg, x1, y1, x2, y2, isNew) {
+    svg.appendChild(el("line", { x1, y1, x2, y2, stroke: isNew ? "#ca8a04" : "#a8a29e", "stroke-width": 6, "stroke-linecap": "round" }));
+    svg.appendChild(el("circle", { cx: x2, cy: y2, r: 4.5, fill: isNew ? "#fde68a" : "#78716c", stroke: isNew ? "#ca8a04" : "#57534e", "stroke-width": 1 }));
+  }
+  const rowN = document.getElementById("row-n");
+  const rowF = document.getElementById("row-f");
+  for (let k = 1; k <= 10; k++) {
+    const a = document.createElement("td"); a.textContent = k; a.id = "n" + k; rowN.appendChild(a);
+    const b = document.createElement("td"); b.textContent = 3 * k + 1; b.id = "f" + k; rowF.appendChild(b);
+  }
+  function draw() {
+    const n = parseInt(document.getElementById("n").value, 10);
+    const svg = document.getElementById("fig");
+    svg.textContent = "";
+    const s = Math.min(90, 480 / n);
+    const x0 = (520 - n * s) / 2;
+    const y0 = 20, y1 = 20 + Math.min(s, 90);
+    for (let i = 0; i < n; i++) {
+      const xa = x0 + i * s, xb = xa + s;
+      const isNew = i === n - 1 && n > 1;
+      if (i === 0) stick(svg, xa, y1, xa, y0, n === 1);
+      stick(svg, xa, y0, xb, y0, isNew || n === 1);
+      stick(svg, xa, y1, xb, y1, isNew || n === 1);
+      stick(svg, xb, y1, xb, y0, isNew || n === 1);
+    }
+    document.getElementById("nval").textContent = n;
+    document.getElementById("eq").textContent = `F(${n}) = 3 · ${n} + 1 = ${3 * n + 1}`;
+    for (let k = 1; k <= 10; k++) {
+      document.getElementById("n" + k).className = k === n ? "now" : "";
+      document.getElementById("f" + k).className = k === n ? "now" : "";
+    }
+  }
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

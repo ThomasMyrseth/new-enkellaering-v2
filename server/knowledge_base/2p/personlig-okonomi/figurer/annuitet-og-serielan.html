@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serielån og annuitetslån</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .toggle { display: flex; gap: 8px; }
+  .toggle button { flex: 1; min-height: 36px; font: inherit; font-size: 14px; border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 6px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--fill); border-color: var(--accent); font-weight: 600; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .result { font-size: 16px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Serielån og annuitetslån</h1>
+  <p>Et lån på 100 000 kroner med én termin per år. Søylene viser terminbeløpet hvert år, delt i avdrag og renter.</p>
+  <div class="toggle" role="group" aria-label="Lånetype">
+    <button id="serie" type="button" aria-pressed="true">Serielån</button>
+    <button id="annuitet" type="button" aria-pressed="false">Annuitetslån</button>
+  </div>
+  <svg id="chart" viewBox="0 0 520 260" role="img" aria-label="Stablede søyler med avdrag og renter for hver termin">
+    <g id="grid"></g>
+    <g id="bars"></g>
+    <line x1="56" y1="220" x2="506" y2="220" stroke="#78716c"/>
+    <line x1="56" y1="220" x2="56" y2="16" stroke="#78716c"/>
+    <g id="xl" font-size="11" fill="#57534e" text-anchor="middle"></g>
+    <g id="yl" font-size="11" fill="#57534e" text-anchor="end"></g>
+    <text x="500" y="252" font-size="12" fill="#57534e" text-anchor="end">termin</text>
+  </svg>
+  <div class="legend"><span><span class="sw" style="background:#ca8a04"></span>Avdrag</span><span><span class="sw" style="background:#fde68a"></span>Renter</span></div>
+  <label for="r">Rente per år: <span id="rval">5</span> %</label>
+  <input id="r" type="range" min="1" max="12" step="0.5" value="5">
+  <label for="n">Antall år: <span id="nval">10</span></label>
+  <input id="n" type="range" min="4" max="20" step="1" value="10">
+  <div class="result" aria-live="polite">
+    Første terminbeløp: <b id="first"></b> kr<br>
+    Renter til sammen: <b id="total"></b> kr<br>
+    <span id="cmp"></span>
+  </div>
+</main>
+<script>
+  const L = 100000;
+  let type = "serie";
+  const fmt = (n) => Math.round(n).toLocaleString("nb-NO");
+  function plan(kind, r, n) {
+    const rows = [];
+    let rest = L;
+    const T = r === 0 ? L / n : L * r / (1 - Math.pow(1 + r, -n));
+    for (let k = 0; k < n; k++) {
+      const renter = rest * r;
+      const avdrag = kind === "serie" ? L / n : T - renter;
+      rows.push({ renter, avdrag });
+      rest -= avdrag;
+    }
+    return rows;
+  }
+  function draw() {
+    const r = parseFloat(document.getElementById("r").value) / 100;
+    const n = parseInt(document.getElementById("n").value, 10);
+    const rows = plan(type, r, n);
+    const other = plan(type === "serie" ? "annuitet" : "serie", r, n);
+    const ymax = Math.ceil((L / 4 + L * 0.12) / 5000) * 5000;
+    const sy = (v) => 220 - (v / ymax) * 200;
+    const grid = document.getElementById("grid"); grid.innerHTML = "";
+    const yl = document.getElementById("yl"); yl.innerHTML = "";
+    for (let v = 0; v <= ymax; v += 5000) {
+      grid.insertAdjacentHTML("beforeend", `<line x1="56" x2="506" y1="${sy(v)}" y2="${sy(v)}" stroke="#f5f5f4"/>`);
+      yl.insertAdjacentHTML("beforeend", `<text x="50" y="${sy(v) + 4}">${v / 1000}k</text>`);
+    }
+    const w = 450 / n;
+    const bars = document.getElementById("bars"); bars.innerHTML = "";
+    const xl = document.getElementById("xl"); xl.innerHTML = "";
+    rows.forEach((row, i) => {
+      const x = 56 + i * w + w * 0.15, bw = w * 0.7;
+      const ya = sy(row.avdrag), yr = sy(row.avdrag + row.renter);
+      bars.insertAdjacentHTML("beforeend", `<rect x="${x}" y="${ya}" width="${bw}" height="${220 - ya}" fill="#ca8a04"/>`);
+      bars.insertAdjacentHTML("beforeend", `<rect x="${x}" y="${yr}" width="${bw}" height="${ya - yr}" fill="#fde68a"/>`);
+      if (n <= 12 || (i + 1) % 2 === 0) xl.insertAdjacentHTML("beforeend", `<text x="${x + bw / 2}" y="236">${i + 1}</text>`);
+    });
+    const sum = (rs) => rs.reduce((s, x) => s + x.renter, 0);
+    document.getElementById("rval").textContent = (r * 100).toFixed(1).replace(".0", "").replace(".", ",");
+    document.getElementById("nval").textContent = n;
+    document.getElementById("first").textContent = fmt(rows[0].avdrag + rows[0].renter);
+    document.getElementById("total").textContent = fmt(sum(rows));
+    const diff = sum(type === "serie" ? other : rows) - sum(type === "serie" ? rows : other);
+    document.getElementById("cmp").textContent = `Annuitetslånet koster ${fmt(diff)} kr mer i renter enn serielånet.`;
+  }
+  function setType(t) {
+    type = t;
+    document.getElementById("serie").setAttribute("aria-pressed", t === "serie");
+    document.getElementById("annuitet").setAttribute("aria-pressed", t === "annuitet");
+    draw();
+  }
+  document.getElementById("serie").addEventListener("click", () => setType("serie"));
+  document.getElementById("annuitet").addEventListener("click", () => setType("annuitet"));
+  document.getElementById("r").addEventListener("input", draw);
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

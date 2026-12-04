@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalfordelingskurven</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 20px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Normalfordelingskurven</h1>
+  <p>Arealet under kurven mellom a og b er sannsynligheten P(a &lt; X &lt; b). Endre forventningen μ og standardavviket σ, og se hvordan kurven flytter seg og blir bredere eller smalere. De stiplede linjene viser vendepunktene μ − σ og μ + σ.</p>
+  <svg id="graph" viewBox="0 0 520 260" role="img" aria-label="Normalfordelingskurve med skravert areal mellom a og b">
+    <polygon id="area" fill="#fde68a"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line id="s1" y1="228" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line id="s2" y1="228" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="20" y1="228" x2="500" y2="228" stroke="#78716c"/>
+    <g id="xt" font-size="12" fill="#57534e" text-anchor="middle"></g>
+    <text x="500" y="250" font-size="12" fill="#57534e" text-anchor="end">x</text>
+  </svg>
+  <label for="mu">Forventning μ = <span id="muval">50</span></label>
+  <input id="mu" type="range" min="30" max="70" step="1" value="50">
+  <label for="sd">Standardavvik σ = <span id="sdval">8</span></label>
+  <input id="sd" type="range" min="3" max="15" step="1" value="8">
+  <label for="a">Nedre grense a = <span id="aval">42</span></label>
+  <input id="a" type="range" min="0" max="100" step="1" value="42">
+  <label for="b">Øvre grense b = <span id="bval">58</span></label>
+  <input id="b" type="range" min="0" max="100" step="1" value="58">
+  <div class="result" aria-live="polite">
+    <span>P(<span id="ra">42</span> &lt; X &lt; <span id="rb">58</span>) ≈ <span id="pv">0,683</span></span>
+  </div>
+</main>
+<script>
+  const sx = (x) => 20 + x * 4.8;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  // erf: Abramowitz og Stegun 7.1.26, feil under 1,5e-7
+  function erf(x) {
+    const s = Math.sign(x); x = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  const G = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+  const xt = document.getElementById("xt");
+  for (let x = 0; x <= 100; x += 10) xt.insertAdjacentHTML("beforeend", `<text x="${sx(x)}" y="248">${x}</text>`);
+  const ids = ["mu", "sd", "a", "b"];
+  const el = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+  function draw() {
+    const mu = +el.mu.value, sd = +el.sd.value;
+    let a = +el.a.value, b = +el.b.value;
+    if (a > b) [a, b] = [b, a];
+    const peak = 1 / (3 * Math.sqrt(2 * Math.PI));
+    const f = (x) => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+    const sy = (y) => 228 - (y / peak) * 200;
+    const pts = [];
+    for (let x = 0; x <= 100; x += 0.5) pts.push(`${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)}`);
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const area = [`${sx(a).toFixed(1)},228`];
+    for (let x = a; x < b; x += 0.5) area.push(`${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)}`);
+    area.push(`${sx(b).toFixed(1)},${sy(f(b)).toFixed(1)}`, `${sx(b).toFixed(1)},228`);
+    document.getElementById("area").setAttribute("points", area.join(" "));
+    [["s1", mu - sd], ["s2", mu + sd]].forEach(([id, x]) => {
+      const l = document.getElementById(id);
+      l.setAttribute("x1", sx(x)); l.setAttribute("x2", sx(x)); l.setAttribute("y2", sy(f(x)));
+    });
+    document.getElementById("muval").textContent = mu;
+    document.getElementById("sdval").textContent = sd;
+    document.getElementById("aval").textContent = el.a.value;
+    document.getElementById("bval").textContent = el.b.value;
+    document.getElementById("ra").textContent = a;
+    document.getElementById("rb").textContent = b;
+    document.getElementById("pv").textContent = comma(G((b - mu) / sd) - G((a - mu) / sd), 3);
+  }
+  ids.forEach((id) => el[id].addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

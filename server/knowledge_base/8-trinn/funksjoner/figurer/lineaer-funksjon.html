@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineær funksjon</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 22px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; }
+  table { border-collapse: collapse; font-size: 14px; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 4px; text-align: center; }
+  th { background: #f5f5f4; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lineær funksjon f(x) = ax + b</h1>
+  <p>Endre stigningstallet a og konstantleddet b. Den gule trekanten viser at y endrer seg med a når x øker med 1, og det gule punktet viser at grafen skjærer y-aksen i b.</p>
+  <svg id="graph" viewBox="0 0 360 360" role="img" aria-label="Koordinatsystem med grafen til en lineær funksjon, en stigningstrekant og skjæringspunktet med y-aksen"></svg>
+  <div class="result" aria-live="polite" id="eq">f(x) = 2x + 1</div>
+  <label for="a">Stigningstall a = <span id="aval">2</span></label>
+  <input id="a" type="range" min="-3" max="3" step="0.5" value="2">
+  <label for="b">Konstantledd b = <span id="bval">1</span></label>
+  <input id="b" type="range" min="-5" max="5" step="1" value="1">
+  <table aria-label="Verditabell for funksjonen">
+    <tr id="tx"><th>x</th></tr>
+    <tr id="ty"><th>f(x)</th></tr>
+  </table>
+</main>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const U = 25, O = 180;
+  const sx = (x) => O + x * U;
+  const sy = (y) => O - y * U;
+  const num = (v) => {
+    const s = (Math.round(v * 100) / 100).toString().replace(".", ",");
+    return v < 0 ? "−" + s.slice(1) : s;
+  };
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const XS = [-2, -1, 0, 1, 2, 3];
+  const tx = document.getElementById("tx"), ty = document.getElementById("ty");
+  XS.forEach((x) => {
+    const a = document.createElement("td"); a.textContent = num(x); tx.appendChild(a);
+    const b = document.createElement("td"); b.id = "y" + XS.indexOf(x); ty.appendChild(b);
+  });
+  function draw() {
+    const a = parseFloat(document.getElementById("a").value);
+    const b = parseInt(document.getElementById("b").value, 10);
+    const svg = document.getElementById("graph");
+    svg.textContent = "";
+    const defs = el("clipPath", { id: "box" });
+    defs.appendChild(el("rect", { x: 5, y: 5, width: 350, height: 350 }));
+    svg.appendChild(defs);
+    for (let k = -7; k <= 7; k++) {
+      svg.appendChild(el("line", { x1: sx(k), y1: 5, x2: sx(k), y2: 355, stroke: "#f5f5f4" }));
+      svg.appendChild(el("line", { x1: 5, y1: sy(k), x2: 355, y2: sy(k), stroke: "#f5f5f4" }));
+    }
+    svg.appendChild(el("line", { x1: 5, y1: O, x2: 355, y2: O, stroke: "#78716c" }));
+    svg.appendChild(el("line", { x1: O, y1: 5, x2: O, y2: 355, stroke: "#78716c" }));
+    svg.appendChild(el("text", { x: 348, y: O - 6, "font-size": 12, fill: "#57534e", "text-anchor": "end" }, "x"));
+    svg.appendChild(el("text", { x: O + 6, y: 16, "font-size": 12, fill: "#57534e" }, "y"));
+    for (const k of [-6, -4, -2, 2, 4, 6]) {
+      svg.appendChild(el("text", { x: sx(k), y: O + 16, "font-size": 11, fill: "#57534e", "text-anchor": "middle" }, num(k)));
+      svg.appendChild(el("text", { x: O - 6, y: sy(k) + 4, "font-size": 11, fill: "#57534e", "text-anchor": "end" }, num(k)));
+    }
+    const g = el("g", { "clip-path": "url(#box)" });
+    // slope triangle from x = 0 to x = 1
+    g.appendChild(el("polygon", { points: `${sx(0)},${sy(b)} ${sx(1)},${sy(b)} ${sx(1)},${sy(a + b)}`, fill: "#fde68a", stroke: "#ca8a04", "stroke-width": 1 }));
+    g.appendChild(el("line", { x1: sx(-8), y1: sy(-8 * a + b), x2: sx(8), y2: sy(8 * a + b), stroke: "#1c1917", "stroke-width": 2.5 }));
+    svg.appendChild(g);
+    svg.appendChild(el("text", { x: sx(0.5), y: sy(b) + (a >= 0 ? 14 : -6), "font-size": 11, fill: "#57534e", "text-anchor": "middle" }, "1"));
+    svg.appendChild(el("text", { x: sx(1) + 5, y: sy(b + a / 2) + 4, "font-size": 11, fill: "#a16207" }, "a = " + num(a)));
+    svg.appendChild(el("circle", { cx: sx(0), cy: sy(b), r: 5, fill: "#fde68a", stroke: "#ca8a04", "stroke-width": 2 }));
+
+    let eq = "f(x) = ";
+    if (a === 0) eq += num(b);
+    else {
+      eq += (a === 1 ? "" : a === -1 ? "−" : num(a)) + "x";
+      if (b > 0) eq += " + " + b; else if (b < 0) eq += " − " + Math.abs(b);
+    }
+    document.getElementById("eq").textContent = eq;
+    document.getElementById("aval").textContent = num(a);
+    document.getElementById("bval").textContent = num(b);
+    XS.forEach((x, i) => { document.getElementById("y" + i).textContent = num(a * x + b); });
+  }
+  document.getElementById("a").addEventListener("input", draw);
+  document.getElementById("b").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

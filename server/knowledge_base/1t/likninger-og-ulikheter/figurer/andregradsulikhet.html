@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andregradsulikhet og graf</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-size: 16px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Når er f(x) = ax² + bx + c større enn 0?</h1>
+  <p>Endre a, b og c. Den gule delen av x-aksen viser hvor grafen ligger over x-aksen, altså der f(x) &gt; 0. Nullpunktene er grensene i ulikheten.</p>
+  <svg id="graph" viewBox="0 0 520 300" role="img" aria-label="Parabel med gul markering på x-aksen der funksjonsverdien er positiv">
+    <g id="grid" stroke="#f5f5f4"></g>
+    <g id="pos"></g>
+    <line x1="20" y1="150" x2="500" y2="150" stroke="#78716c"/>
+    <line x1="260" y1="20" x2="260" y2="280" stroke="#78716c"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <g id="roots"></g>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="100" y="168">−4</text><text x="180" y="168">−2</text><text x="340" y="168">2</text><text x="420" y="168">4</text>
+    </g>
+  </svg>
+  <label for="a">a = <span id="aval"></span></label>
+  <input id="a" type="range" min="-2" max="2" step="0.5" value="1">
+  <label for="b">b = <span id="bval"></span></label>
+  <input id="b" type="range" min="-6" max="6" step="1" value="-2">
+  <label for="c">c = <span id="cval"></span></label>
+  <input id="c" type="range" min="-9" max="9" step="1" value="-3">
+  <div class="result" aria-live="polite">
+    <div>f(x) = <span id="expr"></span></div>
+    <div>Nullpunkter: <span id="zeros"></span></div>
+    <div>f(x) &gt; 0 når <span id="sol"></span></div>
+  </div>
+</main>
+<script>
+  const X0 = -6, X1 = 6, Y0 = -10, Y1 = 10;
+  const sx = (x) => 20 + (x - X0) * 40;
+  const sy = (y) => 150 - y * 13;
+  const comma = (n) => (Math.round(n * 100) / 100).toString().replace(".", ",").replace("-", "−");
+  const grid = document.getElementById("grid");
+  for (let x = -6; x <= 6; x++) grid.innerHTML += `<line x1="${sx(x)}" y1="20" x2="${sx(x)}" y2="280"/>`;
+  function term(v, s, first) {
+    if (v === 0) return "";
+    const sign = v < 0 ? " − " : (first ? "" : " + ");
+    const abs = Math.abs(v);
+    const num = (abs === 1 && s) ? "" : comma(abs);
+    return sign + num + s;
+  }
+  function draw() {
+    let a = parseFloat(document.getElementById("a").value);
+    if (a === 0) a = 0.5;
+    const b = parseFloat(document.getElementById("b").value);
+    const c = parseFloat(document.getElementById("c").value);
+    document.getElementById("aval").textContent = comma(a);
+    document.getElementById("bval").textContent = comma(b);
+    document.getElementById("cval").textContent = comma(c);
+    const f = (x) => a * x * x + b * x + c;
+    const pts = [];
+    for (let i = 0; i <= 240; i++) {
+      const x = X0 + i * 0.05;
+      const y = Math.max(Y0 - 2, Math.min(Y1 + 2, f(x)));
+      pts.push(`${sx(x).toFixed(1)},${sy(y).toFixed(1)}`);
+    }
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const expr = (term(a, "x²", true) + term(b, "x", false) + term(c, "", false)) || "0";
+    document.getElementById("expr").textContent = expr;
+    const D = b * b - 4 * a * c;
+    let zeros = [];
+    if (D > 0) zeros = [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((p, q) => p - q);
+    else if (D === 0) zeros = [-b / (2 * a)];
+    document.getElementById("zeros").textContent = zeros.length ? zeros.map((z) => "x = " + comma(z)).join(" og ") : "ingen";
+    const pos = [];
+    const segs = [];
+    const cuts = [X0, ...zeros.filter((z) => z > X0 && z < X1), X1];
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const mid = (cuts[i] + cuts[i + 1]) / 2;
+      if (f(mid) > 0) pos.push(`<rect x="${sx(cuts[i])}" y="146" width="${sx(cuts[i + 1]) - sx(cuts[i])}" height="8" fill="#fde68a"/>`);
+    }
+    document.getElementById("pos").innerHTML = pos.join("");
+    document.getElementById("roots").innerHTML = zeros.filter((z) => z > X0 && z < X1)
+      .map((z) => `<circle cx="${sx(z)}" cy="150" r="5" fill="#ca8a04"/>`).join("");
+    let sol;
+    if (zeros.length === 2) sol = a > 0 ? `x < ${comma(zeros[0])} eller x > ${comma(zeros[1])}` : `${comma(zeros[0])} < x < ${comma(zeros[1])}`;
+    else if (zeros.length === 1) sol = a > 0 ? `x ≠ ${comma(zeros[0])}` : "ingen x";
+    else sol = a > 0 ? "alle x" : "ingen x";
+    document.getElementById("sol").textContent = sol;
+  }
+  ["a", "b", "c"].forEach((id) => document.getElementById(id).addEventListener("input", draw));
+  draw();
+</script>
+</body>
+</html>

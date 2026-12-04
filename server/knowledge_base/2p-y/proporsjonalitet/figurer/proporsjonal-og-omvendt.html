@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proporsjonal og omvendt proporsjonal</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .toggle { display: flex; gap: 8px; }
+  .toggle button { flex: 1; min-height: 36px; font: inherit; font-size: 14px; border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 6px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--fill); border-color: var(--accent); font-weight: 600; }
+  table { border-collapse: collapse; font-size: 15px; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+  th { background: #f5f5f4; }
+  td.const { background: var(--fill); font-weight: 600; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.85em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proporsjonal og omvendt proporsjonal</h1>
+  <p>Velg sammenheng og konstant k. Dra x og se hva som skjer med y. Den gule cellen i tabellen er den som holder seg konstant.</p>
+  <div class="toggle" role="group" aria-label="Sammenheng">
+    <button id="prop" type="button" aria-pressed="true">y = k · x</button>
+    <button id="omv" type="button" aria-pressed="false">y = k delt på x</button>
+  </div>
+  <svg id="graph" viewBox="0 0 520 270" role="img" aria-label="Graf av y lik k ganger x eller y lik k delt på x, med et markert punkt">
+    <g id="grid"></g>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <rect id="box" fill="#fde68a" fill-opacity="0.6" stroke="#ca8a04"/>
+    <circle id="dot" r="6" fill="#ca8a04"/>
+    <line x1="48" y1="230" x2="506" y2="230" stroke="#78716c"/>
+    <line x1="48" y1="230" x2="48" y2="14" stroke="#78716c"/>
+    <g id="xl" font-size="12" fill="#57534e" text-anchor="middle"></g>
+    <g id="yl" font-size="12" fill="#57534e" text-anchor="end"></g>
+  </svg>
+  <label for="k">k = <span id="kval">12</span></label>
+  <input id="k" type="range" min="2" max="24" step="1" value="12">
+  <label for="x">x = <span id="xval">4</span></label>
+  <input id="x" type="range" min="1" max="12" step="0.5" value="4">
+  <table aria-live="polite">
+    <tr><th>x</th><th>y</th><th><span class="frac"><span>y</span><span>x</span></span></th><th>x · y</th></tr>
+    <tr><td id="tx"></td><td id="ty"></td><td id="tq"></td><td id="tp"></td></tr>
+  </table>
+  <p id="note"></p>
+</main>
+<script>
+  let mode = "prop";
+  const sx = (x) => 48 + x * 37.5;
+  const comma = (n) => (Math.round(n * 100) / 100).toString().replace(".", ",");
+  function draw() {
+    const k = parseInt(document.getElementById("k").value, 10);
+    const x = parseFloat(document.getElementById("x").value);
+    const f = (t) => mode === "prop" ? k * t : k / t;
+    const ymax = mode === "prop" ? k * 12 : k;
+    const sy = (y) => 230 - (Math.min(y, ymax) / ymax) * 210;
+    const grid = document.getElementById("grid"); grid.innerHTML = "";
+    const yl = document.getElementById("yl"); yl.innerHTML = "";
+    for (let i = 1; i <= 4; i++) {
+      const v = ymax * i / 4;
+      grid.insertAdjacentHTML("beforeend", `<line x1="48" x2="506" y1="${sy(v)}" y2="${sy(v)}" stroke="#f5f5f4"/>`);
+      yl.insertAdjacentHTML("beforeend", `<text x="42" y="${sy(v) + 4}">${comma(v)}</text>`);
+    }
+    const xl = document.getElementById("xl"); xl.innerHTML = "";
+    for (let t = 0; t <= 12; t += 2) xl.insertAdjacentHTML("beforeend", `<text x="${sx(t)}" y="248">${t}</text>`);
+    const pts = [];
+    const start = mode === "prop" ? 0 : k / ymax;
+    for (let i = 0; i <= 120; i++) { const t = start + (12 - start) * i / 120; pts.push(`${sx(t).toFixed(1)},${sy(f(t)).toFixed(1)}`); }
+    document.getElementById("curve").setAttribute("points", pts.join(" "));
+    const y = f(x);
+    const box = document.getElementById("box");
+    box.setAttribute("x", 48); box.setAttribute("y", sy(y));
+    box.setAttribute("width", sx(x) - 48); box.setAttribute("height", 230 - sy(y));
+    box.style.display = mode === "omv" ? "" : "none";
+    const dot = document.getElementById("dot");
+    dot.setAttribute("cx", sx(x)); dot.setAttribute("cy", sy(y));
+    document.getElementById("kval").textContent = k;
+    document.getElementById("xval").textContent = comma(x);
+    document.getElementById("tx").textContent = comma(x);
+    document.getElementById("ty").textContent = comma(y);
+    const tq = document.getElementById("tq"), tp = document.getElementById("tp");
+    tq.textContent = comma(y / x); tp.textContent = comma(x * y);
+    tq.className = mode === "prop" ? "const" : "";
+    tp.className = mode === "omv" ? "const" : "";
+    document.getElementById("note").textContent = mode === "prop"
+      ? "Forholdet y delt på x er alltid k. Grafen er en rett linje gjennom origo."
+      : "Produktet x · y er alltid k. Det gule rektangelet har derfor samme areal uansett hvor punktet ligger.";
+  }
+  function setMode(m) {
+    mode = m;
+    document.getElementById("prop").setAttribute("aria-pressed", m === "prop");
+    document.getElementById("omv").setAttribute("aria-pressed", m === "omv");
+    draw();
+  }
+  document.getElementById("prop").addEventListener("click", () => setMode("prop"));
+  document.getElementById("omv").addEventListener("click", () => setMode("omv"));
+  document.getElementById("k").addEventListener("input", draw);
+  document.getElementById("x").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

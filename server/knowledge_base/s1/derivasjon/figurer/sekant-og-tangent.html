@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra sekant til tangent</title>
+<style>
+  :root { --fg: #0c0a09; --muted: #57534e; --line: #e7e5e4; --fill: #fde68a; --accent: #ca8a04; --bg: #ffffff; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 18px; margin: 0; }
+  p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  svg { width: 100%; height: auto; display: block; }
+  label { font-size: 14px; font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .result { font-family: "Times New Roman", serif; font-size: 20px; background: #f5f5f4; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8em; vertical-align: middle; }
+  .frac span:last-child { border-top: 1px solid currentColor; padding-top: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sekanten nærmer seg tangenten til f(x) = x²</h1>
+  <p>Sekanten går gjennom punktene (1, f(1)) og (1 + h, f(1 + h)). Stigningstallet er den gjennomsnittlige vekstfarten. Når h går mot 0, nærmer stigningstallet seg den momentane vekstfarten f′(1) = 2.</p>
+  <svg id="graph" viewBox="0 0 520 300" role="img" aria-label="Grafen til x i andre med en sekant og tangenten i x lik 1">
+    <line x1="40" y1="270" x2="500" y2="270" stroke="#78716c"/>
+    <line x1="120" y1="20" x2="120" y2="280" stroke="#78716c"/>
+    <polyline id="curve" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+    <line id="tangent" stroke="#a8a29e" stroke-width="2" stroke-dasharray="5 4"/>
+    <line id="secant" stroke="#ca8a04" stroke-width="2.5"/>
+    <circle id="p" r="5" fill="#1c1917"/>
+    <circle id="q" r="6" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+    <g font-size="12" fill="#57534e" text-anchor="middle">
+      <text x="120" y="288">0</text><text x="200" y="288">1</text><text x="280" y="288">2</text><text x="360" y="288">3</text><text x="440" y="288">4</text>
+    </g>
+  </svg>
+  <label for="h">h = <span id="hval"></span></label>
+  <input id="h" type="range" min="0.05" max="2.5" step="0.05" value="2">
+  <div class="result" aria-live="polite">
+    <span>Stigningstall =</span>
+    <span class="frac"><span>f(1 + h) − f(1)</span><span>h</span></span>
+    <span>= 2 + h ≈ <span id="slope"></span></span>
+  </div>
+</main>
+<script>
+  const sx = (x) => 120 + x * 80;
+  const sy = (y) => 270 - y * 20;
+  const comma = (n, d) => n.toFixed(d).replace(".", ",");
+  const f = (x) => x * x;
+  const pts = [];
+  for (let i = 0; i <= 70; i++) { const x = -1 + i * 0.05; pts.push(`${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)}`); }
+  document.getElementById("curve").setAttribute("points", pts.join(" "));
+  const line = (el, m, x0, y0) => {
+    const xa = -1, xb = 4.6;
+    el.setAttribute("x1", sx(xa)); el.setAttribute("y1", sy(y0 + m * (xa - x0)));
+    el.setAttribute("x2", sx(xb)); el.setAttribute("y2", sy(y0 + m * (xb - x0)));
+  };
+  line(document.getElementById("tangent"), 2, 1, 1);
+  const p = document.getElementById("p"); p.setAttribute("cx", sx(1)); p.setAttribute("cy", sy(1));
+  function draw(h) {
+    const m = (f(1 + h) - f(1)) / h;
+    line(document.getElementById("secant"), m, 1, 1);
+    const q = document.getElementById("q"); q.setAttribute("cx", sx(1 + h)); q.setAttribute("cy", sy(f(1 + h)));
+    document.getElementById("hval").textContent = comma(h, 2);
+    document.getElementById("slope").textContent = comma(m, 2);
+  }
+  const input = document.getElementById("h");
+  input.addEventListener("input", () => draw(parseFloat(input.value)));
+  draw(parseFloat(input.value));
+</script>
+</body>
+</html>
