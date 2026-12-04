@@ -30,3 +30,10 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] No cap on creating or copying chats (`start_chat`, `copy_shared` in `server/pensum/tutoring/application/use_cases.py`). Only logged-in active users can, so the risk is low; add a per-user cap if it is abused.
 - [ ] Long display equations in some KB solutions (e.g. R2) scroll sideways inside their box on phones. Consider breaking long chains with `aligned` when editing those topics.
 - [ ] Sign OpenAI's Data Processing Addendum (DPA) in the OpenAI dashboard before launch (we send students' chat messages to OpenAI).
+- [ ] In dark mode every yellow Pensumhjelp button and badge turns stone grey: the shadcn variants' `dark:bg-stone-*` classes (`components/ui/badge.tsx:12`, `components/ui/button.tsx:18`) survive twMerge, so `className="bg-yellow-400 …"` only wins in light mode (10 places in `components/pensum/`, e.g. `PensumAiButton.tsx`, `PensumAssistant.tsx`). Add a `yellow` variant (or `dark:bg-yellow-400 dark:text-yellow-950`) once, and use it everywhere.
+
+## UI (older pages)
+
+- [ ] The carousel arrows on Min side (`components/ui/apple-cards-carousel.tsx:138-152`) are `z-40`, above the mobile menubar (`z-20`), so they float over it when the page scrolls on phones.
+- [ ] Remaining Lighthouse accessibility failures on `/min-side` (94) and `/min-side-laerer` (93): no `<main>` landmark (root layout), the teacher picker in LeaveReview is a `div role="combobox"` with no name, a carousel `h3` skips a heading level, «Totalt: …kr.» is an `h4` out of order, and the student radio's second line (`text-neutral-600` on black) has contrast 2.68 in dark mode.
+- [ ] Teacher Min side logs `value prop on input should not be null` (`app/min-side-laerer/changeProfileInfo.tsx:116`) and `<h4>` inside `<p>` (`app/min-side-laerer/yourStudents.tsx:71`), and shows `NaN` kr when the teacher has no hourly pay (`yourStudents.tsx:202`).
