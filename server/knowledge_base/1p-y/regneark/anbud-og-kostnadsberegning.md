@@ -6,15 +6,91 @@ Et anbud er et pristilbud på en jobb. Det består av materialer, arbeid og pås
 
 ## Regler
 - **Materialer med påslag** ($p$ %): $$\text{materialer} \cdot \left(1 + \frac{p}{100}\right)$$
+
+  Bedriften kjøper inn materialene, men tar en høyere pris av kunden. Påslaget skal dekke innkjøp, transport, lager og svinn, og gi litt fortjeneste. Påslag på $p$ % betyr at du ganger innkjøpsprisen med vekstfaktoren $1 + \frac{p}{100}$.
+
+  Eksempel: Materialene til en baderomsjobb koster 9600 kroner, og bedriften har 20 % påslag.
+
+  $$9600 \cdot 1{,}20 = 11\,520$$
+
+  Kunden betaler 11 520 kroner for materialene, før mva.
+
+  Vanlig feil: å legge til mva her. Mva kommer til slutt, på hele summen.
 - **Arbeid**: $$\text{timer} \cdot \text{timepris}$$
+
+  Arbeidskostnaden er antall timer jobben tar, ganget med timeprisen. Timeprisen er det bedriften tar betalt per time. Den er høyere enn timelønnen til den ansatte, fordi den også skal dekke blant annet verktøy, bil, forsikring og overskudd. Antall timer er et anslag, så det må være realistisk.
+
+  Eksempel: Jobben tar 14 timer, og timeprisen er 590 kroner.
+
+  $$14 \cdot 590 = 8260$$
+
+  Arbeidet koster 8260 kroner uten mva.
+
+  Vanlig feil: å bruke timelønnen til den ansatte i stedet for bedriftens timepris.
 - **Sum uten mva**: $$\text{materialer med påslag} + \text{arbeid}$$
+
+  Når materialer og arbeid er regnet ut hver for seg, legger du dem sammen. Summen er prisen bedriften tar for jobben, før staten får sin del. Har jobben flere poster, som leie av utstyr eller kjøring, tar du dem med her.
+
+  Eksempel: Med tallene over blir summen
+
+  $$11\,520 + 8260 = 19\,780$$
+
+  Sum uten mva er 19 780 kroner.
+
+  Vanlig feil: å bruke materialprisen uten påslag i summen. Sjekk at det er tallet med påslag som står her.
 - **Pris med mva** (25 %): $$\text{sum uten mva} \cdot 1{,}25$$
+
+  Til slutt legger du til 25 % merverdiavgift. Det er det samme som å gange med 1,25. Mva-beløpet er differansen mellom prisen med og uten mva. Det beløpet går videre til staten.
+
+  Eksempel: Sum uten mva er 19 780 kroner.
+
+  $$19\,780 \cdot 1{,}25 = 24\,725$$
+
+  Anbudet blir 24 725 kroner med mva. Av dette er $24\,725 - 19\,780 = 4945$ kroner mva.
+
+  Vanlig feil: å legge mva på hver post og så én gang til på summen. Da blir mva regnet to ganger.
 
 ## Nøkkelpunkter
 - Sett opp anbudet i regneark med én rad per post og en egen celle for påslag og mva.
+
+  I et regneark ser du alle postene samlet, og summen regnes ut automatisk. Satsene for påslag og mva bør stå i egne celler. Da kan du endre en sats ett sted, og hele anbudet oppdateres.
+
+  Eksempel: Påslaget står i F1 (20 %), og mva-satsen i F2 (25 %).
+  - B2: materialer, 9600.
+  - B3: påslag, `=B2*F1`.
+  - B4: arbeid, `=C4*D4`, med timer i C4 og timepris i D4.
+  - B5: sum uten mva, `=SUMMER(B2:B4)`.
+  - B6: mva, `=B5*F2`.
+  - B7: pris med mva, `=B5+B6`.
+
+  Regnearket gir 19 780 kroner i B5 og 24 725 kroner i B7, det samme som når du regner for hånd.
 - Vurder faktorene: hva skjer med prisen hvis jobben tar flere timer, eller materialprisen øker?
+
+  Et anbud bygger på anslag. Jobben kan ta lengre tid, og materialene kan bli dyrere. Det er lurt å vite hvor mye prisen endrer seg når en faktor endres. Da kan du vurdere om anbudet har nok margin.
+
+  Eksempel: I anbudet over er timeprisen 590 kroner og påslaget 20 %.
+  - Tar jobben 4 timer mer, øker prisen med $4 \cdot 590 \cdot 1{,}25 = 2950$ kroner med mva.
+  - Øker materialprisen med 10 %, øker prisen med $960 \cdot 1{,}20 \cdot 1{,}25 = 1440$ kroner med mva.
+
+  I et regneark endrer du bare tallet i én celle og ser den nye prisen med en gang.
 - Til bedriftskunder oppgis prisen ofte uten mva. Til privatkunder skal prisen oppgis med mva.
+
+  En bedrift som er registrert for mva, får trukket fra mva på det den kjøper. For den er prisen uten mva den virkelige kostnaden. En privatperson betaler hele prisen med mva og får ingenting tilbake. Derfor skal en privatkunde få se den totale prisen.
+
+  Eksempel: Jobben over koster 19 780 kroner uten mva. Til en bedrift kan du skrive «19 780 kroner eks. mva». Til en privatkunde skriver du «24 725 kroner inkl. mva».
+
+  Vanlig feil: å gi en privatkunde en pris uten mva. Når regningen kommer, er den 25 % høyere enn kunden ventet.
 - Rund av til hele kroner til slutt, ikke underveis.
+
+  Hver gang du runder av, gjør du en liten feil. Runder du av mange ganger underveis, kan feilene hope seg opp. Bruk derfor alle desimalene i mellomregningene, og rund av bare det endelige svaret. I regneark skjer dette av seg selv, så lenge du bruker cellereferanser.
+
+  Eksempel: En kabel koster 12,46 kroner per meter, og du trenger 350 meter.
+
+  $$12{,}46 \cdot 350 = 4361$$
+
+  Runder du meterprisen til 12 kroner først, får du $12 \cdot 350 = 4200$ kroner. Det er 161 kroner for lite.
+
+  Vanlig feil: å runde av vekstfaktorer eller enhetspriser. Små avrundinger blir store når de ganges med store tall.
 
 ## Eksamensoppgaver
 

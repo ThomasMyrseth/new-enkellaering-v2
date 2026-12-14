@@ -6,15 +6,94 @@ Bruttolønn er lønnen før trekk. Fra den trekkes skatt og ofte fagforeningskon
 
 ## Regler
 - **Bruttolønn**: $$\text{brutto} = \text{timelønn} \cdot \text{antall timer}$$
+
+  Bruttolønnen er alt du tjener før noe er trukket fra. Har du timelønn, ganger du timelønnen med antall timer du har jobbet. Har du overtid eller tillegg, legger du dem til. Bruttolønnen er utgangspunktet for skattetrekk og feriepenger.
+
+  Eksempel: En butikkmedarbeider har timelønn 215 kroner og jobber 150 timer en måned.
+
+  $$\text{brutto} = 215 \cdot 150 = 32\,250$$
+
+  Bruttolønnen er 32 250 kroner.
+
+  Vanlig feil: å skrive timer og minutter feil. 37 timer og 30 minutter er 37,5 timer, ikke 37,3.
 - **Overtid** med $p$ % tillegg: $$\text{overtidssats} = \text{timelønn} \cdot \left(1 + \frac{p}{100}\right)$$
+
+  Overtid er arbeid utover vanlig arbeidstid. Da får du et tillegg på $p$ prosent av timelønnen. Overtidssatsen er vanlig timelønn pluss tillegget. Det er det samme som å gange timelønnen med vekstfaktoren $1 + \frac{p}{100}$. 50 % tillegg gir faktoren 1,5, og 100 % tillegg gir faktoren 2.
+
+  Eksempel: En elektriker har timelønn 240 kroner og jobber 3 timer med 100 % tillegg.
+
+  $$\text{overtidssats} = 240 \cdot 2 = 480 \qquad 480 \cdot 3 = 1440$$
+
+  Overtiden gir 1440 kroner.
+
+  Vanlig feil: å bruke overtidssatsen på alle timene. Bare overtidstimene skal ha tillegg.
 - **Nettolønn**: $$\text{netto} = \text{brutto} - \text{skattetrekk} - \text{andre trekk}$$
+
+  Nettolønnen er det du faktisk får utbetalt. Arbeidsgiveren trekker skatt fra bruttolønnen og betaler den til staten for deg. Andre trekk kan være fagforeningskontingent eller pensjon. Alt som trekkes, står på lønnsslippen.
+
+  Eksempel: Bruttolønnen er 30 000 kroner. Skattetrekket er 6200 kroner, og fagforeningen trekker 1,5 %, altså $30\,000 \cdot 0{,}015 = 450$ kroner.
+
+  $$\text{netto} = 30\,000 - 6200 - 450 = 23\,350$$
+
+  Du får utbetalt 23 350 kroner.
+
+  Vanlig feil: å regne et prosenttrekk av nettolønnen. Prosenttrekk regnes av bruttolønnen.
 - **Feriepenger** (vanlig sats 12 %): $$\text{feriepenger} = 0{,}12 \cdot \text{feriepengegrunnlag}$$
+
+  Feriepenger er lønn du tjener opp for å ha fri i ferien. Feriepengegrunnlaget er det du tjente i året før. Feriepengene utbetales året etter, som regel før sommerferien. Ferieloven gir 10,2 % (fire uker og én dag ferie). Har du fem ukers ferie gjennom en tariffavtale, er satsen 12 %. Satsen 12 % betyr at du ganger grunnlaget med 0,12.
+
+  Eksempel: En snekker tjente 320 000 kroner i fjor.
+
+  $$\text{feriepenger} = 0{,}12 \cdot 320\,000 = 38\,400$$
+
+  Snekkeren får 38 400 kroner i feriepenger i år.
+
+  Vanlig feil: å regne feriepenger av nettolønnen eller av årets lønn. Grunnlaget er bruttolønnen fra året før.
 
 ## Nøkkelpunkter
 - Overtid med 50 % tillegg betyr timelønn ganget med $1{,}5$.
+
+  Med 50 % tillegg får du hele den vanlige timelønnen, som er 100 %, pluss 50 % ekstra. Til sammen blir det 150 % av timelønnen. 150 % skrevet som desimaltall er 1,5.
+
+  Slik regner du:
+  - Gang timelønnen med 1,5. Da har du overtidssatsen.
+  - Gang overtidssatsen med antall overtidstimer.
+  - Legg til lønnen for de vanlige timene.
+
+  Eksempel: Timelønnen er 230 kroner. Overtidssatsen er $230 \cdot 1{,}5 = 345$ kroner. For 6 timer overtid får du $345 \cdot 6 = 2070$ kroner.
+
+  Vanlig feil: å legge til 50 kroner i stedet for 50 %. Det gir 280 kroner i stedet for 345 kroner.
 - Lærlinger får lønn som en prosent av fagarbeiderlønnen. Prosenten øker utover i læretiden.
+
+  En lærling lærer faget mens hen jobber, og produserer mindre enn en ferdig fagarbeider. Derfor får lærlingen en del av fagarbeiderlønnen. Prosenten står i tariffavtalen og øker etter hvert som lærlingen blir flinkere.
+
+  Slik regner du:
+  - Finn fagarbeiderlønnen.
+  - Gjør prosenten om til desimaltall.
+  - Gang fagarbeiderlønnen med desimaltallet.
+
+  Eksempel: Fagarbeiderlønnen er 230 kroner per time. Tjener lærlingen 50 % i starten, blir det $230 \cdot 0{,}50 = 115$ kroner per time. Med 80 % senere i læretiden blir det $230 \cdot 0{,}80 = 184$ kroner per time.
 - Skattetrekket kan være et tabelltrekk (et beløp fra en tabell) eller et prosenttrekk.
+
+  Skattekortet forteller arbeidsgiveren hvor mye skatt som skal trekkes. Ved tabelltrekk slår arbeidsgiveren opp bruttolønnen i en skattetabell og trekker beløpet som står der. Ved prosenttrekk trekker arbeidsgiveren en fast prosent av bruttolønnen. I en oppgave får du som regel oppgitt enten beløpet eller prosenten.
+
+  Eksempel: Bruttolønnen er 22 000 kroner.
+  - Med tabelltrekk på 4100 kroner trekkes 4100 kroner.
+  - Med prosenttrekk på 25 % trekkes $22\,000 \cdot 0{,}25 = 5500$ kroner.
+
+  Vanlig feil: å regne tabelltrekket som en prosent. Tabelltrekket er et ferdig beløp i kroner.
 - Les lønnsslippen: brutto, hvert trekk og netto skal stemme med hverandre.
+
+  Lønnsslippen viser hva du har tjent, hva som er trukket, og hva du får utbetalt. Arbeidsgivere kan gjøre feil, så det er lurt å kontrollere den hver måned.
+
+  Slik sjekker du:
+  - Legg sammen alle lønnspostene, som vanlige timer, overtid og tillegg. Summen skal være bruttolønnen.
+  - Kontroller hvert trekk, for eksempel at et prosenttrekk er riktig regnet.
+  - Trekk alle trekkene fra bruttolønnen. Svaret skal være nettolønnen.
+
+  Eksempel: Vanlige timer gir 7500 kroner og overtid 1200 kroner, altså 8700 kroner brutto. Skattetrekket er 1900 kroner, og fagforeningen trekker 1,4 %, altså $8700 \cdot 0{,}014 = 121{,}80$ kroner. Nettolønnen skal da være
+
+  $$8700 - 1900 - 121{,}80 = 6678{,}20$$
 
 ## Eksamensoppgaver
 

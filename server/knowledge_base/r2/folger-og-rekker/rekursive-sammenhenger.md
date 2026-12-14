@@ -6,14 +6,122 @@ En rekursiv formel gir neste ledd ut fra det forrige. Den passer perfekt til en 
 
 ## Regler
 - **Rekursiv formel**: $$a_{n+1} = f(a_n), \quad a_1 \text{ gitt}$$
+
+  En rekursiv formel sier hvordan du finner neste ledd $a_{n+1}$ fra leddet før, $a_n$. Funksjonen $f$ er regelen du bruker hver gang. Du må også vite startverdien $a_1$, ellers vet du ikke hvor følgen begynner. En eksplisitt formel gir derimot $a_n$ direkte fra $n$.
+
+  Aritmetiske og geometriske følger er enkle eksempler: $a_{n+1} = a_n + d$ og $a_{n+1} = k \cdot a_n$. Rekursive formler passer godt når noe endrer seg steg for steg, for eksempel et legemiddel i kroppen eller en bestand som vokser. De passer også perfekt i en løkke i et program.
+
+  Eksempel: $a_1 = 2$ og $a_{n+1} = 3a_n - 1$ gir
+
+  $$a_2 = 3 \cdot 2 - 1 = 5, \quad a_3 = 3 \cdot 5 - 1 = 14, \quad a_4 = 3 \cdot 14 - 1 = 41$$
+
+  Vanlig feil: å telle steg feil. Fra $a_1$ til $a_4$ bruker du formelen tre ganger, ikke fire.
 - **Sum rekursivt**: $$S_{n+1} = S_n + a_{n+1}$$
+
+  $S_n$ er summen av de $n$ første leddene. Summen av ett ledd til er den gamle summen pluss det nye leddet $a_{n+1}$. Startverdien er $S_1 = a_1$, eller $S_0 = 0$ hvis du starter med en tom sum.
+
+  Denne formelen er grunnlaget for alle programmer som summerer: du starter med `S = 0` og legger til ett ledd i hver runde av løkka. Den brukes også i induksjonsbevis for sumformler.
+
+  Eksempel: Summen av de fire første leddene i $a_n = 2n + 1$:
+
+  ```python
+  S = 0
+  for n in range(1, 5):
+      S = S + 2*n + 1
+  print(S)
+  ```
+
+  Delsummene blir $S_1 = 3$, $S_2 = 3 + 5 = 8$, $S_3 = 8 + 7 = 15$ og $S_4 = 15 + 9 = 24$. Programmet skriver ut 24.
+
+  Vanlig feil: å starte med `S = a_1` og likevel la løkka begynne på $n = 1$. Da blir første ledd talt med to ganger.
 - **Grenseverdi** (hvis følgen konvergerer mot $L$ og $f$ er kontinuerlig): $$L = f(L)$$
+
+  Konvergerer følgen mot $L$, kommer $a_n$ så nær $L$ du vil når $n$ blir stor. Da gjør $a_{n+1}$ det samme. Siden $f$ er kontinuerlig, går $f(a_n)$ mot $f(L)$. I likningen $a_{n+1} = f(a_n)$ går derfor venstre side mot $L$ og høyre side mot $f(L)$. Altså må $L = f(L)$.
+
+  Bruk regelen når du skal finne hva en rekursiv følge stabiliserer seg på. Et program eller en tabell kan vise at følgen ser ut til å konvergere. Likningen gir den eksakte verdien.
+
+  Eksempel: $a_1 = 1$ og $a_{n+1} = \sqrt{a_n + 6}$ gir $1$, $2{,}646$, $2{,}940$, $2{,}990$, … Grenseverdien oppfyller
+
+  $$L = \sqrt{L + 6} \;\Rightarrow\; L^2 = L + 6 \;\Rightarrow\; L = 3 \;\text{ eller }\; L = -2$$
+
+  Leddene er kvadratrøtter og kan ikke være negative, så $L = 3$.
+
+  Vanlig feil: å tro at likningen viser at følgen konvergerer. Den gir bare mulige grenseverdier. Følgen $a_1 = 1$, $a_{n+1} = 2a_n$ gir $L = 2L$, altså $L = 0$, men følgen $1, 2, 4, 8, \dots$ vokser uten grense.
 
 ## Nøkkelpunkter
 - Les koden linje for linje og lag en tabell over verdiene til variablene i hver runde.
+
+  På Del 1 må du finne ut hva et program gjør uten å kjøre det. Det er lett å miste oversikten i hodet. En tabell med én kolonne per variabel og én rad per runde viser nøyaktig hva som skjer. Rekkefølgen på linjene i løkka er viktig: en variabel som endres, har den nye verdien i linjene under.
+
+  Slik gjør du det:
+  1. Skriv startverdiene i første rad.
+  2. Gå gjennom løkka linje for linje, og skriv ny verdi hver gang en variabel endres.
+  3. Se etter et mønster i tabellen, og finn hva som skrives ut til slutt.
+
+  Eksempel:
+
+  ```python
+  x = 2
+  s = 0
+  for i in range(1, 4):
+      s = s + x
+      x = 3*x
+  print(s)
+  ```
+
+  $$\begin{array}{c|c|c} i & s & x \\ \hline \text{start} & 0 & 2 \\ 1 & 2 & 6 \\ 2 & 8 & 18 \\ 3 & 26 & 54 \end{array}$$
+
+  Programmet skriver ut 26, som er summen $2 + 6 + 18$ av en geometrisk rekke. Vanlig feil: å oppdatere $x$ før $s$. Da blir svaret $6 + 18 + 54 = 78$.
 - `while`-løkker stopper første gang betingelsen er usann. Sjekk om den siste verdien er med.
+
+  En `while`-løkke sjekker betingelsen før hver runde. Er den sann, kjøres løkka én gang til. Er den usann, hopper programmet videre. Verdien som skrives ut etter løkka, er derfor den første som gjør betingelsen usann. Den er ikke den siste som gjorde den sann.
+
+  Slik gjør du det: finn verdien der betingelsen skifter fra sann til usann. Sjekk så grensetilfellet nøye. Står det `<=`, fortsetter løkka også når verdien er lik grensen. Står det `<`, stopper den der.
+
+  Eksempel:
+
+  ```python
+  n = 1
+  while 2**n < 100:
+      n = n + 1
+  print(n)
+  ```
+
+  Her er $2^6 = 64 < 100$, så løkka øker $n$ til 7. Så er $2^7 = 128$, og betingelsen er usann. Programmet skriver ut 7, som er den minste $n$ med $2^n \geq 100$.
+
+  Vanlig feil: å svare 6 fordi det var siste $n$ der $2^n < 100$.
 - `range(1, n + 1)` gir $1, 2, \dots, n$.
+
+  I Python gir `range(a, b)` heltallene fra og med `a` til, men ikke med, `b`. Det siste tallet er altså $b - 1$. Skal løkka gå gjennom $1, 2, \dots, n$, må du derfor skrive `range(1, n + 1)`. Skriver du bare `range(n)`, får du $0, 1, \dots, n - 1$. Det er også $n$ tall, men de starter på 0.
+
+  Eksempel: Summen $1^2 + 2^2 + \dots + 5^2$:
+
+  ```python
+  S = 0
+  for i in range(1, 6):
+      S = S + i**2
+  print(S)
+  ```
+
+  Løkka går gjennom $i = 1, 2, 3, 4, 5$, og programmet skriver ut 55.
+
+  Vanlig feil: å skrive `range(1, 5)`. Da stopper løkka på $i = 4$, og svaret blir 30. Sjekk alltid første og siste verdi løkka får, ved å regne ut `a` og `b - 1`.
 - En antatt eksplisitt formel kan sjekkes mot de første leddene og bevises med induksjon.
+
+  Ofte regner du ut noen ledd med den rekursive formelen, ser et mønster og gjetter en eksplisitt formel. At gjetningen stemmer for de første leddene, er en god kontroll, men ikke et bevis. Beviset får du med induksjon. I induksjonstrinnet bruker du den rekursive formelen $a_{k+1} = f(a_k)$ og setter inn antakelsen for $a_k$.
+
+  Slik gjør du det:
+  1. Regn ut de første leddene fra den rekursive formelen.
+  2. Gjett en formel og sjekk den mot alle leddene du har.
+  3. Bevis formelen med induksjon.
+
+  Eksempel: $a_1 = 1$ og $a_{n+1} = 2a_n + 1$ gir $1, 3, 7, 15, 31$. Det ligner $a_n = 2^n - 1$. Start: $2^1 - 1 = 1$. Trinn: anta $a_k = 2^k - 1$. Da er
+
+  $$a_{k+1} = 2\left(2^k - 1\right) + 1 = 2^{k+1} - 1$$
+
+  Det er formelen med $n = k + 1$, så den gjelder for alle $n \geq 1$.
+
+  Vanlig feil: å stoppe etter at formelen stemmer for de første leddene. Oppgaven ber om et bevis, og det krever induksjonstrinnet.
 
 ## Eksamensoppgaver
 ### eksamen-3: Hva skriver programmet ut?

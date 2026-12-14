@@ -6,15 +6,123 @@ En ulikhet har mange løsninger, ofte et helt intervall. Den løses nesten som e
 
 ## Regler
 - **Legg til og trekk fra** (tegnet står): $$a < b \quad\Rightarrow\quad a + c < b + c$$
+
+  Ulikheten $a < b$ betyr at $a$ ligger til venstre for $b$ på tallinjen. Legger du til det samme tallet $c$ på begge sider, flytter du begge tallene like langt. Da ligger $a + c$ fortsatt til venstre for $b + c$. Det samme gjelder når du trekker fra. Ulikhetstegnet står derfor som det er.
+
+  Bruk regelen for å flytte ledd fra den ene siden til den andre, akkurat som i en likning.
+
+  Eksempel: løs $x - 5 < 8$. Legg til 5 på begge sider:
+
+  $$x - 5 + 5 < 8 + 5 \quad\Rightarrow\quad x < 13$$
+
+  Alle tall som er mindre enn 13, er løsninger.
+
+  Vanlig feil: å skrive svaret som $x = 13$. En ulikhet har vanligvis uendelig mange løsninger.
 - **Gange eller dele med et positivt tall** ($c > 0$, tegnet står): $$a < b \quad\Rightarrow\quad a \cdot c < b \cdot c$$
+
+  Ganger du begge sider med et positivt tall $c$, blir begge tallene $c$ ganger så store. Det minste tallet er fortsatt minst. Tegnet står. Det samme gjelder når du deler med et positivt tall.
+
+  Tenk på et eksempel: $3 < 5$. Ganger du med 2, får du $6 < 10$. Det stemmer fortsatt.
+
+  Bruk regelen når du skal få $x$ alene og tallet foran $x$ er positivt.
+
+  Eksempel: løs $4x \leq 28$. Del begge sider på 4:
+
+  $$\frac{4x}{4} \leq \frac{28}{4} \quad\Rightarrow\quad x \leq 7$$
+
+  Tegnet $\leq$ betyr «mindre enn eller lik». Her er også $x = 7$ en løsning.
+
+  Vanlig feil: å snu tegnet når tallet er positivt. Tegnet snur bare når du ganger eller deler med et negativt tall.
 - **Gange eller dele med et negativt tall** ($c < 0$, tegnet snur): $$a < b \quad\Rightarrow\quad a \cdot c > b \cdot c$$
+
+  Når du ganger med et negativt tall, speiles tallene om null på tallinjen. Da bytter de plass. Det som lå lengst til venstre, ligger nå lengst til høyre. Derfor må ulikhetstegnet snu. For eksempel er $2 < 5$, men $-2 > -5$.
+
+  Bruk regelen når tallet foran $x$ er negativt og du deler på det.
+
+  Eksempel: løs $-3x > 12$. Del begge sider på $-3$, og snu tegnet:
+
+  $$x < \frac{12}{-3} \quad\Rightarrow\quad x < -4$$
+
+  Kontroller med $x = -5$: $-3 \cdot (-5) = 15$, og $15 > 12$. Det stemmer.
+
+  Vanlig feil: å glemme å snu tegnet. Du kan også unngå problemet ved å samle $x$-leddene på den siden der de blir positive.
 - **Grafisk løsning**: $f(x) < g(x)$ der grafen til $f$ ligger under grafen til $g$. Grensene er $x$-verdiene der $$f(x) = g(x)$$
+
+  $f(x) < g(x)$ betyr at funksjonsverdien til $f$ er mindre enn funksjonsverdien til $g$. I et koordinatsystem er det der grafen til $f$ ligger under grafen til $g$. Grafene bytter plass bare der de skjærer hverandre. Derfor er skjæringspunktene grensene for løsningen.
+
+  Slik gjør du det:
+  1. Tegn begge grafene, for eksempel i GeoGebra.
+  2. Finn $x$-verdiene der $f(x) = g(x)$.
+  3. Se hvilken graf som ligger nederst på hver side av skjæringspunktene.
+  4. Skriv opp de $x$-verdiene der $f$ ligger under $g$.
+
+  Eksempel: $f(x) = 2x + 1$ og $g(x) = 7 - x$. Grafene skjærer hverandre der $2x + 1 = 7 - x$, altså i $x = 2$. Til venstre for $x = 2$ ligger $f$ under $g$. Løsningen av $f(x) < g(x)$ er $x < 2$.
+
+  Vanlig feil: å se på hvor grafen ligger under $x$-aksen. Det er bare riktig når $g(x) = 0$.
 
 ## Nøkkelpunkter
 - Skriv svaret som en ulikhet eller et intervall, for eksempel $0 < x < 3$.
+
+  Løsningen av en ulikhet er som regel mange tall. Du må derfor skrive den slik at det er tydelig hvilke tall som er med. Det kan du gjøre som en ulikhet, for eksempel $0 < x < 3$, eller som et intervall.
+
+  I intervaller betyr klammen $[$ eller $]$ at endepunktet er med. Vinkelparentesen $\langle$ eller $\rangle$ betyr at endepunktet ikke er med.
+
+  Slik gjør du det:
+  1. Finn grensene.
+  2. Avgjør om hver grense er med: $\leq$ og $\geq$ tar den med, mens $<$ og $>$ ikke gjør det.
+  3. Skriv svaret.
+
+  Eksempel: løsningen $-1 \leq x < 4$ kan også skrives som
+
+  $$x \in [-1, 4\rangle$$
+
+  $-1$ er med, men $4$ er ikke med.
+
+  Vanlig feil: å bruke feil parentes, slik at et endepunkt kommer med når det ikke skal. Sjekk hver grense for seg.
 - Test ett tall inne i løsningsområdet og ett utenfor for å sjekke svaret.
+
+  Det er lett å få ulikhetstegnet feil vei, for eksempel når du deler med et negativt tall. En rask test avslører det. Velg et tall som skal være en løsning, og et tall som ikke skal være det. Sett begge inn i den opprinnelige ulikheten.
+
+  Slik gjør du det:
+  1. Velg et tall inne i løsningsområdet. Ulikheten skal stemme.
+  2. Velg et tall utenfor. Ulikheten skal ikke stemme.
+  3. Vil du sjekke grensen, setter du inn selve grensen. Da avgjør du om tegnet skal være $<$ eller $\leq$.
+
+  Eksempel: $2x - 1 > 5$ gir $x > 3$. Test $x = 4$: $2 \cdot 4 - 1 = 7$, og $7 > 5$ stemmer. Test $x = 0$: $2 \cdot 0 - 1 = -1$, og $-1 > 5$ stemmer ikke. Svaret er riktig.
+
+  Vanlig feil: å bare teste et tall inne i området. Er tegnet feil vei, kan også et slikt tall stemme. Test derfor begge sider.
 - I praktiske oppgaver gir svaret ofte hele tall, for eksempel «færre enn 7 timer», altså 6 timer eller mindre.
+
+  I praktiske situasjoner kan du ofte bare ha hele antall, for eksempel billetter, timer eller personer. Da må du tolke svaret fra ulikheten. Er løsningen $x < 7$ og du bare kan ha hele timer, er svaret 6 timer eller mindre.
+
+  Slik gjør du det:
+  1. Løs ulikheten som vanlig.
+  2. Spør om svaret må være et helt tall.
+  3. Velg de hele tallene som oppfyller ulikheten.
+  4. Svar med en hel setning.
+
+  Eksempel: du har 500 kroner, og en kinobillett koster 120 kroner. Hvor mange billetter har du råd til?
+
+  $$120x \leq 500 \quad\Rightarrow\quad x \leq \frac{500}{120} \approx 4{,}17$$
+
+  Du har råd til høyst 4 billetter.
+
+  Vanlig feil: å runde av til 5 billetter. Det koster 600 kroner, som er mer enn du har. Rund alltid av i den retningen som oppfyller ulikheten.
 - Når du lager en ulikhet ut fra grafer, finn først skjæringspunktene. De er grensene.
+
+  Når du skal lese en ulikhet ut av to grafer, er skjæringspunktene det viktigste. Der er de to funksjonene like store. Mellom skjæringspunktene er det den ene grafen som ligger øverst hele tiden. Derfor er skjæringspunktene grensene for løsningsområdet.
+
+  Slik gjør du det:
+  1. Finn $x$-verdiene til skjæringspunktene.
+  2. Velg et tall mellom dem, og se hvilken funksjon som er størst der.
+  3. Gjør det samme på utsiden av skjæringspunktene.
+  4. Skriv ulikheten og løsningen.
+
+  Eksempel: $f(x) = x^2$ og $g(x) = x + 2$ skjærer hverandre i $x = -1$ og $x = 2$. Test $x = 0$: $f(0) = 0$ og $g(0) = 2$, så $f$ ligger under $g$. Test $x = 3$: $f(3) = 9$ og $g(3) = 5$, så $f$ ligger over $g$. Altså er
+
+  $$f(x) < g(x) \quad\text{for}\quad -1 < x < 2$$
+
+  Vanlig feil: å bruke skjæringspunktene med $x$-aksen i stedet for skjæringspunktene mellom de to grafene.
 
 ## Eksamensoppgaver
 ### eksamen-5: Lag og løs likninger og ulikheter

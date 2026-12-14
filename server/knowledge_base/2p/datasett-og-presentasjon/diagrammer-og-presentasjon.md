@@ -6,15 +6,121 @@ Når du presenterer et datasett, velger du beregninger og diagrammer som får fr
 
 ## Regler
 - **Prosentvis endring** mellom to år: $$\frac{\text{ny} - \text{gammel}}{\text{gammel}} \cdot 100\,\%$$
+
+  Prosentvis endring sier hvor mye en størrelse har endret seg sammenlignet med verdien det første året. «Ny» er verdien det siste året, og «gammel» er verdien det første året. Positivt svar er økning, negativt svar er nedgang.
+
+  I en presentasjon gjør prosentvis endring det lett å sammenligne utviklingen for størrelser av ulik størrelse. En økning på 50 betyr mye for en liten størrelse og lite for en stor.
+
+  Eksempel: en kommune hadde 4 200 elever i 2015 og 3 780 elever i 2025.
+
+  $$\frac{3780 - 4200}{4200} \cdot 100\,\% = \frac{-420}{4200} \cdot 100\,\% = -10\,\%$$
+
+  Elevtallet har gått ned med 10 %.
+
+  Vanlig feil: å dele på den nye verdien. Del alltid på verdien fra det første året. Skriv også tydelig hvilke år du sammenligner.
 - **Andel** av en helhet: $$\frac{\text{del}}{\text{helhet}} \cdot 100\,\%$$
+
+  En andel sier hvor stor del av helheten en gruppe utgjør. «Del» er antallet i gruppen, og «helhet» er antallet i alt. Andelen gjør tall fra grupper av ulik størrelse sammenlignbare.
+
+  Bruk andeler når du skal presentere hvor vanlig noe er, og når du skal lage sektordiagram.
+
+  Eksempel: 280 personer kjøpte ny bil i en kommune i fjor, og 70 av dem kjøpte elbil.
+
+  $$\frac{70}{280} \cdot 100\,\% = 25\,\%$$
+
+  En firedel av de nye bilene var elbiler.
+
+  Vanlig feil: å bruke feil helhet. Spør hva du sammenligner med. Andelen elbiler blant nye biler er noe annet enn andelen elbiler blant alle biler i kommunen.
 - **Sektordiagram** (vinkelen for en kategori): $$\frac{f}{n} \cdot 360^\circ$$
+
+  I et sektordiagram er hele sirkelen helheten, og den er $360^\circ$. Hver kategori får en sektor som er like stor del av sirkelen som kategorien er av helheten. $f$ er frekvensen til kategorien, og $n$ er antallet i alt. Andelen $\frac{f}{n}$ ganget med $360^\circ$ gir vinkelen.
+
+  Bruk sektordiagram når du vil vise hvordan en helhet er delt opp. Regneark og GeoGebra lager diagrammet for deg, men på del 1 kan du måtte regne ut vinklene selv.
+
+  Eksempel: 40 personer velger drikke. 18 velger te, 10 kaffe og 12 kakao.
+
+  $$\text{te: } \frac{18}{40} \cdot 360^\circ = 162^\circ \qquad \text{kaffe: } \frac{10}{40} \cdot 360^\circ = 90^\circ \qquad \text{kakao: } \frac{12}{40} \cdot 360^\circ = 108^\circ$$
+
+  Kontroller: $162^\circ + 90^\circ + 108^\circ = 360^\circ$.
+
+  Vanlig feil: å gange med 100 i stedet for 360. Da får du prosenten, ikke vinkelen.
 
 ## Nøkkelpunkter
 - Linjediagram passer for utvikling over tid. Søylediagram passer for å sammenligne kategorier. Sektordiagram passer for andeler av en helhet.
+
+  Hvert diagram er laget for å vise én type sammenheng. Linjen i et linjediagram viser hvordan noe endrer seg fra ett tidspunkt til det neste. Søyler står hver for seg og gjør det lett å sammenligne størrelser. Sektorer viser hvordan en helhet er delt opp.
+
+  Slik velger du:
+  1. Er $x$-aksen tid, som år eller måneder? Bruk linjediagram.
+  2. Er det kategorier, som skoler, partier eller sporter? Bruk søylediagram.
+  3. Er det deler av én helhet som til sammen blir 100 %? Bruk sektordiagram.
+
+  Eksempel: temperaturen hver måned passer i et linjediagram. Antall elever på hvert utdanningsprogram passer i et søylediagram. Hvordan et budsjett fordeler seg på mat, bolig og annet, passer i et sektordiagram.
+
+  Vanlig feil: å bruke sektordiagram når delene ikke blir en helhet. Kan folk krysse av for flere svar, blir summen mer enn 100 %. Da passer et søylediagram bedre.
 - Sammenlign andeler, ikke bare antall, når gruppene er ulike store.
+
+  Når gruppene er ulike store, sier antallet lite alene. En stor gruppe har ofte flest av alt, rett og slett fordi den er stor. Andelen viser hvor vanlig noe er i hver gruppe, uansett størrelse.
+
+  Slik gjør du det:
+  1. Regn ut andelen i hver gruppe: antall delt på gruppens størrelse.
+  2. Sammenlign andelene.
+  3. Nevn gjerne antallene også, men bygg konklusjonen på andelene.
+
+  Eksempel: skole A har 800 elever, og 120 av dem sykler til skolen. Skole B har 450 elever, og 90 av dem sykler.
+
+  $$\text{A: } \frac{120}{800} = 0{,}15 = 15\,\% \qquad \text{B: } \frac{90}{450} = 0{,}20 = 20\,\%$$
+
+  Skole A har flest syklister, men skole B har den største andelen.
+
+  Vanlig feil: å konkludere med at skole A er mest sykkelvennlig fordi 120 er mer enn 90.
 - En $y$-akse som ikke starter på null, kan få små forskjeller til å se store ut. Kommenter det hvis du ser det.
+
+  Høyden på en søyle skal vise hvor stor verdien er. Starter $y$-aksen på et annet tall enn null, viser søylene bare den delen som ligger over starttallet. Da ser forskjellene mye større ut enn de er.
+
+  Slik avslører du det:
+  1. Se hvor $y$-aksen starter.
+  2. Regn ut den virkelige forskjellen, gjerne i prosent.
+  3. Kommenter at diagrammet kan gi feil inntrykk.
+
+  Eksempel: en butikk solgte 480 varer i januar og 500 i februar. $y$-aksen starter på 470. Da er søylene 10 og 30 enheter høye, så februar ser tre ganger så stor ut. Den virkelige økningen er
+
+  $$\frac{500 - 480}{480} \cdot 100\,\% \approx 4{,}2\,\%$$
+
+  En kuttet akse er ikke alltid feil. Den kan være nyttig for å vise små endringer i et linjediagram. Men leseren må kunne se det.
+
+  Vanlig feil: å sammenligne høydene på søylene uten å se på tallene på aksen.
 - En god presentasjon har overskrift på diagrammene, enheter på aksene og en setning om hva diagrammet viser.
+
+  Et diagram skal kunne forstås uten at du står ved siden av og forklarer. Overskriften sier hva diagrammet handler om. Aksetitler med enheter sier hva tallene måler. Setningen under forteller hva leseren skal legge merke til.
+
+  Sjekkliste for et diagram:
+  1. Overskrift som sier hva, hvor og når.
+  2. Tekst på begge akser, med enhet, for eksempel «År» og «Antall fødte».
+  3. Forklaring av fargene når det er flere serier.
+  4. Én eller to setninger om hovedfunnet.
+
+  Eksempel: overskriften er «Antall fødte i kommunen 2000–2024». Under diagrammet står: «Antall fødte gikk ned med omtrent 16 % fra 2000 til 2024.» Det stemmer med $\frac{690 - 820}{820} \cdot 100\,\% \approx -15{,}9\,\%$.
+
+  På eksamen gir du både tall, diagrammer og en kort tolkning. Lag diagrammene i regneark eller GeoGebra, og skriv hvilket verktøy du brukte.
+
+  Vanlig feil: å lime inn et diagram uten tekst og uten å si hva det viser.
 - Skill mellom endring i prosentpoeng og endring i prosent når du sammenligner andeler.
+
+  Når du sammenligner to andeler, kan du beskrive endringen på to måter. Prosentpoeng er differansen mellom de to prosenttallene. Prosent sier hvor stor endringen er sammenlignet med den første andelen. Begge er riktige, men de betyr ulike ting.
+
+  Slik gjør du det:
+  1. Trekk den gamle andelen fra den nye. Svaret er i prosentpoeng.
+  2. Del differansen på den gamle andelen og gang med $100\,\%$. Svaret er i prosent.
+  3. Skriv hvilken av dem du bruker.
+
+  Eksempel: andelen syklister med hjelm økte fra 60 % til 75 %.
+
+  $$75 - 60 = 15 \text{ prosentpoeng} \qquad \frac{15}{60} \cdot 100\,\% = 25\,\%$$
+
+  Andelen økte med 15 prosentpoeng, som er en økning på 25 %.
+
+  Vanlig feil: å skrive «økte med 15 %». Det er 15 prosentpoeng.
 
 ## Eksamensoppgaver
 ### eksamen-2: Fødte og døde i en kommune

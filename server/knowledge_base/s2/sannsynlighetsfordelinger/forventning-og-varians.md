@@ -6,16 +6,134 @@ En sannsynlighetsfordeling gir sannsynligheten for hver verdi $X$ kan ha. Fra ta
 
 ## Regler
 - **Summen av sannsynlighetene**: $$\sum P(X = x_i) = 1$$
+
+  Én av verdiene i tabellen må alltid inntreffe, og to verdier kan ikke inntreffe samtidig. Derfor er summen av alle sannsynlighetene nøyaktig $1$. Hver enkelt sannsynlighet må dessuten ligge mellom $0$ og $1$.
+
+  Bruk regelen til å kontrollere en tabell, og til å finne en ukjent sannsynlighet.
+
+  Eksempel: en bilforhandler selger $X$ biler på en dag:
+
+  | $x$ | $0$ | $1$ | $2$ | $3$ |
+  |---|---|---|---|---|
+  | $P(X = x)$ | $0{,}2$ | $0{,}4$ | $0{,}3$ | $0{,}1$ |
+
+  Kontroll: $0{,}2 + 0{,}4 + 0{,}3 + 0{,}1 = 1$. Tabellen er en gyldig sannsynlighetsfordeling.
+
+  Vanlig feil: å godta en løsning som gir en negativ sannsynlighet eller en sannsynlighet over $1$. Da er det en regnefeil, eller tabellen er ikke gyldig.
 - **Forventningsverdi**: $$E(X) = \sum x_i \cdot P(X = x_i)$$
+
+  Forventningsverdien er et vektet gjennomsnitt av verdiene. Hver verdi teller like mye som sannsynligheten sin.
+
+  Hvorfor: gjentar du forsøket mange ganger, kommer verdien $x_i$ i om lag en andel $P(X = x_i)$ av gangene. Gjennomsnittet av alle resultatene blir da $\sum x_i \cdot P(X = x_i)$.
+
+  Bruk $E(X)$ når du skal si hva du kan vente i gjennomsnitt, for eksempel forventet salg, gevinst eller antall.
+
+  Eksempel: for bilforhandleren er
+
+  $$E(X) = 0 \cdot 0{,}2 + 1 \cdot 0{,}4 + 2 \cdot 0{,}3 + 3 \cdot 0{,}1 = 1{,}3$$
+
+  Over 100 dager kan forhandleren vente å selge om lag 130 biler.
+
+  Vanlig feil: å ta vanlig gjennomsnitt av verdiene, $\frac{0 + 1 + 2 + 3}{4} = 1{,}5$. Det overser at noen verdier er mer sannsynlige enn andre.
 - **Varians**: $$\mathrm{Var}(X) = \sum \left(x_i - \mu\right)^2 \cdot P(X = x_i) = E\left(X^2\right) - \mu^2$$
+
+  Variansen er det forventede kvadratet av avstanden fra $\mu$. Den måler hvor mye verdiene spres rundt forventningen. Stor varians betyr at resultatene ofte ligger langt fra $\mu$.
+
+  Hvorfor de to formlene er like: gang ut $(x_i - \mu)^2 = x_i^2 - 2\mu x_i + \mu^2$ og summer med vektene. Det gir $E\left(X^2\right) - 2\mu \cdot \mu + \mu^2 = E\left(X^2\right) - \mu^2$.
+
+  Eksempel: bilforhandleren har $\mu = 1{,}3$. Med den første formelen:
+
+  $$\mathrm{Var}(X) = 1{,}69 \cdot 0{,}2 + 0{,}09 \cdot 0{,}4 + 0{,}49 \cdot 0{,}3 + 2{,}89 \cdot 0{,}1 = 0{,}81$$
+
+  Med den andre: $E\left(X^2\right) = 0 + 0{,}4 + 1{,}2 + 0{,}9 = 2{,}5$, og $\mathrm{Var}(X) = 2{,}5 - 1{,}3^2 = 0{,}81$.
+
+  Vanlig feil: å trekke fra $\mu$ i stedet for $\mu^2$ i den andre formelen. Det gir $2{,}5 - 1{,}3 = 1{,}2$, som er feil.
 - **Standardavvik**: $$\mathrm{SD}(X) = \sqrt{\mathrm{Var}(X)}$$
+
+  Standardavviket er kvadratroten av variansen. Det har samme enhet som $X$, og det er derfor lettere å tolke. Det sier omtrent hvor langt fra forventningen en typisk verdi ligger.
+
+  Hvorfor kvadratroten: i variansen er avstandene kvadrert. Måles $X$ i biler, måles variansen i «biler i andre». Kvadratroten gir tilbake enheten biler.
+
+  Bruk standardavviket når du skal sammenligne spredning, eller når du skal bruke normalfordeling.
+
+  Eksempel: bilforhandleren har $\mathrm{Var}(X) = 0{,}81$, så
+
+  $$\mathrm{SD}(X) = \sqrt{0{,}81} = 0{,}9$$
+
+  Salget er i gjennomsnitt $1{,}3$ biler per dag, med et typisk avvik på om lag $0{,}9$ biler.
+
+  Vanlig feil: å oppgi variansen når oppgaven spør etter standardavviket.
 - **Sum av $n$ uavhengige variabler** med samme fordeling: $$E(S) = n\,\mu \qquad \mathrm{SD}(S) = \sqrt{n}\,\sigma$$
+
+  Legger du sammen $n$ uavhengige variabler med samme fordeling, blir forventningen $n$ ganger så stor. Standardavviket vokser bare med $\sqrt{n}$.
+
+  Hvorfor: forventninger kan alltid legges sammen. For uavhengige variabler kan også variansene legges sammen, så $\mathrm{Var}(S) = n\sigma^2$. Kvadratroten gir $\mathrm{SD}(S) = \sqrt{n}\,\sigma$.
+
+  Eksempel: bilforhandleren selger $\mu = 1{,}3$ biler per dag med $\sigma = 0{,}9$. Over 30 uavhengige dager er
+
+  $$E(S) = 30 \cdot 1{,}3 = 39 \qquad \mathrm{SD}(S) = \sqrt{30} \cdot 0{,}9 \approx 4{,}93$$
+
+  Vanlig feil: å regne $\mathrm{SD}(S) = 30 \cdot 0{,}9 = 27$. Det ville betydd at gode og dårlige dager aldri jevner hverandre ut.
 
 ## Nøkkelpunkter
 - En ukjent i tabellen finner du nesten alltid fra at sannsynlighetene summerer til 1.
+
+  Når én sannsynlighet i tabellen er ukjent, gir regelen $\sum P(X = x_i) = 1$ en likning. Løs den, og du har hele fordelingen.
+
+  Slik gjør du det:
+
+  1. Legg sammen alle sannsynlighetene, også uttrykkene med den ukjente.
+  2. Sett summen lik $1$ og løs.
+  3. Sett svaret inn i tabellen og kontroller at alle verdiene ligger mellom $0$ og $1$.
+
+  Eksempel: tabellen har $P(X = 0) = 0{,}1$, $P(X = 1) = 3a$, $P(X = 2) = 0{,}3$ og $P(X = 3) = a$. Da er
+
+  $$0{,}1 + 3a + 0{,}3 + a = 1 \;\Rightarrow\; 4a = 0{,}6 \;\Rightarrow\; a = 0{,}15$$
+
+  Sannsynlighetene blir $0{,}1$, $0{,}45$, $0{,}3$ og $0{,}15$.
+
+  Er det to ukjente, trenger du én opplysning til, for eksempel verdien av $E(X)$.
+
+  Vanlig feil: å telle $3a$ som $a$ når du samler leddene.
 - Tolk $E(X)$ som gjennomsnittet over mange forsøk. I et spill betyr $E(X) < 0$ at du taper i det lange løp.
+
+  $E(X)$ sier ikke hva som skjer i ett enkelt forsøk. Den sier hva gjennomsnittet blir hvis forsøket gjentas mange ganger. Den trenger ikke engang å være en verdi $X$ kan ha.
+
+  I et spill er $X$ ofte nettogevinsten: utbetaling minus innsats. $E(X) < 0$ betyr at du taper penger i det lange løp. $E(X) = 0$ kalles et rettferdig spill.
+
+  Eksempel: et lodd koster 50 kroner. Av 100 lodd gir ett en gevinst på 2000 kroner, og fem gir 200 kroner. Nettogevinsten er $1950$, $150$ eller $-50$ kroner:
+
+  $$E(X) = 1950 \cdot 0{,}01 + 150 \cdot 0{,}05 - 50 \cdot 0{,}94 = -20$$
+
+  Tolkning: «Kjøper du mange lodd, taper du i gjennomsnitt 20 kroner per lodd.»
+
+  Vanlig feil: å si at du taper 20 kroner hver gang. Med ett lodd taper du enten 50 kroner, eller du vinner.
 - Formelen $E\left(X^2\right) - \mu^2$ er raskest på del 1.
+
+  Med definisjonen må du regne ut $x_i - \mu$ for hver verdi, kvadrere og gange. Er $\mu$ et desimaltall, blir det mye regning. Den andre formelen bruker bare kvadratene av verdiene, som ofte er hele tall.
+
+  Slik gjør du det:
+
+  1. Regn ut $\mu = E(X)$.
+  2. Regn ut $E\left(X^2\right) = \sum x_i^2 \cdot P(X = x_i)$.
+  3. Trekk fra: $\mathrm{Var}(X) = E\left(X^2\right) - \mu^2$.
+
+  Eksempel: bilforhandleren har $\mu = 1{,}3$. Da er $E\left(X^2\right) = 0^2 \cdot 0{,}2 + 1^2 \cdot 0{,}4 + 2^2 \cdot 0{,}3 + 3^2 \cdot 0{,}1 = 2{,}5$, og
+
+  $$\mathrm{Var}(X) = 2{,}5 - 1{,}69 = 0{,}81$$
+
+  Vanlig feil: å regne ut $E\left(X^2\right)$ som $\left(E(X)\right)^2$. Det gir $1{,}69 - 1{,}69 = 0$. Husk at negative verdier blir positive når de kvadreres: $(-2)^2 = 4$.
 - For en sum av $n$ variabler vokser standardavviket med $\sqrt{n}$, ikke med $n$. Det er en vanlig feil.
+
+  Det er variansene som legges sammen, ikke standardavvikene. Derfor vokser standardavviket til summen med $\sqrt{n}$. Gode og dårlige utfall jevner hverandre delvis ut.
+
+  Slik gjør du det: regn ut $\mathrm{Var}(S) = n \cdot \mathrm{Var}(X)$, og ta kvadratroten. Eller bruk $\mathrm{SD}(S) = \sqrt{n} \cdot \sigma$ direkte.
+
+  Eksempel: bilsalget har $\sigma = 0{,}9$ biler per dag. For 30 dager er $\mathrm{SD}(S) = \sqrt{30} \cdot 0{,}9 \approx 4{,}93$ biler, ikke $27$. Den relative spredningen blir mindre: for én dag er $\frac{0{,}9}{1{,}3} \approx 0{,}69$, men for 30 dager bare $\frac{4{,}93}{39} \approx 0{,}13$.
+
+  Skill mellom $X_1 + X_2 + \dots + X_{30}$ og $30X$. Det første er 30 uavhengige dager. Det andre er én dag ganget med 30, og da er standardavviket $30\sigma$.
+
+  Vanlig feil: å gange $\sigma$ med $n$ for en sum av uavhengige variabler.
 
 ## Eksamensoppgaver
 ### eksamen-1: Tabell med ukjent sannsynlighet og en sum

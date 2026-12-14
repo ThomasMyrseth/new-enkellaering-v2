@@ -6,16 +6,96 @@ rekkefølge: 3
 
 ## Regler
 - **Lineær modell** (fast endring per tidsenhet): $$f(x) = ax + b$$
+
+  $a$ er stigningstallet, altså hvor mye størrelsen endrer seg per tidsenhet. $b$ er verdien ved $x = 0$. Grafen er en rett linje. Du kjenner igjen lineære data på at differansen mellom påfølgende verdier er den samme, når $x$ øker med like store steg.
+
+  Eksempel: Et lys er 20 cm og brenner ned $1{,}5$ cm per time. Da er $f(x) = -1{,}5x + 20$. Lyset er brent ned når $f(x) = 0$:
+
+  $$x = \frac{20}{1{,}5} \approx 13{,}3 \text{ timer}$$
+
+  Vanlig feil: å glemme at stegene i tabellen kan være ulike, som $0, 10, 20, 40$. Da må du dele differansen på steglengden før du sammenligner.
 - **Eksponentiell modell** (fast prosentvis endring): $$f(x) = a \cdot b^{x}$$
+
+  Ved fast prosentvis endring blir størrelsen ganget med samme faktor $b$ hver tidsenhet. Forholdet mellom påfølgende verdier er da konstant. Grafen krummer: den blir brattere og brattere ved vekst, og flater ut mot 0 ved nedgang. Med regresjon i GeoGebra finner du $a$ og $b$ fra dataene.
+
+  Eksempel: En bakteriekultur måles til 500, 600, 720 og 864 én time etter hverandre. Forholdet er $1{,}2$ hver gang, så
+
+  $$f(x) = 500 \cdot 1{,}2^x$$
+
+  Veksten er 20 % per time.
+
+  Vanlig feil: å se på differansene og velge lineær modell fordi tallene øker jevnt i starten.
 - **Logistisk modell** (vekst som flater ut mot en øvre grense): $$f(x) = \frac{C}{1 + a\,e^{-kx}}$$
+
+  Bruk denne når veksten først tar seg opp og så avtar, fordi det finnes en naturlig øvre grense. I dataene ser du det på at differansene først blir større og så mindre igjen. Logistisk regresjon gir $C$, $a$ og $k$. Sjekk at $C$ passer med situasjonen.
+
+  Eksempel: Dataene 10, 30, 80, 150, 190 og 198 har differansene 20, 50, 70, 40 og 8. Veksten øker og avtar igjen, og verdiene ser ut til å flate ut litt over 200. En logistisk modell passer.
+
+  Vanlig feil: å godta en $C$ som er urimelig, for eksempel flere brukere enn det finnes mennesker i målgruppen.
 - **Vekstfarten i modellen**: $$f'(x) \text{ er endringen per enhet på } x\text{-aksen}$$
+
+  Den deriverte er den momentane vekstfarten. Enheten er enheten på $y$-aksen per enhet på $x$-aksen. Tolk alltid svaret med enheter og i sammenhengen, og pass på om $y$ er målt i tusen eller millioner.
+
+  Eksempel: Bilverdien $f(x) = 300\,000 \cdot 0{,}85^x$ har $f'(x) = 300\,000 \cdot \ln 0{,}85 \cdot 0{,}85^x$. Etter 2 år er
+
+  $$f'(2) = 216\,750 \cdot \ln 0{,}85 \approx -35\,200$$
+
+  Verdien synker da med omtrent 35 200 kr per år.
+
+  Vanlig feil: å tolke $f'(x)$ som den totale endringen siden start, eller å glemme at $y$ er målt i tusen.
 
 ## Nøkkelpunkter
 - Velg modell ut fra formen på dataene og situasjonen, ikke bare ut fra $R^2$.
+
+  $R^2$ måler hvor nær kurven går punktene. En modell med flere konstanter, som et tredjegradspolynom, får ofte høyest $R^2$. Men den kan oppføre seg urimelig like utenfor dataene. Situasjonen forteller hvilken type vekst som er rimelig.
+
+  Slik gjør du det: plott punktene, se på formen, tenk på situasjonen, gjør regresjon, og bruk $R^2$ bare til å sammenligne modeller av rimelig type.
+
+  Eksempel: For brukere av en ny app kan et tredjegradspolynom gi $R^2 = 0{,}99$, men begynne å synke etter siste måling. Det betyr at brukere forsvinner, noe dataene ikke tyder på. En logistisk modell, som flater ut, er mer rimelig.
+
+  Vanlig feil: å velge modellen med høyest $R^2$ uten å begrunne valget.
 - Test eksponentiell vekst: er forholdet mellom to påfølgende verdier omtrent det samme?
+
+  Eksponentiell vekst betyr at verdien ganges med samme faktor for hver tidsenhet. Da er forholdet mellom to påfølgende verdier, med like store steg, omtrent konstant.
+
+  Slik gjør du det: del hver verdi på den forrige. Er stegene ulike, finner du faktoren per tidsenhet ved å ta roten.
+
+  Eksempel: 500, 600, 720, 864 gir forholdet $1{,}2$ hver gang. Er en verdi 1000 i 2020 og 1210 i 2022, er forholdet $1{,}21$ over to år. Faktoren per år er da
+
+  $$b = \sqrt{1{,}21} = 1{,}1$$
+
+  Vanlig feil: å bare regne differanser. Like differanser betyr lineær vekst, like forhold betyr eksponentiell vekst.
 - Kommenter gyldigheten: en modell laget av data fra et tidsrom blir usikker langt utenfor det.
+
+  Regresjon tilpasser modellen til dataene du har. Utenfor tidsrommet vet du ikke om forholdene er de samme. Modellen kan også gi umulige verdier. Når du bruker modellen til å spå framover, må du kommentere dette.
+
+  Eksempel: En fiskebestand følger $f(x) = 5000 - 300x$ i noen år. Modellen gir negativ bestand etter
+
+  $$x = \frac{5000}{300} \approx 16{,}7 \text{ år}$$
+
+  Det er umulig, så modellen kan ikke gjelde så langt fram.
+
+  Vanlig feil: å skrive at modellen er god «fordi $R^2$ er høy», uten å si noe om hvor lenge den gjelder.
 - Bruk derivasjon til tolkning: $f'$ er vekstfarten, og toppunktet til $f'$ viser når veksten er størst.
+
+  Når du har en modell, kan du derivere den for å finne hvor raskt størrelsen endrer seg. Toppunktet til $f'$ er der $f''(x) = 0$, altså vendepunktet til $f$. Det er tidspunktet med størst vekst.
+
+  Slik gjør du det: deriver modellen, gjerne med CAS. Løs $f''(x) = 0$, eller les av toppunktet på grafen til $f'$. Tolk svaret med enheter.
+
+  Eksempel: Salget av en vare følger $f(x) = -x^3 + 9x^2 + 20x + 100$ i månedene $0 \leq x \leq 8$. Da er $f'(x) = -3x^2 + 18x + 20$ og $f''(x) = -6x + 18$. $f''(x) = 0$ gir $x = 3$, og
+
+  $$f'(3) = -27 + 54 + 20 = 47$$
+
+  Salget øker raskest etter 3 måneder, med 47 enheter per måned.
 - Et selvstendig arbeid følger de samme stegene: still et spørsmål, hent reelle data (for eksempel fra SSB), lag og vurder en modell, og presenter funnene.
+
+  Spørsmålet må kunne besvares med data. SSB har statistikk over befolkning, priser, bilpark og mye mer. Oppgi alltid kilden og når du hentet dataene.
+
+  Slik gjør du det: still spørsmålet, hent og plott dataene, velg modelltype med begrunnelse, gjør regresjon, og sammenlign modellen med dataene. Bruk derivasjon til å tolke vekstfarten. Drøft gyldigheten, og presenter funnene med grafer og en klar konklusjon.
+
+  Eksempel: «Hvor raskt vokser antallet elbiler i Norge, og når flater veksten ut?» Hent tall for bilparken fra SSB, prøv en logistisk modell, og finn når veksten er størst.
+
+  Vanlig feil: å lage en modell uten å vurdere den. Vurderingen er en viktig del av arbeidet.
 
 ## Eksamensoppgaver
 ### eksamen-3: Brukere av en ny app

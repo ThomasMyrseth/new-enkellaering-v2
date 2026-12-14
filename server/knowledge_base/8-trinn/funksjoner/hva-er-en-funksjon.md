@@ -6,14 +6,104 @@ En funksjon er en sammenheng der hver verdi av $x$ gir nøyaktig én verdi av $y
 
 ## Regler
 - **Funksjonsuttrykk**: $$f(x) = 2x + 3$$
+
+  Et funksjonsuttrykk er en regel som gjør om et tall $x$ til et nytt tall. Tenk på en maskin. Du putter inn $x$, maskinen ganger med $2$ og legger til $3$, og ut kommer $f(x)$.
+
+  $f$ er navnet på funksjonen. $f(x)$ leses «$f$ av $x$» og betyr verdien du får ut når du putter inn $x$. Skrivemåten viser både hvilken funksjon det er, og hvilket tall du bruker.
+
+  Uttrykket gjør det mulig å regne ut verdien for hvilken som helst $x$. Det er den raskeste måten å finne mange verdier på.
+
+  Eksempel: Du har $3$ kr i sparegrisen og legger inn $2$ kr hver dag. Etter $x$ dager har du
+
+  $$f(x) = 2x + 3$$
+
+  kroner. $2$ er det som kommer til hver dag, og $3$ er det du hadde fra start.
+
+  Vanlig feil: å tro at $f(x)$ betyr $f$ ganger $x$. Parentesen viser hvilket tall som settes inn, ikke ganging.
 - **Funksjonsverdi** (sett inn $x$): $$f(4) = 2 \cdot 4 + 3 = 11$$
+
+  Funksjonsverdien $f(4)$ er tallet du får når du setter inn $x = 4$ i uttrykket. Bytt ut hver $x$ med $4$, og regn ut. Svaret $f(4) = 11$ betyr at punktet $(4, 11)$ ligger på grafen.
+
+  Gjør det i tre steg. Skriv uttrykket på nytt med tallet der $x$ sto. Sett inn gangetegnet. Regn ut ganging før pluss.
+
+  Eksempel: Med $f(x) = 2x + 3$ er
+
+  $$f(-2) = 2 \cdot (-2) + 3 = -4 + 3 = -1$$
+
+  og $f(0) = 2 \cdot 0 + 3 = 3$. Verdien $f(0)$ er der grafen krysser $y$-aksen.
+
+  Vanlig feil: å skrive $2x$ med $x = 4$ som $24$. Riktig er $2 \cdot 4 = 8$. Husk også parentes rundt negative tall, så $2 \cdot (-2)$ ikke blir $2 - 2$.
 - **Fire representasjoner av samme funksjon**: $$\text{situasjon} \;\leftrightarrow\; \text{tabell} \;\leftrightarrow\; \text{graf} \;\leftrightarrow\; \text{uttrykk}$$
+
+  En funksjon kan vises på fire måter. Alle fire beskriver den samme sammenhengen. En situasjon forteller med ord hva som skjer. En tabell viser noen utvalgte verdier. En graf viser hele sammenhengen som et bilde. Et uttrykk gir en regel du kan regne med.
+
+  Hver måte er god til noe. Tabellen gir eksakte tall. Grafen viser raskt om noe øker eller minker. Uttrykket gir verdien for alle $x$. Situasjonen forteller hva tallene betyr.
+
+  Eksempel: Du har $5$ kr i sparegrisen og legger inn $3$ kr hver dag. Som tabell:
+
+  $$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline f(x) & 5 & 8 & 11 & 14 \end{array}$$
+
+  Som graf er det en rett linje som starter i $(0, 5)$ og stiger $3$ for hvert steg mot høyre. Som uttrykk er det $f(x) = 3x + 5$.
+
+  Øv på å gå fra hvilken som helst av de fire til de andre tre.
 
 ## Nøkkelpunkter
 - $x$ er den uavhengige variabelen (for eksempel tid), og $y = f(x)$ er den avhengige (for eksempel pris).
+
+  I en funksjon påvirker den ene størrelsen den andre. Den uavhengige variabelen $x$ er den du velger, eller den som bare går av seg selv, som tid. Den avhengige variabelen $y = f(x)$ er resultatet. Den avhenger av hva $x$ er.
+
+  Test med en setning: «Prisen avhenger av antall timer» gir mening. «Antall timer avhenger av prisen» passer dårligere. Da er timer $x$ og pris $y$.
+
+  Den uavhengige variabelen står alltid på den vannrette aksen ($x$-aksen). Den avhengige står på den loddrette aksen ($y$-aksen).
+
+  Eksempel: Parkering koster $20$ kr per time. $x$ er antall timer, og $y = f(x) = 20x$ er prisen i kroner. Parkerer du i $3$ timer, betaler du
+
+  $$f(3) = 20 \cdot 3 = 60$$
+
+  kroner.
+
+  Vanlig feil: å bytte om aksene og sette prisen langs $x$-aksen.
 - Fra uttrykk til graf: lag en tabell med noen $x$-verdier, plott punktene og trekk grafen.
+
+  Et uttrykk sier ikke med en gang hvordan grafen ser ut. Du finner noen punkter først og tegner etterpå.
+
+  Gjør det i fire steg. Velg $3$ til $5$ verdier av $x$, gjerne med $0$ og et negativt tall. Regn ut $f(x)$ for hver verdi. Skriv verdiene i en tabell. Plott punktene $(x, f(x))$ i koordinatsystemet og trekk grafen gjennom dem.
+
+  Eksempel: $f(x) = 2x + 3$. Tabellen blir
+
+  $$\begin{array}{c|cccc} x & -1 & 0 & 1 & 2 \\ \hline f(x) & 1 & 3 & 5 & 7 \end{array}$$
+
+  Plott $(-1, 1)$, $(0, 3)$, $(1, 5)$ og $(2, 7)$. Punktene ligger på en rett linje, og du trekker linjen gjennom dem.
+
+  Tips: Uttrykk av typen $ax + b$ gir alltid en rett linje. Ligger ett av punktene utenfor linjen, har du regnet feil på det punktet.
 - Skriv navn og enhet på aksene, og velg en skala som passer situasjonen.
+
+  En graf uten navn på aksene er umulig å lese. Leseren vet ikke om tallene er timer eller minutter, kroner eller liter. Skriv derfor navn og enhet ved hver akse, for eksempel «tid (timer)» og «pris (kr)».
+
+  Skalaen er hvor mye hver rute på aksen er verdt. Velg den slik at alle verdiene du trenger, får plass. Grafen bør fylle mesteparten av rutenettet. Avstanden mellom hvert merke skal alltid stå for like mye.
+
+  Eksempel: Taxiprisen er $P = 65 + 18x$, og du vil vise turer fra $0$ til $20$ km. Den høyeste prisen er
+
+  $$65 + 18 \cdot 20 = 425$$
+
+  kroner. La $x$-aksen gå fra $0$ til $20$ med steg på $2$. La $y$-aksen gå fra $0$ til $450$ med steg på $50$.
+
+  Vanlig feil: ujevne steg, for eksempel $0$, $10$, $50$ og $100$ med lik avstand. Da blir grafen skjev, og den viser feil sammenheng.
 - Ikke alle sammenhenger er funksjoner. «Person» til «telefonnummer» er ikke en funksjon hvis noen har to telefonnumre.
+
+  En funksjon må gi nøyaktig én verdi for hver inngang. Gir én $x$ to ulike svar, er sammenhengen ikke en funksjon.
+
+  En person kan ha to telefonnumre. Da gir personen to svar, og «person til telefonnummer» er ikke en funksjon. «Person til fødselsdato» er en funksjon, fordi alle har nøyaktig én fødselsdato. At to personer har samme fødselsdato, er greit. Ulike $x$ kan gi samme $y$.
+
+  På en graf kan du teste med en loddrett linje. Treffer en loddrett linje grafen i mer enn ett punkt, er det ikke en funksjon.
+
+  Eksempel: Er tabellen en funksjon?
+
+  $$\begin{array}{c|cccc} x & 1 & 2 & 2 & 3 \\ \hline y & 4 & 5 & 6 & 7 \end{array}$$
+
+  Nei. $x = 2$ gir både $5$ og $6$.
+
+  Vanlig feil: å tro at sammenhengen ikke er en funksjon når to $x$-verdier gir samme $y$. Det er lov.
 
 ## Eksamensoppgaver
 

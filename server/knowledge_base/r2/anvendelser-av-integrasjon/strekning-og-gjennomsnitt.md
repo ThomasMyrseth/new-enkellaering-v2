@@ -6,14 +6,101 @@ Når vi kjenner farten eller vekstfarten, gir integralet den samlede endringen. 
 
 ## Regler
 - **Strekning fra fart**: $$s = \int_a^b v(t)\,dt$$
+
+  Farten $v(t)$ er den deriverte av posisjonen $s(t)$. Integralet av farten gir derfor endringen i posisjon fra $t = a$ til $t = b$. Det følger av analysens fundamentalteorem: $\int_a^b v(t)\,dt = s(b) - s(a)$.
+
+  Intuisjonen: over et kort tidsrom $\Delta t$ er strekningen omtrent $v(t) \cdot \Delta t$. Summerer du alle bitene, får du integralet. Enhetene stemmer også: m/s ganger s gir meter.
+
+  Eksempel: $v(t) = 3t^2 + 2$ (m/s) gir strekningen de to første sekundene:
+
+  $$s = \int_0^2 \left(3t^2 + 2\right)dt = \Big[t^3 + 2t\Big]_0^2 = 12$$
+
+  Gjenstanden beveger seg 12 meter.
+
+  Vanlig feil: å glemme at negativ fart trekkes fra. For $v(t) = 2t - 2$ på $[0, 2]$ er integralet $0$. Gjenstanden går 1 meter bakover og 1 meter fram igjen, så den samlede strekningen er 2 meter.
 - **Akselerasjon**: $$a(t) = v'(t)$$
+
+  Akselerasjonen er hvor fort farten endrer seg, målt i m/s². Den deriverte er den momentane vekstfarten, så akselerasjonen er den deriverte av farten. Siden $v = s'$, er også $a = s''$.
+
+  Er $a(t) > 0$, øker farten. Er $a(t) < 0$, avtar farten. Bruk regelen når du skal finne når farten øker, avtar eller er størst.
+
+  Eksempel: $v(t) = 20 - 20e^{-0{,}5t}$ gir
+
+  $$a(t) = v'(t) = 20 \cdot 0{,}5e^{-0{,}5t} = 10e^{-0{,}5t}$$
+
+  Ved start er $a(0) = 10$ m/s². Akselerasjonen er alltid positiv, så farten øker hele tiden, men stadig langsommere.
+
+  Vanlig feil: å glemme kjerneregelen. Den deriverte av $e^{kt}$ er $k \cdot e^{kt}$, så faktoren $-0{,}5$ må med.
 - **Gjennomsnittsverdi** av $f$ på $[a, b]$: $$\bar{f} = \frac{1}{b - a}\int_a^b f(x)\,dx$$
+
+  Gjennomsnittsverdien er den konstante høyden som gir samme areal som grafen til $f$ over $[a, b]$. Et rektangel med bredde $b - a$ og høyde $\bar{f}$ har altså samme areal som integralet. Det ligner vanlig gjennomsnitt: summen av verdiene delt på hvor mange de er. Her er summen et integral, og «antallet» er lengden $b - a$.
+
+  Bruk regelen for gjennomsnittlig fart, temperatur, effekt og lignende over et tidsrom.
+
+  Eksempel: $f(x) = x^2$ på $[0, 3]$:
+
+  $$\bar{f} = \frac{1}{3}\int_0^3 x^2\,dx = \frac{1}{3} \cdot 9 = 3$$
+
+  Vanlig feil: å ta gjennomsnittet av endepunktene. Her gir $\frac{f(0) + f(3)}{2} = 4{,}5$, som er feil. Det stemmer bare når $f$ er lineær.
 
 ## Nøkkelpunkter
 - Akselerasjon null betyr at farten har et toppunkt eller bunnpunkt. Tolk hva det betyr i situasjonen.
+
+  Siden $a(t) = v'(t)$, er $a(t) = 0$ det samme som at farten har et stasjonært punkt. Der går farten fra å øke til å avta, eller omvendt.
+
+  Slik gjør du det:
+
+  1. Finn $v'(t)$ og løs $v'(t) = 0$.
+  2. Sjekk fortegnet til $v'$ på hver side, så du vet om det er toppunkt eller bunnpunkt.
+  3. Regn ut farten i punktet.
+  4. Skriv en setning med enheter om hva det betyr.
+
+  Eksempel: $v(t) = 6t - t^2$ (m/s) for $t \in [0, 6]$. Da er $a(t) = 6 - 2t = 0$ for $t = 3$. Akselerasjonen er positiv før og negativ etter, så $v(3) = 9$ er størst. Etter 3 sekunder har gjenstanden sin største fart, 9 m/s. Deretter bremser den.
+
+  Vanlig feil: å tro at gjenstanden står stille når $a = 0$. Den står stille når $v = 0$.
 - Gjennomsnittsfart er tilbakelagt strekning delt på tiden, ikke gjennomsnittet av start- og sluttfarten.
+
+  Gjennomsnittsfarten er gjennomsnittsverdien av $v$:
+
+  $$\bar{v} = \frac{1}{b - a}\int_a^b v(t)\,dt = \frac{s}{b - a}$$
+
+  Gjennomsnittet av start- og sluttfarten gir bare samme svar når farten endrer seg lineært. Ellers bruker gjenstanden mer tid på noen farter enn andre.
+
+  Slik gjør du det: regn ut strekningen med integralet, og del på tiden.
+
+  Eksempel: $v(t) = 3t^2$ (m/s) for $t \in [0, 2]$. Strekningen er $\int_0^2 3t^2\,dt = 8$ meter, så $\bar{v} = \frac{8}{2} = 4$ m/s. Start- og sluttfarten er $0$ og $12$, og gjennomsnittet av dem er $6$ m/s. Det er feil.
 - «De første 200 meterne»: finn først tiden $T$ der $\int_0^T v(t)\,dt = 200$.
+
+  Her er intervallet gitt som en strekning, ikke som en tid. Du må derfor finne ut hvor lang tid det tar å tilbakelegge strekningen. Den øvre grensen $T$ er den ukjente i likningen.
+
+  Slik gjør du det:
+
+  1. Sett opp $\int_0^T v(t)\,dt$ lik strekningen.
+  2. Løs for $T$, med CAS i Del 2.
+  3. Gjennomsnittsfarten er strekningen delt på $T$.
+
+  Eksempel: $v(t) = 2t + 5$ (m/s). Finn gjennomsnittsfarten de første 50 meterne.
+
+  $$\int_0^T (2t + 5)\,dt = T^2 + 5T = 50 \quad\Rightarrow\quad T = 5$$
+
+  Den negative løsningen $T = -10$ forkaster du. Gjennomsnittsfarten er $\frac{50}{5} = 10$ m/s.
+
+  Vanlig feil: å sette inn $t = 200$, eller å dele på 200 sekunder.
 - Bruk CAS på del 2, men skriv opp integralet du regner ut.
+
+  Sensor gir poeng for metoden, ikke bare for tallet. Et svar uten oppsett viser ikke hva du har regnet ut. Da er det vanskelig å gi poeng hvis tallet er feil.
+
+  Slik gjør du det:
+
+  1. Skriv integralet med funksjon og grenser.
+  2. Regn det ut i CAS, og ta med CAS-utskriften.
+  3. Skriv svaret med enhet og en setning om hva det betyr.
+
+  Eksempel: farten er $v(t) = 8\left(1 - e^{-0{,}5t}\right)$ m/s. Strekningen de fire første sekundene er
+
+  $$s = \int_0^4 8\left(1 - e^{-0{,}5t}\right)dt \approx 18{,}2$$
+
+  Gjenstanden beveger seg omtrent 18 meter de fire første sekundene.
 
 ## Eksamensoppgaver
 ### eksamen-3: En hare på flukt

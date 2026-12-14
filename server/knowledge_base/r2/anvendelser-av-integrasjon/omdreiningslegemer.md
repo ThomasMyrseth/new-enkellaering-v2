@@ -6,14 +6,70 @@ Når grafen til $f$ dreies $360^{\circ}$ om $x$-aksen, blir hvert tverrsnitt en 
 
 ## Regler
 - **Volum av omdreiningslegeme** (dreiing om $x$-aksen): $$V = \pi\int_a^b \big(f(x)\big)^2\,dx$$
+
+  Når grafen til $f$ dreies om $x$-aksen, blir tverrsnittet i hver $x$ en sirkel med radius $f(x)$. Arealet av sirkelen er $\pi\big(f(x)\big)^2$. Del legemet i tynne skiver med tykkelse $\Delta x$. Hver skive er nesten en sylinder, med volum $\pi\big(f(x)\big)^2 \cdot \Delta x$. Summen av skivene fra $a$ til $b$ går mot integralet når $\Delta x \to 0$.
+
+  Bruk formelen når en graf dreies $360^{\circ}$ om $x$-aksen mellom $x = a$ og $x = b$.
+
+  Eksempel: $f(x) = \sqrt{x}$ for $x \in [0, 4]$ gir
+
+  $$V = \pi\int_0^4 x\,dx = \pi\Big[\frac{x^2}{2}\Big]_0^4 = 8\pi$$
+
+  Vanlig feil: å integrere $f(x)$ først og kvadrere etterpå. Det er $\big(f(x)\big)^2$ som skal integreres, ikke $\left(\int_a^b f(x)\,dx\right)^2$.
 - **Kontroll med kjente legemer**: $$V_{\text{kjegle}} = \frac{1}{3}\pi r^2 h \qquad V_{\text{kule}} = \frac{4}{3}\pi r^3$$
+
+  Mange omdreiningslegemer er kjente figurer. Dreier du en rett linje $f(x) = kx$ fra $x = 0$ til $x = h$, får du en kjegle med høyde $h$ og radius $r = kh$. Dreier du halvsirkelen $f(x) = \sqrt{r^2 - x^2}$ for $x \in [-r, r]$, får du en kule med radius $r$. Integralformelen gir nøyaktig disse formlene. For kjeglen er
+
+  $$\pi\int_0^h k^2x^2\,dx = \pi k^2 \cdot \frac{h^3}{3} = \frac{1}{3}\pi (kh)^2 h = \frac{1}{3}\pi r^2 h$$
+
+  Eksempel: $f(x) = 3x$ for $x \in [0, 2]$ gir $V = \pi\int_0^2 9x^2\,dx = \pi\Big[3x^3\Big]_0^2 = 24\pi$. Dette er en kjegle med $h = 2$ og $r = f(2) = 6$. Kjegleformelen gir $\frac{1}{3}\pi \cdot 36 \cdot 2 = 24\pi$. Svarene stemmer.
+
+  Vanlig feil: å bruke diameteren i stedet for radien. Radien er $f(x)$ i endepunktet, ikke $2f(x)$.
 - **Hjelpeintegral over en hel periode** ($p = \frac{2\pi}{c}$): $$\int_0^{p} \sin^2(cx + \varphi)\,dx = \frac{p}{2}$$
+
+  Over en hel periode er gjennomsnittet av $\sin^2$ lik $\frac{1}{2}$. Integralet blir derfor halve lengden av intervallet. Det følger av identiteten $\sin^2 u = \frac{1}{2} - \frac{1}{2}\cos 2u$. Integralet av cosinusleddet over en hel periode er $0$, så bare $\frac{1}{2} \cdot p$ er igjen.
+
+  Bruk regelen når $f(x) = A\sin(cx + \varphi) + d$ dreies over en hel periode, som i vaseoppgaver. Da er $\big(f(x)\big)^2 = A^2\sin^2(cx + \varphi) + 2Ad\sin(cx + \varphi) + d^2$. Det midterste leddet gir $0$ over en hel periode, så
+
+  $$V = \pi\left(A^2 \cdot \frac{p}{2} + d^2 \cdot p\right)$$
+
+  Eksempel: $f(x) = \sin x + 2$ for $x \in [0, 2\pi]$. Her er $A = 1$, $d = 2$ og $p = 2\pi$. Da er $V = \pi\left(\pi + 4 \cdot 2\pi\right) = 9\pi^2$.
+
+  Vanlig feil: å bruke regelen når intervallet ikke er en hel periode. Da faller kryssleddet $2Ad\sin(cx + \varphi)$ ikke bort, og du må regne ut integralet, for eksempel med CAS.
 
 ## Nøkkelpunkter
 - Kvadrer $f(x)$ før du integrerer. En kvadratrot i $f$ forsvinner da, som i $\left(\sqrt{3x + 1}\right)^2 = 3x + 1$.
+
+  Integranden i volumformelen er $\big(f(x)\big)^2$, ikke $f(x)$. Skriv derfor ut kvadratet som første steg. Ofte blir integralet mye enklere: en rotfunksjon blir et polynom.
+
+  Slik gjør du det: skriv $\big(f(x)\big)^2$, forenkle, sett inn i formelen og integrer.
+
+  Eksempel: $f(x) = \sqrt{2x + 1}$ for $x \in [0, 4]$ gir $\big(f(x)\big)^2 = 2x + 1$, og
+
+  $$V = \pi\int_0^4 (2x + 1)\,dx = \pi\Big[x^2 + x\Big]_0^4 = 20\pi$$
+
+  Vanlig feil: å kvadrere en sum ledd for ledd. For $f(x) = x + 1$ er $\big(f(x)\big)^2 = x^2 + 2x + 1$, ikke $x^2 + 1$. På $[0, 1]$ gir det $V = \pi\left(\frac{1}{3} + 1 + 1\right) = \frac{7\pi}{3}$.
 - Glem ikke faktoren $\pi$.
+
+  Hvert tverrsnitt er en sirkel, og arealet av en sirkel er $\pi r^2$. Faktoren $\pi$ kommer derfra. Uten $\pi$ har du regnet ut $\int_a^b \big(f(x)\big)^2\,dx$, som ikke er et volum.
+
+  Skriv $\pi$ foran integraltegnet med en gang du setter opp formelen. Bruker du CAS i Del 2, må $\pi$ også være med i kommandoen.
+
+  Eksempel: $f(x) = x$ for $x \in [0, 3]$. Integralet $\int_0^3 x^2\,dx = 9$, så $V = 9\pi \approx 28{,}3$. Svaret $9$ er altså omtrent en tredel av det riktige volumet. I Del 1 lar du svaret stå eksakt som $9\pi$.
 - Kontroller svaret med en enkel figur du kjenner volumet av, for eksempel en kjegle.
+
+  En rask kontroll avslører regnefeil, som en glemt $\pi$ eller feil kvadrering. Finn en sylinder eller kjegle som ligger utenfor eller innenfor legemet ditt. Volumet ditt må da ligge mellom volumene av de to.
+
+  Eksempel: $f(x) = \sqrt{x}$ for $x \in [0, 4]$ gir $V = 8\pi$. Grafen ligger under linjen $y = 2$, så legemet ligger inni en sylinder med $r = 2$ og $h = 4$. Den har volum $\pi \cdot 4 \cdot 4 = 16\pi$. Grafen ligger over linjen $y = \frac{1}{2}x$, så en kjegle med $r = 2$ og $h = 4$ ligger inni legemet. Den har volum $\frac{1}{3}\pi \cdot 4 \cdot 4 = \frac{16\pi}{3}$. Siden $\frac{16\pi}{3} < 8\pi < 16\pi$, er svaret rimelig.
+
+  Er grafen en rett linje gjennom origo, er legemet en kjegle, og svaret skal stemme nøyaktig med kjegleformelen.
 - Liter og kubikkcentimeter: $1 \text{ L} = 1000 \text{ cm}^3$.
+
+  Én liter er én kubikkdesimeter. En kube med side $1 \text{ dm} = 10 \text{ cm}$ har volum $10^3 \text{ cm}^3 = 1000 \text{ cm}^3$. Måler du $x$ og $f(x)$ i cm, kommer volumet ut i $\text{cm}^3$. Del på $1000$ for å få liter.
+
+  Eksempel: et legeme har volum $400\pi \text{ cm}^3 \approx 1257 \text{ cm}^3$. Det er omtrent $1{,}26 \text{ L}$. Skal en vase romme $2 \text{ L}$, setter du volumet lik $2000 \text{ cm}^3$.
+
+  Vanlig feil: å dele på $100$ i stedet for $1000$. Lengder går med faktor $10$ fra dm til cm, men volum går med $10^3$. Måler du i dm, kommer volumet direkte ut i liter.
 
 ## Eksamensoppgaver
 ### eksamen-1: Volum når en rotgraf dreies

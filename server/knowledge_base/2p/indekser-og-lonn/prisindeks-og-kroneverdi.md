@@ -6,15 +6,120 @@ En prisindeks er 100 i basisåret. Konsumprisindeksen (KPI) måler hvordan prise
 
 ## Regler
 - **Pris og indeks er proporsjonale** (prisen følger indeksen): $$\frac{\text{pris}_1}{\text{indeks}_1} = \frac{\text{pris}_2}{\text{indeks}_2}$$
+
+  At en pris følger indeksen, betyr at prisen endrer seg med like mange prosent som indeksen. Da er forholdet mellom pris og indeks det samme hvert år. $\text{pris}_1$ og $\text{indeks}_1$ hører til det ene året. $\text{pris}_2$ og $\text{indeks}_2$ hører til det andre.
+
+  Tenk på det slik: brøken $\frac{\text{pris}}{\text{indeks}}$ er prisen per indekspoeng. Følger prisen indeksen, er den konstant.
+
+  Bruk regelen til å finne en ukjent pris. Sett inn de tre tallene du kjenner, og løs for den fjerde.
+
+  Eksempel: en vare kostet 80 kroner da indeksen var 110. Nå er indeksen 121.
+
+  $$\frac{80}{110} = \frac{\text{pris}_2}{121} \quad\Rightarrow\quad \text{pris}_2 = \frac{80 \cdot 121}{110} = 88 \text{ kroner}$$
+
+  Vanlig feil: å sette prisen og indeksen fra ulike år i samme brøk. Hver brøk skal ha pris og indeks fra samme år.
 - **Pris i et annet år**: $$\text{pris}_2 = \text{pris}_1 \cdot \frac{\text{indeks}_2}{\text{indeks}_1}$$
+
+  Dette er den samme regelen som over, løst for $\text{pris}_2$. Brøken $\frac{\text{indeks}_2}{\text{indeks}_1}$ er vekstfaktoren for prisene mellom de to årene. Prisen det første året ganget med vekstfaktoren gir prisen det andre året.
+
+  Bruk regelen både framover og bakover i tid. Er $\text{indeks}_2$ mindre enn $\text{indeks}_1$, blir prisen lavere.
+
+  Eksempel: en sykkel kostet 4 500 kroner da KPI var 104. Hva tilsvarer det i dag, når KPI er 130?
+
+  $$\text{pris}_2 = 4500 \cdot \frac{130}{104} = 4500 \cdot 1{,}25 = 5625 \text{ kroner}$$
+
+  Er det ene året basisåret, er indeksen 100 der. Da blir regningen ekstra enkel, som $240 \cdot \frac{115}{100}$.
+
+  Vanlig feil: å snu brøken. Indeksen for året du skal finne prisen for, står alltid i telleren.
 - **Kroneverdi** (sammenlignet med basisåret): $$\text{kroneverdi} = \frac{100}{\text{KPI}}$$
+
+  Kroneverdien sier hvor mye én krone er verdt sammenlignet med en krone i basisåret. I basisåret er KPI 100, og da er kroneverdien $\frac{100}{100} = 1$. Når prisene stiger, blir KPI større enn 100. Da kan du kjøpe mindre for én krone, og kroneverdien blir mindre enn 1.
+
+  Bruk kroneverdien når du skal forklare hvor mye pengene har mistet i kjøpekraft.
+
+  Eksempel: KPI er 140.
+
+  $$\text{kroneverdi} = \frac{100}{140} \approx 0{,}71$$
+
+  En krone i dag er verdt omtrent 71 øre målt i basisårets kroner. Det du fikk for 71 øre i basisåret, koster nå 1 krone.
+
+  Vanlig feil: å regne $\frac{140}{100} = 1{,}40$. Det er prisnivået, ikke kroneverdien. Kroneverdien er den omvendte brøken.
 - **Prosentvis prisstigning mellom to år**: $$\frac{\text{indeks}_2 - \text{indeks}_1}{\text{indeks}_1} \cdot 100\,\%$$
+
+  Prisstigningen mellom to år er den prosentvise endringen i indeksen. Telleren er endringen i indekspoeng. Nevneren er indeksen det første året, fordi det er den vi sammenligner med. Dette er den samme regelen som for all prosentvis endring.
+
+  Bruk regelen når du skal finne hvor mye prisene har steget mellom to år, der ingen av dem er basisåret.
+
+  Eksempel: KPI steg fra 118 til 130.
+
+  $$\frac{130 - 118}{118} \cdot 100\,\% = \frac{12}{118} \cdot 100\,\% \approx 10{,}2\,\%$$
+
+  Prisene steg med omtrent 10,2 %.
+
+  Vanlig feil: å svare 12 %. Indeksen steg med 12 indekspoeng, men det er bare 12 % hvis startindeksen er 100.
 
 ## Nøkkelpunkter
 - KPI er 100 i basisåret fordi alle andre år sammenlignes med det året. I eksamensoppgavene til og med 2026 er basisåret for KPI 2015.
+
+  En indeks sammenligner med ett bestemt år, basisåret. Der settes indeksen til 100. Alle andre år får en verdi som viser prisnivået i prosent av basisåret. KPI på 132 betyr at varer og tjenester samlet koster 132 % av det de kostet i basisåret, altså 32 % mer.
+
+  I eksamensoppgavene til og med 2026 er basisåret for KPI 2015. Da er KPI i 2015 lik 100.
+
+  Slik leser du en indeks:
+  1. Finn basisåret, der indeksen er 100.
+  2. Trekk 100 fra indeksen. Svaret er prosentvis endring siden basisåret.
+  3. Et tall under 100 betyr at prisene var lavere enn i basisåret.
+
+  Eksempel: KPI var 132 i 2024. Det betyr at prisene var 32 % høyere i 2024 enn i 2015. En vare til 250 kroner i 2015 skulle da koste $250 \cdot 1{,}32 = 330$ kroner i 2024.
+
+  Vanlig feil: å tro at indeksen er en pris i kroner. Den er et forholdstall.
 - Endringen i indekspoeng er ikke det samme som endringen i prosent, unntatt når du regner fra basisåret.
+
+  Indekspoeng er differansen mellom to indekstall. Prosent er endringen sammenlignet med indeksen det første året. De to er like bare når du starter i basisåret. Der er indeksen 100, og da er ett indekspoeng det samme som 1 %.
+
+  Slik gjør du det:
+  1. Regn ut endringen i indekspoeng: ny indeks minus gammel indeks.
+  2. Del på den gamle indeksen og gang med $100\,\%$.
+
+  Eksempel: KPI går fra 120 til 126. Det er 6 indekspoeng, men
+
+  $$\frac{6}{120} \cdot 100\,\% = 5\,\%$$
+
+  Går KPI fra 100 til 106, er det også 6 indekspoeng. Da er økningen $\frac{6}{100} \cdot 100\,\% = 6\,\%$.
+
+  Vanlig feil: å svare med indekspoengene som prosent når ingen av årene er basisåret. Dette ligner forskjellen på prosentpoeng og prosent.
 - Sett opp forholdet $\frac{\text{pris}}{\text{indeks}}$ og sjekk at det blir likt for begge årene.
+
+  Når en pris følger indeksen, er $\frac{\text{pris}}{\text{indeks}}$ likt begge årene. Det kan du bruke som kontroll. Du kan også bruke det til å avgjøre om en pris har steget mer eller mindre enn indeksen.
+
+  Slik gjør du det:
+  1. Regn ut $\frac{\text{pris}}{\text{indeks}}$ for hvert år.
+  2. Er brøkene like, har prisen fulgt indeksen.
+  3. Er brøken størst det siste året, har prisen steget mer enn indeksen. Er den minst, har prisen steget mindre.
+
+  Eksempel: en vare kostet 50 kroner da indeksen var 110, og 56 kroner da indeksen var 121.
+
+  $$\frac{50}{110} \approx 0{,}455 \qquad \frac{56}{121} \approx 0{,}463$$
+
+  Brøken har blitt større, så prisen har steget mer enn indeksen. Hadde prisen fulgt indeksen, ville den vært $50 \cdot \frac{121}{110} = 55$ kroner.
+
+  Vanlig feil: å sammenligne bare kronebeløpene uten å ta hensyn til indeksen.
 - Kroneverdi under 1 betyr at en krone i dag kjøper mindre enn i basisåret.
+
+  Kroneverdi under 1 betyr at prisene har steget siden basisåret. Én krone rekker da til mindre enn den gjorde da. Er kroneverdien over 1, er det motsatt. Det skjer for år før basisåret, når KPI er under 100.
+
+  Slik tolker du kroneverdien:
+  1. Regn ut $\frac{100}{\text{KPI}}$.
+  2. Skriv svaret i øre: $0{,}625$ er 62,5 øre.
+  3. Formuler det i ord: «En krone i dag er verdt like mye som 62,5 øre i basisåret.»
+
+  Eksempel: KPI er 160. Da er kroneverdien $\frac{100}{160} = 0{,}625$. En lønn på 1 000 kroner i dag kjøper like mye som
+
+  $$1000 \cdot 0{,}625 = 625$$
+
+  kroner i basisåret. Var KPI i stedet 80, ville kroneverdien vært $\frac{100}{80} = 1{,}25$.
+
+  Vanlig feil: å tro at kroneverdi under 1 betyr at du har mindre penger. Du har like mange kroner. Det er hva du får for dem som har endret seg.
 
 ## Eksamensoppgaver
 ### eksamen-1: Pris som følger KPI

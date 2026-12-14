@@ -6,16 +6,116 @@ Når en figur eller en tallfølge vokser etter et fast mønster, kan du finne en
 
 ## Regler
 - **Lineært mønster** (øker med like mye $d$ hver gang): $$a_n = a_1 + (n - 1) \cdot d$$
+
+  $a_n$ er tall nummer $n$ i mønsteret, og $a_1$ er det første tallet. $d$ er hvor mye mønsteret øker med hver gang. For å komme fra tall nummer 1 til tall nummer $n$ tar du $n - 1$ steg. Hvert steg legger til $d$. Derfor legger du til $(n - 1) \cdot d$.
+
+  Eksempel: En rad med kvadrater av fyrstikker bruker 4, 7, 10, 13 fyrstikker. Da er $a_1 = 4$ og $d = 3$.
+
+  $$a_n = 4 + (n - 1) \cdot 3 = 3n + 1$$
+
+  Figur 20 har $3 \cdot 20 + 1 = 61$ fyrstikker.
+
+  Vanlig feil: å gange med $n$ i stedet for $n - 1$. Da får du $a_1 = 4 + 3 = 7$, som er feil.
 - **Kvadrattall**: $$K_n = n^2$$
+
+  Kvadrattallene er antall små ruter i et kvadrat med $n$ ruter langs hver side. Det er $n$ rader med $n$ ruter i hver, altså $n \cdot n = n^2$. Tallene er $1, 4, 9, 16, 25, \dots$
+
+  Differansene mellom kvadrattallene er $3, 5, 7, 9, \dots$. De øker med 2 hver gang. Det er et kjennetegn på mønstre med $n^2$.
+
+  Eksempel: Kvadrattall nummer 12 er
+
+  $$K_{12} = 12^2 = 144$$
+
+  Mange mønstre er et kvadrattall pluss eller minus et fast tall. Mønsteret $3, 6, 11, 18, \dots$ er $n^2 + 2$.
+
+  Vanlig feil: å skrive $2n$ i stedet for $n^2$. $2 \cdot 3 = 6$, men $3^2 = 9$.
 - **Rektangeltall**: $$R_n = n \cdot (n + 1)$$
+
+  Rektangeltall er antall ruter i et rektangel med $n$ ruter i den ene retningen og $n + 1$ i den andre. Rektangelet er altså én rute lengre enn det er høyt. Tallene er $2, 6, 12, 20, 30, \dots$
+
+  Eksempel: Rektangeltall nummer 6 er
+
+  $$R_6 = 6 \cdot 7 = 42$$
+
+  Differansene er $4, 6, 8, 10, \dots$, og de øker med 2. Derfor har formelen et ledd med $n^2$. Ganger du ut, får du $R_n = n^2 + n$.
+
+  Rektangeltallene er det dobbelte av trekanttallene. Det ser du hvis du deler rektangelet langs en trappeformet linje. Da får du to like trekanter.
+
+  Vanlig feil: å bruke $n \cdot n$ og glemme at den ene siden er én rute lengre.
 - **Trekanttall**: $$T_n = \frac{n \cdot (n + 1)}{2}$$
+
+  Trekanttall er antall prikker i en trekant med 1 prikk i øverste rad, 2 i neste, og så videre ned til $n$ i nederste rad. Tallene er $1, 3, 6, 10, 15, \dots$ Trekanttall nummer $n$ er altså $1 + 2 + 3 + \dots + n$.
+
+  Hvorfor holder formelen? Legg to like trekanter sammen, den ene snudd opp ned. Da får du et rektangel med $n$ rader og $n + 1$ prikker i hver rad. Det har $n \cdot (n + 1)$ prikker, og én trekant er halvparten.
+
+  Eksempel: Du stabler bokser i en trekant med 8 bokser i nederste rad.
+
+  $$T_8 = \frac{8 \cdot 9}{2} = 36$$
+
+  Det trengs 36 bokser.
+
+  Vanlig feil: å glemme å dele på 2. Da får du rektangeltallet, som er dobbelt så stort.
 
 ## Nøkkelpunkter
 - Lag en tabell med figurnummer $n$ og antall. Se på differansene. Like differanser gir en lineær formel.
+
+  En tabell gjør mønsteret synlig. Skriv figurnummeret $n$ i én rad og antallet i neste. Regn så ut differansen mellom hvert antall og det neste. Er alle differansene like, øker mønsteret med like mye hver gang. Da er formelen lineær, og differansen er tallet foran $n$.
+
+  Eksempel: Antallene er 6, 10, 14, 18. Differansene er 4, 4, 4, så formelen er $a_n = 4n + b$. Figur 1 skal gi 6. Da er $4 + b = 6$, og $b = 2$:
+
+  $$a_n = 4n + 2$$
+
+  Sjekk: $4 \cdot 3 + 2 = 14$. Det stemmer med figur 3.
+
+  Vanlig feil: å bruke det første antallet som konstantledd og skrive $a_n = 4n + 6$. Da får figur 1 antallet 10.
 - Øker differansene med like mye hver gang, har formelen et ledd med $n^2$.
+
+  Når differansene selv øker med like mye, vokser mønsteret raskere og raskere. Da er formelen kvadratisk og har et ledd med $n^2$. Øker differansene med 2 hver gang, er leddet $n^2$. Øker de med 4, er det $2n^2$.
+
+  Slik gjør du det: Regn ut differansene. Regn så ut differansene mellom differansene. Er de like, prøver du med $n^2$ eller et multiplum av det. Trekk fra og se hva som blir igjen.
+
+  Eksempel: Mønsteret er 0, 3, 8, 15, 24. Differansene er 3, 5, 7, 9, og de øker med 2. Prøv $n^2$, som gir $1, 4, 9, 16, 25$. Hvert tall i mønsteret er 1 mindre, så
+
+  $$a_n = n^2 - 1$$
+
+  Vanlig feil: å tro at mønsteret er lineært fordi tallene øker. Sjekk alltid om differansene er like.
 - Se på hvordan figuren er bygd: en fast del pluss en del som vokser med $n$.
+
+  Mange figurer er bygd av to deler. Den ene er lik i alle figurene. Den andre vokser når $n$ øker. Ser du hvordan figuren er bygd, kan du skrive formelen direkte, uten å regne ut differanser. Formelen forklarer da også hvorfor mønsteret er som det er.
+
+  Slik gjør du det: Se på figur 1, 2 og 3. Marker det som er likt i alle. Tell hvor mye som kommer til for hver ny figur. Skriv formelen som fast del pluss voksende del.
+
+  Eksempel: Kvadratiske bord settes på rad. Det er plass til én person på hver ende, og to personer ved hvert bord, én på hver side. Med $n$ bord er antall plasser
+
+  $$P_n = 2 + 2n$$
+
+  Med 5 bord er det $2 + 2 \cdot 5 = 12$ plasser.
+
+  Vanlig feil: å telle den faste delen med i den voksende delen også, slik at noe blir talt to ganger.
 - Sjekk formelen ved å sette inn $n = 1$, $2$ og $3$.
+
+  En formel kan se riktig ut uten å være det. Setter du inn $n = 1$, $2$ og $3$, skal du få antallene i de tre første figurene. Stemmer alle tre, er formelen trolig riktig. Stemmer bare noen av dem, er den feil.
+
+  Slik gjør du det: Sett inn hver verdi av $n$ i formelen. Sammenlign med tabellen eller figurene. Skriv sjekken i svaret.
+
+  Eksempel: Mønsteret er 5, 9, 13, og du har funnet $a_n = 4n + 1$.
+
+  $$4 \cdot 1 + 1 = 5 \qquad 4 \cdot 2 + 1 = 9 \qquad 4 \cdot 3 + 1 = 13$$
+
+  Alle tre stemmer.
+
+  Vanlig feil: å sjekke bare $n = 1$. Både $4n + 1$ og $n^2 + 4$ gir 5 når $n = 1$. Først ved $n = 2$ ser du forskjell: 9 mot 8.
 - I programmering lager en løkke som legger til det samme hver runde, et lineært mønster.
+
+  En løkke gjentar de samme kommandoene flere ganger. Legger løkka til det samme tallet hver runde, øker verdien med like mye hver gang. Det er nettopp et lineært mønster. Startverdien svarer til konstantleddet, og tallet som legges til, svarer til $d$.
+
+  Eksempel: Et program starter med verdien 5 og legger til 3 i hver runde av løkka. Etter runde 1, 2 og 3 er verdien 8, 11 og 14. Etter $n$ runder er verdien
+
+  $$5 + 3n$$
+
+  Etter 10 runder er den $5 + 3 \cdot 10 = 35$.
+
+  Vanlig feil: å telle rundene feil. Avgjør om startverdien er runde 0 eller tall nummer 1. Er den tall nummer 1, blir formelen $a_n = 5 + (n - 1) \cdot 3$.
 
 ## Eksamensoppgaver
 ### eksamen-3: Kvadrater i et mønster

@@ -6,16 +6,114 @@ Bruttolønn er lønnen før skatt, og nettolønn er det du får utbetalt. Mange 
 
 ## Regler
 - **Bruttolønn** (timelønn): $$\text{brutto} = \text{timelønn} \cdot \text{antall timer}$$
+
+  Bruttolønn er det du tjener før skatt og andre trekk. Med timelønn får du betalt for hver time du jobber. Lønna er derfor proporsjonal med antall timer: dobbelt så mange timer gir dobbelt så mye lønn.
+
+  Eksempel: Du har timelønn 190 kroner og jobber 18 timer en uke.
+
+  $$\text{brutto} = 190 \cdot 18 = 3420$$
+
+  Bruttolønna er 3420 kroner.
+
+  Pass på minuttene. 7 timer og 30 minutter er $7{,}5$ timer, ikke $7{,}3$.
+
+  Vanlig feil: å tro at bruttolønna er det du får utbetalt. Skatten trekkes fra før utbetalingen.
 - **Overtid** med $p$ % tillegg: $$\text{overtidssats} = \text{timelønn} \cdot \left(1 + \frac{p}{100}\right)$$
+
+  Jobber du utover vanlig arbeidstid, får du ofte et tillegg per time. Tillegget er en prosent av timelønna. Overtidssatsen er timelønna ganget med vekstfaktoren $1 + \frac{p}{100}$. Med 50 % tillegg ganger du altså med $1{,}5$.
+
+  Eksempel: Timelønna er 220 kroner, og overtidstillegget er 50 %.
+
+  $$\text{overtidssats} = 220 \cdot 1{,}5 = 330$$
+
+  Jobber du 37,5 vanlige timer og 4 timer overtid, blir lønna $220 \cdot 37{,}5 + 330 \cdot 4 = 8250 + 1320 = 9570$ kroner.
+
+  Vanlig feil: å gange alle timene med overtidssatsen. Bare timene utover vanlig arbeidstid får tillegget.
 - **Prosenttrekk** på $p$ %: $$\text{nettolønn} = \text{brutto} \cdot \left(1 - \frac{p}{100}\right)$$
+
+  Prosenttrekk betyr at arbeidsgiveren trekker en fast prosent av bruttolønna til skatt. Det du får utbetalt, er resten. Med $p$ % trekk får du $100 - p$ prosent av bruttolønna. Det er en nedgang, så du ganger med vekstfaktoren $1 - \frac{p}{100}$.
+
+  Eksempel: Bruttolønna er 24 000 kroner, og prosenttrekket er 28 %.
+
+  $$\text{nettolønn} = 24\,000 \cdot 0{,}72 = 17\,280$$
+
+  Skattetrekket er $24\,000 - 17\,280 = 6720$ kroner.
+
+  Vanlig feil: å gange med $0{,}28$. Det gir skattetrekket, ikke det du får utbetalt.
 - **Feriepenger** (vanlig sats 12 %): $$\text{feriepenger} = 0{,}12 \cdot \text{feriepengegrunnlag}$$
+
+  Feriepenger er penger du får i stedet for vanlig lønn når du har ferie. Med den vanlige satsen er de 12 % av feriepengegrunnlaget. Grunnlaget er lønna du tjente året før. Du ganger grunnlaget med $0{,}12$. Ferieloven gir 10,2 % (fire uker og én dag ferie). Har du fem ukers ferie gjennom en tariffavtale, er satsen 12 %.
+
+  Eksempel: Du tjente 85 000 kroner på en deltidsjobb i fjor.
+
+  $$\text{feriepenger} = 0{,}12 \cdot 85\,000 = 10\,200$$
+
+  Du får 10 200 kroner i feriepenger i år.
+
+  Bruk satsen oppgaven gir. Står det en annen sats enn 12 %, bytter du ut $0{,}12$.
+
+  Vanlig feil: å bruke årets lønn som grunnlag. Se nøkkelpunktet om feriepenger.
 - **Provisjon** ($p$ % av salget): $$\text{lønn} = \text{fastlønn} + \frac{p}{100} \cdot \text{salg}$$
+
+  Med provisjon får du en prosent av det du selger for. Ofte kommer provisjonen i tillegg til en fast lønn. Jo mer du selger, jo mer tjener du. Formelen er lineær: fastlønna er konstantleddet, og $\frac{p}{100}$ er tallet som ganges med salget.
+
+  Eksempel: En selger har fastlønn 18 000 kroner og 5 % provisjon. Hun selger for 140 000 kroner en måned.
+
+  $$\text{lønn} = 18\,000 + 0{,}05 \cdot 140\,000 = 18\,000 + 7000 = 25\,000$$
+
+  Hun tjener 25 000 kroner den måneden.
+
+  Vanlig feil: å regne provisjonen av fastlønna eller av hele lønna. Provisjonen regnes bare av salget.
 
 ## Nøkkelpunkter
 - Sammenligning av lønnstilbud: sett opp et uttrykk for hvert tilbud og finn ut når de gir like mye. Svaret blir et råd som avhenger av hvor mye du jobber eller selger.
+
+  To lønnstilbud kan gi mest på hver sin måte. Det ene har gjerne en høy fast del, og det andre gir mer per enhet. Hvilket som er best, avhenger av hvor mye du jobber eller selger. Derfor blir svaret et råd, ikke ett tall.
+
+  Slik gjør du det steg for steg. La $x$ være antall timer, salg eller enheter. Skriv et uttrykk for lønna i hvert tilbud. Sett uttrykkene like og løs likningen, eller finn skjæringspunktet i GeoGebra. Sjekk med et tall på hver side av skjæringspunktet hvilket tilbud som er best.
+
+  Eksempel: Tilbud A gir 150 kroner per time. Tilbud B gir 1000 kroner fast per uke og 100 kroner per time.
+
+  $$150x = 1000 + 100x \quad\Rightarrow\quad 50x = 1000 \quad\Rightarrow\quad x = 20$$
+
+  Ved 20 timer gir begge 3000 kroner. Ved 30 timer gir A 4500 kroner og B 4000 kroner. A er best over 20 timer, og B er best under.
+
+  Vanlig feil: å regne ut lønna for ett antall timer og konkludere ut fra det.
 - Skriv rådet med ord til slutt: «Selger du mer enn 57 lodd, bør du velge tilbud 1.»
+
+  Et tall som $x \approx 57{,}1$ svarer ikke på spørsmålet. Den som skal velge, vil vite hva hun bør gjøre. Derfor avslutter du med en setning som sier hvilket tilbud som er best, og når.
+
+  Slik gjør du det: Se hva $x$ betyr. Rund av slik at det gir mening, for eksempel til hele lodd eller hele timer. Sjekk hvilket tilbud som gir mest på hver side av grensen. Skriv rådet som en hvis–så-setning.
+
+  Eksempel: Skjæringspunktet er $x = 20$ timer, og tilbud A gir mest over 20 timer. Rådet blir: «Jobber du mer enn 20 timer i uka, bør du velge tilbud A. Jobber du mindre, bør du velge tilbud B.»
+
+  Vanlig feil: å runde av feil vei. Er grensen $57{,}1$ lodd, må du selge minst 58 hele lodd før tilbud 1 gir mest.
 - Tabelltrekk og prosenttrekk er forskuddstrekk. Den endelige skatten står i skatteoppgjøret.
+
+  Arbeidsgiveren trekker skatt av lønna før du får den. Det kalles forskuddstrekk, fordi skatten betales på forskudd. Trekket bygger på et anslag over hva du kommer til å tjene. Med tabelltrekk leser arbeidsgiveren trekket av en skattetabell. Med prosenttrekk trekkes en fast prosent.
+
+  Når året er over, regner Skatteetaten ut den riktige skatten for hele året. Den står i skatteoppgjøret. Har du betalt for mye, får du penger tilbake. Har du betalt for lite, får du restskatt.
+
+  Eksempel: Det er trukket 52 000 kroner i forskuddstrekk i løpet av året. Skatteoppgjøret viser at skatten skulle vært 49 500 kroner.
+
+  $$52\,000 - 49\,500 = 2500$$
+
+  Du får 2500 kroner tilbake.
+
+  Vanlig feil: å tro at prosenttrekket er den endelige skatten.
 - Feriepengene regnes av lønnen du hadde året før.
+
+  Feriepengene du får i år, har du tjent opp gjennom arbeid i fjor. Derfor er grunnlaget fjorårets lønn. Det første året du jobber, har du ikke tjent opp feriepenger fra året før.
+
+  Slik gjør du det: Finn lønna for året før. Gang med $0{,}12$, eller med den satsen oppgaven gir.
+
+  Eksempel: Ali tjente 310 000 kroner i 2025 og 340 000 kroner i 2026. Feriepengene han får i 2026, er
+
+  $$0{,}12 \cdot 310\,000 = 37\,200$$
+
+  Han får 37 200 kroner i feriepenger i 2026.
+
+  Vanlig feil: å bruke lønna fra 2026. Da får du 40 800 kroner, som er feil.
 
 ## Eksamensoppgaver
 ### eksamen-1: To lønnstilbud

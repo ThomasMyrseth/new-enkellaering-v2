@@ -6,15 +6,115 @@ I en vilkårlig trekant $ABC$ står siden $a$ motsatt vinkel $A$, $b$ motsatt $B
 
 ## Regler
 - **Arealsetningen** (to sider og vinkelen mellom): $$T = \frac{1}{2} \cdot b \cdot c \cdot \sin A$$
+
+  Arealet av en trekant er grunnlinje ganger høyde delt på 2. Arealsetningen gir arealet når du kjenner to sider og vinkelen mellom dem. Velg siden $c$ som grunnlinje. Høyden fra $C$ ned på $c$ er $h = b \cdot \sin A$, så $T = \frac{1}{2} \cdot c \cdot b \cdot \sin A$.
+
+  Setningen gjelder også for stumpe vinkler, fordi $\sin(180^\circ - A) = \sin A$.
+
+  Eksempel: $b = 6$, $c = 10$ og $A = 150^\circ$:
+
+  $$T = \frac{1}{2} \cdot 6 \cdot 10 \cdot \sin 150^\circ = 30 \cdot \frac{1}{2} = 15$$
+
+  Du kan også bruke setningen baklengs. Kjenner du arealet, den ene siden og vinkelen, kan du finne den andre siden.
+
+  Vanlig feil: å bruke en vinkel som ikke ligger mellom de to sidene. Med sidene $b$ og $c$ må du bruke vinkelen $A$.
 - **Sinussetningen**: $$\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}$$
+
+  I en trekant er forholdet mellom sinus til en vinkel og siden motsatt vinkelen det samme for alle tre vinklene. Store vinkler står derfor motsatt lange sider.
+
+  Hvorfor: Arealet kan skrives med hver av de tre vinklene:
+
+  $$T = \frac{1}{2} bc \sin A = \frac{1}{2} ac \sin B = \frac{1}{2} ab \sin C$$
+
+  Del alle tre uttrykkene på $\frac{1}{2} abc$. Da står sinussetningen der.
+
+  Bruk den når du kjenner en side og vinkelen motsatt den, og i tillegg en annen side eller vinkel.
+
+  Eksempel: $A = 30^\circ$, $B = 45^\circ$ og $a = 4$. Da er
+
+  $$\frac{b}{\sin 45^\circ} = \frac{4}{\sin 30^\circ} \;\Rightarrow\; b = \frac{4 \cdot \frac{\sqrt{2}}{2}}{\frac{1}{2}} = 4\sqrt{2}$$
+
+  Vanlig feil: å sette sammen en side og en vinkel som ikke står motsatt hverandre. $a$ hører til $A$, $b$ til $B$ og $c$ til $C$.
 - **Cosinussetningen**: $$a^2 = b^2 + c^2 - 2bc \cdot \cos A$$
+
+  Cosinussetningen er Pytagoras' setning med et ekstra ledd for vinkler som ikke er rette. Den kobler de tre sidene og én vinkel. Vinkelen $A$ står motsatt siden $a$ på venstre side. Er $A$ spiss, er $\cos A > 0$, og $a$ blir kortere enn i en rettvinklet trekant. Er $A$ stump, er $\cos A < 0$, og $a$ blir lengre.
+
+  Bruk den når du kjenner to sider og vinkelen mellom dem og skal finne den tredje siden. Bruk den også når du kjenner alle tre sidene og skal finne en vinkel.
+
+  Eksempel: Finn vinkelen $A$ når $a = 7$, $b = 5$ og $c = 8$:
+
+  $$49 = 25 + 64 - 2 \cdot 5 \cdot 8 \cdot \cos A \;\Leftrightarrow\; 80 \cos A = 40 \;\Leftrightarrow\; \cos A = \frac{1}{2}$$
+
+  Altså er $A = 60^\circ$.
+
+  Vanlig feil: å regne ut $b^2 + c^2 - 2bc$ først og så gange med $\cos A$. Regn ut $2bc \cdot \cos A$ for seg, og trekk det fra $b^2 + c^2$.
 
 ## Nøkkelpunkter
 - Velg setning ut fra hva du kjenner: to sider og vinkelen mellom gir cosinus- eller arealsetningen. En side og to vinkler gir sinussetningen. Tre sider gir cosinussetningen for en vinkel.
+
+  Hver setning trenger bestemte opplysninger. Sjekk hva du kjenner før du velger.
+
+  To sider og vinkelen mellom: Cosinussetningen gir den tredje siden, og arealsetningen gir arealet. En side og to vinkler: Finn den tredje vinkelen med vinkelsummen $180^\circ$, og bruk sinussetningen. To sider og en vinkel som ikke ligger mellom dem: Bruk sinussetningen, men den kan gi to løsninger. Tre sider: Bruk cosinussetningen, og løs for $\cos A$.
+
+  Eksempel: Du kjenner $a = 10$, $A = 40^\circ$ og $B = 60^\circ$, og skal finne $c$. Først er $C = 180^\circ - 40^\circ - 60^\circ = 80^\circ$. Sinussetningen gir
+
+  $$c = \frac{10 \cdot \sin 80^\circ}{\sin 40^\circ} \approx 15{,}3$$
+
+  Vanlig feil: å bruke cosinussetningen når du mangler vinkelen mellom de to sidene. Da får du to ukjente i samme likning.
 - Når $A = 90^\circ$, er $\cos A = 0$, og cosinussetningen blir Pytagoras' setning.
+
+  $\cos 90^\circ = 0$, så leddet $2bc \cdot \cos A$ forsvinner når $A = 90^\circ$. Da står det $a^2 = b^2 + c^2$. Det er Pytagoras, med $a$ som hypotenus, fordi $a$ står motsatt den rette vinkelen. Cosinussetningen er altså Pytagoras utvidet til alle trekanter.
+
+  Bruk dette som en kontroll når du skal huske formelen.
+
+  Eksempel: $b = 6$, $c = 8$ og $A = 90^\circ$:
+
+  $$a^2 = 36 + 64 - 2 \cdot 6 \cdot 8 \cdot 0 = 100 \;\Rightarrow\; a = 10$$
+
+  Med $A = 60^\circ$ blir $a^2 = 100 - 48 = 52$, så $a \approx 7{,}2$. Med $A = 120^\circ$ blir $a^2 = 100 + 48 = 148$, så $a \approx 12{,}2$.
+
+  Vanlig feil: å tro at leddet $-2bc \cdot \cos A$ alltid gjør siden kortere. For stumpe vinkler er $\cos A < 0$, og siden blir lengre enn i den rettvinklede trekanten.
 - Begrunnelsen for arealsetningen: høyden fra $C$ ned på $c$ er $h = b \cdot \sin A$, og arealet er $\frac{1}{2} \cdot c \cdot h$. Sinussetningen følger av å skrive arealet på tre måter.
+
+  Arealsetningen er ikke en ny formel. Den er grunnlinje ganger høyde delt på 2, der høyden er regnet ut med sinus.
+
+  Slik viser du det: Tegn trekanten $ABC$ og høyden $h$ fra $C$ ned på $c = AB$. Da får du en rettvinklet trekant med hypotenus $b = AC$. I den er $h$ motstående katet til $A$:
+
+  $$\sin A = \frac{h}{b} \;\Rightarrow\; h = b \cdot \sin A$$
+
+  Arealet blir $T = \frac{1}{2} \cdot c \cdot h = \frac{1}{2} \cdot b \cdot c \cdot \sin A$.
+
+  For sinussetningen skriver du arealet med hver av de tre vinklene og setter uttrykkene like. Når du deler alle på $\frac{1}{2}abc$, får du $\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}$.
+
+  Eksempel: Med $b = 4$ og $A = 30^\circ$ er høyden $h = 4 \cdot \frac{1}{2} = 2$. Med $c = 7$ er arealet $\frac{1}{2} \cdot 7 \cdot 2 = 7$.
+
+  Vanlig feil: å bruke $c$ som hypotenus i den lille trekanten. Hypotenusen er siden fra $A$ til $C$, altså $b$.
 - Sinussetningen kan gi to mulige vinkler, se [sammensatte problemer](kb:1t/trigonometri/sammensatte-problemer).
+
+  Når du bruker sinussetningen til å finne en vinkel, får du $\sin B$. Men to vinkler mellom $0^\circ$ og $180^\circ$ har samme sinus: $v$ og $180^\circ - v$. Kalkulatoren gir bare den spisse, $v$. Om den stumpe også passer, avhenger av trekanten. Passer begge, finnes det to ulike trekanter.
+
+  Fremgangsmåte: Regn ut $v$. Sjekk om $A + (180^\circ - v) < 180^\circ$. Er det sant, er det to løsninger.
+
+  Eksempel: $A = 30^\circ$, $a = 5$ og $b = 8$. Da er
+
+  $$\sin B = \frac{8 \cdot \sin 30^\circ}{5} = 0{,}8$$
+
+  Det gir $B \approx 53{,}1^\circ$ eller $B \approx 126{,}9^\circ$. Siden $30^\circ + 126{,}9^\circ < 180^\circ$, er begge mulige.
+
+  Vanlig feil: å bare ta med vinkelen fra kalkulatoren.
 - Se figuren [Cosinussetningen og arealsetningen](kb:1t/trigonometri/figur/trekant-trigonometri) for hvordan $a$ og arealet endrer seg med vinkelen $A$.
+
+  Figuren viser trekanten $ABC$ med sidene $b = AC$ og $c = AB$ og vinkelen $A$ mellom dem. Du endrer $b$, $c$ og $A$ med glidebrytere. Under figuren står $a^2$ fra cosinussetningen, siden $a = BC$ og arealet fra arealsetningen.
+
+  Slik bruker du den:
+
+  1. Start med $b = 6$, $c = 8$ og $A = 60^\circ$. Da er $a^2 = 52$, $a \approx 7{,}2$ og arealet omtrent $20{,}8$.
+  2. Sett $A = 90^\circ$. Nå er $a = 10$, og cosinussetningen er blitt Pytagoras. Arealet er $24$, det største mulige med disse sidene, fordi $\sin 90^\circ = 1$.
+  3. Sett $A = 120^\circ$. Siden blir lengre, $a \approx 12{,}2$, fordi $\cos 120^\circ < 0$. Arealet er igjen omtrent $20{,}8$, fordi $\sin 120^\circ = \sin 60^\circ$.
+
+  Poenget: $a$ vokser hele tiden når $A$ øker. Arealet er størst ved $90^\circ$ og like stort for $A$ og $180^\circ - A$.
+
+  Vanlig feil: å tro at arealet fortsetter å øke når vinkelen blir større enn $90^\circ$.
 
 ## Eksamensoppgaver
 ### eksamen-5: Eksakt sinusverdi, areal og cosinussetningen

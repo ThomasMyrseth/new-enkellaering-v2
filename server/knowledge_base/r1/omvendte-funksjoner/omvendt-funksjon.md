@@ -6,15 +6,81 @@ $f$ har en omvendt funksjon $g$ når hver funksjonsverdi bare kommer fra én $x$
 
 ## Regler
 - **Når finnes en omvendt funksjon** ($f$ er én-entydig, for eksempel strengt voksende eller strengt avtakende): $$x_1 \neq x_2 \;\Rightarrow\; f(x_1) \neq f(x_2)$$
+
+  Én-entydig betyr at to ulike $x$-verdier aldri gir samme funksjonsverdi. Da kommer hver $y$-verdi fra nøyaktig én $x$, og vi kan gå entydig tilbake fra $y$ til $x$. På grafen ser du det slik: hver vannrett linje treffer grafen høyst én gang. En strengt voksende eller strengt avtakende funksjon kan aldri komme tilbake til samme høyde, så den er én-entydig.
+
+  Eksempel: $f(x) = x^3 + x$ har $f'(x) = 3x^2 + 1 > 0$. Den er strengt voksende og har derfor en omvendt funksjon. $f(x) = x^2$ på $\mathbb{R}$ har ingen, fordi $f(-2) = f(2) = 4$.
+
+  Vanlig feil: å tro at du må finne et uttrykk for $g$ for å vise at den finnes. Det holder å vise at $f$ er strengt monoton.
 - **Definisjon**: $$g(y) = x \;\Leftrightarrow\; f(x) = y \qquad D_g = V_f \qquad V_g = D_f$$
+
+  $g$ gjør det motsatte av $f$. Sender $f$ tallet $x$ til $y$, sender $g$ tallet $y$ tilbake til $x$. Det som var utverdier for $f$, blir innverdier for $g$. Derfor er definisjonsmengden til $g$ lik verdimengden til $f$, og omvendt.
+
+  Eksempel: $f(x) = 2x + 3$ med $D_f = [0, 2]$ har $V_f = [3, 7]$. Den omvendte funksjonen er $g(x) = \frac{x - 3}{2}$ med $D_g = [3, 7]$ og $V_g = [0, 2]$. Sjekk: $f(1) = 5$ og $g(5) = 1$.
+
+  Vanlig feil: å tro at den omvendte funksjonen er $\frac{1}{f(x)}$. Skrivemåten $f^{-1}$ betyr omvendt funksjon, ikke én delt på $f$.
 - **Sammensetning**: $$f\big(g(x)\big) = x \qquad g\big(f(x)\big) = x$$
+
+  Bruker du $f$ og så $g$, havner du der du startet. Det samme skjer i motsatt rekkefølge. Den første likningen gjelder for $x$ i $D_g$, og den andre for $x$ i $D_f$. Bruk dette til å kontrollere at du har funnet riktig $g$.
+
+  Eksempel: $f(x) = e^x + 2$ og $g(x) = \ln(x - 2)$:
+
+  $$f\big(g(x)\big) = e^{\ln(x - 2)} + 2 = x - 2 + 2 = x \qquad g\big(f(x)\big) = \ln\left(e^x\right) = x$$
+
+  Begge stemmer, så $g$ er den omvendte funksjonen til $f$.
+
+  Vanlig feil: å glemme definisjonsmengden. $\ln\left(e^x\right) = x$ for alle $x$, men $e^{\ln x} = x$ bare for $x > 0$.
 - **Viktig par**: $$y = e^{x} \;\Leftrightarrow\; x = \ln y$$
+
+  $\ln y$ er eksponenten du må opphøye $e$ i for å få $y$. Derfor er $e^x$ og $\ln x$ omvendte funksjoner av hverandre: $e^{\ln y} = y$ for $y > 0$ og $\ln\left(e^x\right) = x$. Bruk paret når du løser eksponentiallikninger: ta $\ln$ på begge sider for å få ned eksponenten.
+
+  Eksempel:
+
+  $$e^{2x - 1} = 3 \quad\Rightarrow\quad 2x - 1 = \ln 3 \quad\Rightarrow\quad x = \frac{1 + \ln 3}{2}$$
+
+  Vanlig feil: å ta $\ln$ av et negativt tall. $e^x$ er alltid positiv, så $\ln y$ er bare definert for $y > 0$. Likningen $e^x = -2$ har ingen løsning.
 
 ## Nøkkelpunkter
 - Grafen til $g$ er speilbildet av grafen til $f$ om linja $y = x$.
+
+  Ligger punktet $(a, b)$ på grafen til $f$, ligger $(b, a)$ på grafen til $g$. Å bytte om koordinatene er det samme som å speile punktet om linjen $y = x$. Bruk dette til å skissere $g$ når du kjenner grafen til $f$.
+
+  Eksempel: $e^x$ går gjennom $(0, 1)$ og $(1, e)$. Da går $\ln x$ gjennom $(1, 0)$ og $(e, 1)$. Den horisontale asymptoten $y = 0$ for $e^x$ blir den vertikale asymptoten $x = 0$ for $\ln x$.
+
+  Vanlig feil: å speile om $x$-aksen eller $y$-aksen. Bruk også samme skala på begge aksene, ellers ser ikke speilingen riktig ut.
 - Slik finner du $g$: løs $y = f(x)$ for $x$, og bytt så navn på $x$ og $y$.
+
+  Når du løser likningen $y = f(x)$ for $x$, får du $x$ uttrykt ved $y$. Det er nettopp $g(y)$. Til slutt bytter du navn, slik at $g$ skrives med $x$ som variabel, som vanlig.
+
+  Slik gjør du det: skriv $y = f(x)$, isoler $x$ steg for steg, skriv $g(x)$ og finn $D_g = V_f$.
+
+  Eksempel: $f(x) = 3 - 2\ln x$:
+
+  $$y = 3 - 2\ln x \quad\Rightarrow\quad \ln x = \frac{3 - y}{2} \quad\Rightarrow\quad x = e^{\frac{3 - y}{2}}$$
+
+  Altså er $g(x) = e^{\frac{3 - x}{2}}$. Sjekk: $f(1) = 3$ og $g(3) = e^0 = 1$.
+
+  Vanlig feil: å bytte navn på $x$ og $y$ og så glemme å løse likningen.
 - Er $f$ ikke monoton, kan du begrense definisjonsmengden. $f(x) = x^2$ har en omvendt funksjon på $[0, \to\rangle$.
+
+  En funksjon som både stiger og synker, treffer noen $y$-verdier to ganger. Velger du bare en del der $f$ er strengt monoton, blir den én-entydig. På $[0, \to\rangle$ er $x^2$ strengt voksende, og den omvendte funksjonen er $\sqrt{x}$. På $\langle \leftarrow, 0]$ er den omvendte $-\sqrt{x}$.
+
+  Eksempel: $f(x) = (x - 1)^2 + 2$ med $D_f = [1, \to\rangle$. Her er $x - 1 \geq 0$, så
+
+  $$y = (x - 1)^2 + 2 \quad\Rightarrow\quad x - 1 = \sqrt{y - 2} \quad\Rightarrow\quad g(x) = 1 + \sqrt{x - 2}$$
+
+  med $D_g = V_f = [2, \to\rangle$.
+
+  Vanlig feil: å skrive $\pm$ i uttrykket for $g$. En funksjon gir bare én verdi. Velg fortegn ut fra $D_f$.
 - $D_g$ er verdimengden til $f$. Det er ikke nødvendigvis alle $x$ der uttrykket for $g$ gir mening.
+
+  Uttrykket for $g$ kan være definert for flere $x$ enn det $f$ faktisk gir ut. Men $g$ skal bare ta imot verdier som $f$ kan gi. Derfor må du finne $V_f$, for eksempel med monotoni, endepunkter og grenseverdier.
+
+  Eksempel: $f(x) = e^x + 3$ med $D_f = [0, \to\rangle$. Funksjonen er voksende, og $f(0) = 4$, så $V_f = [4, \to\rangle$. Den omvendte funksjonen er $g(x) = \ln(x - 3)$. Uttrykket gir mening for $x > 3$, men
+
+  $$D_g = V_f = [4, \to\rangle$$
+
+  Vanlig feil: å svare $D_g = \langle 3, \to\rangle$ fordi det er der $\ln(x - 3)$ er definert.
 
 ## Eksamensoppgaver
 ### eksamen-1: Påstand om en omvendt funksjon

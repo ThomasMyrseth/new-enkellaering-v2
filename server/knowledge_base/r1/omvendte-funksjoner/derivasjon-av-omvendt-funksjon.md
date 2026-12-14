@@ -6,13 +6,71 @@ Når grafen speiles om $y = x$, blir stigningstallet til tangenten invertert. De
 
 ## Regler
 - **Den deriverte til den omvendte funksjonen** ($f'\big(g(x)\big) \neq 0$): $$g'(x) = \frac{1}{f'\big(g(x)\big)}$$
+
+  Formelen følger av at $f\big(g(x)\big) = x$. Deriver begge sider, og bruk kjerneregelen på venstre side:
+
+  $$f'\big(g(x)\big) \cdot g'(x) = 1$$
+
+  Del på $f'\big(g(x)\big)$, så står formelen der. Den deriverte av $f$ skal altså regnes ut i punktet $g(x)$, ikke i $x$.
+
+  Eksempel: $f(x) = x^2$ med $x > 0$ har den omvendte funksjonen $g(x) = \sqrt{x}$. Med $f'(x) = 2x$ blir
+
+  $$g'(x) = \frac{1}{2\sqrt{x}}$$
+
+  Det er det samme som potensregelen gir for $x^{\frac{1}{2}}$.
+
+  Vanlig feil: å skrive $\frac{1}{f'(x)}$. Da setter du inn feil tall i $f'$.
 - **I et punkt** ($f(a) = b$, $f'(a) \neq 0$): $$g'(b) = \frac{1}{f'(a)}$$
+
+  Når $f(a) = b$, er $g(b) = a$. Setter du $x = b$ inn i den generelle formelen, får du $f'\big(g(b)\big) = f'(a)$ i nevneren. Med denne formen trenger du ikke noe uttrykk for $g$. Det er nyttig, for ofte kan ikke $g$ finnes for hånd.
+
+  Eksempel: $f(x) = x^3 + 2x + 1$ har $f(1) = 4$. Med $f'(x) = 3x^2 + 2$ er $f'(1) = 5$, så
+
+  $$g'(4) = \frac{1}{f'(1)} = \frac{1}{5}$$
+
+  Vanlig feil: å regne ut $\frac{1}{f'(b)}$. Her ville det gitt $\frac{1}{f'(4)} = \frac{1}{50}$, som er feil. Den deriverte av $f$ skal tas i $a = 1$.
 - **Eksempel** ($g = \ln$ er omvendt til $f = e^x$): $$(\ln x)' = \frac{1}{e^{\ln x}} = \frac{1}{x}$$
+
+  Her brukes den generelle formelen med $f(x) = e^x$ og $g(x) = \ln x$. Siden $f'(x) = e^x$, er $f'\big(g(x)\big) = e^{\ln x}$. Og $e^{\ln x} = x$ for $x > 0$. Slik finner vi derivasjonsregelen for $\ln x$ ut fra regelen for $e^x$.
+
+  Eksempel: $g'\left(e^2\right) = \frac{1}{e^2}$. Punktformen gir det samme: $f(2) = e^2$ og $f'(2) = e^2$, så
+
+  $$g'\left(e^2\right) = \frac{1}{f'(2)} = \frac{1}{e^2}$$
+
+  Vanlig feil: å skrive $\frac{1}{e^x}$ i stedet for $\frac{1}{e^{\ln x}}$. Da har du regnet ut $f'$ i $x$ i stedet for i $g(x)$.
 
 ## Nøkkelpunkter
 - Finn først $a$ slik at $f(a) = b$. Da er $g(b) = a$, og punktet $(b, a)$ ligger på grafen til $g$.
+
+  Oppgaven gir et punkt $b$ for $g$, men formelen trenger $a = g(b)$. Den finner du ved å løse $f(a) = b$. På del 1 er likningen laget slik at $a$ er et enkelt tall. Prøv $0$, $1$, $-1$ og $2$.
+
+  Slik gjør du det: skriv $f(a) = b$, finn $a$, sjekk ved innsetting, og regn ut $f'(a)$.
+
+  Eksempel: Finn $g'(7)$ når $f(x) = x^3 + x - 3$. Prøving gir $f(2) = 8 + 2 - 3 = 7$, så $a = 2$. Videre er $f'(x) = 3x^2 + 1$ og $f'(2) = 13$:
+
+  $$g'(7) = \frac{1}{13}$$
+
+  Punktet $(7, 2)$ ligger på grafen til $g$.
+
+  Vanlig feil: å sette $b$ inn i $f$ og regne ut $f(7)$.
 - En tangent til $f$ med stigningstall $m$ i $(a, b)$ svarer til en tangent til $g$ med stigningstall $\frac{1}{m}$ i $(b, a)$.
+
+  Speiling om $y = x$ bytter om $x$ og $y$. Da bytter også endringen i $x$ og endringen i $y$ plass. Stigningstallet $\frac{\Delta y}{\Delta x} = m$ blir $\frac{\Delta x}{\Delta y} = \frac{1}{m}$. Selve tangentlinjene er speilbilder av hverandre.
+
+  Eksempel: $f(x) = e^{2x}$ går gjennom $(0, 1)$ med $f'(0) = 2$. Tangenten er $y = 2x + 1$. Den omvendte funksjonen $g(x) = \frac{1}{2}\ln x$ går gjennom $(1, 0)$, og tangenten der har stigningstall $\frac{1}{2}$:
+
+  $$y = \frac{1}{2}(x - 1) = \frac{1}{2}x - \frac{1}{2}$$
+
+  Løser du $x = 2y + 1$ for $y$, får du nettopp denne linjen.
+
+  Vanlig feil: å bruke $-\frac{1}{m}$. Det er stigningstallet til en normal, ikke til den speilede tangenten.
 - Er $f'(a) = 0$, har grafen til $g$ en loddrett tangent i $(f(a), a)$, og $g$ er ikke deriverbar der.
+
+  Er $f'(a) = 0$, har $f$ en vannrett tangent i $(a, f(a))$. Speilet om $y = x$ blir den til en loddrett tangent i $(f(a), a)$. En loddrett linje har ikke noe stigningstall, og formelen $\frac{1}{f'(a)}$ gir divisjon med 0.
+
+  Eksempel: $f(x) = x^3$ har $f'(0) = 0$. Den omvendte funksjonen $g(x) = \sqrt[3]{x}$ har en loddrett tangent i $(0, 0)$ og er ikke deriverbar der. Et annet eksempel er $f(x) = x^3 - 6x^2 + 5$ på $[0, 4]$. Der er $f'(0) = 0$ og $f(0) = 5$, så $g$ har loddrett tangent i $(5, 0)$.
+
+  Vanlig feil: å svare at $g'(b) = 0$. Det er $f$ som har vannrett tangent, ikke $g$.
 
 ## Eksamensoppgaver
 ### eksamen-2: Den deriverte til en omvendt logaritmefunksjon

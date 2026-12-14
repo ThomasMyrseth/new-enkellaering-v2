@@ -6,16 +6,128 @@ I et utforskende arbeid stiller du et spørsmål om egen økonomi, samler inform
 
 ## Regler
 - **Budsjett**: $$\text{overskudd} = \text{inntekter} - \text{utgifter}$$
+
+  Et budsjett er en oversikt over pengene som kommer inn og pengene som går ut i en periode, ofte én måned. Inntekter er for eksempel lønn og lommepenger. Utgifter er for eksempel mobil, mat og klær. Overskuddet er det som er igjen. Er overskuddet negativt, har du et underskudd og bruker mer enn du får.
+
+  Slik lager du et budsjett:
+
+  1. Skriv opp alle inntektene og legg dem sammen.
+  2. Skriv opp alle utgiftene og legg dem sammen.
+  3. Trekk utgiftene fra inntektene.
+
+  Eksempel: du tjener $3000$ kr og får $500$ kr i lommepenger. Det gir $3500$ kr i inntekter. Utgiftene er mobil $249$ kr, buss $450$ kr og mat og klær $1000$ kr, til sammen $1699$ kr.
+
+  $$\text{overskudd} = 3500 - 1699 = 1801$$
+
+  Vanlig feil: å blande beløp per år og per måned. En forsikring som koster et beløp per år, må deles på $12$ før den settes inn i et månedsbudsjett.
 - **Verditap** (fast prosent $p$ per år): $$\text{verdi etter } n \text{ år} = \text{kjøpspris} \cdot \left(1 - \frac{p}{100}\right)^n$$
+
+  Mange ting taper verdi med tiden, for eksempel biler, sykler og mobiler. Taper en ting den samme prosenten hvert år, ganger du verdien med en vekstfaktor under $1$ hvert år. Vekstfaktoren er $1 - \frac{p}{100}$. Etter $n$ år har du ganget med den $n$ ganger.
+
+  Hvert år taper tingen $p$ prosent av verdien den har da, ikke av kjøpsprisen. Derfor blir verditapet i kroner mindre for hvert år.
+
+  Eksempel: en elsykkel koster $20\,000$ kr og taper $20$ prosent av verdien hvert år. Vekstfaktoren er $0{,}8$. Etter ett år er den verdt $16\,000$ kr. Etter tre år er den verdt
+
+  $$20\,000 \cdot 0{,}8^3 = 10\,240$$
+
+  Vanlig feil: å trekke fra $20$ prosent av kjøpsprisen hvert år. Det gir $20\,000 - 3 \cdot 4000 = 8000$ kr, som er for lavt. En annen feil er å bruke $0{,}2$ som vekstfaktor.
 - **Kostnad per måned**: $$\text{kostnad per måned} = \frac{\text{kostnad per år}}{12}$$
+
+  Noen utgifter betales én gang i året, for eksempel en forsikring. For å få dem inn i et månedsbudsjett deler du årsbeløpet på $12$. Da ser du hva utgiften koster per måned.
+
+  Eksempel: en forsikring koster $4800$ kr per år.
+
+  $$\frac{4800}{12} = 400$$
+
+  Det er $400$ kr per måned.
+
+  Har du en utgift per uke, ganger du først med $52$ for å få beløpet per år. Bruker du $150$ kr i uka, blir det $150 \cdot 52 = 7800$ kr per år. Per måned blir det $\frac{7800}{12} = 650$ kr.
+
+  Vanlig feil: å gange ukebeløpet med $4$ for å få en måned. En måned har litt mer enn fire uker, så $4 \cdot 150 = 600$ kr blir for lite.
 - **Sparetid**: $$\text{antall måneder} = \frac{\text{beløpet du mangler}}{\text{sparebeløp per måned}}$$
+
+  Sparetiden er hvor mange måneder det tar å spare opp det du mangler. Du deler beløpet du mangler på hvor mye du sparer hver måned. Svaret runder du opp til et helt antall måneder, fordi du ikke har nok før den siste måneden er ferdig.
+
+  Slik gjør du det:
+
+  1. Trekk det du har spart fra prisen. Da får du beløpet du mangler.
+  2. Del på sparebeløpet per måned.
+  3. Rund opp til nærmeste hele måned.
+
+  Eksempel: en mobil koster $8000$ kr. Du har $2500$ kr og sparer $900$ kr i måneden. Du mangler $5500$ kr.
+
+  $$\frac{5500}{900} \approx 6{,}1$$
+
+  Det tar $7$ måneder. Etter $6$ måneder har du bare spart $5400$ kr.
+
+  Vanlig feil: å dele hele prisen i stedet for det du mangler, eller å runde ned.
 
 ## Nøkkelpunkter
 - Still et tydelig spørsmål først, for eksempel «Har jeg råd til mopedbil når jeg fyller 16?»
+
+  Et utforskende arbeid starter med et spørsmål. Et tydelig spørsmål forteller hvilke opplysninger du trenger, og hva svaret skal handle om. Et uklart spørsmål gir ofte en lang utregning uten noen konklusjon.
+
+  Et godt spørsmål kan besvares med tall, og helst med et ja eller nei til slutt.
+
+  Slik planlegger du:
+
+  1. Skriv spørsmålet.
+  2. List opp hvilke opplysninger du trenger.
+  3. Regn ut.
+  4. Svar på spørsmålet du stilte.
+
+  Eksempel: «Hva koster det å ha sykkel?» er uklart. «Har jeg råd til en elsykkel til $20\,000$ kr innen sommeren hvis jeg sparer $1800$ kr i måneden?» er tydelig. Det andre spørsmålet viser at du trenger pris, sparebeløp og antall måneder, og svaret blir ja eller nei.
 - Skill mellom engangsutgifter (kjøp, førerkort, omregistrering) og faste utgifter (forsikring, drivstoff).
+
+  Engangsutgifter betaler du bare én gang, for eksempel når du kjøper noe. Faste utgifter kommer igjen og igjen, for eksempel hver måned eller hvert år. De to typene påvirker økonomien på ulike måter. Engangsutgiftene avgjør hvor mye du må ha spart før du starter. De faste utgiftene avgjør om budsjettet går i pluss hver måned.
+
+  Eksempel: en ny mobil koster $6000$ kr. Det er en engangsutgift. Abonnementet koster $299$ kr i måneden. Det er en fast utgift. Det første året koster mobilen
+
+  $$6000 + 12 \cdot 299 = 9588$$
+
+  Det andre året koster den bare $12 \cdot 299 = 3588$ kr, fordi telefonen allerede er betalt.
+
+  Vanlig feil: å glemme de faste utgiftene og tro at kjøpsprisen er hele kostnaden. En annen feil er å legge engangsutgiften inn i budsjettet hver måned.
 - Skriv antakelsene dine, for eksempel «Jeg regner med at diesel koster 22 kr per liter».
+
+  I et utforskende arbeid vet du ikke alltid alle tallene. Da må du anta noe, for eksempel en pris eller hvor mye du kjører. Skriv antakelsene tydelig. Da kan leseren se hva svaret bygger på, og regne på nytt hvis en antakelse ikke stemmer.
+
+  Eksempel: «Jeg antar at jeg kjører $10$ mil i uka, at bilen bruker $0{,}3$ liter per mil, og at diesel koster $22$ kr per liter.»
+
+  Da blir forbruket $3$ liter i uka, som koster $3 \cdot 22 = 66$ kr. Per år blir det $66 \cdot 52 = 3432$ kr.
+
+  Prøv også å endre en antakelse. Koster diesel $25$ kr per liter, blir det $3 \cdot 25 \cdot 52 = 3900$ kr per år. Da ser du hvor mye svaret avhenger av antakelsen.
+
+  Vanlig feil: å bruke tall uten å si hvor de kommer fra. Da kan ingen vurdere om svaret er rimelig.
 - Presenter med tabell, diagram eller regneark, og avslutt med en vurdering av resultatet.
+
+  En god presentasjon gjør det lett å se resultatene. En tabell gir oversikt over inntekter og utgifter. Et diagram viser hvor stor del hver utgift utgjør, eller hvordan noe endrer seg over tid. Et regneark er nyttig når du regner over mange måneder eller år, og når du vil prøve ulike tall.
+
+  Til slutt skriver du en vurdering. Den svarer på spørsmålet, sier hvor sikkert svaret er, og nevner hva som kan endre det.
+
+  Slik skriver du vurderingen:
+
+  1. Svar på spørsmålet med tall.
+  2. Nevn antakelsene som betyr mest.
+  3. Si hva som kan gjøre svaret annerledes.
+
+  Eksempel: «Sykkelen koster $9000$ kr, og overskuddet mitt er $1800$ kr per måned. Da har jeg nok penger etter $5$ måneder og kan kjøpe sykkelen før sommeren. Jeg har ikke tatt med bursdager og ferie, så det kan ta litt lenger tid.»
+
+  Vanlig feil: å slutte med en tabell eller et tall uten å vurdere resultatet.
 - Eksamensoppgaver med mye informasjon: velg ut det som trengs for spørsmålene du vil svare på.
+
+  Noen eksamensoppgaver gir deg mange opplysninger på én gang. Ikke alle trengs i hver deloppgave. Les spørsmålet først, og plukk ut bare det du trenger for å svare på det.
+
+  Slik gjør du det:
+
+  1. Les spørsmålet nøye. Hva skal du finne?
+  2. Marker opplysningene som handler om dette.
+  3. Hopp over resten i denne deloppgaven.
+  4. Bruk de andre opplysningene når du kommer til spørsmålene der de trengs.
+
+  Eksempel: oppgaven om Jonas har mange tall. Spørsmålet er hva dieselen koster per år. Da trenger du bare $7$ mil i uka, $0{,}3$ liter per mil, $22$ kr per liter og $52$ uker. Prisen på bilen, forsikringen og lønnen trengs ikke her.
+
+  Vanlig feil: å ta med alle tallene i hver deloppgave, for eksempel å legge forsikringen til dieselkostnaden.
 
 ## Eksamensoppgaver
 ### eksamen-3: Har Jonas råd til mopedbil?

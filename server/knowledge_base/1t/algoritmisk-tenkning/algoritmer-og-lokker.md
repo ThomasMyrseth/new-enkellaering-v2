@@ -6,15 +6,128 @@ En algoritme er en oppskrift i presise steg. En `for`-løkke gjentar steg et kje
 
 ## Regler
 - **Summere med løkke** (startverdi 0): $$s \leftarrow s + a_i \quad\text{for } i = 1, 2, \ldots, n$$
+
+  Pilen betyr «får ny verdi». I hver runde legger du neste ledd $a_i$ til summen $s$, og lagrer resultatet i $s$ igjen. Etter siste runde inneholder $s$ summen av alle leddene. Startverdien må være 0, fordi 0 ikke endrer en sum.
+
+  Eksempel: Summen av de fire første oddetallene. Det $i$-te oddetallet er $a_i = 2i - 1$:
+
+  ```python
+  s = 0
+  for i in range(1, 5):
+      s = s + (2*i - 1)
+  print(s)
+  ```
+
+  Summen vokser slik: $1$, $4$, $9$, $16$. Programmet skriver ut 16.
+
+  Vanlig feil: å sette `s = 0` inne i løkka. Da nullstilles summen i hver runde, og du får bare det siste leddet, her 7.
 - **Multiplisere med løkke** (startverdi 1): $$p \leftarrow p \cdot i \quad\text{for } i = 1, 2, \ldots, n$$
+
+  Et produkt bygges opp på samme måte som en sum, men med ganging. I hver runde ganges $p$ med neste faktor. Startverdien må være 1, fordi 1 ikke endrer et produkt. Starter du med 0, blir produktet 0 uansett hva du ganger med.
+
+  Eksempel: Med $n = 4$ gir løkka
+
+  $$p = 1 \cdot 1 = 1, \quad p = 1 \cdot 2 = 2, \quad p = 2 \cdot 3 = 6, \quad p = 6 \cdot 4 = 24$$
+
+  Det er $1 \cdot 2 \cdot 3 \cdot 4 = 24$.
+
+  Samme idé brukes for vekst. Skal et beløp på 1000 kr øke med 5 % i 3 år, starter du med `p = 1000` og ganger med 1,05 i hver runde. Da får du $1000 \cdot 1{,}05^3 \approx 1157{,}63$ kr.
+
+  Vanlig feil: å starte med `p = 0`. Da blir svaret 0.
 - **Fakultet**: $$n! = 1 \cdot 2 \cdot 3 \cdots n$$
+
+  $n!$ leses «$n$ fakultet». Det er produktet av alle hele tall fra 1 til $n$. Det er også antall måter å stille $n$ ulike ting i rekkefølge på. Den første plassen kan fylles på $n$ måter, den neste på $n - 1$ måter, og så videre.
+
+  Fakultet vokser svært fort, fordi hvert nytt tall ganges med en større faktor: $n! = n \cdot (n - 1)!$. Derfor er det naturlig å regne det ut med en løkke med startverdi 1.
+
+  Eksempel:
+
+  $$5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$$
+
+  Fem personer kan altså stå i kø på 120 måter. Allerede $10! = 3\,628\,800$.
+
+  Det er vanlig å definere $0! = 1$.
+
+  Vanlig feil: å bruke `range(1, n)` i løkka. Da ganger du bare opp til $n - 1$ og får $(n - 1)!$.
 - **Summen av de $n$ første partallene**: $$2 + 4 + \cdots + 2n = n(n + 1)$$
+
+  Summen av de $n$ første partallene er produktet av $n$ og det neste tallet, $n + 1$.
+
+  Hvorfor: Hvert ledd er 2 ganger et tall, så du kan sette 2 utenfor:
+
+  $$2 + 4 + \cdots + 2n = 2(1 + 2 + \cdots + n)$$
+
+  Skriv $1 + 2 + \cdots + n$ forlengs og baklengs under hverandre. Hvert par tall som står over hverandre har summen $n + 1$, og det er $n$ par. To slike summer er altså $n(n + 1)$. Det er nettopp $2(1 + 2 + \cdots + n)$.
+
+  Eksempel: Med $n = 5$ er $2 + 4 + 6 + 8 + 10 = 30$, og $5 \cdot 6 = 30$. Med $n = 15$ blir summen $15 \cdot 16 = 240$.
+
+  Vanlig feil: å bruke det siste partallet som $n$. Går summen til 20, er $n = 10$, og summen er $10 \cdot 11 = 110$.
 
 ## Nøkkelpunkter
 - Skriv algoritmen med ord før du koder: hva er startverdiene, hva gjentas, og når skal løkken stoppe?
+
+  Et program gjør nøyaktig det du skriver, ikke det du mener. Planlegger du med ord først, ser du lettere hva som mangler. Tre spørsmål dekker de fleste løkker:
+
+  1. Startverdier: hvilke variabler trenger du, og hva er de før løkka? En sum starter på 0, et produkt på 1.
+  2. Hva gjentas: hva skjer i hver runde?
+  3. Stopp: skal løkka gå et kjent antall ganger (`for`), eller til en betingelse slår til (`while`)?
+
+  Eksempel: «Hvor mange år tar det før 1000 kr blir mer enn 2000 kr med 7 % rente?» Med ord: Start med beløp 1000 og år 0. Gang beløpet med 1,07 og øk år med 1. Gjenta så lenge beløpet er høyst 2000. Antall runder er ukjent, så du bruker `while`. Svaret blir 11 år, fordi
+
+  $$1{,}07^{10} \approx 1{,}97 \qquad \text{og} \qquad 1{,}07^{11} \approx 2{,}10$$
+
+  Vanlig feil: å bruke `for` når du ikke vet hvor mange runder som trengs.
 - `range(1, n + 1)` i Python gir tallene 1 til og med $n$. Glemmer du $+1$, mangler det siste tallet.
+
+  `range(a, b)` i Python starter på $a$ og stopper før $b$. Sluttverdien er altså ikke med. Skal du ha tallene $1, 2, \ldots, n$, må du skrive `range(1, n + 1)`.
+
+  Hvorfor: Python teller fra 0. `range(5)` gir $0, 1, 2, 3, 4$, altså fem tall. Med to argumenter gjelder samme regel: sluttverdien er ikke med. `range(a, b)` gir derfor $b - a$ tall.
+
+  Eksempel: `range(1, 6)` gir $1, 2, 3, 4, 5$, mens `range(1, 5)` bare gir $1, 2, 3, 4$. Summerer du kvadrattallene med `range(1, 6)`, får du $55$. Med `range(1, 5)` får du $30$, fordi $25$ mangler.
+
+  Vanlig feil: å skrive `range(1, n)` når oppgaven sier «til og med $n$».
 - Et program som skriver ut mange verdier, er en god måte å finne et mønster på. Mønsteret må likevel begrunnes matematisk.
+
+  En datamaskin kan regne ut hundrevis av tilfeller på et sekund. Det er nyttig for å se et mønster og lage en hypotese. Men programmet viser bare tilfellene du har testet, og mønsteret kan svikte senere. Derfor må du begrunne det med algebra eller en figur.
+
+  Fremgangsmåte:
+
+  1. Skriv ut $n$ og verdien side om side.
+  2. Se etter en sammenheng, for eksempel ved å sammenligne med $n^2$ eller $n(n + 1)$.
+  3. Skriv hypotesen som en formel.
+  4. Begrunn formelen for alle $n$.
+
+  Eksempel: Summen av de $n$ første oddetallene gir $1, 4, 9, 16, 25$. Det ser ut som $n^2$. Begrunnelse: Det neste oddetallet er $2n + 1$, og
+
+  $$n^2 + (2n + 1) = (n + 1)^2$$
+
+  Hvert nytt oddetall gjør altså ett kvadrattall om til det neste.
+
+  Vanlig feil: å skrive «programmet viser at formelen stemmer» som begrunnelse.
 - Når du skal forklare et program, følg variablene steg for steg i en tabell.
+
+  Når du skal forklare hva et program gjør, går du gjennom det slik datamaskinen gjør. Lag en tabell med én kolonne for hver variabel og én rad for hver runde. Skriv inn verdiene etter hver runde. Da ser du både svaret og hva programmet regner ut.
+
+  Eksempel:
+
+  ```python
+  s = 0
+  for i in range(1, 5):
+      s = s + i**2
+  print(s)
+  ```
+
+  | $i$ | $s$ |
+  |---|---|
+  | start | 0 |
+  | 1 | 1 |
+  | 2 | 5 |
+  | 3 | 14 |
+  | 4 | 30 |
+
+  Programmet skriver ut 30. Det er summen av de fire første kvadrattallene.
+
+  Vanlig feil: å bare gi svaret. «Forklar hva programmet gjør» krever at du sier hva variablene betyr, for eksempel «$s$ er summen av kvadrattallene så langt».
 
 ## Eksamensoppgaver
 ### eksamen-1: Summen av partall

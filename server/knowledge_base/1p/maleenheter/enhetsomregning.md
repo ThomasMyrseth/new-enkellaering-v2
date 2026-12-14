@@ -6,16 +6,120 @@ Før du regner, må alle tall ha enheter som passer sammen. For areal og volum e
 
 ## Regler
 - **Lengde**: $$1 \text{ km} = 1000 \text{ m} \qquad 1 \text{ m} = 100 \text{ cm} = 1000 \text{ mm}$$
+
+  Kilo betyr tusen, centi betyr hundredel og milli betyr tusendel. Derfor er 1 km lik 1000 m, og 1 m er 100 cm eller 1000 mm. Mellom to enheter som står ved siden av hverandre i rekken km, hm, dam, m, dm, cm, mm, er faktoren 10.
+
+  Fra stor til liten enhet ganger du, fordi du trenger flere av de små. Fra liten til stor enhet deler du.
+
+  Eksempel: En løpetur er 7,4 km.
+
+  $$7{,}4 \text{ km} = 7{,}4 \cdot 1000 \text{ m} = 7400 \text{ m}$$
+
+  Og 85 cm er $\frac{85}{100} = 0{,}85$ m.
+
+  Vanlig feil: å dele når du skal gange. Sjekk at svaret gir mening: i en mindre enhet skal tallet bli større.
 - **Areal** (faktoren for lengde kvadreres): $$1 \text{ m}^2 = 100 \text{ dm}^2 = 10\,000 \text{ cm}^2$$
+
+  Et areal er lengde ganger lengde. $1 \text{ m}^2$ er et kvadrat med side 1 m. Siden er 10 dm, så kvadratet har plass til $10 \cdot 10 = 100$ ruter på $1 \text{ dm}^2$. Med centimeter er siden 100 cm, og da blir det $100 \cdot 100 = 10\,000 \text{ cm}^2$. Faktoren for lengde blir altså kvadrert.
+
+  Mellom to arealenheter som står ved siden av hverandre, er faktoren 100.
+
+  Eksempel: En vegg er $12 \text{ m}^2$.
+
+  $$12 \text{ m}^2 = 12 \cdot 100 \text{ dm}^2 = 1200 \text{ dm}^2$$
+
+  Og $4500 \text{ cm}^2$ er $\frac{4500}{10\,000} = 0{,}45 \text{ m}^2$.
+
+  Vanlig feil: å bruke faktoren for lengde, slik at $1 \text{ m}^2$ blir $100 \text{ cm}^2$.
 - **Volum** (faktoren for lengde opphøyes i tredje): $$1 \text{ m}^3 = 1000 \text{ dm}^3 \qquad 1 \text{ dm}^3 = 1 \text{ L} \qquad 1 \text{ cm}^3 = 1 \text{ mL}$$
+
+  Et volum er lengde ganger lengde ganger lengde. $1 \text{ m}^3$ er en kube med kant 10 dm, så den rommer $10 \cdot 10 \cdot 10 = 1000$ kuber på $1 \text{ dm}^3$. Faktoren for lengde blir opphøyd i tredje. Mellom to volumenheter som står ved siden av hverandre, er faktoren 1000.
+
+  Liter er knyttet til $\text{dm}^3$: 1 L er nøyaktig $1 \text{ dm}^3$, og 1 mL er $1 \text{ cm}^3$. Derfor er $1 \text{ m}^3$ lik 1000 L.
+
+  Eksempel: Et akvarium er 60 cm langt, 30 cm bredt og 40 cm høyt. Regn i dm:
+
+  $$V = 6 \cdot 3 \cdot 4 = 72 \text{ dm}^3 = 72 \text{ L}$$
+
+  Vanlig feil: å tro at $1 \text{ m}^3$ er 100 L. Det er 1000 L.
 - **Masse**: $$1 \text{ tonn} = 1000 \text{ kg} \qquad 1 \text{ kg} = 1000 \text{ g} \qquad 1 \text{ g} = 1000 \text{ mg}$$
+
+  Masse er det vi i dagligtale kaller vekt. Også her betyr kilo tusen og milli tusendel. Mellom tonn, kg, g og mg er faktoren 1000 hver gang. Du kan derfor regne om ved å flytte kommaet tre plasser.
+
+  Eksempel: En tablett inneholder 500 mg virkestoff.
+
+  $$500 \text{ mg} = \frac{500}{1000} \text{ g} = 0{,}5 \text{ g}$$
+
+  En lastebil med 3,2 tonn last har $3{,}2 \cdot 1000 = 3200$ kg last.
+
+  Masse brukes sammen med volum når du regner med massetetthet, og når du regner ut medisindoser.
+
+  Vanlig feil: å bruke faktoren 100 mellom kg og g. Det er 1000 g i 1 kg.
 - **Tid**: $$1 \text{ h} = 60 \text{ min} = 3600 \text{ s}$$
+
+  Tid følger ikke titallssystemet. En time har 60 minutter, og et minutt har 60 sekunder. Derfor har en time $60 \cdot 60 = 3600$ sekunder. Du kan ikke flytte kommaet slik du gjør med meter og gram.
+
+  Fra minutter til timer deler du på 60. Fra timer til minutter ganger du med 60.
+
+  Eksempel: En film varer i 135 minutter.
+
+  $$\frac{135}{60} = 2{,}25 \text{ h}$$
+
+  Det er 2 timer og $0{,}25 \cdot 60 = 15$ minutter.
+
+  Vanlig feil: å lese desimalene som minutter. $2{,}25$ timer er ikke 2 timer og 25 minutter.
 
 ## Nøkkelpunkter
 - Vanlig feil: 1 m² er ikke 100 cm². Det er $100 \cdot 100 = 10\,000$ cm².
+
+  Et kvadrat på $1 \text{ m}^2$ har sider på 100 cm. Arealet er side ganger side, altså $100 \cdot 100 = 10\,000 \text{ cm}^2$. Faktoren 100 gjelder bare for lengde. For areal må du gange med faktoren to ganger, fordi arealet har to lengder.
+
+  Slik gjør du det sikkert: Regn om sidene først, og regn så ut arealet. Da kan du ikke bruke feil faktor.
+
+  Eksempel: Et bord er 1,2 m langt og 0,8 m bredt. Arealet er $1{,}2 \cdot 0{,}8 = 0{,}96 \text{ m}^2$. I cm er sidene 120 og 80:
+
+  $$120 \cdot 80 = 9600 \text{ cm}^2$$
+
+  Og $0{,}96 \cdot 10\,000 = 9600$. Begge veiene gir samme svar.
 - Gjør om til samme enhet før du regner. For volum lønner det seg ofte å gå over til dm, for da blir svaret i liter.
+
+  Du kan bare gange eller legge sammen tall når enhetene passer sammen. Har du én lengde i meter og en annen i centimeter, må du gjøre om den ene først. Ellers blir svaret feil med en faktor 10, 100 eller mer.
+
+  For volum er dm et lurt valg. $1 \text{ dm}^3$ er 1 liter, så svaret står direkte i liter.
+
+  Slik gjør du det: Gjør om alle lengdene til dm. Gang dem sammen. Svaret i $\text{dm}^3$ er antall liter.
+
+  Eksempel: En kasse er 50 cm lang, 40 cm bred og 30 cm høy. I dm er det 5, 4 og 3.
+
+  $$V = 5 \cdot 4 \cdot 3 = 60 \text{ dm}^3 = 60 \text{ L}$$
+
+  Vanlig feil: å blande enheter, for eksempel 0,5 m ganger 40 cm ganger 30 cm. Da får du 600, og det er verken liter eller noen annen enhet.
 - Tid: 4 timer og 30 minutter er $4{,}5$ timer, ikke $4{,}3$ timer.
+
+  En time har 60 minutter, ikke 100. 30 minutter er halvparten av en time, altså $\frac{30}{60} = 0{,}5$ time. Derfor er 4 timer og 30 minutter lik $4{,}5$ timer.
+
+  Slik gjør du det: Del minuttene på 60, og legg til de hele timene. Den andre veien ganger du desimaldelen med 60.
+
+  Eksempel: Du jobber 7 timer og 45 minutter.
+
+  $$7 + \frac{45}{60} = 7 + 0{,}75 = 7{,}75 \text{ h}$$
+
+  Med timelønn 200 kroner tjener du $7{,}75 \cdot 200 = 1550$ kroner.
+
+  Vanlig feil: å skrive $7{,}45$ timer. Da får du $7{,}45 \cdot 200 = 1490$ kroner, som er 60 kroner for lite.
 - Utenlandske enheter (pund, tommer, gallon) står med omregningsfaktor i oppgaven. Sett opp omregningen som et regnestykke med enheter.
+
+  Pund, tommer og gallon hører ikke til det metriske systemet. Derfor oppgir oppgaven hvor mye én slik enhet er i en norsk enhet. Skriver du enhetene i hvert ledd, ser du om du skal gange eller dele. Enheten du vil bli kvitt, skal forkortes bort.
+
+  Slik gjør du det: Skriv tallet med enhet. Gang med omregningsfaktoren, skrevet slik at den gamle enheten står i nevneren. Sjekk at bare den nye enheten står igjen.
+
+  Eksempel: En TV-skjerm er 55 tommer. 1 tomme er $2{,}54$ cm.
+
+  $$55 \text{ tommer} \cdot \frac{2{,}54 \text{ cm}}{1 \text{ tomme}} = 139{,}7 \text{ cm}$$
+
+  Den andre veien deler du: 100 cm er $\frac{100}{2{,}54} \approx 39{,}4$ tommer.
+
+  Vanlig feil: å dele når du skal gange. Tenk på størrelsen. En centimeter er kortere enn en tomme, så antallet centimeter må bli større enn antallet tommer.
 
 ## Eksamensoppgaver
 ### eksamen-1: Massen til en metallplate

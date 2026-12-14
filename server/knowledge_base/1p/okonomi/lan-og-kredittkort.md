@@ -6,16 +6,116 @@ Når du låner penger, betaler du renter i tillegg til selve lånet. Med seriel�
 
 ## Regler
 - **Avdrag på serielån**: $$\text{avdrag} = \frac{\text{lånebeløp}}{\text{antall terminer}}$$
+
+  Et terminbeløp består av avdrag og renter. Avdraget er den delen som betaler ned selve lånet. I et serielån er alle avdragene like store. Du finner avdraget ved å dele lånebeløpet på antall terminer. En termin er en betalingsperiode, for eksempel en måned eller et år.
+
+  Eksempel: Et serielån på 240 000 kroner skal betales ned med månedlige terminer over 10 år. Det er $10 \cdot 12 = 120$ terminer.
+
+  $$\text{avdrag} = \frac{240\,000}{120} = 2000$$
+
+  Avdraget er 2000 kroner hver måned.
+
+  Vanlig feil: å dele på antall år når terminene er månedlige.
 - **Renter for en termin**: $$\text{renter} = \text{restgjeld} \cdot \frac{p}{100}$$
+
+  Rentene er det du betaler for å låne penger. De regnes av restgjelden, altså det du skylder ved starten av terminen. $p$ er renten i prosent for én termin. Med årlige terminer bruker du årsrenten.
+
+  Eksempel: Restgjelden er 80 000 kroner, og renten er 5 % per år. Terminene er årlige.
+
+  $$\text{renter} = 80\,000 \cdot \frac{5}{100} = 4000$$
+
+  Rentene for året er 4000 kroner.
+
+  Restgjelden blir mindre etter hvert avdrag. Derfor blir rentene mindre for hver termin.
+
+  Vanlig feil: å regne rentene av det opprinnelige lånebeløpet hver gang. De skal regnes av restgjelden.
 - **Terminbeløp**: $$\text{terminbeløp} = \text{avdrag} + \text{renter}$$
+
+  Terminbeløpet er det du faktisk betaler hver termin. Det er summen av avdraget og rentene. I et serielån er avdraget fast, men rentene synker. Derfor synker terminbeløpet.
+
+  Eksempel: Et serielån på 60 000 kroner betales med 3 årlige avdrag på 20 000 kroner. Renten er 5 % per år.
+
+  $$\text{år 1: } 20\,000 + 60\,000 \cdot 0{,}05 = 20\,000 + 3000 = 23\,000$$
+
+  $$\text{år 2: } 20\,000 + 40\,000 \cdot 0{,}05 = 20\,000 + 2000 = 22\,000$$
+
+  År 3 blir terminbeløpet $20\,000 + 1000 = 21\,000$ kroner. Lag gjerne en tabell eller et regneark med én rad per termin.
+
+  Vanlig feil: å glemme å trekke avdraget fra restgjelden før du regner ut rentene for neste termin.
 - **Gjeld med fast månedsrente** $r$ % i $n$ måneder: $$G_n = G_0 \cdot \left(1 + \frac{r}{100}\right)^n$$
+
+  Betaler du ikke ned gjelden, legges rentene til gjelden hver måned. Neste måned regnes renten av den nye, større gjelden. Gjelden øker altså med en fast prosent hver måned, og det er eksponentiell vekst. $G_0$ er gjelden ved start, $r$ er månedsrenten i prosent og $n$ er antall måneder.
+
+  Eksempel: Du har 8000 kroner i kredittkortgjeld med 2 % månedsrente og betaler ingenting i 6 måneder.
+
+  $$G_6 = 8000 \cdot 1{,}02^6 \approx 9009$$
+
+  Gjelden har økt med omtrent 1009 kroner på et halvt år.
+
+  Vanlig feil: å regne $8000 \cdot 1{,}12$ fordi $6 \cdot 2 = 12$. Det gir 8960 kroner, som er for lite.
 - **Effektiv årsrente fra månedsrente**: $$\left(1 + \frac{r}{100}\right)^{12} - 1$$
+
+  Den effektive årsrenten er hvor mye gjelden faktisk øker i løpet av et år. Med månedsrente $r$ blir gjelden ganget med $1 + \frac{r}{100}$ tolv ganger. Den samlede vekstfaktoren for året er da $\left(1 + \frac{r}{100}\right)^{12}$. Trekker du fra 1, får du økningen som desimaltall. Gang med 100 for å få prosent.
+
+  Eksempel: Månedsrenten er 1,5 %.
+
+  $$1{,}015^{12} - 1 \approx 0{,}196$$
+
+  Den effektive årsrenten er omtrent 19,6 %. Det er mer enn $12 \cdot 1{,}5 = 18$ %, fordi rentene får renter.
+
+  Vanlig feil: å gange månedsrenten med 12. Da kommer ikke renters rente med. Glem heller ikke å trekke fra 1.
 
 ## Nøkkelpunkter
 - Serielån: terminbeløpet synker fordi rentene regnes av en restgjeld som blir mindre. Annuitetslån: like store terminbeløp hele tiden.
+
+  I et serielån er avdraget fast. Rentene regnes av restgjelden, og den blir mindre for hver termin. Derfor blir rentene og terminbeløpet mindre over tid, og det første terminbeløpet er det største.
+
+  I et annuitetslån er terminbeløpet like stort hele tiden. I starten går mest til renter og lite til avdrag. Etter hvert snur det. Annuitetslån gir jevnere utgifter, men du betaler litt mer i renter totalt, fordi gjelden går saktere ned.
+
+  Eksempel: Et serielån på 100 000 kroner over 4 år med 5 % rente har avdrag på 25 000 kroner. Terminbeløpene blir 30 000, 28 750, 27 500 og 26 250 kroner. De synker med 1250 kroner hvert år, fordi rentene av et avdrag på 25 000 kroner er
+
+  $$25\,000 \cdot 0{,}05 = 1250$$
+
+  Vanlig feil: å tro at terminbeløpet er likt i et serielån. Det er avdraget som er likt.
 - Kredittkort har høy rente. En liten månedsrente blir en stor årsrente fordi det blir renters rente.
+
+  Kredittkortrenten oppgis ofte per måned, og da ser den liten ut. Men renten legges til gjelden hver måned, og neste måned får du renter av rentene. Over et år blir det tolv runder med renters rente. Derfor blir årsrenten mer enn tolv ganger månedsrenten.
+
+  Slik gjør du det: Finn vekstfaktoren per måned. Opphøy den i 12. Trekk fra 1, og gang med 100.
+
+  Eksempel: Månedsrenten er 2 %.
+
+  $$1{,}02^{12} - 1 \approx 0{,}268$$
+
+  Årsrenten er omtrent 26,8 %. Har du 10 000 kroner i gjeld i ett år uten å betale, øker gjelden med omtrent 2682 kroner.
+
+  Vanlig feil: å regne $12 \cdot 2 = 24$ %. Det er for lavt, fordi renters rente ikke er med.
 - Effektiv rente tar med gebyrer og renters rente. Bruk den når du sammenligner lån.
+
+  Den nominelle renten er renten banken oppgir. Den sier ikke alt om hva lånet koster, for mange lån har også gebyrer. Effektiv rente regner om alle kostnadene til én prosent per år, med renters rente. Derfor kan du sammenligne lån med ulike gebyrer og betalingsplaner.
+
+  Slik gjør du det: Finn den effektive renten for hvert lån. Velg lånet med lavest effektiv rente hvis alt annet er likt.
+
+  Eksempel: Du låner 10 000 kroner og betaler alt tilbake etter ett år. Lån A har 10 % rente og 600 kroner i gebyr. Lån B har 15 % rente og ingen gebyrer.
+
+  $$\text{A: } \frac{1000 + 600}{10\,000} \cdot 100 = 16 \qquad \text{B: } \frac{1500}{10\,000} \cdot 100 = 15$$
+
+  A koster 16 % og B koster 15 % av lånet. B er billigst, selv om den nominelle renten er høyere.
+
+  Vanlig feil: å sammenligne bare den nominelle renten.
 - Drøft konsekvensene, ikke bare tallet: hva skjer hvis du ikke klarer å betale ned gjelden?
+
+  I oppgaver om lån og kreditt holder det ofte ikke med et tall. Du bør også si hva tallet betyr for den som har lånt. Ubetalt gjeld vokser eksponentielt, og det kan komme gebyrer og inkasso i tillegg. Det kan gjøre det vanskelig å få lån senere.
+
+  Slik gjør du det: Regn ut hvor stor gjelden blir over tid. Sammenlign med inntekten. Foreslå tiltak, for eksempel å betale ned den dyreste gjelden først eller å flytte gjelden til et billigere lån.
+
+  Eksempel: 10 000 kroner i gjeld med 2 % månedsrente blir etter to år
+
+  $$10\,000 \cdot 1{,}02^{24} \approx 16\,084$$
+
+  Gjelden har økt med over 60 %. For en elev med deltidsjobb er det mye penger. Et godt svar sier dette og foreslår å betale ned gjelden så raskt som mulig.
+
+  Vanlig feil: å stoppe etter utregningen uten å si hva den betyr.
 
 ## Eksamensoppgaver
 

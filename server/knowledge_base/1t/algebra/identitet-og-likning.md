@@ -6,16 +6,121 @@ Et algebraisk uttrykk har ingen likhetstegn. En likning er sann bare for noen ve
 
 ## Regler
 - **Algebraisk uttrykk** (kan forenkles, ikke løses): $$2x^2 - 3x + 1$$
+
+  Et algebraisk uttrykk består av tall, bokstaver og regneoperasjoner, men har ikke likhetstegn. Det påstår ingenting, så det har heller ingen løsning. Du kan forenkle det, faktorisere det eller regne ut verdien for en gitt $x$.
+
+  Eksempel: Uttrykket kan faktoriseres:
+
+  $$2x^2 - 3x + 1 = (2x - 1)(x - 1)$$
+
+  Sjekk ved å multiplisere ut: $2x^2 - 2x - x + 1 = 2x^2 - 3x + 1$. For $x = 3$ har uttrykket verdien $2 \cdot 9 - 9 + 1 = 10$.
+
+  Vanlig feil: å sette uttrykket lik null og «løse» det når oppgaven bare ber deg forenkle eller faktorisere. Står det ikke noe likhetstegn, skal du ikke finne noen $x$.
 - **Likning** (sann for noen $x$): $$2x - 3 = 5 \quad\Leftrightarrow\quad x = 4$$
+
+  En likning sier at to uttrykk er like. Det stemmer bare for noen verdier av $x$, og de kalles løsningene. Å løse likningen betyr å finne alle disse verdiene. Hvert steg skal gi en ekvivalent likning, altså en med nøyaktig de samme løsningene. Derfor står det $\Leftrightarrow$.
+
+  Eksempel: Legg til 3 på begge sider, og del så på 2:
+
+  $$2x - 3 = 5 \;\Leftrightarrow\; 2x = 8 \;\Leftrightarrow\; x = 4$$
+
+  Sett prøve: $2 \cdot 4 - 3 = 5$. Det stemmer.
+
+  En likning kan også ha ingen løsning, som $x + 1 = x$, eller flere løsninger, som $x^2 = 4$.
+
+  Vanlig feil: å dele på et uttrykk som kan være null. Deler du $x^2 = 3x$ på $x$, får du bare $x = 3$ og mister løsningen $x = 0$.
 - **Identitet** (sann for alle $x$): $$x^2 - 9 = (x + 3)(x - 3)$$
+
+  En identitet er en likhet som er sann for alle verdier av variabelen. De to sidene er samme uttrykk, bare skrevet på ulike måter. Du viser en identitet ved å regne om den ene siden til den andre, ikke ved å «løse» den.
+
+  Her er høyre side konjugatsetningen:
+
+  $$(x + 3)(x - 3) = x^2 - 3x + 3x - 9 = x^2 - 9$$
+
+  Eksempel: Sjekk med $x = 5$. Venstre side gir $25 - 9 = 16$, og høyre side gir $8 \cdot 2 = 16$. Med $x = -1$ får du $-8$ på begge sider.
+
+  Bruk identiteter til å forenkle, faktorisere og skrive om uttrykk. Kvadratsetningene er de viktigste.
+
+  Vanlig feil: å tro at noen tall som stemmer, beviser en identitet. Innsetting kan bare avsløre at noe ikke er en identitet. Beviset er omregningen.
 - **Funksjon** (én verdi for hver $x$): $$f(x) = 2x^2 - 3x + 1$$
+
+  En funksjon er en regel som gir nøyaktig én verdi $f(x)$ for hver $x$ i definisjonsmengden. Tenk på den som en maskin: $x$ går inn, og $f(x)$ kommer ut. Grafen er alle punktene $(x, f(x))$.
+
+  Uttrykket er det samme som i den første regelen. Forskjellen er at du nå bruker det som en regel. Du kan regne ut verdier, tegne grafen og løse likninger som $f(x) = 0$.
+
+  Eksempel:
+
+  $$f(2) = 2 \cdot 2^2 - 3 \cdot 2 + 1 = 8 - 6 + 1 = 3$$
+
+  Grafen går altså gjennom punktet $(2, 3)$. Likningen $f(x) = 0$ har løsningene $x = \frac{1}{2}$ og $x = 1$, som er nullpunktene til $f$.
+
+  Vanlig feil: å skrive $-1^2$ i stedet for $(-1)^2$. Det første er $-1$, det andre er $1$. Riktig er $f(-1) = 2 \cdot (-1)^2 - 3 \cdot (-1) + 1 = 6$.
 - **Like polynomer** (identitet mellom polynomer): $$a_2x^2 + a_1x + a_0 = b_2x^2 + b_1x + b_0 \text{ for alle } x \quad\Leftrightarrow\quad a_2 = b_2,\ a_1 = b_1,\ a_0 = b_0$$
+
+  To polynomer er like for alle $x$ bare når koeffisientene er like ledd for ledd. Det gjelder for polynomer av alle grader.
+
+  Hvorfor: Flytt alt over på én side. Da får du $(a_2 - b_2)x^2 + (a_1 - b_1)x + (a_0 - b_0) = 0$ for alle $x$. Et andregradspolynom som ikke er null overalt, har høyst to nullpunkter. Det kan altså ikke være null for alle $x$. Derfor må hver koeffisient være $0$.
+
+  Bruk regelen når en oppgave sier «bestem konstantene slik at likheten blir en identitet».
+
+  Eksempel: Bestem $a$ og $b$ slik at $(x + a)^2 = x^2 + 6x + b$. Venstre side er $x^2 + 2ax + a^2$. Sammenlign:
+
+  $$2a = 6 \;\Rightarrow\; a = 3, \qquad b = a^2 = 9$$
+
+  Vanlig feil: å sette inn bare én verdi for $x$. Det gir én likning, men du har flere ukjente. Sammenlign heller koeffisientene.
 
 ## Nøkkelpunkter
 - Et CAS-verktøy svarer «true» eller $x = x$ når du ber det løse en identitet. Det betyr at alle $x$ er løsninger.
+
+  Når CAS løser en likning, forenkler det begge sider. Er likheten en identitet, blir sidene helt like. Da står det igjen noe som $x = x$ eller $0 = 0$, og CAS svarer «true». Det betyr at likheten er sann uansett hva $x$ er. Alle tall er altså løsninger.
+
+  Svarer CAS «false» eller gir en tom løsningsmengde, finnes det ingen løsning. Gir det konkrete verdier, er det en vanlig likning.
+
+  Eksempel: $(x - 3)^2 = x^2 - 6x + 9$ gir $x = x$ i CAS, fordi høyre side er venstre side multiplisert ut. Til sammenligning gir $(x - 3)^2 = x^2 + 9$ svaret $x = 0$:
+
+  $$x^2 - 6x + 9 = x^2 + 9 \;\Leftrightarrow\; -6x = 0 \;\Leftrightarrow\; x = 0$$
+
+  Vanlig feil: å tro at $x = x$ betyr at CAS ikke fant noe svar. Svaret er tvert imot at alle $x$ er løsninger.
 - For å bestemme konstanter som gjør en likning til en identitet: multipliser ut og sammenlign koeffisientene ledd for ledd.
+
+  Skal likheten være en identitet, må de to sidene være samme polynom. Da må koeffisientene foran $x^2$, koeffisientene foran $x$ og konstantleddene være like hver for seg. Hver potens av $x$ gir én likning.
+
+  Fremgangsmåte:
+
+  1. Multipliser ut siden med konstantene.
+  2. Samle leddene etter potenser av $x$.
+  3. Sett koeffisientene like, ett ledd om gangen.
+  4. Løs likningene, gjerne fra den høyeste potensen og nedover.
+
+  Eksempel: Bestem $a$, $b$ og $c$ slik at $2(x + b)^2 + c = ax^2 + 8x + 5$. Venstre side er $2x^2 + 4bx + 2b^2 + c$:
+
+  $$a = 2, \qquad 4b = 8 \;\Rightarrow\; b = 2, \qquad 2b^2 + c = 5 \;\Rightarrow\; c = -3$$
+
+  Vanlig feil: å glemme konstantleddet som kommer fra kvadratet, her $2b^2$.
 - Når én faktor er kjent, kan du bruke [polynomdivisjon](kb:1t/polynomdivisjon/polynomdivisjon) for å finne resten av faktoriseringen.
+
+  Vet du at $(x - a)$ er en faktor i et polynom, går divisjonen med $(x - a)$ opp. Kvotienten har én grad lavere enn polynomet. Er kvotienten et andregradsuttrykk, kan du faktorisere det videre med nullpunktene.
+
+  Ofte finner du en faktor ved å prøve små hele tall. Er $P(a) = 0$, er $(x - a)$ en faktor.
+
+  Eksempel: $P(x) = x^3 - 2x^2 - 5x + 6$ har $P(1) = 1 - 2 - 5 + 6 = 0$, så $(x - 1)$ er en faktor.
+
+  $$(x^3 - 2x^2 - 5x + 6) : (x - 1) = x^2 - x - 6 = (x - 3)(x + 2)$$
+
+  Altså er $P(x) = (x - 1)(x - 3)(x + 2)$.
+
+  Vanlig feil: å stoppe etter divisjonen. Oppgaven ber som regel om full faktorisering, så faktoriser kvotienten også.
 - Vis forskjellen med samme uttrykk: $x^2 - 9$ (uttrykk), $x^2 - 9 = 0$ (likning), $x^2 - 9 = (x + 3)(x - 3)$ (identitet), $f(x) = x^2 - 9$ (funksjon).
+
+  De fire begrepene ser like ut, men betyr ulike ting. Med samme uttrykk blir forskjellen tydelig.
+
+  $x^2 - 9$ er et uttrykk. Det har ingen løsning, men kan faktoriseres eller regnes ut for en gitt $x$. $x^2 - 9 = 0$ er en likning. Den er sann bare for $x = 3$ og $x = -3$. $x^2 - 9 = (x + 3)(x - 3)$ er en identitet. Den er sann for alle $x$. $f(x) = x^2 - 9$ er en funksjon. Den gir én verdi for hver $x$, for eksempel $f(4) = 7$, og den har en graf.
+
+  Begrepene henger sammen. Løsningene av likningen $x^2 - 9 = 0$ er nullpunktene til $f$. Identiteten gjør dem lette å finne, fordi et produkt er null når en av faktorene er null.
+
+  Eksempel: Får du spørsmålet «Hva er forskjellen på en likning og en identitet?», svarer du med ett eksempel på hver. Si for hvilke $x$ hver av dem er sann.
+
+  Vanlig feil: å kalle alt med likhetstegn en likning.
 
 ## Eksamensoppgaver
 ### eksamen-3: Bestem konstanter i en identitet

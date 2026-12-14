@@ -6,16 +6,110 @@ I en eksponentiallikning står den ukjente i eksponenten. I en logaritmelikning 
 
 ## Regler
 - **Eksponentiallikning** ($b > 0$): $$e^{x} = b \;\Leftrightarrow\; x = \ln b \qquad a^{x} = b \;\Leftrightarrow\; x = \frac{\ln b}{\ln a}$$
+
+  Når den ukjente står i eksponenten, tar du $\ln$ på begge sider. Da får du ned eksponenten, fordi $\ln e^x = x$ og $\ln a^x = x\ln a$. Med et annet grunntall enn $e$ deler du til slutt på $\ln a$. Er $b \leq 0$, har likningen ingen løsning, fordi en potens med positivt grunntall alltid er positiv.
+
+  Eksempel:
+
+  $$3e^{2x} = 12 \quad\Rightarrow\quad e^{2x} = 4 \quad\Rightarrow\quad 2x = \ln 4 \quad\Rightarrow\quad x = \frac{\ln 4}{2} = \ln 2$$
+
+  Og $5^x = 20$ gir $x = \frac{\ln 20}{\ln 5} \approx 1{,}86$.
+
+  Vanlig feil: å ta $\ln$ før potensen er isolert og så skrive $\ln\left(3e^{2x}\right) = 3 \cdot 2x$. Riktig er $\ln 3 + 2x$.
 - **Logaritmelikning**: $$\ln x = c \;\Leftrightarrow\; x = e^{c} \qquad \lg x = c \;\Leftrightarrow\; x = 10^{c}$$
+
+  Når den ukjente står inni en logaritme, opphøyer du grunntallet i begge sider. Da forsvinner logaritmen, fordi $e^{\ln x} = x$ og $10^{\lg x} = x$. Likningen $\ln x = c$ har alltid nøyaktig én løsning, og den er positiv.
+
+  Eksempel:
+
+  $$\ln(2x - 1) = 3 \quad\Rightarrow\quad 2x - 1 = e^3 \quad\Rightarrow\quad x = \frac{e^3 + 1}{2}$$
+
+  Og $\lg x = -1$ gir $x = 10^{-1} = 0{,}1$.
+
+  Vanlig feil: å svare $x = \ln c$ eller $x = e \cdot c$. Det er grunntallet $e$ som opphøyes i $c$.
 - **Samme grunntall** ($a > 0$, $a \neq 1$): $$a^{m} = a^{n} \;\Leftrightarrow\; m = n$$
+
+  Funksjonen $a^x$ er strengt voksende eller strengt avtakende når $a \neq 1$. Da kan to potenser med samme grunntall bare være like når eksponentene er like. Med $a = 1$ går det ikke, fordi $1^m = 1$ for alle $m$.
+
+  Bruk regelen når begge sidene kan skrives som potenser av samme tall.
+
+  Eksempel:
+
+  $$4^x = 8^{x - 1} \quad\Rightarrow\quad 2^{2x} = 2^{3x - 3} \quad\Rightarrow\quad 2x = 3x - 3 \quad\Rightarrow\quad x = 3$$
+
+  Sjekk: $4^3 = 64$ og $8^2 = 64$.
+
+  Vanlig feil: å sette eksponentene like før grunntallene er like. $4^x = 8^{x - 1}$ gir ikke $x = x - 1$.
 - **Andregradslikning i forkledning** (sett $u = e^x$ eller $u = \ln x$): $$e^{2x} + p\,e^{x} + q = 0 \;\Rightarrow\; u^2 + pu + q = 0$$
+
+  $e^{2x} = \left(e^x\right)^2$. Bytter du $e^x$ med $u$, blir likningen en vanlig andregradslikning. Løs den for $u$, og gå så tilbake til $x$ med én likning for hver verdi av $u$. Det samme gjør du med $(\ln x)^2$ og $u = \ln x$.
+
+  Eksempel:
+
+  $$e^{2x} - 4e^x + 3 = 0 \quad\Rightarrow\quad u^2 - 4u + 3 = 0 \quad\Rightarrow\quad u = 1 \;\text{ eller }\; u = 3$$
+
+  $e^x = 1$ gir $x = 0$, og $e^x = 3$ gir $x = \ln 3$.
+
+  Vanlig feil: å stoppe ved $u = 1$ og $u = 3$. Spørsmålet er hva $x$ er.
 
 ## Nøkkelpunkter
 - Isoler potensen eller logaritmen før du tar $\ln$ eller opphøyer.
+
+  Logaritmereglene virker på produkter, brøker og potenser, ikke på summer. Står det et ledd ved siden av potensen, kan du ikke ta $\ln$ ledd for ledd. Flytt derfor først over konstanter og del på faktorer, så potensen eller logaritmen står alene.
+
+  Slik gjør du det: flytt konstantleddet, del på faktoren foran, ta $\ln$ (eller opphøy), og løs for $x$.
+
+  Eksempel:
+
+  $$4e^{0{,}5x} - 3 = 9 \quad\Rightarrow\quad e^{0{,}5x} = 3 \quad\Rightarrow\quad 0{,}5x = \ln 3 \quad\Rightarrow\quad x = 2\ln 3$$
+
+  Vanlig feil: å skrive $\ln\left(4e^{0{,}5x}\right) - \ln 3 = \ln 9$. Det er ikke lov, fordi $\ln$ av en differanse ikke kan deles opp.
 - Sjekk alltid løsningene i logaritmelikninger: argumentet i hver logaritme må være positivt.
+
+  Når du slår sammen $\ln a + \ln b$ til $\ln(a \cdot b)$, kan den nye likningen få løsninger der $a$ og $b$ begge er negative. Produktet er da positivt, men de opprinnelige logaritmene er ikke definert. Slike falske løsninger må du forkaste.
+
+  Slik gjør du det: løs likningen, sett hver løsning inn i hver logaritme i den opprinnelige likningen, og sjekk at argumentet er positivt.
+
+  Eksempel:
+
+  $$\ln x + \ln(x - 2) = \ln 3 \quad\Rightarrow\quad x(x - 2) = 3 \quad\Rightarrow\quad x = 3 \;\text{ eller }\; x = -1$$
+
+  $x = -1$ gir $\ln(-1)$, så den forkastes. Løsningen er $x = 3$.
 - Med $u = e^x$ må $u > 0$. En negativ verdi for $u$ gir ingen løsning.
+
+  $e^x$ er positiv for alle $x$. En løsning $u \leq 0$ av andregradslikningen svarer derfor ikke til noen $x$. Skriv at du forkaster den, og hvorfor.
+
+  Eksempel:
+
+  $$e^{2x} + e^x - 6 = 0 \quad\Rightarrow\quad (u + 3)(u - 2) = 0$$
+
+  $u = -3$ forkastes, fordi $e^x > 0$. $u = 2$ gir $x = \ln 2$.
+
+  For $u = \ln x$ gjelder ikke dette. $\ln x$ kan være negativ, så $u = -1$ gir $x = e^{-1}$.
+
+  Vanlig feil: å skrive $x = \ln(-3)$ som en løsning.
 - På del 1 går tallene opp. Se etter potenser av samme grunntall, som $32 = 2^5$ og $100 = 10^2$.
+
+  Del 1-oppgaver er laget for å løses uten kalkulator. Får du et stygt tall, finnes det ofte en enklere vei. Kjenn igjen vanlige potenser: $8 = 2^3$, $27 = 3^3$, $\frac{1}{8} = 2^{-3}$ og $\sqrt{3} = 3^{\frac{1}{2}}$.
+
+  Eksempel:
+
+  $$2^{x - 1} = \frac{1}{8} = 2^{-3} \quad\Rightarrow\quad x - 1 = -3 \quad\Rightarrow\quad x = -2$$
+
+  Og $3^{2x} = \sqrt{27} = 3^{\frac{3}{2}}$ gir $2x = \frac{3}{2}$, så $x = \frac{3}{4}$.
+
+  Tips: svaret $x = \frac{\ln 32}{\ln 2}$ er riktig, men skriv det som 5.
 - Samle logaritmer med samme argument: $3\lg x^2 = 6\lg x$.
+
+  Skriv hvert ledd som et tall ganger $\lg x$. Bruk $\lg x^p = p\lg x$ og $\lg\frac{1}{x^p} = -p\lg x$. Da blir likningen lineær i $\lg x$, og du kan samle leddene som vanlige ledd. Omskrivingen krever $x > 0$, som må gjelde uansett når $\lg x$ står i likningen.
+
+  Eksempel:
+
+  $$\lg x^3 - \lg\sqrt{x} = 5 \quad\Rightarrow\quad 3\lg x - \frac{1}{2}\lg x = 5 \quad\Rightarrow\quad \frac{5}{2}\lg x = 5$$
+
+  Det gir $\lg x = 2$ og $x = 100$.
+
+  Vanlig feil: å legge sammen tallene, som $3\lg x^2 = \lg x^5$. Riktig er $\lg\left(x^2\right)^3 = \lg x^6 = 6\lg x$.
 
 ## Eksamensoppgaver
 ### eksamen-2: Løs en eksponentiallikning og en logaritmelikning

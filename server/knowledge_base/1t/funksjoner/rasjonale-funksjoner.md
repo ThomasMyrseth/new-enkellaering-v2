@@ -6,15 +6,87 @@ En rasjonal funksjon er en brøk med polynomer i teller og nevner. Grafen har of
 
 ## Regler
 - **Vertikal asymptote** ($q(a) = 0$ og $p(a) \neq 0$): $$f(x) = \frac{p(x)}{q(x)} \quad\Rightarrow\quad x = a$$
+
+  Nær $x = a$ blir nevneren et svært lite tall, mens telleren nærmer seg et tall som ikke er null. Å dele et vanlig tall på noe nær null gir et svært stort tall, positivt eller negativt. Grafen skyter derfor opp eller ned langs den loddrette linjen $x = a$ uten å nå den. I selve punktet er $f$ ikke definert.
+
+  Fremgangsmåte: Finn nullpunktene til nevneren. Sjekk at telleren ikke er 0 i de samme punktene.
+
+  Eksempel: $f(x) = \frac{2x + 1}{x - 3}$. Nevneren er 0 for $x = 3$, og telleren er $2 \cdot 3 + 1 = 7 \neq 0$. Vertikal asymptote: $x = 3$. Like ved asymptoten er
+
+  $$f(3{,}01) = \frac{7{,}02}{0{,}01} = 702$$
+
+  Vanlig feil: å lete etter vertikale asymptoter der telleren er 0. Der ligger nullpunktene.
 - **Horisontal asymptote for $\frac{ax + b}{cx + d}$** ($c \neq 0$): $$y = \frac{a}{c}$$
+
+  Når $x$ blir svært stor, betyr konstantleddene $b$ og $d$ nesten ingenting i forhold til $ax$ og $cx$. Da er $f(x) \approx \frac{ax}{cx} = \frac{a}{c}$. Det ser du også ved å dele teller og nevner på $x$:
+
+  $$\frac{ax + b}{cx + d} = \frac{a + \frac{b}{x}}{c + \frac{d}{x}}$$
+
+  Når $x$ blir stor, går $\frac{b}{x}$ og $\frac{d}{x}$ mot 0, og brøken går mot $\frac{a}{c}$. Det gjelder både for store positive og store negative $x$.
+
+  Eksempel: $f(x) = \frac{6x + 4}{3x - 6}$ har horisontal asymptote $y = \frac{6}{3} = 2$. For $x = 1000$ er $f(x) = \frac{6004}{2994} \approx 2{,}005$.
+
+  Vanlig feil: å bruke konstantleddene og skrive $y = \frac{b}{d}$. Det er $f(0)$, altså skjæringen med $y$-aksen.
 - **Nullpunkt** ($q(x) \neq 0$): $$\frac{p(x)}{q(x)} = 0 \quad\Leftrightarrow\quad p(x) = 0$$
+
+  En brøk er null bare når telleren er null. Nevneren kan ikke gjøre brøken til null, og den kan ikke være null, for da er brøken ikke definert. Derfor finner du nullpunktene ved å løse $p(x) = 0$. Så sjekker du at nevneren ikke er null i de samme punktene.
+
+  Eksempel: $f(x) = \frac{x^2 - 4}{x + 1}$. Telleren er null for $x = 2$ og $x = -2$. Nevneren er $3$ og $-1$ der, altså ikke null. Begge er nullpunkter.
+
+  Vanlig feil: å ta med en verdi der også nevneren er null. $\frac{x - 2}{x^2 - 4}$ har ikke nullpunkt i $x = 2$, fordi funksjonen ikke er definert der.
 
 ## Nøkkelpunkter
 - Sjekk at telleren ikke også er 0 der nevneren er 0. Da kan det være et hull i grafen i stedet for en asymptote.
+
+  Er både telleren og nevneren null for $x = a$, har de en felles faktor $(x - a)$. Den kan forkortes bort. Funksjonen er da lik en enklere funksjon overalt unntatt i $x = a$, der den ikke er definert. Grafen har et hull i stedet for en asymptote.
+
+  Fremgangsmåte: Faktoriser teller og nevner, og forkort felles faktorer. Bare nullpunkter i nevneren som blir igjen, gir vertikale asymptoter.
+
+  Eksempel:
+
+  $$f(x) = \frac{x^2 - 1}{x - 1} = \frac{(x + 1)(x - 1)}{x - 1} = x + 1, \quad x \neq 1$$
+
+  Grafen er linjen $y = x + 1$ med et hull i punktet $(1, 2)$. Den har ingen asymptote.
+
+  Vanlig feil: å svare «$x = 1$ er vertikal asymptote» bare fordi nevneren er null der.
 - Når teller og nevner har samme grad, er den horisontale asymptoten forholdet mellom koeffisientene foran høyeste potens.
+
+  Når $x$ blir stor, er det leddene med høyest potens som bestemmer verdien til teller og nevner. Har teller og nevner samme grad, blir forholdet mellom disse leddene et fast tall. Det tallet er den horisontale asymptoten.
+
+  Hvorfor: Del teller og nevner på den høyeste potensen av $x$. Alle andre ledd går da mot 0, og bare koeffisientene står igjen.
+
+  Eksempel:
+
+  $$f(x) = \frac{4x^2 - 1}{2x^2 + x}$$
+
+  har horisontal asymptote $y = \frac{4}{2} = 2$. For $x = 100$ er $f(100) = \frac{39\,999}{20\,100} \approx 1{,}99$.
+
+  Vanlig feil: å glemme fortegnet eller ta feil ledd. $\frac{3 - 2x}{x + 1}$ har asymptoten $y = \frac{-2}{1} = -2$, ikke $y = 3$.
 - Når nevneren har høyere grad enn telleren, er $y = 0$ horisontal asymptote.
+
+  Når nevneren har høyere grad, vokser den mye raskere enn telleren. Brøken blir da mindre og mindre når $x$ blir stor, og nærmer seg 0. Linjen $y = 0$, altså $x$-aksen, er da horisontal asymptote.
+
+  Eksempel: $f(x) = \frac{4}{x^2 - 4}$ har en teller av grad 0 og en nevner av grad 2. Asymptoten er $y = 0$. For $x = 10$ er $f(10) = \frac{4}{96} \approx 0{,}04$. For $x = 100$ er $f(100) = \frac{4}{9996} \approx 0{,}0004$.
+
+  Grafen kan krysse en horisontal asymptote for små $x$. Asymptoten sier bare hva som skjer når $x$ blir stor.
+
+  Vanlig feil: å tro at $y = 0$ betyr at funksjonen ikke har noen horisontal asymptote.
 - To vertikale asymptoter krever en nevner med to nullpunkter, for eksempel $(x - 2)(x + 2)$. En nevner uten nullpunkter, som $x^2 + 1$, gir ingen vertikal asymptote.
+
+  Hver vertikal asymptote kommer fra et nullpunkt i nevneren. Skal grafen ha to, trenger nevneren to nullpunkter, og telleren må ikke være 0 der. En nevner som aldri er 0, gir ingen vertikale asymptoter. Da er funksjonen definert for alle $x$.
+
+  Fremgangsmåte: Vil du ha asymptotene $x = a$ og $x = b$, bruker du nevneren $(x - a)(x - b)$. Vil du unngå vertikale asymptoter, velger du en nevner som alltid er positiv, som $x^2 + 1$.
+
+  Eksempel: $f(x) = \frac{1}{x^2 - 9} = \frac{1}{(x - 3)(x + 3)}$ har de vertikale asymptotene $x = 3$ og $x = -3$. $g(x) = \frac{3}{x^2 + 1}$ har ingen, fordi $x^2 + 1 \geq 1$ for alle $x$.
+
+  Vanlig feil: å tro at $x^2 + 1 = 0$ gir $x = \pm 1$. Likningen har ingen løsning, fordi $x^2$ aldri er negativ.
 - Skriv asymptoter som likninger: $x = 2$ og $y = 2$, ikke bare tall.
+
+  En asymptote er en linje, og en linje beskrives med en likning. En vertikal asymptote består av alle punkter med samme $x$-verdi, altså $x = a$. En horisontal asymptote består av alle punkter med samme $y$-verdi, altså $y = k$. Skriver du bare «2», vet ikke leseren om du mener $x = 2$ eller $y = 2$.
+
+  Eksempel: For $f(x) = \frac{6x + 4}{3x - 6}$ skriver du: «Vertikal asymptote: $x = 2$. Horisontal asymptote: $y = 2$.» Her er begge tallene 2, så uten likningene ville svaret vært tvetydig.
+
+  Vanlig feil: å skrive den vertikale asymptoten som $y = 2$. En loddrett linje har fast $x$-verdi, så likningen er $x = 2$.
 
 ## Eksamensoppgaver
 ### eksamen-4: Finn asymptotene

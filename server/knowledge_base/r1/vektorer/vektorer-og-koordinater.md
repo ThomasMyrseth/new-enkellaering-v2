@@ -6,16 +6,90 @@ På koordinatform skriver vi en vektor som $[x, y]$. Da blir sum, differanse, le
 
 ## Regler
 - **Vektor mellom to punkter**: $$\overrightarrow{AB} = \left[x_B - x_A,\; y_B - y_A\right]$$
+
+  Vektoren $\overrightarrow{AB}$ forteller hvor langt du må gå i $x$-retning og i $y$-retning for å komme fra $A$ til $B$. Derfor regner du «slutt minus start» for hver koordinat. Vektoren $\overrightarrow{BA}$ har motsatt retning, og koordinatene får motsatt fortegn.
+
+  Eksempel: $A(-1, -2)$ og $B(3, 2)$ gir
+
+  $$\overrightarrow{AB} = [3 - (-1),\; 2 - (-2)] = [4, 4] \qquad \overrightarrow{BA} = [-4, -4]$$
+
+  Vanlig feil: å regne «start minus slutt». Da peker vektoren feil vei. Pass også på minustegnene når koordinatene er negative.
 - **Lengde**: $$\left|[x, y]\right| = \sqrt{x^2 + y^2}$$
+
+  Koordinatene $x$ og $y$ er katetene i en rettvinklet trekant, og vektoren er hypotenusen. Lengden følger derfor av Pytagoras. Avstanden mellom to punkter $A$ og $B$ er lengden av $\overrightarrow{AB}$.
+
+  Eksempel:
+
+  $$\left|[3, 4]\right| = \sqrt{9 + 16} = 5 \qquad \left|[-2, 6]\right| = \sqrt{4 + 36} = \sqrt{40} = 2\sqrt{10}$$
+
+  Vanlig feil: å skrive $(-2)^2 = -4$. Kvadratet er alltid positivt. En annen feil er å regne $\sqrt{x + y}$ eller $x + y$.
 - **Sum og multiplikasjon med tall**: $$[x_1, y_1] + [x_2, y_2] = [x_1 + x_2,\; y_1 + y_2] \qquad t \cdot [x, y] = [tx,\; ty]$$
+
+  Du regner koordinat for koordinat. Geometrisk betyr $\vec{u} + \vec{v}$ at du først går $\vec{u}$ og så $\vec{v}$, med starten på $\vec{v}$ i enden av $\vec{u}$. $t \cdot \vec{v}$ har samme retning som $\vec{v}$ når $t > 0$, og motsatt retning når $t < 0$. Lengden blir ganget med $|t|$.
+
+  Eksempel: $\vec{u} = [1, 3]$ og $\vec{v} = [-2, 5]$ gir
+
+  $$\vec{u} + \vec{v} = [-1, 8] \qquad 3\vec{u} - \vec{v} = [3 + 2,\; 9 - 5] = [5, 4]$$
+
+  Vanlig feil: å gange bare den ene koordinaten med tallet, eller å glemme å bytte fortegn på begge koordinatene når du trekker fra.
 - **Parallelle vektorer** ($\vec{v} \neq \vec{0}$): $$\vec{u} \parallel \vec{v} \;\Leftrightarrow\; \vec{u} = t\,\vec{v} \text{ for et tall } t$$
+
+  To vektorer er parallelle når de har samme eller motsatt retning. Da er den ene et tall ganger den andre. Finn $t$ fra den ene koordinaten, og sjekk at den samme $t$ passer for den andre. En annen test er $x_1 y_2 - x_2 y_1 = 0$.
+
+  Eksempel: $[6, -4] = -2 \cdot [-3, 2]$, så $[6, -4]$ og $[-3, 2]$ er parallelle, med motsatt retning. For $[6, -4]$ og $[3, 1]$ gir $x$-koordinatene $t = 2$, men $2 \cdot 1 = 2 \neq -4$. De er ikke parallelle.
+
+  Vanlig feil: å konkludere ut fra bare den ene koordinaten.
 - **Vektorkjede**: $$\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC} \qquad \overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$$
+
+  Går du fra $A$ til $B$ og så fra $B$ til $C$, har du gått fra $A$ til $C$. I en kjede må hver vektor starte der den forrige slutter. Den andre formelen får du fra kjeden $\overrightarrow{OA} + \overrightarrow{AB} = \overrightarrow{OB}$.
+
+  Eksempel: $\overrightarrow{OA} = [1, 2]$ og $\overrightarrow{OB} = [5, -1]$ gir
+
+  $$\overrightarrow{AB} = [5 - 1,\; -1 - 2] = [4, -3]$$
+
+  Kjeden kan være lang: $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD}$.
+
+  Vanlig feil: å skrive $\overrightarrow{AB} = \overrightarrow{OA} - \overrightarrow{OB}$, eller å lage en kjede som hopper, som $\overrightarrow{AB} + \overrightarrow{CD}$.
 
 ## Nøkkelpunkter
 - En vektor kan flyttes. Det er bare lengden og retningen som teller.
+
+  En vektor har ingen fast plass i planet. Pilen fra $(0, 0)$ til $(3, 4)$ og pilen fra $(2, 1)$ til $(5, 5)$ er den samme vektoren $[3, 4]$. Dette er nyttig i figurer der to sider er like lange og parallelle.
+
+  Eksempel: I parallellogrammet $ABCD$ er $A(1, 1)$, $B(4, 2)$ og $D(2, 4)$. Siden $\overrightarrow{DC} = \overrightarrow{AB} = [3, 1]$, er
+
+  $$C = (2 + 3,\; 4 + 1) = (5, 5)$$
+
+  Vanlig feil: å bruke $\overrightarrow{CD}$ i stedet for $\overrightarrow{DC}$. Retningen må stemme.
 - Tre punkter ligger på en rett linje når $\overrightarrow{AB} \parallel \overrightarrow{AC}$.
+
+  Begge vektorene starter i $A$. Er de parallelle, peker de langs den samme linjen gjennom $A$. Da ligger $B$ og $C$ på den linjen.
+
+  Slik gjør du det: regn ut $\overrightarrow{AB}$ og $\overrightarrow{AC}$, og undersøk om den ene er et tall ganger den andre.
+
+  Eksempel: $A(1, 2)$, $B(3, 5)$ og $C(7, 11)$. $\overrightarrow{AB} = [2, 3]$ og $\overrightarrow{AC} = [6, 9] = 3 \cdot [2, 3]$. Punktene ligger på en rett linje. Med $C(7, 10)$ blir $\overrightarrow{AC} = [6, 8]$, og da passer ikke $t = 3$ for $y$-koordinaten.
+
+  Vanlig feil: å sammenligne to vektorer uten felles punkt, som $\overrightarrow{AB}$ og $\overrightarrow{CD}$. De kan være parallelle uten at punktene ligger på samme linje.
 - Uttrykk vektorer ved to gitte vektorer $\vec{a}$ og $\vec{b}$ med en vektorkjede via punkter du kjenner.
+
+  Når $\vec{a}$ og $\vec{b}$ er gitt, kan du uttrykke andre vektorer i figuren som summer av multipler av dem. Lag en kjede fra start til slutt via punkter der du kjenner vektorene.
+
+  Slik gjør du det: skriv vektoren som en kjede, gjerne via $O$. Bytt ut hver del med $\vec{a}$, $\vec{b}$ eller et multiplum. Gå du en vektor baklengs, får den minustegn.
+
+  Eksempel: I trekanten $OAB$ er $\vec{a} = \overrightarrow{OA}$ og $\vec{b} = \overrightarrow{OB}$, og $M$ er midtpunktet på $AB$:
+
+  $$\overrightarrow{OM} = \overrightarrow{OA} + \frac{1}{2}\overrightarrow{AB} = \vec{a} + \frac{1}{2}\left(\vec{b} - \vec{a}\right) = \frac{1}{2}\vec{a} + \frac{1}{2}\vec{b}$$
+
+  Vanlig feil: å glemme minustegnet når du går baklengs, for eksempel $\overrightarrow{AO} = -\vec{a}$.
 - Skriv eksakte lengder: $\sqrt{20} = 2\sqrt{5}$.
+
+  På del 1 skal svaret være eksakt, ikke et avrundet desimaltall. Forenkle roten ved å finne den største kvadratfaktoren under rottegnet, og trekk den ut: $\sqrt{4 \cdot 5} = \sqrt{4} \cdot \sqrt{5} = 2\sqrt{5}$.
+
+  Eksempel:
+
+  $$\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2} \qquad \sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$$
+
+  Vanlig feil: å dele opp en sum under rottegnet. $\sqrt{16 + 4}$ er $\sqrt{20} = 2\sqrt{5}$, ikke $4 + 2 = 6$.
 
 ## Eksamensoppgaver
 ### eksamen-1: Vektorer i en trekant

@@ -6,15 +6,102 @@ rekkefølge: 3
 
 ## Regler
 - **Nullpunkter**: $$f(x) = 0$$
+
+  Nullpunktene er de $x$-verdiene der grafen skjærer eller berører $x$-aksen. Der er funksjonsverdien 0, så du finner dem ved å løse $f(x) = 0$. Bruk faktorisering, abc-formelen, eller regelen om at et produkt er 0 når én faktor er 0.
+
+  I økonomi er nullpunktene til overskuddet viktige. Der går bedriften fra underskudd til overskudd, eller motsatt.
+
+  Eksempel: Overskuddet er $O(x) = -x^2 + 60x - 500$ kroner. Løs $O(x) = 0$:
+
+  $$x^2 - 60x + 500 = 0 \quad\Rightarrow\quad (x - 10)(x - 50) = 0 \quad\Rightarrow\quad x = 10 \text{ eller } x = 50$$
+
+  Bedriften går med overskudd når den produserer mellom 10 og 50 enheter.
+
+  Vanlig feil: å blande nullpunktene til $f$ og $f'$. Nullpunktene til $f$ er der grafen treffer $x$-aksen. Nullpunktene til $f'$ er der tangenten er vannrett.
 - **Monotoni**: $$f'(x) > 0 \Rightarrow f \text{ vokser}, \qquad f'(x) < 0 \Rightarrow f \text{ avtar}$$
+
+  Fortegnet til $f'(x)$ forteller om grafen går opp eller ned. Er $f'(x) > 0$, har tangentene positivt stigningstall, og grafen stiger. Er $f'(x) < 0$, synker grafen. Monotoni betyr nettopp dette: hvor funksjonen vokser og hvor den avtar.
+
+  Fremgangsmåte: deriver og faktoriser $f'$. Lag fortegnslinje. Les av intervallene der $f'$ er positiv og negativ.
+
+  Eksempel: $f(x) = x^3 - 3x$ gir $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$. Fortegnslinjen viser at $f'$ er positiv for $x < -1$ og $x > 1$, og negativ mellom. Altså vokser $f$ i $\langle \leftarrow, -1]$ og i $[1, \rightarrow\rangle$, og avtar i $[-1, 1]$.
+
+  Vanlig feil: å se på fortegnet til $f$ i stedet for $f'$. At $f(x)$ er positiv, betyr at grafen ligger over $x$-aksen. Det sier ingenting om den stiger.
 - **Ekstremalpunkt** ($f'(a) = 0$ og fortegnsskifte): $$(a, f(a))$$
+
+  Et ekstremalpunkt er et toppunkt eller et bunnpunkt. Der er tangenten vannrett, så $f'(a) = 0$. Men det er ikke nok. $f'$ må også skifte fortegn i $a$. Går fortegnet fra pluss til minus, stiger grafen først og synker etterpå: et toppunkt. Fra minus til pluss gir et bunnpunkt.
+
+  Fremgangsmåte: løs $f'(x) = 0$. Sjekk fortegnsskiftet på fortegnslinjen. Regn ut $y$-koordinaten med $f(a)$.
+
+  Eksempel: $f(x) = x^3 - 3x$ har $f'(x) = 3(x - 1)(x + 1)$. I $x = -1$ skifter $f'$ fra pluss til minus. $f(-1) = -1 + 3 = 2$, så $(-1, 2)$ er et toppunkt. I $x = 1$ skifter $f'$ fra minus til pluss. $f(1) = -2$, så $(1, -2)$ er et bunnpunkt.
+
+  Vanlig feil: å sette $a$ inn i $f'$ for å finne $y$-koordinaten. Da får du alltid 0. Bruk den opprinnelige funksjonen $f$.
 - **Produkt med eksponentialfaktor** ($e^x > 0$ for alle $x$): $$e^x \cdot p(x) = 0 \quad\Leftrightarrow\quad p(x) = 0$$
+
+  Et produkt er 0 bare når minst én faktor er 0. $e^x$ er aldri 0, så den faktoren kan aldri gjøre produktet til 0. Likningen er derfor den samme som $p(x) = 0$. Det samme gjelder for $e^{kx}$ og $e^{-x}$.
+
+  Fremgangsmåte: faktoriser slik at $e^x$ står som en egen faktor. Løs $p(x) = 0$, og skriv en kort begrunnelse: «$e^x$ er aldri 0».
+
+  Eksempel: $(x^2 - 4)e^{-x} = 0$ gir $x^2 - 4 = 0$, altså $x = -2$ eller $x = 2$.
+
+  I eksamensoppgaven gir $e^x(x - 2)^2 = 0$ bare $x = 2$.
+
+  Vanlig feil: å prøve å løse $e^x = 0$ med logaritmer og skrive $x = \ln 0$. $\ln 0$ finnes ikke. Den faktoren gir ingen løsning.
 
 ## Nøkkelpunkter
 - $e^x$ er aldri 0 og alltid positiv. Den påvirker verken nullpunktene eller fortegnet.
+
+  $e^x$ er en potens med positivt grunntall. Den blir aldri 0 og aldri negativ. Grafen ligger hele tiden over $x$-aksen. Den nærmer seg 0 når $x \to -\infty$, men når aldri ned.
+
+  Det har to følger. For det første gir faktoren $e^x$ ingen nullpunkter. For det andre er fortegnet til $e^x \cdot p(x)$ det samme som fortegnet til $p(x)$.
+
+  Fremgangsmåte: faktoriser $f'(x)$ som $e^x \cdot p(x)$. Lag fortegnslinje bare for $p(x)$, og skriv at $e^x > 0$.
+
+  Eksempel: $f(x) = xe^x$ gir $f'(x) = e^x + xe^x = (x + 1)e^x$. Fortegnet bestemmes av $x + 1$. Det er negativt for $x < -1$ og positivt for $x > -1$. Grafen har et bunnpunkt i $\left(-1, -\frac{1}{e}\right)$.
+
+  Vanlig feil: å tro at $e^x = 0$ når $x = 0$. Men $e^0 = 1$.
 - «Vis at $f'(x) = \ldots$»: deriver og faktoriser til du får nøyaktig uttrykket som står i oppgaven.
+
+  Når oppgaven sier «vis at», kjenner du svaret på forhånd. Det du skal vise, er veien dit. Fasiten forteller deg også hvilke faktorer du skal sette utenfor. Et pluss er at du kan bruke uttrykket i neste deloppgave selv om du ikke får vist det.
+
+  Fremgangsmåte:
+
+  1. Deriver med riktig regel.
+  2. Se hvilke faktorer som står i uttrykket fra oppgaven.
+  3. Sett dem utenfor en parentes, og trekk sammen det som er igjen.
+
+  Eksempel: $f(x) = (x + 1)^2 e^x$. Vis at $f'(x) = (x + 1)(x + 3)e^x$.
+
+  $$f'(x) = 2(x + 1)e^x + (x + 1)^2 e^x = (x + 1)e^x\big(2 + (x + 1)\big) = (x + 1)(x + 3)e^x$$
+
+  Vanlig feil: å skrive opp uttrykket fra oppgaven og regne baklengs uten å derivere. Du må vise at derivasjonen fører fram. Alternativt kan du gange ut begge uttrykkene og vise at de er like.
 - Lag fortegnslinje for hver faktor. Avgjør topp eller bunn ut fra fortegnsskiftet, ikke ut fra en skisse alene.
+
+  Fortegnet til et produkt avhenger av hvor mange faktorer som er negative. Et partall negative faktorer gir pluss, et oddetall gir minus. Med én linje per faktor ser du dette tydelig. En skisse alene kan lure deg, for eksempel når grafen er nesten flat eller vinduet på kalkulatoren er dårlig valgt.
+
+  Fremgangsmåte:
+
+  1. Faktoriser $f'(x)$.
+  2. Lag én linje per faktor. Marker nullpunktet og fortegnet på hver side.
+  3. Lag en nederste linje for $f'(x)$ ved å gange fortegnene.
+  4. Les av fortegnsskiftene.
+
+  Eksempel: $g'(x) = e^x \cdot x \cdot (x - 2)$. $e^x$ er alltid positiv. $x$ skifter fra minus til pluss i 0. $x - 2$ skifter fra minus til pluss i 2. Produktet blir pluss, minus, pluss. Da er det et toppunkt i $x = 0$ og et bunnpunkt i $x = 2$.
+
+  Vanlig feil: å tro at hvert nullpunkt gir fortegnsskifte. En faktor i andre, som $(x - 2)^2$, er aldri negativ. Den gir ikke noe fortegnsskifte, og da er det ikke et ekstremalpunkt.
 - I uttrykk med $e^x$ inni andre uttrykk, som $e^x(4 - e^x)$, er det lurt å se på $e^x$ som én størrelse.
+
+  Står $e^x$ flere steder, blir uttrykket oversiktlig når du ser på $e^x$ som én størrelse. Kall den gjerne $u$. Da blir $e^x\left(4 - e^x\right)$ til $u(4 - u)$, og $e^{2x}$ blir $u^2$. Til slutt går du tilbake til $x$ med $\ln$.
+
+  Fremgangsmåte for fortegn: $e^x$ vokser. Derfor er $e^x < 2$ når $x < \ln 2$, og $e^x > 2$ når $x > \ln 2$.
+
+  Eksempel: $f(x) = e^{2x} - 6e^x$ gir
+
+  $$f'(x) = 2e^{2x} - 6e^x = 2e^x\left(e^x - 3\right)$$
+
+  $f'(x) = 0$ når $e^x = 3$, altså $x = \ln 3$. For $x < \ln 3$ er $e^x - 3$ negativ, og for $x > \ln 3$ er den positiv. Det er et bunnpunkt. $f(\ln 3) = 9 - 18 = -9$, så bunnpunktet er $(\ln 3, -9)$.
+
+  Vanlig feil: å skrive $e^{2x} = 2e^x$. Riktig er $e^{2x} = \left(e^x\right)^2$.
 
 ## Eksamensoppgaver
 ### eksamen-6: Drøft en funksjon med e og et kvadrat

@@ -64,6 +64,26 @@ After the frontmatter come a one-to-three-sentence intro and then these `##` sec
 
 1. `## Regler`: a bullet list. Each bullet is `**Name**` (with conditions in parentheses), then a display formula `$$…$$`.
 2. `## Nøkkelpunkter`: a bullet list of what a teacher should go through: common mistakes, how to check answers, what exams ask for.
+
+Every bullet in these two sections has an explanation under it, shown on the site behind «Vis forklaring»:
+- Leave a blank line after the bullet, then indent every explanation line exactly two spaces. Separate paragraphs with a blank line.
+- Explain what the rule or point says in words, why it holds (at the level of the subject), and when to use it. Then give `Eksempel:` with a short worked example, and `Vanlig feil:` where there is a typical mistake.
+- At least 30 words (display math and code blocks not counted); usually 60–180.
+- Start the section with its first bullet: the site drops text above it.
+- Put display math `$$…$$` on its own indented line, with a blank line before and after.
+- Never change the bullet line itself: a rule's name is the id of the checklist item saved on lessons.
+
+```markdown
+- **Tangenslikning**: $$\tan u = a \;\Rightarrow\; u = u_0 + n \cdot \pi$$
+
+  Tangens har periode $\pi$, så vi trenger bare én grunnløsning, $u_0 = \tan^{-1} a$, og legger til $n \cdot \pi$.
+
+  Eksempel: $\tan x = \sqrt{3}$ gir
+
+  $$x = \frac{\pi}{3} + n \cdot \pi$$
+
+  Vanlig feil: å legge til $n \cdot 2\pi$. Da mister du halvparten av løsningene.
+```
 3. `## Eksamensoppgaver`: tasks built on real LK20 exam tasks (below).
 4. `## Øvingsoppgaver`: original practice tasks (below).
 

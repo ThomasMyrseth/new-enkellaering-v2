@@ -6,14 +6,96 @@ Et direkte bevis starter med det som er gitt og kommer fram til påstanden med g
 
 ## Regler
 - **Direkte bevis**: $$\text{antakelse} \Rightarrow \text{steg 1} \Rightarrow \dots \Rightarrow \text{påstand}$$
+
+  I et direkte bevis starter du med det som er gitt, altså antakelsen. Så tar du ett steg om gangen, og hvert steg må følge logisk av det forrige. Pilen $\Rightarrow$ betyr «medfører». Når siste steg er selve påstanden, er beviset ferdig. Det holder for alle tilfeller fordi du bare har brukt det som er felles for alle tilfellene.
+
+  Bruk direkte bevis når påstanden har formen «dersom $A$, så $B$», og du ser en vei fra $A$ til $B$ med algebra eller vektorregning.
+
+  Eksempel: Påstand: summen av tre påfølgende heltall er delelig med 3. La $n$ være et vilkårlig heltall. Da er tallene $n$, $n + 1$ og $n + 2$, og
+
+  $$n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)$$
+
+  Summen er 3 ganger heltallet $n + 1$. Altså er den delelig med 3.
+
+  Vanlig feil: å starte med påstanden og regne til noe som er sant, for eksempel $0 = 0$. Da har du vist feil retning. Du må gå fra antakelsen til påstanden.
 - **Moteksempel**: $$\text{ett tilfelle der påstanden ikke stemmer} \Rightarrow \text{påstanden er usann}$$
+
+  En generell påstand sier at noe gjelder for alle tilfeller. Finner du ett eneste tilfelle der den ikke stemmer, er påstanden usann. Dette tilfellet kalles et moteksempel. Du trenger ikke forklare hvorfor påstanden feiler generelt. Det holder å vise ett konkret tilfelle og regne det ut.
+
+  Bruk moteksempel når du mistenker at påstanden er feil, eller når oppgaven ber deg vise at noe ikke alltid gjelder. Prøv små tall, null, negative tall og spesialtilfeller.
+
+  Eksempel: Påstand: dersom $a^2 = b^2$, er $a = b$. Ta $a = 2$ og $b = -2$. Da er $a^2 = 4$ og $b^2 = 4$, så antakelsen er oppfylt. Men $a \ne b$. Påstanden er altså usann.
+
+  Vanlig feil: å velge et moteksempel som ikke oppfyller antakelsen i påstanden. Sjekk alltid at «dersom»-delen stemmer, og at det bare er konklusjonen som feiler.
 - **Nyttig regel for vektorer**: $$(\vec{p} + \vec{q}) \cdot (\vec{p} - \vec{q}) = |\vec{p}|^2 - |\vec{q}|^2$$
+
+  Dette er konjugatsetningen $(a + b)(a - b) = a^2 - b^2$, men for skalarprodukt av vektorer. Du ganger ut parentesene med den distributive regelen:
+
+  $$(\vec{p} + \vec{q}) \cdot (\vec{p} - \vec{q}) = \vec{p} \cdot \vec{p} - \vec{p} \cdot \vec{q} + \vec{q} \cdot \vec{p} - \vec{q} \cdot \vec{q}$$
+
+  Siden $\vec{p} \cdot \vec{q} = \vec{q} \cdot \vec{p}$, faller de to midtleddene bort. Og $\vec{p} \cdot \vec{p} = |\vec{p}|^2$. Da står bare $|\vec{p}|^2 - |\vec{q}|^2$ igjen.
+
+  Bruk regelen når du skal vise at to vektorer står vinkelrett. I et parallellogram utspent av $\vec{p}$ og $\vec{q}$ er diagonalene $\vec{p} + \vec{q}$ og $\vec{p} - \vec{q}$. Er $|\vec{p}| = |\vec{q}|$ (en rombe), blir skalarproduktet $0$, så diagonalene står vinkelrett.
+
+  Eksempel: $\vec{p} = [1, 2, 2]$ og $\vec{q} = [2, 0, 1]$ gir $|\vec{p}|^2 = 9$ og $|\vec{q}|^2 = 5$. Regelen gir $9 - 5 = 4$. Kontroll: $[3, 2, 3] \cdot [-1, 2, 1] = -3 + 4 + 3 = 4$.
+
+  Vanlig feil: å glemme kryssleddene når du ganger ut. De faller bort her, men i $(\vec{p} + \vec{q}) \cdot (\vec{p} + \vec{q})$ blir de $2\,\vec{p} \cdot \vec{q}$.
 
 ## Nøkkelpunkter
 - Bruk generelle symboler, ikke konkrete tall: et partall er $2m$, et oddetall er $2m + 1$.
+
+  Et bevis må dekke alle tilfeller på en gang. Derfor skriver du tallene med bokstaver som står for et vilkårlig heltall. Et partall er 2 ganger et heltall, altså $2m$. Et oddetall er ett mer enn et partall, altså $2m + 1$. Målet er ofte å skrive svaret på samme form: $2 \cdot (\text{heltall})$ eller $2 \cdot (\text{heltall}) + 1$.
+
+  Slik gjør du det:
+  1. Skriv hvert tall med en egen bokstav, for eksempel $2m + 1$ og $2n + 1$.
+  2. Regn ut uttrykket i påstanden.
+  3. Faktoriser ut 2 og vis at det som står igjen, er et heltall.
+
+  Eksempel: Kvadratet av et oddetall er et oddetall:
+
+  $$(2m + 1)^2 = 4m^2 + 4m + 1 = 2(2m^2 + 2m) + 1$$
+
+  Siden $2m^2 + 2m$ er et heltall, er kvadratet et oddetall.
+
+  Vanlig feil: å bruke samme bokstav for to ulike tall. Skriver du begge oddetallene som $2m + 1$, har du bare bevist påstanden for to like tall.
 - Et bevis med ett eller flere eksempler er ikke et bevis. Det viser bare at påstanden stemmer i de tilfellene.
+
+  En påstand som «for alle $n$» handler om uendelig mange tilfeller. Du kan aldri sjekke alle med eksempler. Selv om påstanden stemmer for de ti første tallene, kan den feile for det ellevte. Eksempler er likevel nyttige: de gir deg en idé, og de kan avsløre et moteksempel.
+
+  Eksempel: Påstand: $n^2 - n + 11$ er et primtall for alle naturlige tall $n$. For $n = 1, 2, \dots, 10$ får du $11, 13, 17, 23, 31, 41, 53, 67, 83, 101$. Alle er primtall. Men for $n = 11$ får du
+
+  $$11^2 - 11 + 11 = 121 = 11^2$$
+
+  Det er ikke et primtall. Ti eksempler var altså ikke nok.
+
+  Slik gjør du det i stedet: bruk eksemplene til å se et mønster. Skriv så beviset med generelle symboler, slik at hvert steg gjelder for alle tilfeller. Vanlig feil: å avslutte med «det stemmer for alle tallene jeg har prøvd, altså er påstanden sann».
 - I vektorbevis: skriv lengder som skalarprodukter, $|\vec{p}|^2 = \vec{p} \cdot \vec{p}$, og bruk regnereglene.
+
+  Lengder er vanskelige å regne med direkte, fordi $|\vec{a} + \vec{b}|$ ikke er lik $|\vec{a}| + |\vec{b}|$. Men kvadratet av en lengde er et skalarprodukt, og skalarprodukt kan du gange ut som vanlige parenteser. Da kan du bruke det som er gitt, for eksempel at $\vec{a} \cdot \vec{b} = 0$ når vektorene står vinkelrett.
+
+  Slik gjør du det:
+  1. Uttrykk sidene i figuren som vektorer.
+  2. Skriv lengden i annen som skalarprodukt av vektoren med seg selv.
+  3. Gang ut med de distributive og kommutative reglene.
+  4. Sett inn det som er gitt, og forenkle.
+
+  Eksempel: Pytagoras med vektorer. Er $\vec{a} \perp \vec{b}$, så er $\vec{a} \cdot \vec{b} = 0$, og
+
+  $$|\vec{a} + \vec{b}|^2 = (\vec{a} + \vec{b}) \cdot (\vec{a} + \vec{b}) = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2$$
+
+  Vanlig feil: å skrive $|\vec{a} + \vec{b}| = |\vec{a}| + |\vec{b}|$. Med $\vec{a} = [3, 0, 0]$ og $\vec{b} = [0, 4, 0]$ er $|\vec{a} + \vec{b}| = 5$, ikke $7$.
 - Forklar de bærende ideene med ord: hvorfor virker hvert steg?
+
+  Et bevis skal overbevise en leser, ikke bare vise utregning. På eksamen gir sensor poeng for argumentasjonen. En regnekjede uten ord kan være riktig, men leseren ser ikke hvilken regel du bruker, eller hvorfor siste linje beviser påstanden.
+
+  Slik gjør du det:
+  1. Skriv hva som er gitt, og hva du skal vise.
+  2. Skriv kort hvilken regel du bruker i hvert viktige steg, for eksempel «fordi $\vec{p} \cdot \vec{q} = \vec{q} \cdot \vec{p}$».
+  3. Avslutt med en setning som knytter svaret til påstanden.
+
+  Eksempel: «La $2m + 1$ og $2n + 1$ være to oddetall, der $m$ og $n$ er heltall. Summen er $2m + 2n + 2 = 2(m + n + 1)$. Siden $m + n + 1$ er et heltall, er summen 2 ganger et heltall. Altså er summen et partall.»
+
+  Vanlig feil: å stoppe ved $2(m + n + 1)$ uten konklusjon. Skriv alltid hva uttrykket betyr, og at påstanden dermed er bevist.
 
 ## Eksamensoppgaver
 ### eksamen-2: Et ugyldig bevis med vektorer

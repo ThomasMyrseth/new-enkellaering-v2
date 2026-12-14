@@ -6,16 +6,116 @@ To figurer er kongruente når de har samme form og samme størrelse, slik at den
 
 ## Regler
 - **Kongruente figurer** (formlike med forhold 1): $$k = 1 \;\Rightarrow\; a' = a,\ b' = b,\ c' = c$$
+
+  To figurer er kongruente når de har samme form og samme størrelse. Du kan legge den ene nøyaktig oppå den andre, kanskje etter at du har snudd eller vendt den. Kongruente figurer er formlike med forholdet $k = 1$. Da blir hver side like lang som sin partner: $a' = a$, $b' = b$ og $c' = c$. Vinklene er også like.
+
+  Bruk dette når du vet at to figurer er kongruente. Da kjenner du alle sidene og vinklene i den ene, selv om du bare har målt dem i den andre.
+
+  Eksempel: To A4-ark er kongruente. Begge er 21 cm ganger 29,7 cm, og de passer nøyaktig oppå hverandre.
+
+  Vanlig feil: å tro at to figurer med samme areal er kongruente. Et rektangel på 2 cm ganger 8 cm og et kvadrat på 4 cm ganger 4 cm har begge arealet 16 cm², men de har ulik form.
 - **Side-side-side** (alle tre sider like lange): $$a = a',\ b = b',\ c = c' \;\Rightarrow\; \triangle ABC \cong \triangle A'B'C'$$
+
+  Er alle tre sidene i én trekant like lange som de tre sidene i en annen trekant, er trekantene kongruente. Tegnet $\cong$ betyr «er kongruent med».
+
+  Hvorfor? Tenk deg at du har tre pinner med faste lengder. Det finnes bare én trekant du kan lage med dem. Trekanten er stiv og kan ikke klemmes til en annen form. Med fire pinner er det annerledes: Et kvadrat kan dyttes skjevt. Derfor bruker man trekanter i takstoler og bruer.
+
+  Eksempel: Trekant 1 har sidene 5 cm, 6 cm og 7 cm. Trekant 2 har sidene 7 cm, 5 cm og 6 cm. Sorterer du sidene, ser du at de er like. Trekantene er kongruente.
+
+  Vanlig feil: å sjekke bare to av sidene. To like sider er ikke nok, for den tredje siden kan være forskjellig.
 - **Side-vinkel-side** (to sider og vinkelen mellom dem like): $$b = b',\ \angle A = \angle A',\ c = c' \;\Rightarrow\; \triangle ABC \cong \triangle A'B'C'$$
+
+  Har to trekanter to like sider og like stor vinkel mellom disse sidene, er de kongruente. I formelen er $b$ og $c$ de to sidene som møtes i hjørnet $A$, og $\angle A$ er vinkelen mellom dem.
+
+  Hvorfor? Tenk deg to pinner som er festet sammen i den ene enden, med en fast vinkel mellom seg. Da ligger de to andre endene på faste steder. Den tredje siden går mellom dem, og den kan bare ha én lengde. Trekanten er bestemt.
+
+  Eksempel: To trekanter har begge sidene 4 cm og 6 cm, med en vinkel på $50^\circ$ mellom dem. Da er trekantene kongruente, og den tredje siden er like lang i begge.
+
+  Vanlig feil: å bruke en vinkel som ikke ligger mellom de to sidene. Da kan du få to ulike trekanter med de samme opplysningene.
 - **Vinkel-side-vinkel** (en side og vinklene ved den like): $$\angle B = \angle B',\ a = a',\ \angle C = \angle C' \;\Rightarrow\; \triangle ABC \cong \triangle A'B'C'$$
+
+  Har to trekanter én like lang side og like store vinkler i begge endene av denne siden, er de kongruente. I formelen er $a$ siden mellom hjørnene $B$ og $C$.
+
+  Hvorfor? Tegn siden $a$. I hvert endepunkt tegner du en linje med den gitte vinkelen. De to linjene møtes i ett punkt, og det punktet er det tredje hjørnet. Det finnes bare ett slikt punkt, så trekanten er bestemt.
+
+  Eksempel: To trekanter har begge en side på 8 cm, med vinklene $40^\circ$ og $70^\circ$ i endene. Da er trekantene kongruente. Den tredje vinkelen er
+
+  $$180^\circ - 40^\circ - 70^\circ = 70^\circ$$
+
+  i begge trekantene.
+
+  Vanlig feil: å sammenligne sider som ikke svarer til hverandre. Siden må ligge mellom de to like vinklene i begge trekantene.
 
 ## Nøkkelpunkter
 - Alle kongruente figurer er formlike, men formlike figurer er bare kongruente når forholdet er 1.
+
+  Kongruens er et spesialtilfelle av formlikhet. Kongruente figurer har samme form, så de er alltid formlike. Formlike figurer har samme form, men kan ha ulik størrelse. De er bare kongruente når forholdet er $k = 1$.
+
+  Slik sjekker du to trekanter:
+
+  1. Sorter sidene og par dem.
+  2. Del hver side i den ene trekanten på sin partner i den andre.
+  3. Får du 1 hver gang, er trekantene kongruente.
+  4. Får du det samme tallet hver gang, men ikke 1, er de bare formlike.
+  5. Får du ulike tall, er de verken formlike eller kongruente.
+
+  Eksempel: Trekant 1 har sidene 2, 3 og 4 cm. Trekant 2 har sidene 5, 7,5 og 10 cm.
+
+  $$\frac{5}{2} = \frac{7{,}5}{3} = \frac{10}{4} = 2{,}5$$
+
+  Trekantene er formlike med $k = 2{,}5$, men ikke kongruente.
 - Speiling, rotasjon og parallellforskyvning gir kongruente figurer. Forstørring og forminskning gir formlike figurer.
+
+  Speiling, rotasjon og parallellforskyvning flytter figuren, men endrer ikke lengder eller vinkler. Figuren får bare en ny plass, en ny retning eller blir vendt. Derfor er den nye figuren kongruent med den gamle. Forstørring og forminskning ganger alle lengder med $k$. Vinklene blir de samme, så du får en formlik figur.
+
+  Eksempel: En trekant har hjørnene $(1, 1)$, $(4, 1)$ og $(1, 3)$. Sidene langs aksene er 3 og 2.
+
+  - Parallellforskyver du den 5 til høyre, får du $(6, 1)$, $(9, 1)$ og $(6, 3)$. Sidene er fortsatt 3 og 2, så trekanten er kongruent.
+  - Forstørrer du den med $k = 2$ ut fra origo, får du $(2, 2)$, $(8, 2)$ og $(2, 6)$. Sidene blir 6 og 4, så trekanten er formlik.
+
+  Vanlig feil: å tro at et speilbilde ikke er kongruent fordi det vender motsatt vei. Du kan snu arket og legge figurene oppå hverandre.
 - Tre like vinkler er ikke nok for kongruens. Trekantene kan ha samme form, men ulik størrelse.
+
+  Vinklene bestemmer bare formen til en trekant, ikke størrelsen. Har to trekanter tre like vinkler, er de formlike. Men den ene kan være mye større enn den andre.
+
+  Eksempel: En likesidet trekant med sider på 2 cm og en likesidet trekant med sider på 5 cm har begge tre vinkler på $60^\circ$. De har samme form, men ulik størrelse. De er formlike, ikke kongruente.
+
+  Derfor har alle kongruensreglene minst én side med: side-side-side, side-vinkel-side og vinkel-side-vinkel. Det er siden som låser størrelsen.
+
+  Vanlig feil: å konkludere med kongruens bare fordi vinklene er like. Sjekk alltid at minst én samsvarende side også er like lang.
 - Endre forutsetninger: kjenner du bare to sider av en trekant, finnes det mange ulike trekanter. Legg til én opplysning om gangen og se hva som skjer.
+
+  Kjenner du bare to sider av en trekant, kan du lage mange ulike trekanter. Tenk deg to pinner på 5 cm og 7 cm som er festet sammen i den ene enden, som et hengsel. Du kan åpne og lukke vinkelen mellom dem. Den tredje siden kan da være alt mellom 2 cm og 12 cm.
+
+  Slik undersøker du:
+
+  1. Skriv opp hva du vet.
+  2. Spør: Hvor mange trekanter passer med dette?
+  3. Legg til én opplysning, for eksempel vinkelen mellom sidene eller den tredje siden.
+  4. Sjekk om trekanten nå er bestemt.
+
+  Eksempel: Sidene er 5 cm og 7 cm. Er vinkelen mellom dem $30^\circ$, blir den tredje siden kort. Er vinkelen $150^\circ$, blir den lang. Legger du til at vinkelen er $90^\circ$, passer det med side-vinkel-side. Da finnes det bare én trekant.
+
+  Tips: Kongruensreglene viser hvilke opplysninger som er nok. Når opplysningene passer med én av dem, er trekanten bestemt.
 - Undersøk først med tall og tabell, og vis det deretter algebraisk med bokstaver.
+
+  I matematikk undersøker vi ofte i to steg. Først prøver du med noen tall og ser etter et mønster. Så viser du med bokstaver at mønsteret gjelder for alle tall. En tabell kan bare vise noen tilfeller. Bokstavene viser at det alltid stemmer.
+
+  Eksempel: Hva skjer med arealet av et kvadrat når du dobler siden?
+
+  | Side | Areal | Dobbel side | Nytt areal |
+  |---|---|---|---|
+  | 1 | 1 | 2 | 4 |
+  | 3 | 9 | 6 | 36 |
+  | 5 | 25 | 10 | 100 |
+
+  Arealet blir 4 ganger så stort hver gang. Med bokstaver: Siden er $s$, så arealet er $s^2$. Den doble siden er $2s$, og arealet blir
+
+  $$(2s)^2 = 2s \cdot 2s = 4s^2$$
+
+  Nå vet du at det gjelder for alle kvadrater.
+
+  Vanlig feil: å tro at noen eksempler i en tabell er et bevis. Et mønster kan stemme for de tallene du prøvde, men ikke for alle.
 
 ## Eksamensoppgaver
 

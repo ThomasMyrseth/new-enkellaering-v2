@@ -6,16 +6,114 @@ rekkefølge: 3
 
 ## Regler
 - **Modelleringssyklusen**: $$\text{problem} \rightarrow \text{modell} \rightarrow \text{beregning} \rightarrow \text{tolkning} \rightarrow \text{vurdering}$$
+
+  Modellering skjer i fem trinn. Du starter med et problem fra virkeligheten. Så lager du en matematisk modell, for eksempel en funksjon. Med modellen gjør du beregninger. Deretter tolker du svarene i situasjonen. Til slutt vurderer du om modellen og svarene er rimelige.
+
+  Syklusen kan gå flere runder. Viser vurderingen at modellen er for enkel, går du tilbake og lager en bedre.
+
+  Eksempel: problemet er hvor lang tid det tar å spare 20 000 kroner til en tur. Du har 3500 kroner og sparer 1500 kroner i måneden, så modellen er $S(x) = 1500x + 3500$. Beregningen gir
+
+  $$1500x + 3500 = 20\,000 \quad\Rightarrow\quad x = 11$$
+
+  Tolkningen er at du har nok etter 11 måneder. I vurderingen skriver du at modellen antar like stort sparebeløp hver måned og ser bort fra renter.
+
+  Vanlig feil: å stoppe etter beregningen. Tolkning og vurdering er en del av svaret.
 - **Sum av beløp som vokser med samme prosent** (første beløp $a$, vekstfaktor $b$, $n$ beløp): $$a + ab + ab^2 + \cdots + ab^{n-1}$$
+
+  Når et beløp vokser med samme prosent hver periode, og du skal legge sammen alle beløpene, får du denne summen. $a$ er det første beløpet, $b$ er vekstfaktoren, og $n$ er antall beløp. Det siste leddet er $ab^{n-1}$, fordi det første beløpet har eksponent 0.
+
+  Hvert ledd er det forrige ganget med $b$. Summen er altså verdiene $f(0), f(1), \dots, f(n - 1)$ til den eksponentielle modellen $f(x) = a \cdot b^x$, lagt sammen.
+
+  Eksempel: du sparer 500 kroner første måned og øker sparebeløpet med 5 % hver måned. Etter 6 måneder har du spart
+
+  $$500 + 500 \cdot 1{,}05 + 500 \cdot 1{,}05^2 + \dots + 500 \cdot 1{,}05^5 \approx 3401$$
+
+  altså omtrent 3401 kroner. Med få ledd kan du regne ut hvert ledd og legge sammen. Med mange ledd bruker du regneark eller en løkke i et program.
+
+  Vanlig feil: å ta med $ab^n$ som siste ledd. Da får du $n + 1$ beløp. Tell leddene: eksponentene går fra 0 til $n - 1$.
 - **Lineær modell**: $$f(x) = ax + b$$
+
+  En lineær modell passer når noe øker eller synker med like mye hver periode. $a$ er endringen per periode, og $b$ er startverdien når $x = 0$.
+
+  I et modelleringsarbeid er den lineære modellen ofte et godt første forsøk. Den er lett å forklare, for eksempel «prisen øker med 5 kroner per år». Du finner $a$ fra to kjente verdier med $a = \frac{y_2 - y_1}{x_2 - x_1}$, og $b$ fra startverdien.
+
+  Eksempel: en kinobillett kostet 120 kroner i 2018 og 150 kroner i 2024. La $x$ være antall år etter 2018. Da er $a = \frac{150 - 120}{6} = 5$, og
+
+  $$f(x) = 5x + 120$$
+
+  Modellen gir $f(12) = 180$ kroner i 2030.
+
+  Vanlig feil: å bruke selve årstallet som $x$, slik at du regner ut $f(2030)$. Velg et startår, og la $x$ være antall år etter det.
 - **Eksponentiell modell**: $$f(x) = a \cdot b^x$$
+
+  En eksponentiell modell passer når noe endres med samme prosent hver periode. $a$ er startverdien, og $b$ er vekstfaktoren. Typiske eksempler er renter, befolkningsvekst og verditap.
+
+  Kjenner du to verdier med $n$ perioder imellom, er $b^n$ lik forholdet mellom siste og første verdi. Da finner du $b$ ved å opphøye forholdet i $\frac{1}{n}$.
+
+  Eksempel: kinobilletten gikk fra 120 til 150 kroner på 6 år. Forholdet er $\frac{150}{120} = 1{,}25$, og
+
+  $$b = 1{,}25^{\frac{1}{6}} \approx 1{,}038$$
+
+  Prisen øker med omtrent 3,8 % per år, og $f(x) = 120 \cdot 1{,}038^x$. Modellen gir $f(12) \approx 188$ kroner i 2030. Det er litt mer enn den lineære modellen gir.
+
+  Vanlig feil: å dele den samlede økningen på antall år og kalle det en fast prosent per år. 25 % på 6 år er ikke $\frac{25}{6} \approx 4{,}2$ % per år.
 
 ## Nøkkelpunkter
 - Start med å skrive hva variablene betyr og hvilke antakelser du gjør.
+
+  Før du regner, skriver du hva $x$ og $f(x)$ står for, med enhet. Skriv også hvilke antakelser modellen bygger på. Antakelser er forenklinger du gjør med vilje, for eksempel at renten er fast, eller at prisen øker like mye hvert år.
+
+  Antakelsene forteller leseren når modellen kan brukes. De gjør det også lettere å vurdere modellen til slutt, for du vet hva som kan svikte.
+
+  Slik gjør du det. Skriv «$x$ er ...» og «$f(x)$ er ...» med enheter. List opp to eller tre antakelser. Nevn hvor tallene kommer fra.
+
+  Eksempel: «$x$ er antall år etter 2024. $f(x)$ er antall innbyggere i kommunen. Jeg antar at folketallet vokser med samme prosent hvert år, og at det ikke skjer store endringer i inn- og utflytting. Tallene er hentet fra kommunens nettside.»
+
+  Vanlig feil: å hoppe rett til formelen. Da vet ikke leseren hva tallene betyr, og vurderingen blir tynn.
 - Velg modelltype ut fra situasjonen: fast økning i kroner gir lineær modell, fast økning i prosent gir eksponentiell modell.
+
+  Situasjonen forteller ofte hvilken modell du skal bruke. Øker noe med like mange kroner hver gang, er modellen lineær. Øker noe med like mange prosent hver gang, er modellen eksponentiell.
+
+  Lineær vekst legger til et fast tall hver periode. Eksponentiell vekst ganger med en fast vekstfaktor, så økningen i kroner blir større og større.
+
+  Slik gjør du det. Let etter ord i teksten. «Kroner per år» eller «øker med 500 kroner» tyder på lineær modell. «Prosent per år», «rente» eller «halveres» tyder på eksponentiell modell.
+
+  Eksempel: en lønn starter på 450 000 kroner og øker med 15 000 kroner per år. Modellen er $L(x) = 15\,000x + 450\,000$. En sparekonto med 50 000 kroner får 4 % rente per år. Modellen er $S(x) = 50\,000 \cdot 1{,}04^x$.
+
+  Vanlig feil: å velge modelltype bare ut fra grafen. Over kort tid ser eksponentiell vekst nesten lineær ut.
 - En summering over mange perioder gjøres best med regneark eller en løkke i et program.
+
+  Når du skal legge sammen beløp over mange perioder, blir det tungt å regne for hånd. Et regneark eller et program gjør det raskt og uten slurvefeil.
+
+  Med regneark lager du én rad per periode. Kolonne A har periodenummeret, og kolonne B har beløpet. Den første cellen i kolonne B er startbeløpet. Cellen under ganger cellen over med vekstfaktoren, for eksempel `=B2*1,05`. Kopier formelen nedover, og summer kolonnen med `=SUMMER(B2:B25)`.
+
+  Med Python bruker du en løkke. Programmet starter med summen 0. For hver periode legger det beløpet til summen, for eksempel med `sum = sum + a * b**x`. Etter løkken skriver det ut summen.
+
+  Eksempel: du setter av 1000 kroner første måned, og beløpet øker med 1 % per måned i 24 måneder. Både regnearket og løkken gir omtrent 26 973 kroner til sammen.
+
+  Vanlig feil: at løkken går én gang for mye eller for lite. I Python gir `range(0, 24)` verdiene 0 til 23, altså 24 perioder.
 - Vurder gyldighetsområdet: en modell som passer i ett år, passer ikke nødvendigvis i ti.
+
+  Gyldighetsområdet er de verdiene av $x$ der modellen gir svar du kan stole på. En modell lages fra data i en bestemt periode. Utenfor den perioden kan virkeligheten endre seg, mens modellen fortsetter som før.
+
+  Slik gjør du det. Se hvilke $x$-verdier dataene dekker. Tenk over hva som kan endre seg senere, som priser, politikk eller naturlige grenser. Skriv et gyldighetsområde, og begrunn det.
+
+  Eksempel: en ny butikk får 10 % flere kunder hver måned det første året. Den starter med 2000 kunder i måneden. Etter ti år, altså 120 måneder, gir modellen
+
+  $$2000 \cdot 1{,}1^{120} \approx 1{,}9 \cdot 10^8$$
+
+  kunder i måneden. Det er over 30 ganger så mange som det bor i Norge. Modellen gjelder bare den første tiden.
+
+  Vanlig feil: å bruke modellen langt fram i tid uten å kommentere det.
 - En god presentasjon har problemstilling, modell, beregninger, en graf og en kritisk vurdering.
+
+  I 2P-Y skal du planlegge og presentere et modelleringsarbeid. En god presentasjon følger modelleringssyklusen, slik at tilhøreren kan følge tankegangen fra spørsmål til svar.
+
+  Ta med fem deler. Problemstillingen er spørsmålet du vil svare på. Modellen er funksjonen, med forklaring av variablene og antakelsene. Beregningene viser hvordan du bruker modellen. Grafen gjør utviklingen lett å se. Den kritiske vurderingen sier hvor godt modellen passer og hvor lenge den gjelder.
+
+  Eksempel: problemstillingen er «Når kan jeg kjøpe en brukt bil til 60 000 kroner?». Modellen er $S(x) = 2500x + 10\,000$ kroner etter $x$ måneder. Beregningen $S(x) = 60\,000$ gir $x = 20$. Grafen viser linjen og den vannrette linjen $y = 60\,000$ i GeoGebra. I vurderingen skriver du at modellen ser bort fra renter og uventede utgifter, og at bilprisen kan endre seg.
+
+  Vanlig feil: å vise mange utregninger, men ingen vurdering. Vurderingen viser at du forstår hva modellen kan og ikke kan.
 
 ## Eksamensoppgaver
 ### eksamen-3: Sparing til klassetur

@@ -6,13 +6,77 @@ Et overslag er en rask, omtrentlig utregning med avrundede tall. Den brukes til 
 
 ## Regler
 - **Overslag ved ganging** (rund ett tall opp og ett ned): $$48 \cdot 21 \approx 50 \cdot 20 = 1000$$
+
+  Når du ganger to tall i hodet, runder du dem først til tall som er lette å gange. Runder du det ene opp og det andre ned, veier feilene omtrent opp for hverandre. Her ble 48 litt større og 21 litt mindre. Svaret 1000 ligger derfor nær det nøyaktige svaret, $48 \cdot 21 = 1008$.
+
+  Bruk regelen når du skal sjekke en utregning eller gi et raskt svar uten kalkulator.
+
+  Eksempel: Du kjøper 38 esker fliser til 52 kroner per eske. Rund 38 opp til 40 og 52 ned til 50:
+
+  $$38 \cdot 52 \approx 40 \cdot 50 = 2000$$
+
+  Den nøyaktige prisen er $38 \cdot 52 = 1976$ kroner, så overslaget bommer med bare 24 kroner.
+
+  Vanlig feil: å runde begge tallene opp. Da blir overslaget unødvendig mye for stort.
 - **Avvik i prosent**: $$\frac{\text{overslag} - \text{nøyaktig verdi}}{\text{nøyaktig verdi}} \cdot 100$$
+
+  Formelen forteller hvor mange prosent overslaget bommer med. Telleren er forskjellen mellom overslaget og den nøyaktige verdien. Vi deler på den nøyaktige verdien, fordi det er den vi sammenligner med. Til slutt ganger vi med 100 for å få prosent.
+
+  Er svaret positivt, er overslaget for høyt. Er det negativt, er overslaget for lavt. Et avvik på noen få prosent er som regel et godt overslag.
+
+  Eksempel: Et overslag over en handel ga 800 kroner, og den nøyaktige prisen var 784 kroner.
+
+  $$\frac{800 - 784}{784} \cdot 100 \approx 2{,}0$$
+
+  Overslaget er omtrent 2,0 % for høyt.
+
+  Vanlig feil: å dele på overslaget i stedet for den nøyaktige verdien. Da får du feil prosent.
 
 ## Nøkkelpunkter
 - Rund av til tall som er lette å regne med i hodet.
+
+  Poenget med et overslag er at det skal gå fort. Velg derfor runde tall som hele tiere, hundrere eller tusener. Hvor mye du runder av, avhenger av tallene. Små tall runder du til nærmeste tier, store tall til nærmeste hundrer eller tusen.
+
+  Eksempel: Du handler varer til 312 kroner, 189 kroner og 497 kroner. Rund av til nærmeste hundrer:
+
+  $$312 + 189 + 497 \approx 300 + 200 + 500 = 1000$$
+
+  Den nøyaktige summen er 998 kroner, så overslaget er svært nær.
+
+  Vanlig feil: å runde til tall som fortsatt er vanskelige å regne med, for eksempel 310 og 190. Da tar overslaget nesten like lang tid som den nøyaktige utregningen.
 - Ved ganging blir overslaget bedre hvis du runder det ene tallet opp og det andre ned.
+
+  Runder du begge tallene opp, blir begge faktorene for store, og feilen vokser. Runder du det ene opp og det andre ned, blir den ene faktoren for stor og den andre for liten. Da veier feilene omtrent opp for hverandre.
+
+  Eksempel: Regn ut et overslag over $27 \cdot 43$. Den nøyaktige verdien er 1161.
+
+  - Begge opp: $30 \cdot 50 = 1500$, som er omtrent 29 % for høyt.
+  - Én opp og én ned: $30 \cdot 40 = 1200$, som er bare omtrent 3 % for høyt.
+
+  Tips: ved deling er det motsatt. Der runder du begge tallene samme vei, enten begge opp eller begge ned.
 - Bruk overslag til å sjekke svaret fra kalkulatoren. Er svaret ti ganger for stort, har du trolig flyttet komma feil.
+
+  Kalkulatoren regner riktig, men du kan taste feil. Et overslag tar noen sekunder og avslører de store feilene. Er svaret ti eller hundre ganger for stort eller lite, har du trolig tastet feil. Som regel har du glemt et komma eller tastet en null for mye.
+
+  Slik gjør du det:
+  - Gjør et overslag før du regner ut.
+  - Regn ut på kalkulatoren.
+  - Sammenlign. Svarene skal være omtrent like store.
+
+  Eksempel: Du skal regne ut $4{,}9 \cdot 21{,}3$, og kalkulatoren viser 1043,7. Overslaget er $5 \cdot 20 = 100$. Svaret er altså ti ganger for stort. Du har trolig tastet 49 i stedet for 4,9. Riktig svar er 104,37.
 - I et pristilbud til en kunde bør overslaget heller være litt for høyt enn for lavt.
+
+  Et pristilbud er et løfte til kunden. Blir den endelige prisen lavere enn tilbudet, blir kunden fornøyd. Blir den høyere, blir kunden skuffet, eller du må selv dekke tapet. Derfor runder du med vilje opp når du lager et tilbud.
+
+  Her er målet altså ikke det mest nøyaktige overslaget, men et trygt overslag. Da kan du gjerne runde begge tallene opp.
+
+  Eksempel: En snekker trenger 18 planker til 89 kroner per stykk. Han runder begge tallene opp:
+
+  $$18 \cdot 89 \approx 20 \cdot 90 = 1800$$
+
+  Kunden får et tilbud på 1800 kroner. Den nøyaktige prisen er 1602 kroner, så snekkeren har god margin.
+
+  Vanlig feil: å runde ned for å gi et billig tilbud, og så tape penger på jobben.
 
 ## Eksamensoppgaver
 

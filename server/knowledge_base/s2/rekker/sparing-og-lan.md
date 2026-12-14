@@ -6,15 +6,126 @@ Faste innskudd på en konto med rente og faste terminbeløp på et lån gir geom
 
 ## Regler
 - **Sparing** (beløp $B$ ved starten av hver periode, rentefaktor $k = 1 + \frac{p}{100}$, verdien like etter innskudd nummer $n$): $$S_n = B + Bk + Bk^2 + \dots + Bk^{n - 1} = B \cdot \frac{k^n - 1}{k - 1}$$
+
+  Du setter inn det samme beløpet $B$ ved starten av hver periode, og banken gir rente. Formelen gir hvor mye som står på kontoen like etter innskudd nummer $n$.
+
+  Hvorfor: det siste innskuddet er nettopp satt inn og har ikke fått rente. Det er verdt $B$. Det nest siste har fått rente i én periode og er verdt $Bk$. Det første har fått rente i $n - 1$ perioder og er verdt $Bk^{n - 1}$. Summen er en geometrisk rekke med $a_1 = B$ og kvotient $k$.
+
+  Eksempel: Ole setter inn $20\,000$ kroner i begynnelsen av hvert år, og renten er $5\,\%$. Like etter det åttende innskuddet har han
+
+  $$S_8 = 20\,000 \cdot \frac{1{,}05^8 - 1}{1{,}05 - 1} \approx 190\,982$$
+
+  kroner.
+
+  Vanlig feil: å gi det siste innskuddet rente. Formelen gjelder akkurat når det siste innskuddet er satt inn. Skal verdien regnes ut senere, må du gange med $k$ for hver periode etterpå.
 - **Annuitetslån** (lån $L$, terminbeløp $T$, $n$ terminer, første termin etter én periode): $$L = \frac{T}{k} + \frac{T}{k^2} + \dots + \frac{T}{k^n} = T \cdot \frac{1 - k^{-n}}{k - 1}$$
+
+  Et annuitetslån betales ned med like store terminbeløp $T$. Hver termin dekker både renter og avdrag. Formelen knytter sammen lånet $L$, terminbeløpet $T$, renten og antall terminer $n$.
+
+  Hvorfor: banken skal få tilbake like mye verdi som den låner ut. Et beløp $T$ som betales om $j$ perioder, er verdt $\frac{T}{k^j}$ i dag. Det kalles nåverdien. Lånet er summen av nåverdiene. Den summen er en geometrisk rekke med første ledd $\frac{T}{k}$ og kvotient $\frac{1}{k}$.
+
+  Bruk formelen til å finne terminbeløpet, eller hvor mye du kan låne med et gitt terminbeløp.
+
+  Eksempel: et billån på $200\,000$ kroner med $5\,\%$ rente skal betales med 5 årlige terminer:
+
+  $$200\,000 = T \cdot \frac{1 - 1{,}05^{-5}}{0{,}05} \;\Rightarrow\; T \approx 46\,195$$
+
+  Vanlig feil: å bruke sparingsformelen. Ved sparing regner du verdien fram i tid. Ved lån regner du nåverdien tilbake til lånedatoen.
 - **Restlån** etter $m$ av $n$ terminer (nåverdien av terminene som er igjen): $$R_m = T \cdot \frac{1 - k^{-(n - m)}}{k - 1}$$
+
+  Restlånet er hva du skylder banken rett etter at du har betalt $m$ av de $n$ terminene. Det er nåverdien av de $n - m$ terminene som er igjen. Formelen er derfor lånformelen med $n - m$ i stedet for $n$.
+
+  Hvorfor: banken bryr seg bare om betalingene som gjenstår. Verdien av dem i dag er akkurat det du skylder.
+
+  Bruk formelen når lånet skal endres underveis, for eksempel når du vil låne mer eller betale ned ekstra.
+
+  Eksempel: billånet over har $T \approx 46\,195$ kroner. Etter 2 av 5 terminer er det 3 igjen:
+
+  $$R_2 = 46\,195 \cdot \frac{1 - 1{,}05^{-3}}{0{,}05} \approx 125\,800$$
+
+  kroner. Du kan kontrollere ved å legge til rente og trekke fra terminbeløpet to ganger, med utgangspunkt i $200\,000$.
+
+  Vanlig feil: å regne $L - m \cdot T = 200\,000 - 2 \cdot 46\,195$. Det gir om lag $107\,610$ kroner, og det overser at en del av hver termin går til renter.
 
 ## Nøkkelpunkter
 - Tegn en tidslinje. Marker når pengene settes inn eller betales, og når verdien skal regnes ut.
+
+  I sparing og lån er det avgjørende når hvert beløp betales, og når verdien skal regnes ut. En tidslinje viser det med en gang. Da ser du hvor mange perioder hvert beløp får rente, og det er eksponenten.
+
+  Slik gjør du det:
+
+  1. Tegn en tallinje med periodene $0, 1, 2, 3, \dots$
+  2. Sett en pil for hvert innskudd eller terminbeløp.
+  3. Marker tidspunktet der verdien skal regnes ut.
+  4. Tell perioder fra hver pil til det tidspunktet.
+
+  Eksempel: du setter inn $10\,000$ kroner i år 0, 1, 2 og 3, med $4\,\%$ rente. Verdien i år 3, like etter siste innskudd, er
+
+  $$10\,000\left(1 + 1{,}04 + 1{,}04^2 + 1{,}04^3\right) \approx 42\,465$$
+
+  kroner. Verdien i år 5 får to perioder rente til: $42\,465 \cdot 1{,}04^2 \approx 45\,930$ kroner.
+
+  Vanlig feil: å telle innskuddene i stedet for periodene. Fire innskudd fra år 0 til år 3 gir bare tre perioder fra første til siste.
 - «Like etter siste innskudd» og «ett år etter siste innskudd» gir svar som skiller seg med en faktor $k$.
+
+  Like etter siste innskudd har det siste beløpet ikke fått noen rente. Ett år senere har alle innskuddene fått ett år ekstra rente. Da er hele summen ganget med $k$. Nye innskudd kommer ikke til.
+
+  Slik gjør du det: regn ut verdien like etter siste innskudd med sparingsformelen. Gang så med $k$ for hvert år etterpå.
+
+  Eksempel: Ole setter inn $20\,000$ kroner i begynnelsen av hvert år i 8 år, med $5\,\%$ rente. Like etter det åttende innskuddet har han om lag $190\,982$ kroner. Ett år etter siste innskudd har han
+
+  $$190\,982 \cdot 1{,}05 \approx 200\,531$$
+
+  kroner.
+
+  Les oppgaveteksten nøye. «Ved slutten av året», «ett år etter» og «når han tar ut pengene» kan alle bety at det har gått en periode til.
+
+  Vanlig feil: å legge til et ekstra innskudd ett år etter. Det skjer bare hvis oppgaven sier at han fortsetter å spare.
 - For lån: diskonter hvert terminbeløp tilbake til lånedatoen med $\frac{1}{k}$, $\frac{1}{k^2}$, …
+
+  Å diskontere er å regne et framtidig beløp om til hva det er verdt i dag. Med rentefaktor $k$ er $T$ kroner om ett år verdt $\frac{T}{k}$ i dag. Om to år er det verdt $\frac{T}{k^2}$, og så videre.
+
+  Hvorfor: setter du $\frac{T}{k}$ i banken i dag, vokser det til $T$ på ett år. Derfor har de to beløpene samme verdi.
+
+  Slik gjør du det: del hvert terminbeløp på $k$ opphøyd i antall perioder fra lånedatoen. Legg sammen og sett summen lik lånet.
+
+  Eksempel: et lån på $200\,000$ kroner med $5\,\%$ rente skal betales med 3 årlige terminer. Da er
+
+  $$200\,000 = \frac{T}{1{,}05} + \frac{T}{1{,}05^2} + \frac{T}{1{,}05^3} \approx 2{,}7232\,T$$
+
+  Det gir $T \approx 73\,442$ kroner.
+
+  Vanlig feil: å gange med $k$ i stedet for å dele. Da regner du verdien fram i tid, ikke tilbake.
 - Når nedbetalingstiden eller renten er ukjent, løser du likningen med CAS. Rund antall terminer oppover og forklar at den siste terminen blir mindre.
+
+  Er antall terminer ukjent, står $n$ i en eksponent. Den likningen kan du løse med logaritmer eller CAS. Er renten ukjent, finnes det ingen enkel formel. Da må du bruke CAS.
+
+  Svaret for $n$ blir sjelden et helt tall. Du runder oppover, fordi lånet ikke er nedbetalt etter færre terminer. Den siste terminen blir da mindre enn de andre.
+
+  Eksempel: du låner $200\,000$ kroner med $5\,\%$ rente og betaler $30\,000$ kroner per år:
+
+  $$200\,000 = 30\,000 \cdot \frac{1 - 1{,}05^{-n}}{0{,}05} \;\Rightarrow\; 1{,}05^{-n} = \frac{2}{3} \;\Rightarrow\; n = \frac{\ln 1{,}5}{\ln 1{,}05} \approx 8{,}3$$
+
+  Det trengs 8 hele terminer og en mindre niende termin.
+
+  Vanlig feil: å runde ned til 8 terminer. Da er det fortsatt litt lån igjen.
 - På eksamen må eleven vise rekken eller formelen, ikke bare et svar fra en finanskalkulator.
+
+  En finanskalkulator gir et tall, men ingen framgangsmåte. Sensor må se hvordan du har tenkt. Skriv derfor opp rekken eller formelen med tallene satt inn, og bruk CAS eller kalkulator bare til utregningen.
+
+  Slik gjør du det:
+
+  1. Skriv rekken med de første og siste leddene, for eksempel $20\,000 + 20\,000 \cdot 1{,}05 + \dots + 20\,000 \cdot 1{,}05^7$.
+  2. Skriv summeformelen med tallene satt inn.
+  3. Regn ut og skriv svaret med enhet.
+
+  Eksempel: for Oles sparing skriver du
+
+  $$S_8 = 20\,000 + 20\,000 \cdot 1{,}05 + \dots + 20\,000 \cdot 1{,}05^7 = 20\,000 \cdot \frac{1{,}05^8 - 1}{0{,}05} \approx 190\,982$$
+
+  Da ser sensor både rekken, antall ledd og renten.
+
+  Vanlig feil: å bare skrive «finanskalkulatoren gir 190 982 kroner». Da kan ingen se om du har forstått når innskuddene får rente.
 
 ## Eksamensoppgaver
 ### eksamen-3: Annuitetslån som utvides

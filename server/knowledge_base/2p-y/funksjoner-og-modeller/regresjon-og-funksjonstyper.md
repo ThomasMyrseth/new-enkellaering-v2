@@ -6,15 +6,113 @@ Regresjon gir en funksjon som passer best mulig til en tabell med data. Du velge
 
 ## Regler
 - **Lineær funksjon** (lik økning per enhet, RegLin): $$f(x) = ax + b$$
+
+  En lineær funksjon passer når $y$ øker eller synker med omtrent like mye for hver enhet av $x$. $a$ er stigningstallet, altså endringen per enhet. $b$ er konstantleddet, verdien når $x = 0$.
+
+  Regresjon finner linjen som passer best til punktene, også når de ikke ligger nøyaktig på en linje. I GeoGebra legger du dataene inn i regnearket, lager en liste med punkter og bruker RegLin på listen.
+
+  Eksempel: en løper har løpt til sammen 12, 19, 27 og 34 km etter 1, 2, 3 og 4 uker. Differansene er 7, 8 og 7, altså omtrent like. RegLin gir
+
+  $$f(x) = 7{,}4x + 4{,}5$$
+
+  Løperen legger i gjennomsnitt til omtrent 7,4 km per uke.
+
+  Vanlig feil: å velge lineær modell bare fordi den er enkel. Sjekk først at differansene er omtrent like.
 - **Eksponentiell funksjon** (lik prosentvis økning, RegEksp): $$f(x) = a \cdot b^x$$
+
+  En eksponentiell funksjon passer når $y$ endrer seg med omtrent samme prosent for hver enhet av $x$. $a$ er startverdien, og $b$ er vekstfaktoren. Er $b = 1{,}08$, vokser størrelsen med 8 % per enhet.
+
+  RegEksp finner de verdiene av $a$ og $b$ som passer best til dataene. Du bruker den på samme måte som RegLin.
+
+  Eksempel: en bakteriekultur har 500, 740, 1095 og 1621 bakterier etter 0, 1, 2 og 3 timer. Forholdene mellom tallene som følger etter hverandre, er omtrent $1{,}48$ hver gang. RegEksp gir
+
+  $$f(x) = 500 \cdot 1{,}48^x$$
+
+  Antall bakterier øker med omtrent 48 % per time.
+
+  Vanlig feil: å lese $b$ som prosenten. $b = 1{,}48$ betyr 48 % økning, ikke 1,48 %. Og $b = 0{,}9$ betyr 10 % nedgang per enhet.
 - **Potensfunksjon** (RegPot): $$f(x) = a \cdot x^b$$
+
+  I en potensfunksjon står $x$ i grunntallet og konstanten $b$ i eksponenten. Det er motsatt av en eksponentiell funksjon, der $x$ står i eksponenten. $a$ er funksjonsverdien når $x = 1$.
+
+  Formen på grafen avhenger av $b$. Er $b > 1$, vokser grafen fortere og fortere. Er $b$ mellom 0 og 1, vokser den stadig langsommere. Er $b$ negativ, synker grafen. Med $b > 0$ er $f(0) = 0$, så grafen starter i origo.
+
+  Potensfunksjoner dukker opp når en størrelse henger sammen med en annen gjennom areal, volum eller kvadratrot.
+
+  Eksempel: punktene $(1, 3)$, $(2, 12)$, $(3, 27)$ og $(4, 48)$ gir med RegPot
+
+  $$f(x) = 3 \cdot x^2$$
+
+  Sjekk: $3 \cdot 4^2 = 48$.
+
+  Vanlig feil: å blande $a \cdot x^b$ og $a \cdot b^x$. Se hvor $x$ står. Husk også at RegPot bare virker når alle $x$- og $y$-verdiene er positive.
 - **Omvendt proporsjonalitet** er en potensfunksjon med $b = -1$: $$f(x) = a \cdot x^{-1} = \frac{a}{x}$$
+
+  En potensfunksjon med eksponent $-1$ er det samme som omvendt proporsjonalitet. Det følger av potensregelen $x^{-1} = \frac{1}{x}$. Da er $a \cdot x^{-1} = \frac{a}{x}$, og $a$ er det konstante produktet $x \cdot y$.
+
+  Derfor kan du bruke RegPot på data som ser omvendt proporsjonale ut. Gir regresjonen en eksponent nær $-1$, tyder det på omvendt proporsjonalitet.
+
+  Eksempel: 6000 kroner deles likt på $x$ personer. Punktene $(2, 3000)$, $(3, 2000)$, $(4, 1500)$ og $(6, 1000)$ gir med RegPot
+
+  $$f(x) = 6000 \cdot x^{-1} = \frac{6000}{x}$$
+
+  Sjekk: $x \cdot y = 6000$ for alle punktene.
+
+  Med ekte data får du sjelden nøyaktig $-1$. Får du for eksempel $-0{,}98$, kan du runde til $-1$ hvis situasjonen tilsier omvendt proporsjonalitet.
+
+  Vanlig feil: å lese $a \cdot x^{-1}$ som $-a \cdot x$. Den negative eksponenten betyr «del på», ikke «minus».
 
 ## Nøkkelpunkter
 - Like differanser mellom $y$-verdiene tyder på lineær vekst. Like forhold tyder på eksponentiell vekst.
+
+  Når $x$-verdiene øker med like mye, kan du se på $y$-verdiene for å velge modell. Like differanser betyr at det kommer like mye til hver gang. Det er lineær vekst. Like forhold betyr at verdien ganges med det samme tallet hver gang. Det er eksponentiell vekst.
+
+  Slik gjør du det. Regn ut differansene $y_2 - y_1$, $y_3 - y_2$ og så videre. Regn ut forholdene $\frac{y_2}{y_1}$, $\frac{y_3}{y_2}$ og så videre. Se hvilke av dem som er omtrent like.
+
+  Eksempel: tabellen har $y$-verdiene 2000, 2160, 2333 og 2519 for $x = 0, 1, 2, 3$. Differansene er 160, 173 og 186, og de øker. Forholdene er
+
+  $$\frac{2160}{2000} = 1{,}08 \qquad \frac{2333}{2160} \approx 1{,}08 \qquad \frac{2519}{2333} \approx 1{,}08$$
+
+  Forholdene er like, så en eksponentiell modell med $b = 1{,}08$ passer.
+
+  Vanlig feil: å velge eksponentiell modell bare fordi tallene vokser. Begge typer vokser. Pass også på at $x$-verdiene har like store sprang før du sammenligner.
 - En potensfunksjon med $0 < b < 1$ vokser stadig langsommere, men uten tak.
+
+  Når eksponenten $b$ ligger mellom 0 og 1, vokser $a \cdot x^b$ hele tiden, men økningen per enhet blir mindre og mindre. Grafen bøyer seg flatere og flatere. Likevel finnes det ikke noe tak. Blir $x$ stor nok, passerer funksjonen ethvert tall.
+
+  Det vanligste eksempelet er kvadratroten, $x^{0{,}5} = \sqrt{x}$. Fra $x = 1$ til $x = 4$ øker $\sqrt{x}$ med 1. Fra $x = 4$ til $x = 9$ øker den også med 1, og fra 9 til 16 likeså. Det trengs stadig større sprang i $x$ for hver økning. Men $\sqrt{10\,000} = 100$ og $\sqrt{1\,000\,000} = 1000$, så funksjonen vokser fortsatt.
+
+  Eksempel: $f(x) = 50 \cdot x^{0{,}5}$ gir
+
+  $$f(4) = 100 \qquad f(16) = 200 \qquad f(100) = 500$$
+
+  Vanlig feil: å si at grafen flater ut mot en grense. Det stemmer ikke for en potensfunksjon. Den vokser sakte, men uten grense.
 - Skriv funksjonen med de avrundede tallene du bruker videre, og nevn verktøyet, for eksempel «RegPot i GeoGebra».
+
+  Regresjon gir ofte tall med mange desimaler. Skriv funksjonen med de avrundede tallene du faktisk bruker videre. Da kan leseren regne etter og få samme svar som deg. Nevn også verktøyet og kommandoen du brukte.
+
+  Slik gjør du det. Legg dataene inn i regnearket i GeoGebra, og bruk regresjonskommandoen. Skriv av funksjonen med passe mange desimaler. Skriv en setning som «Jeg brukte RegEksp i GeoGebra og fikk ...».
+
+  Eksempel: GeoGebra gir $f(x) = 2{,}4917 \cdot 1{,}0832^x$. Skriv $f(x) = 2{,}49 \cdot 1{,}083^x$, og bruk denne videre.
+
+  Rund vekstfaktoren med flere desimaler enn startverdien. En liten endring i $b$ gir stor forskjell når $x$ er stor:
+
+  $$1{,}08^{30} \approx 10{,}1 \qquad 1{,}083^{30} \approx 10{,}9$$
+
+  Vanlig feil: å runde av vekstfaktoren til for få desimaler, eller å bruke ett sett med tall i formelen og et annet i utregningene.
 - Vurder modellen: passer den godt til punktene, og gir den rimelige svar utenfor tabellen?
+
+  En regresjon gir alltid en funksjon, også når den passer dårlig. Derfor må du vurdere den. Spør deg to ting: ligger punktene nær grafen? Og gir modellen rimelige svar utenfor tabellen?
+
+  Slik gjør du det. Tegn punktene og grafen i samme koordinatsystem. Se om punktene ligger tett rundt grafen, eller om de bøyer av på en systematisk måte. Regn ut modellen for en $x$ langt utenfor dataene, og vurder om svaret kan stemme.
+
+  Eksempel: en lineær modell for vekten til et barn er $f(x) = 0{,}6x + 3{,}5$ kg, der $x$ er alder i måneder. Den kan passe fint det første året. For 20 år, altså $x = 240$, gir den
+
+  $$f(240) = 0{,}6 \cdot 240 + 3{,}5 = 147{,}5$$
+
+  Det er urimelig mye. Modellen gjelder bare for de første månedene.
+
+  Vanlig feil: å stole blindt på modellen langt utenfor dataene. Skriv en kort vurdering med ord, også når modellen passer godt.
 
 ## Eksamensoppgaver
 ### eksamen-2: Porsjoner frukt og grønt

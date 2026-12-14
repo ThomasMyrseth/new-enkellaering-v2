@@ -6,15 +6,117 @@ Kostnadsfunksjonen $K(x)$ gir kostnaden ved å produsere $x$ enheter. Grensekost
 
 ## Regler
 - **Grensekostnad**: $$K'(x) \approx K(x + 1) - K(x)$$
+
+  Grensekostnaden $K'(x)$ er omtrent hva det koster å produsere én enhet til, når du allerede produserer $x$ enheter.
+
+  Hvorfor: $K'(x)$ er stigningstallet til tangenten. Øker $x$ med $1$, øker $K$ med omtrent $K'(x) \cdot 1$. Tilnærmingen er god når grafen ikke krummer mye over en enhet.
+
+  Bruk grensekostnaden til å avgjøre om det lønner seg å produsere mer. Er grenseinntekten større enn grensekostnaden, øker overskuddet.
+
+  Eksempel: kostnaden per uke er $K(x) = 0{,}1x^2 + 20x + 4000$ kroner. Da er $K'(x) = 0{,}2x + 20$ og $K'(100) = 40$. Den nøyaktige kostnaden for enhet nummer 101 er
+
+  $$K(101) - K(100) = 7040{,}1 - 7000 = 40{,}1$$
+
+  Tilnærmingen $40$ kroner er svært god.
+
+  Vanlig feil: å regne ut $\frac{K(100)}{100}$ når oppgaven spør etter grensekostnaden. Det er enhetskostnaden.
 - **Enhetskostnad**: $$E(x) = \frac{K(x)}{x}$$
+
+  Enhetskostnaden er gjennomsnittskostnaden per enhet: den totale kostnaden delt på antall enheter.
+
+  Hvorfor den har et minimum: de faste kostnadene fordeles på flere enheter når $x$ øker, og da synker $E(x)$ først. Men de variable kostnadene per enhet stiger ofte med produksjonen. Etter hvert får de $E(x)$ til å øke igjen.
+
+  Bruk enhetskostnaden når oppgaven spør hva hver enhet koster i snitt, eller hvilken pris som minst må til for ikke å tape penger.
+
+  Eksempel: $K(x) = 0{,}1x^2 + 20x + 4000$ gir
+
+  $$E(x) = \frac{K(x)}{x} = 0{,}1x + 20 + \frac{4000}{x}$$
+
+  Ved 100 enheter er $E(100) = 10 + 20 + 40 = 70$ kroner per enhet.
+
+  Vanlig feil: å glemme å dele konstantleddet på $x$. $\frac{4000}{x}$ er de faste kostnadene per enhet.
 - **Laveste enhetskostnad** (i $x_0$): $$E'(x_0) = 0 \quad\Leftrightarrow\quad K'(x_0) = E(x_0)$$
+
+  Enhetskostnaden er lavest der grensekostnaden er lik enhetskostnaden.
+
+  Hvorfor, med en karakter-analogi: får du en karakter under snittet ditt, synker snittet. Får du en karakter over snittet, stiger det. På samme måte: koster neste enhet mindre enn snittet, $K'(x) < E(x)$, synker snittet. Koster den mer, stiger snittet. I bunnpunktet er de to like.
+
+  Slik gjør du det: løs $E'(x) = 0$ eller $K'(x) = E(x)$. Sjekk at det er et bunnpunkt, for eksempel med fortegnslinje for $E'$.
+
+  Eksempel: med $E(x) = 0{,}1x + 20 + \frac{4000}{x}$ er
+
+  $$E'(x) = 0{,}1 - \frac{4000}{x^2} = 0 \;\Rightarrow\; x^2 = 40\,000 \;\Rightarrow\; x = 200$$
+
+  Da er $E(200) = 20 + 20 + 20 = 60$ og $K'(200) = 0{,}2 \cdot 200 + 20 = 60$. De er like, som regelen sier.
+
+  Vanlig feil: å ta med den negative løsningen $x = -200$. Antall enheter kan ikke være negativt.
 - **Grafisk**: enhetskostnaden i $x$ er stigningstallet til linjen fra origo til punktet $\left(x, K(x)\right)$. Den laveste enhetskostnaden er der denne linjen tangerer grafen til $K$: $$E(x_0) = \frac{K(x_0)}{x_0} = K'(x_0)$$
+
+  Linjen fra origo til punktet $\left(x, K(x)\right)$ har stigningstall $\frac{K(x) - 0}{x - 0} = \frac{K(x)}{x}$. Det er enhetskostnaden. Lav enhetskostnad betyr altså en slak linje fra origo.
+
+  Den slakeste linjen fra origo som treffer grafen, er den som så vidt berører den. Der er linjen også tangent til grafen. Da er stigningstallet både $E(x_0)$ og $K'(x_0)$.
+
+  Slik gjør du det grafisk: legg en linjal i origo og drei den ned til den bare berører grafen til $K$. Berøringspunktet gir $x_0$, og stigningstallet gir den laveste enhetskostnaden.
+
+  Eksempel: for $K(x) = 0{,}1x^2 + 20x + 4000$ går linjen fra origo til $(100, 7000)$ med stigningstall $70$. Linjen til $(200, 12\,000)$ har stigningstall $60$. Den tangerer grafen, fordi $K'(200) = 60$. Linjen til $x = 400$ har igjen stigningstall $70$.
+
+  Vanlig feil: å tegne tangenten i et punkt uten å sjekke at den går gjennom origo. Bare tangenten gjennom origo gir den laveste enhetskostnaden.
 
 ## Nøkkelpunkter
 - Grensekostnaden er stigningstallet til tangenten. Enhetskostnaden er stigningstallet til linjen gjennom origo.
+
+  To linjer går gjennom punktet $\left(x, K(x)\right)$ på kostnadsgrafen. Tangenten har stigningstall $K'(x)$, grensekostnaden. Linjen fra origo har stigningstall $E(x)$, enhetskostnaden. Hold dem fra hverandre.
+
+  Sammenligner du de to stigningstallene, ser du hvordan enhetskostnaden utvikler seg. Er tangenten slakere enn linjen fra origo, synker enhetskostnaden. Er tangenten brattere, stiger den.
+
+  Eksempel: for $K(x) = 0{,}1x^2 + 20x + 4000$ er $K'(100) = 40$ og $E(100) = 70$. Tangenten er slakest, så enhetskostnaden synker ved $x = 100$. Ved $x = 400$ er $K'(400) = 100$ og $E(400) = 70$. Nå er tangenten brattest, og enhetskostnaden stiger.
+
+  Vanlig feil: å lese grensekostnaden av som $y$-verdien på grafen. $K(x)$ er den totale kostnaden. Grensekostnaden er et stigningstall.
 - Bevis for $K'(x_0) = E(x_0)$: brøkregelen gir $E'(x) = \frac{x\,K'(x) - K(x)}{x^2}$. Den er null når $K'(x) = \frac{K(x)}{x}$.
+
+  Beviset viser hvorfor regelen gjelder for alle kostnadsfunksjoner, ikke bare for ett eksempel.
+
+  Slik går beviset:
+
+  1. Skriv $E(x) = \frac{K(x)}{x}$ og bruk brøkregelen med $u = K(x)$ og $v = x$. Da er $u' = K'(x)$ og $v' = 1$.
+  2. Det gir $E'(x) = \frac{x \cdot K'(x) - K(x) \cdot 1}{x^2}$.
+  3. En brøk er null når telleren er null: $x\,K'(x) = K(x)$.
+  4. Del på $x$: $K'(x) = \frac{K(x)}{x} = E(x)$.
+
+  Beviset gir også fortegnet til $E'$. Nevneren $x^2$ er positiv. Derfor er $E'(x) > 0$ akkurat når $K'(x) > E(x)$.
+
+  Eksempel: med $K(x) = 0{,}1x^2 + 20x + 4000$ er telleren $x(0{,}2x + 20) - \left(0{,}1x^2 + 20x + 4000\right) = 0{,}1x^2 - 4000$. Den er null for $x = 200$.
+
+  Vanlig feil: å glemme at $v' = 1$, eller å sette nevneren $x^2$ lik null.
 - Tolk med enheter: «Ved produksjon av 200 enheter koster én enhet til omtrent 4,45 kroner.»
+
+  Grensekostnad og enhetskostnad har begge enheten kroner per enhet, men de betyr forskjellige ting. Tolkningen må vise hvilken av dem du snakker om.
+
+  Slik formulerer du deg:
+
+  - Grensekostnad: «Ved produksjon av $x$ enheter koster én enhet til omtrent [svar] kroner.»
+  - Enhetskostnad: «Ved produksjon av $x$ enheter er kostnaden i gjennomsnitt [svar] kroner per enhet.»
+
+  Ta med tidsenheten hvis produksjonen er per uke eller per dag.
+
+  Eksempel: $K(x) = 0{,}1x^2 + 20x + 4000$, der $x$ er antall enheter per uke. $K'(100) = 40$ betyr: «Ved produksjon av 100 enheter per uke koster én enhet til omtrent 40 kroner.» $E(100) = 70$ betyr: «Ved 100 enheter per uke koster hver enhet i gjennomsnitt 70 kroner.»
+
+  Vanlig feil: å skrive bare «kostnaden er 40». Da er det uklart om det gjelder én enhet, alle enhetene eller snittet.
 - Oppgi definisjonsmengden når modellen har en, og sjekk at svaret ligger i den.
+
+  En modell gjelder bare for de $x$-verdiene den er laget for, for eksempel opp til kapasiteten til fabrikken. Et svar utenfor definisjonsmengden er ikke et gyldig svar.
+
+  Slik gjør du det:
+
+  1. Les av definisjonsmengden i oppgaven og skriv den opp.
+  2. Regn ut svaret.
+  3. Sjekk at svaret ligger i definisjonsmengden. Ligger det utenfor, må du se på endepunktene.
+
+  Eksempel: $K(x) = 0{,}1x^2 + 20x + 4000$ gjelder for $x \in [0, 150]$, fordi bedriften høyst kan lage 150 enheter per uke. $E'(x) = 0$ gir $x = 200$, men det ligger utenfor. $E$ synker på hele $\langle 0, 150]$, så den laveste enhetskostnaden er i endepunktet:
+
+  $$E(150) = 15 + 20 + \frac{4000}{150} \approx 61{,}67$$
+
+  Vanlig feil: å svare $x = 200$ uten å sjekke. Bedriften kan ikke produsere så mye.
 
 ## Eksamensoppgaver
 ### eksamen-1: Grensekostnad lik enhetskostnad

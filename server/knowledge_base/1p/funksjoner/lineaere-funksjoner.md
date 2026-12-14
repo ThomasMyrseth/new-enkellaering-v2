@@ -6,15 +6,103 @@ En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller 
 
 ## Regler
 - **Lineær funksjon**: $$f(x) = ax + b$$
+
+  $a$ er stigningstallet. Det sier hvor mye $f(x)$ endrer seg når $x$ øker med 1. $b$ er konstantleddet, altså verdien når $x = 0$. Grafen er en rett linje som krysser $y$-aksen i $b$. Er $a$ positiv, stiger linjen. Er $a$ negativ, synker den.
+
+  Eksempel: En vanntank inneholder 300 liter og tappes med 15 liter per minutt.
+
+  $$f(x) = -15x + 300$$
+
+  Etter 8 minutter er det $f(8) = -15 \cdot 8 + 300 = 180$ liter igjen.
+
+  Bruk en lineær funksjon når endringen per enhet er fast.
+
+  Vanlig feil: å glemme minustegnet når noe minker. Tappes tanken, er $a$ negativ.
 - **Stigningstall gjennom to punkter** $(x_1, y_1)$ og $(x_2, y_2)$: $$a = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+  Stigningstallet er endringen i $y$ delt på endringen i $x$. Mellom to punkter går du $x_2 - x_1$ bortover og $y_2 - y_1$ oppover. Deler du, får du hvor mye $y$ endrer seg per enhet i $x$. Linjen er rett, så du får samme svar uansett hvilke to punkter du velger.
+
+  Eksempel: Et treningssenter tar 1600 kroner for 4 måneder og 2800 kroner for 10 måneder. Prisen er lineær.
+
+  $$a = \frac{2800 - 1600}{10 - 4} = \frac{1200}{6} = 200$$
+
+  Prisen øker med 200 kroner per måned.
+
+  Vanlig feil: å trekke fra i ulik rekkefølge i teller og nevner. Starter du med punkt 2 i telleren, må du også starte med punkt 2 i nevneren. Ellers får du feil fortegn.
 - **Konstantledd**: $$b = f(0)$$
+
+  Setter du $x = 0$ inn i $f(x) = ax + b$, forsvinner leddet $ax$, og du står igjen med $b$. Konstantleddet er derfor funksjonsverdien når $x = 0$. På grafen er det der linjen krysser $y$-aksen.
+
+  I en praktisk situasjon er $b$ ofte en startverdi eller en fast avgift, altså det du betaler før du har brukt noe.
+
+  Eksempel: For treningssenteret er $a = 200$. Punktet $(4, 1600)$ gir $1600 = 200 \cdot 4 + b$, så $b = 800$ og
+
+  $$f(x) = 200x + 800$$
+
+  Da er $f(0) = 800$. Det er en fast avgift på 800 kroner.
+
+  Vanlig feil: å lese av der linjen krysser $x$-aksen. Det er nullpunktet, ikke konstantleddet.
 - **Nullpunkt** ($a \neq 0$): $$f(x) = 0 \quad\Leftrightarrow\quad x = -\frac{b}{a}$$
+
+  Nullpunktet er den $x$-verdien som gir $f(x) = 0$. På grafen er det der linjen krysser $x$-aksen. Du finner det ved å løse likningen $ax + b = 0$. Trekk fra $b$ på begge sider, og del på $a$. Da får du $x = -\frac{b}{a}$. Kravet $a \neq 0$ er med fordi du ikke kan dele på null.
+
+  Eksempel: Tanken fra før har $f(x) = -15x + 300$.
+
+  $$-15x + 300 = 0 \quad\Rightarrow\quad x = -\frac{300}{-15} = 20$$
+
+  Tanken er tom etter 20 minutter.
+
+  Vanlig feil: å miste et minustegn. Sett inn svaret for å sjekke: $f(20) = -300 + 300 = 0$.
 
 ## Nøkkelpunkter
 - I en praktisk modell er $a$ endringen per enhet (kroner per time, millimeter per år), og $b$ er startverdien eller den faste delen.
+
+  I en praktisk modell har både $a$ og $b$ en betydning. $a$ er endringen per enhet, så enheten til $a$ er enheten til $y$ per enhet av $x$. $b$ har samme enhet som $y$. Det er startverdien eller den faste delen.
+
+  Slik gjør du det: Finn hva $x$ og $y$ måler, og hvilke enheter de har. Tolk $a$ som «så mye per», og $b$ som «så mye når $x = 0$».
+
+  Eksempel: Et tre er 120 cm høyt og vokser 35 cm per år. Høyden etter $x$ år er
+
+  $$h(x) = 35x + 120$$
+
+  Her er $a = 35$ centimeter per år, og $b = 120$ centimeter, som er høyden da du begynte å måle.
+
+  Vanlig feil: å tolke $b$ som en endring. $b$ er et fast tall som ikke endrer seg med $x$.
 - Finn $b$ ved å sette ett av punktene inn i $f(x) = ax + b$ etter at du har funnet $a$.
+
+  Når du har funnet stigningstallet, mangler bare $b$. Alle punkter på linjen oppfyller likningen $y = ax + b$. Setter du inn $x$ og $y$ fra ett av punktene, får du en likning der bare $b$ er ukjent.
+
+  Slik gjør du det: Finn $a$. Sett inn $a$ og ett punkt i $y = ax + b$. Løs for $b$. Skriv hele funksjonen.
+
+  Eksempel: Linjen går gjennom $(2, 11)$ og $(5, 20)$.
+
+  $$a = \frac{20 - 11}{5 - 2} = 3 \qquad 11 = 3 \cdot 2 + b \quad\Rightarrow\quad b = 5$$
+
+  Funksjonen er $f(x) = 3x + 5$. Sjekk med det andre punktet: $3 \cdot 5 + 5 = 20$.
+
+  Vanlig feil: å bruke $y$-verdien til ett av punktene som $b$. $b$ er bare lik $y$ når $x = 0$.
 - På del 1: les av punktene nøyaktig og vis utregningen av stigningstallet.
+
+  På del 1 har du bare grafen på papir. Da må du velge punkter der linjen går nøyaktig gjennom et kryss i rutenettet, så avlesningen blir riktig. Velg gjerne punkter som ligger langt fra hverandre. Da betyr en liten avlesningsfeil mindre.
+
+  Slik gjør du det: Finn to punkter der linjen treffer et kryss i rutenettet. Skriv koordinatene. Sett dem inn i formelen for stigningstall, og vis utregningen.
+
+  Eksempel: Du leser av $(0, 40)$ og $(6, 10)$.
+
+  $$a = \frac{10 - 40}{6 - 0} = \frac{-30}{6} = -5$$
+
+  Linjen synker 5 for hver enhet bortover, og $f(x) = -5x + 40$.
+
+  Vanlig feil: å telle ruter uten å se på skalaen på aksene. Én rute kan bety 2, 5 eller 10 enheter.
 - Skriv tolkningen med enheter: «Prisen øker med 100 kroner per time.»
+
+  Et stigningstall uten enhet sier lite. Skriv hva tallet betyr i situasjonen, med enhet og retning. Bruk ord som «øker med» eller «minker med», og «per time» eller «per år». Da viser du at du forstår modellen.
+
+  Slik gjør du det: Finn enheten til $y$ og enheten til $x$. Enheten til $a$ er enheten til $y$ per enhet av $x$. Skriv en hel setning.
+
+  Eksempel: $f(x) = -15x + 300$ er antall liter i tanken etter $x$ minutter. Tolkningen av $a$ er: «Vannmengden minker med 15 liter per minutt.» Tolkningen av $b$ er: «Tanken inneholder 300 liter når tappingen starter.»
+
+  Vanlig feil: å bare skrive «$a = -15$». Det svarer ikke på hva tallet betyr.
 
 ## Eksamensoppgaver
 ### eksamen-1: Leie av kano

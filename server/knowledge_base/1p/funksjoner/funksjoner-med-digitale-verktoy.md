@@ -6,16 +6,112 @@ På del 2 bruker du graftegner eller CAS til å finne egenskaper ved funksjoner.
 
 ## Regler
 - **Gjennomsnittlig vekstfart** fra $x_1$ til $x_2$ (stigningstallet til linja gjennom punktene): $$\frac{f(x_2) - f(x_1)}{x_2 - x_1}$$
+
+  Gjennomsnittlig vekstfart er hvor mye funksjonsverdien endrer seg per enhet i $x$, i gjennomsnitt over et intervall. Det er stigningstallet til den rette linjen gjennom de to punktene på grafen. Grafen kan gå opp og ned underveis, men vekstfarten ser bare på start og slutt.
+
+  Eksempel: Temperaturen er 4 °C klokka 06 og 13 °C klokka 12.
+
+  $$\frac{f(12) - f(6)}{12 - 6} = \frac{13 - 4}{6} = 1{,}5$$
+
+  Temperaturen steg i gjennomsnitt med 1,5 grader per time.
+
+  I GeoGebra kan du regne ut $f(x_1)$ og $f(x_2)$ i CAS og sette dem inn i formelen.
+
+  Vanlig feil: å dele på $x_2$ i stedet for på differansen $x_2 - x_1$.
 - **Toppunkt og bunnpunkt** (GeoGebra): $$\text{Ekstremalpunkt}(f, \text{start}, \text{slutt})$$
+
+  Et toppunkt er der grafen snur fra å stige til å synke. Et bunnpunkt er der den snur fra å synke til å stige. I GeoGebra finner du dem med Ekstremalpunkt. Du skriver navnet på funksjonen og et intervall med start og slutt for $x$. GeoGebra gir punktet, og $y$-verdien er den største eller minste verdien der.
+
+  Eksempel: En bedrift har overskuddet $O(x) = -2x^2 + 80x - 300$ tusen kroner når den lager $x$ enheter, med $0 \leq x \leq 40$. Kommandoen
+
+  $$\text{Ekstremalpunkt}(O, 0, 40)$$
+
+  gir punktet $(20, 500)$. Produksjon av 20 enheter gir størst overskudd, 500 000 kroner.
+
+  Har grafen både et toppunkt og et bunnpunkt, kan du bruke kommandoen med et intervall rundt hvert av dem.
+
+  Vanlig feil: å velge et intervall som ikke inneholder punktet. Bruk definisjonsområdet, eller et intervall du ser på grafen.
 - **Når er $f(x)$ lik en verdi $c$** (GeoGebra): $$\text{Skjæring}(f, y = c)$$
+
+  Spørsmålet «når er $f(x)$ lik $c$?» betyr at du skal løse likningen $f(x) = c$. Grafisk tegner du den vannrette linjen $y = c$ og finner hvor den skjærer grafen. $x$-koordinaten til skjæringspunktet er svaret. Det kan være flere skjæringspunkter, og da er det flere svar.
+
+  Eksempel: En ball har høyden $h(x) = -5x^2 + 20x$ meter etter $x$ sekunder. Når er ballen 15 meter over bakken? Kommandoen
+
+  $$\text{Skjæring}(h, y = 15)$$
+
+  gir $(1, 15)$ og $(3, 15)$. Ballen er 15 meter over bakken etter 1 sekund på vei opp og etter 3 sekunder på vei ned.
+
+  Du kan også løse likningen $h(x) = 15$ i CAS.
+
+  Vanlig feil: å oppgi bare ett av skjæringspunktene. Se på hele grafen i definisjonsområdet.
 - **Nullpunkter** (GeoGebra): $$\text{Nullpunkt}(f, \text{start}, \text{slutt})$$
+
+  Et nullpunkt er en $x$-verdi der $f(x) = 0$. På grafen er det der grafen krysser eller berører $x$-aksen. I praksis betyr det ofte at noe er tomt, at et overskudd skifter til underskudd, eller at en ball treffer bakken.
+
+  Med start og slutt gir kommandoen ett nullpunkt i intervallet. Har grafen flere nullpunkter, bruker du kommandoen én gang for hvert, med et intervall rundt hvert nullpunkt.
+
+  Eksempel: For ballen $h(x) = -5x^2 + 20x$ gir
+
+  $$\text{Nullpunkt}(h, 2, 5)$$
+
+  punktet $(4, 0)$. Ballen lander etter 4 sekunder. Kontroll: $h(4) = -80 + 80 = 0$.
+
+  Vanlig feil: å velge et intervall med to nullpunkter og tro at du har fått alle. Se på grafen først.
 
 ## Nøkkelpunkter
 - Tegn grafen bare i definisjonsområdet, med navn og enheter på aksene.
+
+  Definisjonsområdet er de $x$-verdiene modellen gjelder for. Tegner du grafen utenfor, viser den verdier som ikke har noen mening, og leseren kan bli lurt. Navn og enheter på aksene forteller hva grafen viser.
+
+  Slik gjør du det i GeoGebra: Begrens funksjonen til definisjonsområdet når du skriver den inn, og tilpass visningen. Gi aksene navn, for eksempel «timer etter midnatt» og «temperatur (°C)». Velg en skala som viser hele grafen.
+
+  Eksempel: En modell for temperaturen gjennom ett døgn gjelder for $0 \leq x \leq 24$. Grafen skal starte ved $x = 0$ og stoppe ved $x = 24$.
+
+  Vanlig feil: å tegne grafen langt utenfor definisjonsområdet, for eksempel til $x = 50$ for en modell som gjelder ett døgn.
 - Høyeste og laveste verdi: sjekk både toppunkter, bunnpunkter og endepunktene i definisjonsområdet. Endepunktene kan gi den største eller minste verdien.
+
+  Et toppunkt er den største verdien i nærheten av punktet, men ikke alltid den største verdien i hele definisjonsområdet. Grafen kan stige eller synke helt ut til kanten. Da kan et endepunkt gi den største eller minste verdien.
+
+  Slik gjør du det steg for steg. Finn alle toppunkter og bunnpunkter med Ekstremalpunkt. Regn ut funksjonsverdien i begge endepunktene. Sammenlign alle verdiene. Den største er høyeste verdi, og den minste er laveste verdi.
+
+  Eksempel: En funksjon har toppunkt $(5, 12)$ i definisjonsområdet $0 \leq x \leq 10$. Endepunktene gir $f(0) = 15$ og $f(10) = 3$. Den høyeste verdien er derfor 15, ved $x = 0$, ikke 12.
+
+  Vanlig feil: å svare med toppunktet uten å sjekke endepunktene.
 - «Hvor lenge var temperaturen under 3 °C?» Finn skjæringspunktene med linja $y = 3$, og legg sammen lengdene av intervallene der grafen ligger under linja.
+
+  Spørsmålet ber om en lengde i tid, ikke et tidspunkt. Grafen ligger under linjen $y = 3$ i ett eller flere intervaller. Du må finne hvor hvert intervall starter og slutter, og legge sammen lengdene.
+
+  Slik gjør du det steg for steg. Tegn grafen og linjen $y = 3$. Finn alle skjæringspunktene med Skjæring. Se på grafen hvor den ligger under linjen. Regn ut lengden av hvert intervall som slutt minus start. Legg sammen.
+
+  Eksempel: Skjæringspunktene er ved $x = 2$ og $x = 9$, og grafen ligger under linjen mellom dem. Den ligger også under fra $x = 22$ til slutten av døgnet ved $x = 24$.
+
+  $$(9 - 2) + (24 - 22) = 7 + 2 = 9$$
+
+  Temperaturen var under 3 °C i 9 timer.
+
+  Vanlig feil: å glemme et intervall som går helt ut til endepunktet.
 - Gjennomsnittlig vekstfart har enhet, for eksempel grader per time eller kroner per enhet. Tolk fortegnet: negativt betyr nedgang.
+
+  Gjennomsnittlig vekstfart er en endring i $y$ delt på en endring i $x$. Enheten blir derfor enheten til $y$ per enhet av $x$. Fortegnet viser retningen. Positivt betyr økning, og negativt betyr nedgang.
+
+  Slik gjør du det: Regn ut vekstfarten. Finn enhetene til $y$ og $x$. Skriv en setning med «økte» eller «sank» og med enhet.
+
+  Eksempel: Verdien til en aksje er 250 kroner etter 2 dager og 214 kroner etter 8 dager.
+
+  $$\frac{214 - 250}{8 - 2} = \frac{-36}{6} = -6$$
+
+  Aksjen falt i gjennomsnitt med 6 kroner per dag.
+
+  Vanlig feil: å skrive «vekstfarten er $-6$» uten enhet og uten å si at det er en nedgang.
 - Ta med et skjermbilde av grafen og kommandoene du brukte.
+
+  På del 2 bruker du digitale verktøy, og da må leseren kunne se hva du har gjort. Et skjermbilde av grafen og kommandoene viser metoden din. Hvis du har gjort en liten feil, kan skjermbildet vise at metoden var riktig.
+
+  Slik gjør du det: Ta skjermbilde av grafvinduet og algebrafeltet med kommandoene. Sørg for at punktene du bruker, er merket og synlige. Lim inn bildet i besvarelsen, og skriv svaret med ord under.
+
+  Eksempel: Du finner toppunktet med Ekstremalpunkt. Skjermbildet viser grafen, punktet $(20, 500)$ og kommandoen du skrev. Under skriver du: «20 enheter gir størst overskudd, 500 000 kroner.»
+
+  Vanlig feil: å lime inn skjermbildet uten en setning som svarer på spørsmålet.
 
 ## Eksamensoppgaver
 ### eksamen-3: Utslipp fra en bil

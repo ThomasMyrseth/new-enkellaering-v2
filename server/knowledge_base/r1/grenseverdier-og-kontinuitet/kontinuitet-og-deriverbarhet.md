@@ -6,15 +6,89 @@ En funksjon er kontinuerlig i $a$ når grafen henger sammen der. Den er deriverb
 
 ## Regler
 - **Kontinuerlig i** $a$: $$\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = f(a)$$
+
+  Tre ting må stemme: $f(a)$ er definert, venstre og høyre grenseverdi er like, og de er lik $f(a)$. Da henger grafen sammen i $a$. Du kan tegne den gjennom punktet uten å løfte blyanten. Et punkt der $f$ er definert, men ikke kontinuerlig, kalles et bruddpunkt.
+
+  Eksempel:
+
+  $$f(x) = \begin{cases} x + 2 & x < 1 \\ 4 - x & x \geq 1 \end{cases}$$
+
+  Fra venstre går $f(x) \to 1 + 2 = 3$, og fra høyre går $f(x) \to 4 - 1 = 3$. Videre er $f(1) = 3$. Altså er $f$ kontinuerlig i $x = 1$.
+
+  Vanlig feil: å bare sammenligne venstre og høyre grenseverdi og glemme $f(a)$. Er funksjonen definert på en egen måte akkurat i $a$, kan den likevel ha et brudd.
 - **Deriverbar i** $a$ (delt forskrift der hver del er deriverbar, og $f$ er kontinuerlig i $a$): $$\lim_{x \to a^-} f'(x) = \lim_{x \to a^+} f'(x)$$
+
+  Når grafen henger sammen i skjøtepunktet, gjenstår det å sjekke at den ikke har en knekk. Det gjør den ikke når stigningstallet fra venstre er det samme som fra høyre. Deriver hver del for seg, og sett inn $x = a$ i begge.
+
+  Eksempel:
+
+  $$f(x) = \begin{cases} x^2 & x < 1 \\ 2x - 1 & x \geq 1 \end{cases}$$
+
+  Kontinuitet: $1^2 = 1$ og $f(1) = 2 - 1 = 1$. Deriverte: $2x \to 2$ fra venstre og $2$ fra høyre. Altså er $f$ deriverbar i $x = 1$, med $f'(1) = 2$.
+
+  Vanlig feil: å sammenligne de deriverte uten å sjekke kontinuitet først. $x^2$ for $x < 1$ og $2x$ for $x \geq 1$ har begge stigningstall 2 i $x = 1$, men grafen hopper fra 1 til 2. Den er ikke deriverbar der.
 - **Deriverbar gir kontinuerlig**: $$f \text{ deriverbar i } a \;\Rightarrow\; f \text{ kontinuerlig i } a$$
+
+  Er $f$ deriverbar i $a$, går brøken $\frac{f(a + h) - f(a)}{h}$ mot tallet $f'(a)$. Da går telleren mot $f'(a) \cdot 0 = 0$:
+
+  $$f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h \to f'(a) \cdot 0 = 0$$
+
+  Altså går $f(a + h)$ mot $f(a)$, og $f$ er kontinuerlig i $a$.
+
+  Bruk regelen baklengs: er $f$ ikke kontinuerlig i $a$, er den heller ikke deriverbar der. Da trenger du ikke regne på de deriverte.
+
+  Vanlig feil: å snu pilen. Kontinuerlig gir ikke deriverbar. $f(x) = |x|$ er kontinuerlig i 0, men ikke deriverbar der.
 
 ## Nøkkelpunkter
 - Hver del av en delt forskrift er som regel kontinuerlig. Sjekk bare skjøtepunktene.
+
+  Delene er vanligvis polynomer, eksponentialfunksjoner eller andre funksjoner som er kontinuerlige der de gjelder. Et brudd kan da bare oppstå der forskriften skifter. Det er skjøtepunktene.
+
+  Slik gjør du det: finn skjøtepunktene. Regn ut grensen fra venstre med den venstre delen og grensen fra høyre med den høyre delen. Finn $f(a)$ med den delen som har likhetstegnet, $\leq$ eller $\geq$.
+
+  Eksempel:
+
+  $$f(x) = \begin{cases} e^x & x < 0 \\ x + 1 & 0 \leq x < 2 \\ 5 - x & x \geq 2 \end{cases}$$
+
+  I $x = 0$: $e^0 = 1$ og $0 + 1 = 1$. I $x = 2$: $2 + 1 = 3$ og $5 - 2 = 3$. Altså er $f$ kontinuerlig for alle $x$.
+
+  Vanlig feil: å bruke feil del når du regner ut $f(a)$. Se etter likhetstegnet.
 - En knekk, som $|x|$ i $x = 0$, gir en funksjon som er kontinuerlig, men ikke deriverbar.
+
+  $|x|$ er $-x$ for $x < 0$ og $x$ for $x \geq 0$. Begge delene går mot 0, så grafen henger sammen. Men stigningstallet er $-1$ til venstre og $1$ til høyre. Grafen har form som en V, og det finnes ingen felles tangent i spissen.
+
+  Eksempel: $f(x) = |x^2 - 1|$ i $x = 1$. Til venstre, nær 1, er $f(x) = 1 - x^2$ med $f'(x) = -2x \to -2$. Til høyre er $f(x) = x^2 - 1$ med $f'(x) = 2x \to 2$. Funksjonen er kontinuerlig i $x = 1$, men har en knekk der.
+
+  Vanlig feil: å stole på en numerisk derivert. Den symmetriske differansen for $|x|$ i 0 er $\frac{|h| - |-h|}{2h} = 0$, selv om den deriverte ikke finnes.
 - Ukjente konstanter: kontinuitet i et skjøtepunkt gir én likning, og deriverbarhet gir én til.
+
+  Med to ukjente trenger du to likninger. Kontinuitet krever at de to delene har samme verdi i skjøtepunktet. Deriverbarhet krever at de deriverte er like der.
+
+  Slik gjør du det: sett inn skjøtepunktet i begge delene og sett dem like. Deriver begge delene, sett inn skjøtepunktet og sett dem like. Løs likningssettet.
+
+  Eksempel:
+
+  $$f(x) = \begin{cases} ax^2 + b & x < 2 \\ 4x - 1 & x \geq 2 \end{cases}$$
+
+  Kontinuitet: $4a + b = 7$. Deriverbarhet: $2a \cdot 2 = 4$, så $a = 1$ og $b = 3$.
+
+  Vanlig feil: å sette inn $x = 2$ før du deriverer. Da deriverer du et tall og får 0.
 - Kontinuitet handler om punkter i definisjonsmengden. Et punkt som ikke er med i definisjonsmengden, kan ikke være et bruddpunkt.
+
+  Et bruddpunkt er et punkt der $f$ er definert, men ikke kontinuerlig. Er $a$ ikke med i $D_f$, gir det ingen mening å spørre om $f$ er kontinuerlig i $a$. Funksjonen kan likevel være kontinuerlig i hele definisjonsmengden, selv om grafen består av flere deler.
+
+  Eksempel: $f(x) = \frac{1}{x}$ med $D_f = \mathbb{R} \setminus \{0\}$ er kontinuerlig. Grafen har to greiner fordi 0 er tatt ut, ikke fordi den har et brudd. Definerer du derimot $g(0) = 0$ og $g(x) = \frac{1}{x}$ ellers, er 0 med i $D_g$. Da har $g$ et bruddpunkt i 0.
+
+  Vanlig feil: å si at $\frac{1}{x}$ ikke er kontinuerlig fordi grafen ikke henger sammen.
 - Diskontinuerlige funksjoner i praksis: porto etter vekt, trinnvis skatt og strømstøtte med terskelverdier.
+
+  Mange regler i dagliglivet endrer seg brått ved en terskelverdi. Da modellerer vi dem med delt forskrift, og funksjonen kan hoppe i terskelen.
+
+  Eksempel: Tenk deg at et brev på til og med 50 g koster 25 kr, og et brev på over 50 g og opptil 350 g koster 40 kr. Prisen $P(x)$ har venstre grenseverdi 25 og høyre grenseverdi 40 i $x = 50$. Altså er $x = 50$ et bruddpunkt, med $P(50) = 25$.
+
+  Ved trinnvis skatt er det skattesatsen som hopper ved hver terskel. Selve skattebeløpet vokser uten hopp, men får en knekk. På samme måte kan en støtte som starter over en terskel, være kontinuerlig med knekk eller ha et hopp. Det avhenger av hvordan regelen er laget.
+
+  Sjekk derfor alltid venstre og høyre grenseverdi i terskelverdien.
 
 ## Eksamensoppgaver
 ### eksamen-3: Kontinuerlig og deriverbar i skjøtepunktet?

@@ -6,15 +6,113 @@ Når testobservatoren er et gjennomsnitt eller en andel fra et stort utvalg, er 
 
 ## Regler
 - **Test av forventning** (kjent $\sigma$, $n$ målinger): $$Z = \frac{\bar X - \mu_0}{\frac{\sigma}{\sqrt{n}}}$$
+
+  $Z$ måler hvor mange standardavvik gjennomsnittet $\bar X$ ligger fra verdien $\mu_0$ i nullhypotesen. Her er $\sigma$ standardavviket for én måling og $n$ antall målinger.
+
+  Hvorfor $\frac{\sigma}{\sqrt{n}}$: gjennomsnittet av $n$ uavhengige målinger varierer mindre enn én måling. Standardavviket til $\bar X$ er $\frac{\sigma}{\sqrt{n}}$. Etter sentralgrensesetningen er $\bar X$ tilnærmet normalfordelt, så $Z$ er tilnærmet standard normalfordelt under $H_0$.
+
+  Bruk formelen når du tester et gjennomsnitt og kjenner $\sigma$.
+
+  Eksempel: kundene i en kaffebar handler i snitt for $85$ kr, med $\sigma = 20$ kr. Etter en kampanje handler 64 kunder for $89$ kr i snitt. Test $H_1\colon \mu > 85$:
+
+  $$z = \frac{89 - 85}{\frac{20}{\sqrt{64}}} = \frac{4}{2{,}5} = 1{,}6$$
+
+  P-verdien er $1 - G(1{,}6) = 1 - 0{,}9452 \approx 0{,}055$. Det er over $0{,}05$, så vi forkaster ikke $H_0$.
+
+  Vanlig feil: å dele på $\sigma$ i stedet for $\frac{\sigma}{\sqrt{n}}$. Da blir $z$ alt for liten.
 - **Test av andel** ($n$ personer, observert andel $\hat p$): $$Z = \frac{\hat p - p_0}{\sqrt{\frac{p_0(1 - p_0)}{n}}}$$
+
+  Her er $\hat p$ andelen i utvalget og $p_0$ andelen i nullhypotesen. $Z$ sier hvor mange standardavvik $\hat p$ ligger fra $p_0$.
+
+  Hvorfor: antallet $X$ er binomisk fordelt med forventning $np_0$ og varians $np_0(1 - p_0)$. Andelen $\hat p = \frac{X}{n}$ har da forventning $p_0$ og standardavvik $\sqrt{\frac{p_0(1 - p_0)}{n}}$. Når $n$ er stor, er $\hat p$ tilnærmet normalfordelt.
+
+  Bruk formelen ved spørreundersøkelser og meningsmålinger med mange svar.
+
+  Eksempel: 40 % av kundene har brukt en app. Etter en kampanje spør du 600 kunder, og 264 har brukt den. Da er $\hat p = \frac{264}{600} = 0{,}44$, og
+
+  $$z = \frac{0{,}44 - 0{,}4}{\sqrt{\frac{0{,}4 \cdot 0{,}6}{600}}} = \frac{0{,}04}{0{,}02} = 2$$
+
+  P-verdien er $1 - G(2) \approx 0{,}023 < 0{,}05$. Vi forkaster $H_0$. Det er grunnlag for å si at andelen har økt.
+
+  Vanlig feil: å bruke $\hat p$ i stedet for $p_0$ under rottegnet.
 - **P-verdi** (ensidig test oppover): $$P(Z \geq z) = 1 - G(z)$$
+
+  $G(z)$ er den kumulative fordelingen til standard normalfordelingen: $G(z) = P(Z \leq z)$. Tabellen og sannsynlighetskalkulatoren gir arealet til venstre for $z$. Ved en test oppover trenger du arealet til høyre, og det er $1 - G(z)$.
+
+  Ved en test nedover er p-verdien $P(Z \leq z) = G(z)$ direkte. Da er $z$ som regel negativ.
+
+  Eksempel: kaffebaren fikk $z = 1{,}6$. Tabellen gir $G(1{,}6) = 0{,}9452$, så
+
+  $$P(Z \geq 1{,}6) = 1 - 0{,}9452 = 0{,}0548$$
+
+  For en test nedover med $z = -2{,}33$ er p-verdien $G(-2{,}33) \approx 0{,}010$.
+
+  Tegn gjerne normalfordelingskurven og skraver halen. Da ser du om du skal bruke $G(z)$ eller $1 - G(z)$.
+
+  Vanlig feil: å bruke $G(1{,}6) = 0{,}9452$ som p-verdi i en test oppover. En p-verdi nær $1$ i en slik test er et tegn på at du har tatt feil hale.
 - **Kritisk verdi** (ensidig, 5 % nivå): forkast $H_0$ når $$z > 1{,}645$$
+
+  Tabellen gir $G(1{,}645) \approx 0{,}95$. Arealet til høyre for $1{,}645$ er derfor $5\,\%$. Er $z > 1{,}645$, er p-verdien mindre enn $0{,}05$. Den kritiske verdien gir samme konklusjon som p-verdien, uten at du slår opp $z$.
+
+  Ved en test nedover forkaster du $H_0$ når $z < -1{,}645$.
+
+  Bruk den kritiske verdien når oppgaven spør hvor stort eller lite et resultat minst må være for å forkaste $H_0$. Sett $z = 1{,}645$ og løs for gjennomsnittet eller andelen.
+
+  Eksempel: i kaffebaren er $\mu_0 = 85$ og standardavviket til gjennomsnittet $2{,}5$. Vi forkaster $H_0$ når
+
+  $$\bar x > 85 + 1{,}645 \cdot 2{,}5 \approx 89{,}1$$
+
+  Snittet $89$ kr var altså så vidt for lite.
+
+  Vanlig feil: å bruke $1{,}96$. Det er den kritiske verdien for en tosidig test. En ensidig test på 5 % nivå bruker $1{,}645$.
 
 ## Nøkkelpunkter
 - Bruk $\mu_0$ og $p_0$ fra nullhypotesen i formelen, ikke de observerte verdiene.
+
+  P-verdien er sannsynligheten for resultatet hvis $H_0$ stemmer. Derfor må fordelingen du regner med, være fordelingen under $H_0$. Den har sentrum i $\mu_0$ eller $p_0$. For andeler bestemmer $p_0$ også standardavviket.
+
+  Slik gjør du det:
+
+  1. Skriv opp $H_0$ og les av $\mu_0$ eller $p_0$.
+  2. Sett den observerte verdien, $\bar x$ eller $\hat p$, i telleren som første ledd.
+  3. Bruk $p_0$, ikke $\hat p$, under rottegnet.
+
+  Eksempel: i app-eksempelet med $\hat p = 0{,}44$ og $p_0 = 0{,}4$ blir nevneren $\sqrt{\frac{0{,}4 \cdot 0{,}6}{600}} = 0{,}02$ og $z = 2$. Med $\hat p$ under rottegnet får du $z \approx 1{,}97$. Forskjellen er liten her, men metoden er feil.
+
+  Vanlig feil: å sette inn gjennomsnittet fra utvalget som $\mu_0$. Da blir telleren null.
 - Normaltilnærming for en andel krever at $np_0$ og $n(1 - p_0)$ er store nok, for eksempel større enn 5.
+
+  Antallet suksesser er binomisk fordelt. Den binomiske fordelingen ligner en normalfordeling bare når både forventet antall suksesser og forventet antall fiaskoer er store nok. Ellers er fordelingen skjev, og $z$-testen gir feil p-verdi.
+
+  Slik sjekker du: regn ut $np_0$ og $n(1 - p_0)$ med $p_0$ fra $H_0$. Er begge større enn 5, kan du bruke normaltilnærming.
+
+  Eksempel: app-testen har $n = 600$ og $p_0 = 0{,}4$. Da er $np_0 = 240$ og $n(1 - p_0) = 360$. Det er godt over 5. Med $n = 40$ og $p_0 = 0{,}05$ blir $np_0 = 2$. Da bør du heller regne med den binomiske fordelingen direkte.
+
+  Skriv sjekken i besvarelsen når oppgaven spør hvorfor du kan bruke normalfordeling.
+
+  Vanlig feil: å bare si at $n$ er stor. Er $p_0$ nær $0$ eller $1$, kan $np_0$ være lite selv om $n$ er stor.
 - Én ekstrem enkeltmåling er ikke et godt argument. Gjennomsnittet av mange målinger har mye mindre spredning.
+
+  En enkelt måling varierer med standardavviket $\sigma$. Et gjennomsnitt av $n$ målinger varierer bare med $\frac{\sigma}{\sqrt{n}}$. Tilfeldige utslag i hver sin retning jevner seg ut. Derfor sier gjennomsnittet mye mer om $\mu$ enn én måling gjør.
+
+  Eksempel: i kaffebaren er $\mu_0 = 85$ kr og $\sigma = 20$ kr. Én kunde som handler for $110$ kr, ligger bare
+
+  $$\frac{110 - 85}{20} = 1{,}25$$
+
+  standardavvik over snittet. Det skjer for om lag 1 av 10 kunder. Et gjennomsnitt på $95$ kr for 64 kunder ligger derimot $\frac{95 - 85}{2{,}5} = 4$ standardavvik over. Det er nesten umulig hvis $H_0$ stemmer.
+
+  Når en oppgave spør hva du synes om en påstand basert på én måling, er dette argumentet: én måling sier lite, fordi spredningen er stor.
+
+  Vanlig feil: å bruke $\frac{\sigma}{\sqrt{n}}$ når det bare er én måling. Da er $n = 1$, og standardavviket er $\sigma$.
 - Et signifikansnivå på 5 % betyr at vi forkaster en sann $H_0$ i omtrent 5 % av testene.
+
+  Hvis $H_0$ er sann, havner $z$ likevel over $1{,}645$ i om lag $5\,\%$ av testene, bare på grunn av tilfeldig variasjon. Da forkaster vi $H_0$ feilaktig. Signifikansnivået er altså den risikoen vi godtar for en slik feil.
+
+  Eksempel: 100 butikker tester hver sin kampanje, men ingen av kampanjene virker. Med $\alpha = 0{,}05$ vil om lag 5 av butikkene likevel få et «signifikant» resultat. Det er falske alarmer.
+
+  Et lavere signifikansnivå, for eksempel $1\,\%$, gir færre falske alarmer. Men da blir det også vanskeligere å oppdage en endring som er ekte.
+
+  Vanlig feil: å tro at p-verdien $0{,}03$ betyr at det er $3\,\%$ sjanse for at $H_0$ er sann. P-verdien er sannsynligheten for et så ekstremt resultat hvis $H_0$ er sann. Det er ikke det samme.
 
 ## Eksamensoppgaver
 ### eksamen-3: Varer det nye batteriet lenger?

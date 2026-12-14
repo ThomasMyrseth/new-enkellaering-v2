@@ -6,14 +6,94 @@ To størrelser er omvendt proporsjonale når produktet er konstant: $x \cdot y =
 
 ## Regler
 - **Omvendt proporsjonalitet** ($k$ er konstant): $$y = \frac{k}{x}$$
+
+  To størrelser er omvendt proporsjonale når $y$ er en konstant $k$ delt på $x$. Når $x$ blir dobbelt så stor, blir $y$ halvparten så stor. Når $x$ tredobles, blir $y$ en tredjedel så stor.
+
+  Et typisk eksempel er en fast sum som deles likt. Jo flere som deler, jo mindre blir det på hver. Konstanten $k$ er hele summen.
+
+  Eksempel: en hytte koster 18 000 kroner for en helg, og prisen deles likt. Prisen per person er
+
+  $$y = \frac{18\,000}{x}$$
+
+  Med 4 personer betaler hver 4500 kroner. Med 6 personer betaler hver 3000 kroner. Andre eksempler er arbeidstid og antall arbeidere, eller reisetid og fart på en fast strekning.
+
+  Vanlig feil: å tro at alle synkende sammenhenger er omvendt proporsjonale. En pris som synker med 100 kroner for hver ekstra person er lineær, ikke omvendt proporsjonal.
 - **Konstant produkt**: $$x \cdot y = k$$
+
+  Ganger du begge sider av $y = \frac{k}{x}$ med $x$, får du $x \cdot y = k$. Produktet av de to størrelsene er alltid det samme. Det er den raskeste måten å finne $k$ på.
+
+  Produktet har ofte en praktisk betydning. Antall personer ganger pris per person er totalprisen. Antall arbeidere ganger antall timer er arbeidsmengden i persontimer. Fart ganger tid er strekningen.
+
+  Eksempel: en kjøretur tar 3 timer i 80 km per time. Strekningen er $80 \cdot 3 = 240$ km. Kjører du i 60 km per time, tar turen
+
+  $$\frac{240}{60} = 4 \text{ timer}$$
+
+  Bruk produktet når du kjenner ett par og skal finne et annet. Finn $k$ først, og del så $k$ på den nye verdien.
+
+  Vanlig feil: å regne som om størrelsene var proporsjonale, slik at lavere fart gir kortere tid. Spør deg om svaret er rimelig: saktere fart må gi lengre tid.
 - **Graf**: en hyperbel som nærmer seg aksene, men aldri treffer dem: $$x > 0 \quad\Rightarrow\quad y > 0$$
+
+  Grafen til $y = \frac{k}{x}$ kalles en hyperbel. Når $x$ er liten, er $y$ stor. Når $x$ blir stor, blir $y$ liten. Kurven nærmer seg begge aksene, men treffer dem aldri.
+
+  Den treffer ikke $y$-aksen fordi $x = 0$ ikke er lov: vi kan ikke dele på null. Den treffer ikke $x$-aksen fordi $\frac{k}{x}$ aldri blir null når $k > 0$. Uansett hvor mange som deler en regning, blir prisen per person aldri null. Derfor gir positive $x$ alltid positive $y$.
+
+  Eksempel: $y = \frac{12}{x}$ går gjennom $(1, 12)$, $(2, 6)$, $(4, 3)$ og $(12, 1)$. Ved $x = 120$ er $y = 0{,}1$, svært nær $x$-aksen.
+
+  Vanlig feil: å tegne grafen som en rett linje som treffer $x$-aksen. Kurven blir flatere og flatere, men den krysser aldri aksen.
 
 ## Nøkkelpunkter
 - Test en tabell eller punkter på en graf ved å regne ut $x \cdot y$. Er produktet likt, er størrelsene omvendt proporsjonale.
+
+  Slik avgjør du om en tabell eller punkter på en graf viser omvendt proporsjonale størrelser. Regn ut $x \cdot y$ for hvert par. Er alle produktene like, er størrelsene omvendt proporsjonale. Det felles produktet er $k$, og da er $y = \frac{k}{x}$.
+
+  Eksempel: punktene $(2, 30)$, $(5, 12)$ og $(10, 6)$.
+
+  $$2 \cdot 30 = 60 \qquad 5 \cdot 12 = 60 \qquad 10 \cdot 6 = 60$$
+
+  Produktet er alltid 60, så $y = \frac{60}{x}$. Punktene $(1, 10)$, $(2, 8)$ og $(3, 6)$ gir derimot produktene 10, 16 og 18. De er ulike, så størrelsene er ikke omvendt proporsjonale, selv om $y$ synker.
+
+  Når du leser punkter av en graf, velger du punkter der grafen går gjennom et kryss i rutenettet. Da blir avlesningen nøyaktig.
+
+  Vanlig feil: å regne ut $\frac{y}{x}$ i stedet for $x \cdot y$. Forholdet tester proporsjonalitet. Produktet tester omvendt proporsjonalitet.
 - En fast pris delt på antall personer pluss et fast beløp per person, $P(x) = \frac{12\,000}{x} + 300$, er verken proporsjonal eller omvendt proporsjonal.
+
+  Når et fast beløp per person kommer i tillegg, får modellen et konstantledd. Da er verken $\frac{y}{x}$ eller $x \cdot y$ konstant.
+
+  Det første leddet, $\frac{12\,000}{x}$, er en fast pris som deles likt. Alene er det omvendt proporsjonalt med $x$. Det andre leddet, 300, betaler alle uansett hvor mange som blir med. Det gjør at produktet ikke lenger er konstant.
+
+  Slik viser du det. Regn ut prisen for to ulike antall. Sjekk både forholdet og produktet.
+
+  Eksempel: en klassetur koster 9000 kroner i buss, og hver elev betaler i tillegg 200 kroner for mat. Da er $P(x) = \frac{9000}{x} + 200$. Med 10 elever er prisen 1100 kroner, og med 30 elever er den 500 kroner.
+
+  $$10 \cdot 1100 = 11\,000 \qquad 30 \cdot 500 = 15\,000$$
+
+  Produktene er ulike, så modellen er ikke omvendt proporsjonal. Prisen synker når $x$ øker, så den er heller ikke proporsjonal.
+
+  Vanlig feil: å svare «omvendt proporsjonal» fordi grafen ligner en hyperbel. Denne grafen nærmer seg linjen $y = 200$, ikke $x$-aksen.
 - Stigningstallet mellom to punkter på grafen til $\frac{k}{x}$ er negativt. Tolk det som gjennomsnittlig endring per ekstra person.
+
+  Grafen til $\frac{k}{x}$ synker. Derfor har linjen mellom to punkter på grafen negativt stigningstall. Stigningstallet er den gjennomsnittlige endringen per enhet:
+
+  $$a = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+  Når $x$ er antall personer og $y$ er pris per person, sier $a$ hvor mye prisen per person synker i gjennomsnitt for hver ekstra person.
+
+  Eksempel: $y = \frac{12\,000}{x}$. For 3 personer er $y = 4000$, og for 6 personer er $y = 2000$.
+
+  $$a = \frac{2000 - 4000}{6 - 3} = \frac{-2000}{3} \approx -667$$
+
+  Når antallet øker fra 3 til 6, synker prisen per person i gjennomsnitt med omtrent 667 kroner for hver ekstra person. Ordet «gjennomsnitt» er viktig. Grafen er krum, så nedgangen er størst i starten.
+
+  Vanlig feil: å glemme minustegnet, eller å tolke tallet som totalprisen. Si «synker med», og ta med enheten.
 - Se figuren [Proporsjonal og omvendt proporsjonal](kb:2p-y/proporsjonalitet/figur/proporsjonal-og-omvendt) for å sammenligne $y = kx$ og $y = \frac{k}{x}$.
+
+  Figuren lar deg sammenligne de to sammenhengene. Med knappene velger du «y = k · x» eller «y = k delt på x». Med glidebryterne stiller du inn konstanten $k$ og drar i $x$. Tabellen viser $x$, $y$, forholdet $\frac{y}{x}$ og produktet $x \cdot y$. Den gule cellen er den som holder seg konstant.
+
+  Slik bruker du den. Velg den proporsjonale sammenhengen og dra i $x$. Se at $\frac{y}{x}$ alltid er $k$, og at grafen er en rett linje gjennom origo. Bytt så til den omvendt proporsjonale. Nå er det $x \cdot y$ som er konstant. Det gule rektangelet har bredde $x$ og høyde $y$, så arealet er $x \cdot y = k$. Rektangelet endrer form, men arealet er det samme.
+
+  Eksempel: med $k = 12$ og $x = 4$ viser figuren $y = 48$ for $y = kx$ og $y = 3$ for $y = \frac{k}{x}$. Dra $x$ til 8. Da blir $y = 96$ i den første og $y = 1{,}5$ i den andre. Den ene dobles, og den andre halveres.
+
+  Tips: regn ut forholdet eller produktet for hånd først. Bruk så figuren til å sjekke svaret.
 
 ## Eksamensoppgaver
 ### eksamen-4: Finn funksjonsuttrykket fra grafen

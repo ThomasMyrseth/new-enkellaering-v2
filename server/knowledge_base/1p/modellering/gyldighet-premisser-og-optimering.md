@@ -6,15 +6,103 @@ En modell bygger på antakelser og gjelder bare for noen verdier. I optimeringso
 
 ## Regler
 - **Modelleringsprosessen**: $$\text{situasjon} \;\to\; \text{antakelser} \;\to\; \text{modell} \;\to\; \text{løsning} \;\to\; \text{vurdering}$$
+
+  Modellering skjer i fem steg. Først beskriver du situasjonen og spørsmålet. Så bestemmer du antakelsene, altså forenklingene du gjør. Deretter lager du modellen, for eksempel en formel eller en funksjon. Du bruker modellen til å finne en løsning. Til slutt vurderer du om svaret er rimelig, og om antakelsene holder.
+
+  Pilene viser rekkefølgen, men du kan gå tilbake. Viser vurderingen at svaret er urimelig, endrer du antakelsene og lager en ny modell.
+
+  Eksempel: Hvor mye koster strømmen til en elbil i en måned? Antakelser: 1500 km, forbruk $0{,}2$ kWh per km og strømpris $1{,}50$ kroner per kWh.
+
+  $$\text{kostnad} = 1500 \cdot 0{,}2 \cdot 1{,}5 = 450$$
+
+  Vurdering: Strømprisen varierer, så 450 kroner er et anslag.
+
+  Vanlig feil: å hoppe over vurderingen. Den viser at du forstår hva modellen kan brukes til.
 - **Volum av en eske** (kvadrater med side $x$ skjæres bort i hjørnene av en plate $l \times b$): $$V(x) = x \cdot (l - 2x) \cdot (b - 2x)$$
+
+  Når du skjærer bort et kvadrat med side $x$ i hvert hjørne og bretter opp kantene, blir $x$ høyden på esken. Lengden på bunnen blir $l - 2x$, fordi det forsvinner $x$ i hver ende. Bredden blir $b - 2x$ av samme grunn. Volumet er lengde ganger bredde ganger høyde.
+
+  Eksempel: En plate er 30 cm lang og 20 cm bred, og du skjærer bort kvadrater med side 4 cm.
+
+  $$V(4) = 4 \cdot (30 - 8) \cdot (20 - 8) = 4 \cdot 22 \cdot 12 = 1056$$
+
+  Esken rommer $1056 \text{ cm}^3$, altså omtrent 1,1 liter.
+
+  Stor $x$ gir en høy eske med liten bunn. Liten $x$ gir en lav eske med stor bunn. Et sted imellom er volumet størst, og det finner du med Ekstremalpunkt i GeoGebra.
+
+  Vanlig feil: å trekke fra $x$ bare én gang. Det skjæres bort et kvadrat i begge ender, så det blir $2x$.
 - **Gyldighetsområde for esken** ($b \leq l$): $$0 < x < \frac{b}{2}$$
+
+  $x$ må være større enn 0, ellers får esken ingen høyde. Samtidig må bredden på bunnen, $b - 2x$, være større enn 0. Det gir $2x < b$, altså $x < \frac{b}{2}$. Siden $b \leq l$, er det bredden som blir null først. Derfor er det $b$ som bestemmer grensen.
+
+  Eksempel: For platen på 30 cm og 20 cm er gyldighetsområdet
+
+  $$0 < x < \frac{20}{2} = 10$$
+
+  Med $x = 10$ blir bredden $20 - 20 = 0$, og esken har ingen bunn.
+
+  Tegn grafen bare i gyldighetsområdet. Utenfor kan formelen gi tall, men de beskriver ingen eske.
+
+  Vanlig feil: å bruke den lange siden, slik at grensen blir $x < 15$. Da blir bredden negativ for $x$ mellom 10 og 15.
 
 ## Nøkkelpunkter
 - En modell er en forenkling. Skriv hvilke antakelser (premisser) du gjør, og vurder hvordan svaret endres om en antakelse endres.
+
+  En modell tar bare med det viktigste. Alt du forenkler, er en antakelse eller et premiss. Når du skriver antakelsene, ser leseren hva svaret bygger på. Endrer du en antakelse, kan svaret endre seg mye. Derfor bør du også vurdere hvor følsomt svaret er.
+
+  Slik gjør du det: List opp antakelsene. Regn ut svaret. Endre én antakelse, og regn på nytt. Skriv hvor mye svaret endret seg.
+
+  Eksempel: Hvor mye vann bruker du i dusjen på et år? Anta én dusj per dag, 10 minutter per dusj og 12 liter per minutt.
+
+  $$365 \cdot 10 \cdot 12 = 43\,800$$
+
+  Med disse antakelsene blir det 43 800 liter. Dusjer du 5 minutter i stedet, halveres svaret til 21 900 liter. Lengden på dusjen betyr altså mye.
+
+  Vanlig feil: å presentere svaret som et eksakt tall uten å nevne antakelsene.
 - Gyldighetsområdet er verdiene der modellen gir mening. Lengder kan ikke være negative, og antall må ofte være hele tall.
+
+  En formel kan gi svar for alle tall, men ikke alle svar gir mening. En lengde kan ikke være negativ, og du kan ikke selge $3{,}7$ billetter. Modellen kan også være begrenset til perioden dataene gjelder for. Gyldighetsområdet er de verdiene av $x$ der modellen beskriver noe virkelig.
+
+  Slik gjør du det: Spør hva $x$ står for. Finn den minste og den største verdien som gir mening. Skriv gyldighetsområdet som et intervall eller en ulikhet, og begrunn det.
+
+  Eksempel: En kinosal har 120 seter, og en billett koster 110 kroner. Inntekten er $I(x) = 110x$ kroner når $x$ billetter er solgt. Gyldighetsområdet er hele tall fra 0 til 120, fordi det ikke kan selges flere billetter enn det er seter.
+
+  Vanlig feil: å skrive intervallet $[0, 120]$ uten å nevne at $x$ må være et helt tall.
 - Systematisk oversikt: lag en tabell i regneark med jevne steg i $x$. Den viser omtrent hvor det beste valget ligger, før du tegner grafen.
+
+  En tabell med jevne steg i $x$ gir deg raskt et bilde av hvordan verdiene endrer seg. Du ser omtrent hvor den største eller minste verdien ligger. Det hjelper deg å velge riktig intervall når du tegner grafen. Tabellen er også en kontroll av svaret du får i GeoGebra.
+
+  Slik gjør du det i regneark: Skriv $x$-verdiene i kolonne A, for eksempel 1, 2, 3 og så videre. Skriv formelen i kolonne B med cellereferanse til kolonne A. Kopier formelen nedover. Finn raden med størst verdi.
+
+  Eksempel: For platen på 30 cm og 20 cm er $V(x) = x \cdot (30 - 2x) \cdot (20 - 2x)$.
+
+  $$V(3) = 1008 \qquad V(4) = 1056 \qquad V(5) = 1000$$
+
+  Det største volumet ligger nær $x = 4$. Ekstremalpunkt i GeoGebra gir $x \approx 3{,}9$ og et volum på omtrent $1056 \text{ cm}^3$.
+
+  Vanlig feil: å bruke for store steg. Med steg på 5 ser du bare $V(5) = 1000$ og $V(10) = 0$, og da kan du bomme på toppen.
 - Bruk av modellen langt utenfor dataene er usikkert. Si fra om det i svaret.
+
+  Data viser hvordan noe har utviklet seg i en bestemt periode, og modellen er tilpasset den perioden. Bruker du den langt før eller etter, antar du at utviklingen fortsetter på samme måte. Det er sjelden sikkert, og svaret kan bli urimelig.
+
+  Slik gjør du det: Se hvilken periode dataene dekker. Bruker du modellen utenfor den, skriver du at svaret er usikkert, og forklarer hvorfor.
+
+  Eksempel: Modellen $f(x) = 1000 \cdot 1{,}3^x$ gir antall brukere av en app etter $x$ måneder. Dataene gjelder det første året. Etter 5 år gir modellen
+
+  $$f(60) = 1000 \cdot 1{,}3^{60} \approx 6{,}9 \cdot 10^{9}$$
+
+  Det er nesten like mange som det bor mennesker på jorda. Ingen app kan vokse med 30 % i måneden i fem år.
+
+  Vanlig feil: å bruke modellen langt fram i tid uten å kommentere hvor usikkert svaret er.
 - I selvstendig arbeid: still et tydelig spørsmål, samle data, lag modellen, presenter resultatet og drøft svakheter.
+
+  I et selvstendig arbeid går du gjennom hele modelleringsprosessen selv. Et tydelig spørsmål gjør det lett å vite hvilke data du trenger. Dataene er grunnlaget for modellen. Presentasjonen viser hva du fant, og drøftingen viser hva modellen ikke tar med.
+
+  Slik gjør du det steg for steg. Still et spørsmål som kan besvares med tall, for eksempel «Hvor fort avkjøles en kopp te?». Mål eller finn data, og sett dem i en tabell. Velg en modelltype, og gjør regresjon i GeoGebra. Presenter grafen og modellen. Drøft hvor godt modellen passer, hva gyldighetsområdet er, og hvilke antakelser som er usikre.
+
+  Eksempel: Du måler temperaturen i en kopp te hvert femte minutt. Punktene synker raskt først og så saktere. En lineær modell passer da dårlig, og det er et tegn på at du bør prøve en annen modelltype.
+
+  Vanlig feil: å samle data før spørsmålet er klart. Da er det lett å samle feil data.
 
 ## Eksamensoppgaver
 ### eksamen-3: Eske av en pappplate

@@ -6,13 +6,90 @@ Noen problemer er vanskelige å løse eksakt, men lette å løse tilnærmet med 
 
 ## Regler
 - **Halveringsmetoden** ($f(a)$ og $f(b)$ har ulikt fortegn): $$m = \frac{a + b}{2}, \quad \text{behold den halvdelen der fortegnet skifter}$$
+
+  Har grafen til $f$ ingen brudd, og $f(a)$ og $f(b)$ har ulikt fortegn, må grafen krysse $x$-aksen mellom $a$ og $b$. Da finnes et nullpunkt i intervallet. Du regner ut midtpunktet $m$ og ser på fortegnet til $f(m)$. Nullpunktet ligger i den halvdelen der fortegnet skifter. Den halvdelen blir det nye intervallet, og så gjentar du.
+
+  Bruk metoden når du skal løse $f(x) = 0$ og ikke kan løse likningen eksakt, for eksempel en tredjegradslikning.
+
+  Eksempel: $f(x) = x^2 - 2$ med $a = 1$ og $b = 2$. Her er $f(1) = -1$ og $f(2) = 2$.
+
+  Runde 1: $m = 1{,}5$ og $f(1{,}5) = 0{,}25 > 0$. Fortegnet skifter mellom 1 og 1,5.
+
+  Runde 2: $m = 1{,}25$ og $f(1{,}25) = -0{,}4375 < 0$. Nullpunktet ligger mellom 1,25 og 1,5.
+
+  Runde 3: $m = 1{,}375$ og $f(1{,}375) \approx -0{,}11 < 0$. Nullpunktet ligger mellom 1,375 og 1,5. Det eksakte svaret er $\sqrt{2} \approx 1{,}414$.
+
+  Vanlig feil: å beholde feil halvdel. Behold alltid halvdelen der $f$ har ulikt fortegn i de to endepunktene.
 - **Areal med rektangler** (venstre endepunkt, bredde $\Delta x = \frac{b - a}{n}$): $$A \approx \sum_{i = 0}^{n - 1} f(a + i \cdot \Delta x) \cdot \Delta x$$
+
+  Du deler intervallet fra $a$ til $b$ i $n$ like brede strimler med bredde $\Delta x = \frac{b - a}{n}$. Over hver strimmel står et rektangel med høyde lik funksjonsverdien i venstre endepunkt. Rektangel nummer $i$ starter i $x = a + i \cdot \Delta x$, der $i$ går fra $0$ til $n - 1$. Summen av arealene er omtrent arealet under grafen.
+
+  Summetegnet $\sum$ betyr «legg sammen alle leddene». I et program blir det en løkke med `for i in range(n)`, som gir nettopp $i = 0, 1, \ldots, n - 1$.
+
+  Eksempel: $f(x) = x^2$ fra $0$ til $2$ med $n = 4$. Da er $\Delta x = \frac{2 - 0}{4} = 0{,}5$, og venstre endepunkter er $0$, $0{,}5$, $1$ og $1{,}5$:
+
+  $$A \approx (0 + 0{,}25 + 1 + 2{,}25) \cdot 0{,}5 = 1{,}75$$
+
+  Det virkelige arealet er omtrent $2{,}67$. Summen er for liten fordi grafen stiger.
+
+  Vanlig feil: å la $i$ gå fra 1 til $n$. Da bruker du høyre endepunkt i stedet for venstre.
 
 ## Nøkkelpunkter
 - Halveringsmetoden halverer usikkerheten for hver runde. Etter 10 runder er intervallet omtrent 1000 ganger mindre.
+
+  Nullpunktet ligger alltid et sted i intervallet du har igjen. Lengden av intervallet er derfor en øvre grense for feilen. Hver runde halverer lengden, så etter $k$ runder er den
+
+  $$\frac{b - a}{2^k}$$
+
+  Siden $2^{10} = 1024$, er intervallet omtrent 1000 ganger mindre etter 10 runder. Etter 20 runder er det omtrent en million ganger mindre.
+
+  Bruk dette til å avgjøre hvor mange runder du trenger, og til å velge stoppbetingelsen i en `while`-løkke.
+
+  Eksempel: Start med intervallet fra 1 til 2, som har lengde 1. Du vil ha lengde under $0{,}0001$. Etter 13 runder er lengden $\frac{1}{8192} \approx 0{,}00012$. Etter 14 runder er den $\frac{1}{16384} \approx 0{,}00006$. Du trenger altså 14 runder.
+
+  Vanlig feil: å tro at feilen er like stor som $f(m)$. Det er lengden av intervallet som sier hvor nær du er nullpunktet.
 - Med venstre endepunkt blir summen for stor når grafen synker, og for liten når den stiger.
+
+  Med venstre endepunkt er høyden til hvert rektangel funksjonsverdien i starten av strimmelen. Synker grafen, er starten det høyeste punktet i strimmelen. Rektangelet stikker da over grafen, og summen blir for stor. Stiger grafen, er starten det laveste punktet. Rektangelet ligger da under grafen, og summen blir for liten.
+
+  Bruk dette når du skal kommentere svaret. Det spør eksamen ofte om.
+
+  Eksempel: $f(x) = 4 - \frac{x^2}{4}$ synker fra $x = 0$ til $x = 4$. Fire rektangler med bredde 1 gir
+
+  $$f(0) + f(1) + f(2) + f(3) = 4 + 3{,}75 + 3 + 1{,}75 = 12{,}5$$
+
+  Det virkelige arealet er omtrent $10{,}67$. Summen er for stor, slik det skal være når grafen synker.
+
+  Tips: Med høyre endepunkt er det omvendt. Her gir høyre endepunkt $8{,}5$, som er for lite.
+
+  Vanlig feil: å si at summen er for stor eller for liten uten å begrunne det med om grafen stiger eller synker.
 - Flere og smalere rektangler gir en bedre tilnærming. Sammenlign svarene for 100, 1000 og 10 000 rektangler.
+
+  Feilen i hver strimmel er den lille biten mellom rektangelet og grafen. Når strimlene blir smalere, følger rektanglene grafen tettere, og hver bit blir mindre. Summen nærmer seg da det virkelige arealet.
+
+  Sammenligner du svarene for 100, 1000 og 10 000 rektangler, ser du hvilke sifre som har stabilisert seg. Sifrene som ikke endrer seg lenger, kan du stole på.
+
+  Eksempel: For $f(x) = 4 - \frac{x^2}{4}$ fra 0 til 4 gir programmet omtrent
+
+  $$n = 100\text{: } 10{,}7464 \qquad n = 1000\text{: } 10{,}6747 \qquad n = 10\,000\text{: } 10{,}6675$$
+
+  De to siste er like til to desimaler, så arealet er omtrent $10{,}67$.
+
+  Vanlig feil: å skrive av alle desimalene programmet gir. Gi bare de sifrene som er stabile, og rund av.
 - Forklar hva hver linje i programmet gjør, særlig startverdiene og stoppbetingelsen.
+
+  Eksamen ber ofte om å forklare et program eller rette en feil i det. Da må du vise at du forstår hva hver variabel betyr. Startverdiene og stoppbetingelsen er der feilene oftest ligger.
+
+  Fremgangsmåte:
+
+  1. Si hva hver variabel står for, for eksempel «`A` er summen av rektanglene så langt».
+  2. Forklar startverdiene, for eksempel hvorfor `A = 0`.
+  3. Forklar hva som skjer i hver runde.
+  4. Forklar når og hvorfor løkka stopper.
+
+  Eksempel: I halveringsprogrammet for $f(x) = x^3 + x - 5$ betyr `while b - a > 0.0001:` at løkka fortsetter så lenge intervallet er lengre enn 0,0001. Linjen `b = m` kjøres når $f(m) > 0$. Det er riktig, fordi $f(a) < 0$. Da skifter fortegnet mellom $a$ og $m$, og nullpunktet ligger der.
+
+  Vanlig feil: å gjenta koden med ord, som «b blir m». Forklar hvorfor linjen står der, ikke bare hva den gjør.
 
 ## Eksamensoppgaver
 ### eksamen-5: Areal under en graf med rektangler

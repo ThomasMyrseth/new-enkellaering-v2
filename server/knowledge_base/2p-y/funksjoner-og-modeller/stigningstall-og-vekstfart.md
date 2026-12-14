@@ -6,15 +6,107 @@ Stigningstallet til en rett linje forteller hvor mye $y$ endrer seg når $x$ øk
 
 ## Regler
 - **Stigningstall** mellom $(x_1, y_1)$ og $(x_2, y_2)$: $$a = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+  Stigningstallet sier hvor mye $y$ endrer seg når $x$ øker med 1. Du finner det ved å dele endringen i $y$ på endringen i $x$ mellom to punkter $(x_1, y_1)$ og $(x_2, y_2)$.
+
+  Tenk på en bakke. Stigningstallet er hvor mye du går opp for hvert steg bortover. På en rett linje er stigningen lik overalt, så det spiller ingen rolle hvilke to punkter du velger.
+
+  Eksempel: en linje går gjennom $(1, 40)$ og $(5, 100)$.
+
+  $$a = \frac{100 - 40}{5 - 1} = \frac{60}{4} = 15$$
+
+  Er $x$ antall minutter og $y$ antall liter vann i et basseng, renner det inn 15 liter per minutt.
+
+  Vanlig feil: å dele endringen i $x$ på endringen i $y$. Endringen i $y$ står alltid i telleren. Bruk også samme rekkefølge på punktene i teller og nevner.
 - **Gjennomsnittlig vekstfart** for $f$ fra $x_1$ til $x_2$: $$\frac{f(x_2) - f(x_1)}{x_2 - x_1}$$
+
+  For en kurve endrer stigningen seg hele tiden. Den gjennomsnittlige vekstfarten er stigningstallet til linjen mellom to punkter på grafen. Den sier hvor mye $f$ i gjennomsnitt endrer seg per enhet av $x$ fra $x_1$ til $x_2$.
+
+  Det er som gjennomsnittsfarten på en biltur. Du kjører fort og sakte underveis, men hele strekningen delt på hele tiden gir et gjennomsnitt.
+
+  Eksempel: $f(x) = 200 \cdot 1{,}2^x$ er antall brukere av en app etter $x$ måneder. Fra $x = 0$ til $x = 5$ er
+
+  $$\frac{f(5) - f(0)}{5 - 0} \approx \frac{497{,}7 - 200}{5} \approx 60$$
+
+  De første fem månedene øker antall brukere i gjennomsnitt med omtrent 60 per måned. I GeoGebra kan du lage de to punktene, tegne linjen gjennom dem og lese av stigningstallet.
+
+  Vanlig feil: å regne ut $\frac{f(x_2)}{x_2}$. Du må trekke fra startverdiene både i telleren og i nevneren.
 - **Momentan vekstfart**: stigningstallet til tangenten i punktet, som du finner med verktøyet «Tangent» i GeoGebra eller med $$f'(x)$$
+
+  Den momentane vekstfarten er hvor fort funksjonen endrer seg i ett bestemt punkt. Det er stigningstallet til tangenten, den rette linjen som akkurat berører grafen i punktet og har samme retning som grafen der.
+
+  Tenk på speedometeret i en bil. Det viser farten akkurat nå, ikke gjennomsnittet for hele turen. Tangenten er grafens speedometer.
+
+  Slik finner du den i GeoGebra. Tegn grafen til $f$, og lag punktet, for eksempel $A = (5, f(5))$. Bruk verktøyet «Tangent», og klikk på punktet og grafen. Stigningstallet ser du i likningen til tangenten. Du kan også skrive $f'(5)$ i CAS eller i inntastingsfeltet.
+
+  Eksempel: for $f(x) = 200 \cdot 1{,}2^x$ er $f'(5) \approx 90{,}7$. Ved 5 måneder øker antall brukere med omtrent 91 per måned. Det er mer enn gjennomsnittet på 60 de første fem månedene, fordi veksten blir raskere og raskere.
+
+  Vanlig feil: å bruke en linje mellom to punkter når oppgaven spør etter vekstfarten i ett punkt. «I punktet» eller «akkurat da» betyr tangent.
 
 ## Nøkkelpunkter
 - Tolk alltid med enheter: «utslippet går i gjennomsnitt ned med 264 tonn per år».
+
+  Et stigningstall er alltid «noe per noe». Enheten er enheten til $y$ per enhet av $x$, for eksempel tonn per år, kroner per kilometer eller brukere per måned. Et tall uten enhet sier lite.
+
+  Slik gjør du det. Finn enheten til $y$ og enheten til $x$ i oppgaven. Sett dem sammen som «$y$-enhet per $x$-enhet». Si om det er en økning eller en nedgang, og om det er et gjennomsnitt. Ta med intervallet.
+
+  Eksempel: $y$ er vekten til en baby i kg, og $x$ er alder i måneder. Den gjennomsnittlige vekstfarten fra $x = 0$ til $x = 6$ er $0{,}8$. Tolkning: «De første seks månedene øker vekten i gjennomsnitt med 0,8 kg per måned.»
+
+  Vanlig feil: å skrive bare «stigningstallet er 0,8». Når oppgaven ber om en praktisk tolkning, er ikke svaret ferdig før du har sagt hva tallet betyr i situasjonen.
 - Negativt stigningstall betyr nedgang.
+
+  Er stigningstallet negativt, synker $y$ når $x$ øker. Linjen går nedover fra venstre mot høyre. Tallverdien sier hvor fort det går nedover.
+
+  Det følger av formelen. Er $y_2$ mindre enn $y_1$, blir telleren negativ. Nevneren er positiv når $x_2 > x_1$. Da blir brøken negativ.
+
+  Eksempel: en bil er verdt 300 000 kroner etter 1 år og 210 000 kroner etter 4 år.
+
+  $$a = \frac{210\,000 - 300\,000}{4 - 1} = \frac{-90\,000}{3} = -30\,000$$
+
+  Verdien synker i gjennomsnitt med 30 000 kroner per år.
+
+  Når du tolker, bruker du ordet «synker» og skriver tallet uten minus. «Synker med $-30\,000$» er dobbelt negativt og betyr egentlig en økning.
+
+  Vanlig feil: å skrive «øker med $-30\,000$ kroner per år». Det er ikke regnefeil, men det er en uklar tolkning.
 - Den gjennomsnittlige vekstfarten avhenger av intervallet. Skriv alltid hvilket intervall du har brukt.
+
+  For en kurve endrer stigningen seg langs grafen. Derfor gir to ulike intervaller ulik gjennomsnittlig vekstfart. Et svar uten intervall kan ikke tolkes, for leseren vet ikke hvilken periode det gjelder.
+
+  Skriv derfor intervallet sammen med svaret, for eksempel «fra måned 0 til måned 5». Bruk det i tolkningen også.
+
+  Eksempel: $f(x) = 200 \cdot 1{,}2^x$. Fra $x = 0$ til $x = 5$ er den gjennomsnittlige vekstfarten omtrent 60 per måned. Fra $x = 5$ til $x = 10$ er den
+
+  $$\frac{f(10) - f(5)}{10 - 5} \approx \frac{1238{,}3 - 497{,}7}{5} \approx 148$$
+
+  Samme funksjon gir nesten 2,5 ganger så stor vekstfart. Ved eksponentiell vekst er gjennomsnittet større jo senere intervallet ligger.
+
+  Vanlig feil: å sammenligne vekstfarter fra ulike intervaller uten å si det. Skriv alltid begge endepunktene.
 - Med en modell som $a \cdot b^x + c$ kommer verdien aldri under $c$ når $b < 1$.
+
+  Når $0 < b < 1$, blir $b^x$ mindre og mindre når $x$ øker, men den blir aldri null. Med $a > 0$ krymper leddet $a \cdot b^x$ mot null uten å forsvinne helt. Hele funksjonen nærmer seg derfor $c$ ovenfra, men kommer aldri under. Linjen $y = c$ er et gulv for grafen.
+
+  Leddet $c$ er en fast del som modellen holder konstant. Det kan være et utslipp, en kostnad eller en temperatur.
+
+  Eksempel: temperaturen i en kopp kaffe er $T(x) = 70 \cdot 0{,}95^x + 20$ grader etter $x$ minutter. Kaffen starter på 90 grader og kjøles ned mot romtemperaturen, 20 grader. Etter 60 minutter er
+
+  $$T(60) = 70 \cdot 0{,}95^{60} + 20 \approx 23{,}2$$
+
+  Modellen sier at kaffen aldri blir kaldere enn 20 grader.
+
+  Bruk dette når oppgaven spør om modellen kan nå et bestemt nivå. Ligger nivået under $c$, er svaret nei.
+
+  Vanlig feil: å tro at verdien til slutt går mot null. Den går mot $c$, ikke mot 0.
 - På del 2: tegn grafen, marker punktene og vis linjen eller tangenten i GeoGebra. Ta med skjermbilde eller beskrivelse.
+
+  Når du bruker et digitalt verktøy, må leseren kunne se hva du har gjort. Et tall uten figur eller forklaring er vanskelig å følge. Vis derfor grafen, punktene og linjen eller tangenten du har brukt.
+
+  Slik gjør du det i GeoGebra. Skriv inn funksjonen, og avgrens den til definisjonsmengden. Lag punktene, for eksempel $A = (0, f(0))$ og $B = (5, f(5))$. Tegn linjen gjennom dem, eller bruk «Tangent» i ett punkt. Les av stigningstallet. Ta skjermbilde av grafikkfeltet, og lim det inn i besvarelsen.
+
+  Kan du ikke lime inn bilde, beskriver du med ord: «Jeg tegnet grafen til $f$ i GeoGebra, markerte punktene $A$ og $B$ og fant stigningstallet til linjen gjennom dem.»
+
+  Eksempel: for $f(x) = 200 \cdot 1{,}2^x$ markerer du $A = (0, 200)$ og $B = (5, f(5))$, der $f(5) \approx 497{,}7$. Linjen gjennom $A$ og $B$ har stigningstall omtrent 60. Skriv det, og tolk det med enhet.
+
+  Vanlig feil: å skrive bare svaret fra GeoGebra uten å vise hvordan du fant det.
 
 ## Eksamensoppgaver
 ### eksamen-1: Utslipp fra to prosesser

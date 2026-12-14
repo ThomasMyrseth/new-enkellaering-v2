@@ -6,17 +6,149 @@ Diagrammer og tall i media er ofte valgt for å få fram et bestemt poeng. Eleve
 
 ## Regler
 - **Prosentvis endring**: $$\text{prosentvis endring} = \frac{\text{ny verdi} - \text{gammel verdi}}{\text{gammel verdi}} \cdot 100\,\%$$
+
+  Prosentvis endring forteller hvor stor endringen er i forhold til det du startet med. Du finner endringen ved å trekke den gamle verdien fra den nye. Så deler du på den gamle verdien og ganger med 100 %. Er svaret negativt, har verdien gått ned.
+
+  Eksempel: En jakke kostet 250 kr og koster nå 300 kr.
+
+  $$\frac{300 - 250}{250} \cdot 100\,\% = \frac{50}{250} \cdot 100\,\% = 20\,\%$$
+
+  Går prisen tilbake fra 300 kr til 250 kr, er endringen
+
+  $$\frac{250 - 300}{300} \cdot 100\,\% \approx -16{,}7\,\%$$
+
+  Samme forskjell i kroner gir ulik prosent, fordi utgangspunktet er forskjellig.
+
+  Vanlig feil: å dele på den nye verdien. Du skal alltid dele på den gamle.
 - **Prosentpoeng** (forskjellen mellom to prosenttall $p_1$ og $p_2$): $$p_2 - p_1$$
+
+  Når to tall allerede er prosenter, kan du se på forskjellen mellom dem. Den forskjellen måles i prosentpoeng. $p_1$ er det første prosenttallet og $p_2$ er det andre. Prosentpoeng er bare differansen.
+
+  Eksempel: Et parti hadde 12 % oppslutning og har nå 15 %.
+
+  $$15 - 12 = 3 \text{ prosentpoeng}$$
+
+  Oppslutningen har økt med 3 prosentpoeng. Den prosentvise økningen er derimot $\frac{3}{12} \cdot 100\,\% = 25\,\%$.
+
+  Bruk prosentpoeng når du sammenligner to prosenttall, for eksempel oppslutning, rente eller andeler.
+
+  Vanlig feil: å si at oppslutningen økte med 3 %. Det er 3 prosentpoeng, men 25 %.
 - **Andel**: $$\text{andel} = \frac{\text{del}}{\text{helhet}}$$
+
+  En andel forteller hvor stor del av helheten noe er. Du deler delen på helheten. Svaret er et tall mellom 0 og 1, og du kan gjøre det om til prosent ved å gange med 100.
+
+  Bruk andel når du skal sammenligne grupper av ulik størrelse. Antall alene sier lite når gruppene er ulikt store.
+
+  Eksempel: 18 av 24 elever i en klasse har mobil med til skolen.
+
+  $$\text{andel} = \frac{18}{24} = 0{,}75 = 75\,\%$$
+
+  Vanlig feil: å dele helheten på delen, $\frac{24}{18}$. Da får du et tall større enn 1, og det kan ikke være en andel.
 - **Kuttet y-akse** (aksen starter på $y_0$ i stedet for 0): $$\text{søyle 2 ser ut til å være } \frac{h_2 - y_0}{h_1 - y_0} \text{ ganger så høy som søyle 1}$$
+
+  I et søylediagram tolker øyet høyden på søylene. Starter $y$-aksen på 0, er høyden på søylen lik verdien. Starter aksen på et annet tall, $y_0$, ser du bare den delen av søylen som er over $y_0$. Synlig høyde blir verdien minus $y_0$. $h_1$ og $h_2$ er verdiene til de to søylene.
+
+  Eksempel: To søyler har verdiene 480 og 520. Aksen starter på 400.
+
+  $$\frac{520 - 400}{480 - 400} = \frac{120}{80} = 1{,}5$$
+
+  Søyle 2 ser ut til å være 1,5 ganger så høy. I virkeligheten er $\frac{520}{480} \approx 1{,}08$, altså bare omtrent 8 % mer.
+
+  Med $y_0 = 0$ gir formelen det virkelige forholdet. Jo nærmere $y_0$ kommer verdiene, desto større ser forskjellen ut.
+
+  Vanlig feil: å sammenligne høyden på søylene uten å se hvor aksen starter.
 
 ## Nøkkelpunkter
 - Se på aksene: starter $y$-aksen på 0? En kuttet akse får små forskjeller til å se store ut.
+
+  Høyden på en søyle skal vise hvor stor verdien er. Starter $y$-aksen på et annet tall enn 0, er en del av hver søyle kuttet bort. Da ser forskjellene mye større ut enn de er.
+
+  Slik gjør du det:
+
+  1. Se hvor $y$-aksen starter.
+  2. Les av de virkelige tallene på aksen.
+  3. Regn ut den virkelige forskjellen, for eksempel i prosent.
+  4. Sammenlign med inntrykket diagrammet gir.
+
+  Eksempel: To søyler viser 95 og 100, og aksen starter på 90. Den synlige delen av søylene er 5 og 10, så den ene ser dobbelt så høy ut. Den virkelige økningen er bare
+
+  $$\frac{100 - 95}{95} \cdot 100\,\% \approx 5{,}3\,\%$$
+
+  Tips: Noen ganger er en kuttet akse markert med to små skrå streker nederst på aksen. Ofte er den ikke markert i det hele tatt.
 - Spør hvem som har laget framstillingen og hva de vil oppnå. De samme tallene kan vises slik at de støtter ulike synspunkter.
+
+  Tall og diagrammer blir ofte laget for å overbevise noen. Den som lager framstillingen, velger hvilke tall som vises, hvilken tidsperiode som tas med, og hvordan aksene ser ut. Alt kan være sant og likevel gi et skjevt bilde.
+
+  Spør deg selv:
+
+  1. Hvem har laget framstillingen?
+  2. Hva vil de at du skal tro?
+  3. Hva er utelatt?
+
+  Eksempel: En butikk solgte 490 sykler i 2022, 500 i 2023, 480 i 2024 og 520 i 2025. Viser butikken bare 2024 og 2025, ser det ut som en vekst på 8,3 %. En konkurrent kan vise bare 2023 og 2024. Det gir en nedgang:
+
+  $$\frac{480 - 500}{500} \cdot 100\,\% = -4\,\%$$
+
+  Begge bruker riktige tall, men de velger ulike perioder for å støtte sitt synspunkt.
 - Antall eller andel? 4000 elever i en stor by og 4000 elever i en liten kommune betyr ikke det samme.
+
+  Et antall forteller hvor mange. En andel forteller hvor stor del av helheten det er. Det samme antallet kan bety svært ulike ting når helheten er forskjellig.
+
+  Slik gjør du det:
+
+  1. Finn helheten for hver gruppe.
+  2. Regn ut andelen: del på helheten.
+  3. Sammenlign andelene, ikke antallene.
+
+  Eksempel: 4000 elever sykler til skolen både i en stor by og i en liten kommune. Byen har 50 000 elever, og kommunen har 5000.
+
+  $$\frac{4000}{50\,000} = 0{,}08 = 8\,\%, \qquad \frac{4000}{5000} = 0{,}8 = 80\,\%$$
+
+  I byen sykler bare 8 %, men i kommunen sykler 80 %.
+
+  Vanlig feil: å konkludere med at det sykles like mye begge steder fordi antallet er det samme.
 - Prosent og prosentpoeng: fra 20 % til 25 % er en økning på 5 prosentpoeng, men på 25 %.
+
+  Prosentpoeng er den vanlige forskjellen mellom to prosenttall. Prosent er endringen sett i forhold til der du startet. Fra 20 % til 25 % er forskjellen 5 prosentpoeng. Men 5 er en fjerdedel av 20, så økningen er 25 %.
+
+  Slik gjør du det:
+
+  1. Prosentpoeng: trekk det gamle prosenttallet fra det nye.
+  2. Prosent: del forskjellen på det gamle prosenttallet og gang med 100 %.
+
+  Eksempel: Renten på et lån øker fra 2 % til 3 %.
+
+  $$3 - 2 = 1 \text{ prosentpoeng}, \qquad \frac{3 - 2}{2} \cdot 100\,\% = 50\,\%$$
+
+  Renten har økt med 1 prosentpoeng, men renteutgiftene på det samme lånet har økt med 50 %.
+
+  Vanlig feil: å si at renten økte med 1 %. Det får økningen til å høres mye mindre ut enn den er.
 - Se etter hvor mange som er spurt, og om utvalget er representativt.
+
+  En undersøkelse spør bare et utvalg av folk. Utvalget er representativt når det ligner på hele gruppen du vil si noe om. Er utvalget lite eller skjevt, kan resultatet bli misvisende.
+
+  Spør deg selv:
+
+  1. Hvor mange er spurt? Få svar gir et usikkert resultat.
+  2. Hvem er spurt? Ligner de på hele gruppen?
+  3. Hvordan ble de valgt ut?
+
+  Eksempel: 18 av 20 personer på et treningssenter sier at de trener hver uke. Det er
+
+  $$\frac{18}{20} = 0{,}9 = 90\,\%$$
+
+  Du kan ikke si at 90 % av alle nordmenn trener hver uke. Alle som ble spurt, var på et treningssenter, så utvalget er ikke representativt. Det er også bare 20 personer.
 - Se figuren [Kuttet y-akse](kb:9-trinn/statistikk/figur/kuttet-y-akse) for hvordan startverdien på aksen endrer inntrykket av et søylediagram.
+
+  Figuren viser et søylediagram over solgte sykler i en butikk: 490 i 2022, 500 i 2023, 480 i 2024 og 520 i 2025. Med glideren flytter du startverdien på $y$-aksen fra 0 til 470. Boksen under figuren viser hvor mange ganger høyere søylen for 2025 ser ut enn søylen for 2024. Den viser også den virkelige økningen, 8,3 %.
+
+  Slik bruker du figuren:
+
+  1. Start med aksen på 0. Søylen for 2025 ser ut til å være 1,08 ganger så høy som søylen for 2024.
+  2. Flytt glideren til 400. Nå ser den ut til å være 1,50 ganger så høy.
+  3. Flytt glideren til 470. Nå ser den ut til å være 5 ganger så høy.
+
+  Tallene er de samme hele tiden. Det er bare aksen som endrer seg. Se etter de to små skrå strekene nederst på aksen. De viser at aksen ikke starter på 0.
 
 ## Eksamensoppgaver
 

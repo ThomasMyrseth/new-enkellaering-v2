@@ -6,17 +6,150 @@ Logistisk vekst starter nesten eksponentielt, men flater ut mot en øvre grense 
 
 ## Regler
 - **Logistisk modell** (bæreevne $B$, $a > 0$, $k > 0$): $$f(t) = \frac{B}{1 + a\,e^{-kt}}$$
+
+  En logistisk modell beskriver vekst som har en øvre grense. $B$ er bæreevnen, den største verdien modellen kan nå. $a$ bestemmer hvor langt under $B$ vi starter. $k$ bestemmer hvor fort veksten går.
+
+  Hvorfor grafen flater ut: når $t$ blir stor, går $e^{-kt}$ mot $0$. Da går nevneren mot $1$, og $f(t)$ nærmer seg $B$. I starten er $a\,e^{-kt}$ stor, og veksten ligner eksponentiell vekst.
+
+  Bruk modellen når noe vokser raskt først og så bremses av en grense, for eksempel salg av et nytt produkt, brukere av en app eller en dyrebestand.
+
+  Eksempel: en app har $f(t) = \frac{600}{1 + 29e^{-0{,}25t}}$ tusen brukere etter $t$ uker. Etter 10 uker er
+
+  $$f(10) = \frac{600}{1 + 29e^{-2{,}5}} \approx 177$$
+
+  tusen brukere. På lang sikt nærmer antallet seg $600$ tusen.
+
+  Vanlig feil: å tro at $B$ er startverdien. $B$ er grenseverdien når $t$ blir stor.
 - **Startverdi**: $$f(0) = \frac{B}{1 + a}$$
+
+  Startverdien er verdien når $t = 0$. Siden $e^0 = 1$, blir nevneren $1 + a$.
+
+  Bruk formelen til å lese av startverdien, eller til å finne $a$ når startverdien er kjent. Løst for $a$ gir den $a = \frac{B}{f(0)} - 1$.
+
+  Eksempel: appen med $f(t) = \frac{600}{1 + 29e^{-0{,}25t}}$ starter med
+
+  $$f(0) = \frac{600}{1 + 29} = 20$$
+
+  tusen brukere. Motsatt: har en modell $B = 800$ og startverdi $40$, er $a = \frac{800}{40} - 1 = 19$.
+
+  Vanlig feil: å skrive $f(0) = \frac{B}{a}$. Husk $1$-tallet i nevneren. $\frac{600}{29}$ er om lag $20{,}7$, ikke $20$.
 - **Størst vekstfart** (vendepunktet, der $f(t) = \frac{B}{2}$): $$t = \frac{\ln a}{k}$$
+
+  Den logistiske grafen har ett vendepunkt. Der er vekstfarten størst, og der er $f(t)$ akkurat halvparten av bæreevnen. Formelen gir tidspunktet for vendepunktet.
+
+  Hvorfor: sett $f(t) = \frac{B}{2}$. Da er $1 + a\,e^{-kt} = 2$, altså $a\,e^{-kt} = 1$. Det gir $e^{kt} = a$ og $t = \frac{\ln a}{k}$.
+
+  Bruk formelen når oppgaven spør når veksten er størst. Du slipper å derivere to ganger.
+
+  Eksempel: for appen er $a = 29$ og $k = 0{,}25$:
+
+  $$t = \frac{\ln 29}{0{,}25} \approx 13{,}5$$
+
+  Brukertallet vokser raskest etter om lag 13,5 uker. Da har appen $300$ tusen brukere.
+
+  Vanlig feil: å regne ut $\ln\left(\frac{a}{k}\right)$. Det er $\ln a$ som skal deles på $k$.
 - **Den største vekstfarten**: $$f'\left(\frac{\ln a}{k}\right) = \frac{kB}{4}$$
+
+  Den største vekstfarten er $\frac{kB}{4}$. Det er stigningstallet til grafen i vendepunktet.
+
+  Hvorfor: i vendepunktet er $f = \frac{B}{2}$. Setter du det inn i $f' = k \cdot f\left(1 - \frac{f}{B}\right)$, får du $k \cdot \frac{B}{2} \cdot \frac{1}{2} = \frac{kB}{4}$.
+
+  Bruk formelen når oppgaven spør hvor raskt størrelsen vokser når veksten er størst.
+
+  Eksempel: for appen er
+
+  $$f'\left(\frac{\ln 29}{0{,}25}\right) = \frac{0{,}25 \cdot 600}{4} = 37{,}5$$
+
+  Tolkning: når veksten er størst, får appen om lag $37{,}5$ tusen nye brukere per uke.
+
+  Vanlig feil: å svare med $f(t)$ i vendepunktet, altså $\frac{B}{2} = 300$. Det er antallet brukere, ikke hvor fort antallet øker.
 - **Vekstfarten uttrykt ved $f$**: $$f'(t) = k \cdot f(t)\left(1 - \frac{f(t)}{B}\right)$$
+
+  Formelen sier at vekstfarten er produktet av to faktorer. $k \cdot f(t)$ betyr at mange gir rask vekst, som ved eksponentiell vekst. $1 - \frac{f(t)}{B}$ er andelen av bæreevnen som er ledig. Den bremser veksten når $f$ nærmer seg $B$.
+
+  Når $f$ er liten, er $1 - \frac{f}{B} \approx 1$, og veksten er nesten eksponentiell. Når $f$ er nær $B$, er den andre faktoren nær $0$, og veksten stopper nesten opp.
+
+  Bruk formelen når du kjenner størrelsen, men ikke tidspunktet.
+
+  Eksempel: appen har $k = 0{,}25$ og $B = 600$. Med $150$ tusen brukere er
+
+  $$f' = 0{,}25 \cdot 150 \cdot \left(1 - \frac{150}{600}\right) \approx 28{,}1$$
+
+  tusen nye brukere per uke. Med $300$ tusen er det $37{,}5$, og med $540$ tusen bare $13{,}5$.
+
+  Vanlig feil: å sette inn tiden $t$ der det skal stå funksjonsverdien $f(t)$.
 
 ## Nøkkelpunkter
 - Les av modellen: $B$ er grenseverdien når $t \to \infty$, og $\frac{B}{1 + a}$ er startverdien.
+
+  Du kan lese av de viktigste egenskapene direkte fra formelen, uten å regne. Det gir et raskt overblikk og en kontroll på svarene senere.
+
+  Slik gjør du det:
+
+  1. Bæreevnen $B$ er telleren. Den er grenseverdien når $t \to \infty$.
+  2. Startverdien er $\frac{B}{1 + a}$.
+  3. Tallet $k$ står i eksponenten med minus foran. Stor $k$ gir rask vekst.
+
+  Eksempel: $f(t) = \frac{5000}{1 + 99e^{-0{,}3t}}$ har bæreevne $5000$ og startverdi $\frac{5000}{100} = 50$. Vendepunktet kommer ved $f = 2500$.
+
+  Bruk avlesningen til å svare på spørsmål som «hva skjer på lang sikt?». Svaret er at $f(t)$ nærmer seg $B$, men aldri når den.
+
+  Vanlig feil: å si at $f(t)$ blir lik $B$ etter en stund. $a\,e^{-kt}$ er alltid positiv, så $f(t)$ er alltid mindre enn $B$.
 - «Når økte salget raskest?» betyr vendepunktet. Finn det med $f''(t) = 0$ i CAS, eller med $t = \frac{\ln a}{k}$.
+
+  Spørsmålet gjelder vekstfarten, altså $f'$. Den er størst der $f'$ har toppunkt. Det er der $f''$ skifter fortegn, i vendepunktet til $f$.
+
+  Slik gjør du det:
+
+  1. På del 2: definer $f$ i CAS og løs $f''(t) = 0$. Eller bruk $t = \frac{\ln a}{k}$ direkte.
+  2. Spør oppgaven også hvor raskt, regn ut $f'$ i dette tidspunktet, eller bruk $\frac{kB}{4}$.
+  3. Svar med tid og enhet, og eventuelt vekstfart med enhet.
+
+  Eksempel: appen har $f(t) = \frac{600}{1 + 29e^{-0{,}25t}}$ tusen brukere etter $t$ uker. Det gir $t = \frac{\ln 29}{0{,}25} \approx 13{,}5$ og $f'(13{,}5) \approx 37{,}5$. Svar: «Brukertallet økte raskest etter om lag 13,5 uker. Da økte det med om lag 37,5 tusen brukere per uke.»
+
+  Vanlig feil: å løse $f'(t) = 0$. Den logistiske funksjonen vokser hele tiden, så $f'$ er aldri null.
 - Når $f(t)$ er en rate (enheter per uke), er det samlede salget $\int_0^x f(t)\,dt$.
+
+  Les enheten nøye. Er $f(t)$ antall solgte enheter per uke, er det en rate. Da sier $f(t)$ hvor mye som selges akkurat i uke $t$, ikke hvor mye som er solgt til sammen. Det samlede salget finner du ved å integrere raten.
+
+  Slik gjør du det: sett opp $\int_0^x f(t)\,dt$ og regn ut med CAS. Skal du finne når det samlede salget passerer en grense, løser du $\int_0^x f(t)\,dt = G$ for $x$.
+
+  Eksempel: salget er $f(t) = \frac{600}{1 + 29e^{-0{,}25t}}$ enheter per uke. De første 10 ukene selges
+
+  $$\int_0^{10} \frac{600}{1 + 29e^{-0{,}25t}}\,dt \approx 760$$
+
+  enheter.
+
+  Vanlig feil: å svare med $f(10) \approx 177$. Det er salget per uke i uke 10, ikke det samlede salget.
 - Lager du en ny modell fra opplysninger, bruk $B$, startverdien og tidspunktet for størst vekst til å finne $a$ og $k$.
+
+  En logistisk modell har tre konstanter: $B$, $a$ og $k$. Tre opplysninger er nok til å bestemme dem. Den vanligste kombinasjonen er bæreevnen, startverdien og tidspunktet for størst vekst.
+
+  Slik gjør du det:
+
+  1. $B$ er den øvre grensen fra teksten.
+  2. Startverdien gir $a$: $\frac{B}{1 + a} = f(0)$, altså $a = \frac{B}{f(0)} - 1$.
+  3. Tidspunktet $t_v$ for størst vekst gir $k$: $\frac{\ln a}{k} = t_v$, altså $k = \frac{\ln a}{t_v}$.
+
+  Eksempel: en bestand har bæreevne $2000$, starter på $50$ og vokser raskest etter 8 år. Da er $a = \frac{2000}{50} - 1 = 39$ og $k = \frac{\ln 39}{8} \approx 0{,}458$:
+
+  $$f(t) = \frac{2000}{1 + 39e^{-0{,}458t}}$$
+
+  Vanlig feil: å finne $k$ før $a$. Du trenger $a$ for å regne ut $k$.
 - Se figuren [Logistisk vekst](kb:s2/vekstmodeller/figur/logistisk-vekst) for hvordan $B$, $a$ og $k$ endrer grafen.
+
+  Figuren viser grafen til $f(t) = \frac{B}{1 + a\,e^{-kt}}$ for $t$ fra $0$ til $60$. Med tre glidere endrer du $B$ fra 200 til 1000, $a$ fra 2 til 200 og $k$ fra $0{,}05$ til $0{,}6$. Det oransje punktet er vendepunktet. Under grafen står tidspunktet $\frac{\ln a}{k}$ og den største vekstfarten $\frac{kB}{4}$.
+
+  Slik bruker du den:
+
+  1. Start med $B = 1000$, $a = 50$ og $k = 0{,}20$. Vendepunktet er ved $t \approx 19{,}6$, og den største vekstfarten er $50{,}0$.
+  2. Endre $B$. Grafen flater ut på et annet nivå, men vendepunktet kommer til samme tid. $B$ finnes ikke i $\frac{\ln a}{k}$.
+  3. Sett $a = 200$. Startverdien blir lavere, og vendepunktet flytter seg til $t \approx 26{,}5$.
+  4. Sett $B = 1000$, $a = 50$ og $k = 0{,}40$. Grafen blir brattere, vendepunktet kommer ved $t \approx 9{,}8$, og den største vekstfarten blir $100$.
+
+  Ligger vendepunktet etter $t = 60$, vises ikke punktet. Det skjer for eksempel med $a = 200$ og $k = 0{,}05$.
+
+  Vanlig feil: å tro at større $B$ gir senere vendepunkt. Det er bare $a$ og $k$ som bestemmer når vendepunktet kommer.
 
 ## Eksamensoppgaver
 ### eksamen-2: Salg av et nytt produkt

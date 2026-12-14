@@ -6,15 +6,122 @@ Et likningssystem er to likninger med to ukjente som skal stemme samtidig. Løsn
 
 ## Regler
 - **Innsettingsmetoden**: løs den ene likningen for én ukjent og sett uttrykket inn i den andre, for eksempel $$y = 7 - 2x \quad\Rightarrow\quad 3x - (7 - 2x) = 8$$
+
+  Med to ukjente kan du ikke løse én likning alene. Innsettingsmetoden gjør systemet om til én likning med én ukjent. Du løser den ene likningen for $y$ eller $x$. Så setter du uttrykket inn i den andre likningen. Da er bare én ukjent igjen.
+
+  Metoden passer best når en av likningene allerede er løst for en ukjent, eller lett kan bli det.
+
+  Eksempel: løs systemet $y = 2x + 1$ og $3x + y = 21$. Sett $2x + 1$ inn for $y$ i den andre likningen:
+
+  $$3x + (2x + 1) = 21 \quad\Rightarrow\quad 5x = 20 \quad\Rightarrow\quad x = 4$$
+
+  Sett $x = 4$ inn i den første: $y = 2 \cdot 4 + 1 = 9$. Løsningen er $x = 4$ og $y = 9$.
+
+  Vanlig feil: å glemme parentesen når det står minus foran. I $3x - (7 - 2x)$ blir det $3x - 7 + 2x$, ikke $3x - 7 - 2x$.
 - **Addisjonsmetoden** (koeffisientene foran én ukjent er motsatte tall): $$\begin{aligned} 2x + y &= 7 \\ 3x - y &= 8 \end{aligned} \quad\Rightarrow\quad 5x = 15$$
+
+  Når du legger sammen to likninger, legger du til det samme på begge sider. Venstre side legges til venstre side, og høyre side til høyre side. Er tallene foran den ene ukjente motsatte tall, som $+2y$ og $-2y$, blir summen null. Da forsvinner den ukjente.
+
+  Er tallene ikke motsatte, kan du først gange en av likningene med et tall som gjør dem motsatte.
+
+  Eksempel: løs systemet $x + 2y = 11$ og $3x - 2y = 1$. Legg sammen likningene:
+
+  $$4x = 12 \quad\Rightarrow\quad x = 3$$
+
+  Sett inn i den første: $3 + 2y = 11$, så $2y = 8$ og $y = 4$.
+
+  Kontroller i den andre: $3 \cdot 3 - 2 \cdot 4 = 1$. Det stemmer.
+
+  Vanlig feil: å stoppe når du har funnet $x$. Løsningen er et tallpar, så du må også finne $y$.
 - **Grafisk løsning**: skriv begge likningene på formen $y = ax + b$. Løsningen er skjæringspunktet $$(x, y)$$
+
+  Hver likning med to ukjente er en rett linje i koordinatsystemet. Alle punktene på linjen passer i den likningen. Skjæringspunktet ligger på begge linjene, og passer derfor i begge likningene. Det er løsningen av systemet.
+
+  Slik gjør du det:
+  1. Løs hver likning for $y$, slik at du får $y = ax + b$.
+  2. Tegn begge linjene.
+  3. Les av koordinatene til skjæringspunktet.
+
+  Eksempel: $x + y = 6$ og $y - x = 2$ gir $y = -x + 6$ og $y = x + 2$. Linjene skjærer hverandre i $(2, 4)$. Løsningen er $x = 2$ og $y = 4$. Kontroller: $2 + 4 = 6$ og $4 - 2 = 2$.
+
+  Er linjene parallelle, skjærer de aldri hverandre. Da har systemet ingen løsning.
+
+  Vanlig feil: å oppgi bare $x$-verdien. Svaret skal ha både $x$ og $y$.
 
 ## Nøkkelpunkter
 - Sett prøve i begge likningene, ikke bare i den ene.
+
+  Hver likning for seg har uendelig mange løsninger. Det er bare ett tallpar som passer i begge. Et feil tallpar kan godt passe i den ene likningen. Prøver du bare i den ene, kan du derfor tro at et feil svar er riktig.
+
+  Slik gjør du det:
+  1. Sett $x$ og $y$ inn i den første likningen, og sjekk at begge sidene blir like.
+  2. Gjør det samme i den andre likningen.
+  3. Stemmer det bare i den ene, har du gjort en feil.
+
+  Eksempel: systemet $x + 2y = 11$ og $3x - 2y = 1$. Tallparet $(5, 3)$ gir $5 + 6 = 11$ i den første likningen. Det stemmer. Men i den andre gir det $15 - 6 = 9$, og det er ikke 1. Tallparet er feil.
+
+  Det riktige tallparet $(3, 4)$ gir $3 + 8 = 11$ og $9 - 8 = 1$. Det stemmer i begge.
+
+  Vanlig feil: å sette prøve i likningen du brukte til å finne den siste ukjente. Den stemmer nesten alltid, uansett.
 - I tekstoppgaver: la $x$ og $y$ stå for hver sin ukjente, og skriv det ned.
+
+  Når to ting er ukjente, trenger du to bokstaver. Skriv nøyaktig hva hver bokstav står for, med enhet. Da er det lett å sette opp likningene og å tolke svaret. Hver opplysning i teksten blir som regel én likning.
+
+  Slik gjør du det:
+  1. Skriv «La $x$ være … og $y$ være …».
+  2. Gjør hver opplysning om til en likning.
+  3. Løs systemet med en metode du velger.
+  4. Svar med en setning, og sett prøve i teksten.
+
+  Eksempel: to kaffe og tre boller koster 135 kroner. Én kaffe og to boller koster 80 kroner. La $x$ være prisen for en kaffe og $y$ prisen for en bolle, i kroner:
+
+  $$2x + 3y = 135 \qquad x + 2y = 80$$
+
+  Den andre gir $x = 80 - 2y$. Innsatt i den første gir det $160 - y = 135$, så $y = 25$ og $x = 30$. En kaffe koster 30 kroner, og en bolle koster 25 kroner.
+
+  Vanlig feil: å blande hva $x$ og $y$ står for midt i oppgaven.
 - «Store sekker veier 7 kg mer enn små» gir $y = x + 7$. Da kan du bruke innsetting med én gang.
+
+  Når teksten sier at én ting er et visst antall mer enn en annen, kan du skrive det som en likning med én gang. Den ene ukjente er da uttrykt ved den andre. Derfor passer innsettingsmetoden perfekt. Ofte trenger du ikke engang $y$, du kan skrive $x + 7$ direkte.
+
+  Slik gjør du det:
+  1. La $x$ være vekten av en liten sekk i kg.
+  2. En stor sekk veier da $x + 7$ kg.
+  3. Sett opp likningen for den samlede vekten, og løs den.
+
+  Eksempel: fire små og tre store sekker veier til sammen 91 kg.
+
+  $$4x + 3(x + 7) = 91 \quad\Rightarrow\quad 7x + 21 = 91 \quad\Rightarrow\quad x = 10$$
+
+  En liten sekk veier 10 kg, og en stor sekk veier 17 kg. Prøve: $4 \cdot 10 + 3 \cdot 17 = 91$.
+
+  Vanlig feil: å snu sammenhengen og skrive $x = y + 7$. Test med tall: veier en liten sekk 10 kg, skal en stor veie 17 kg.
 - Grafisk løsning på del 1: finn to punkter på hver linje, for eksempel skjæringen med $y$-aksen og ett punkt til.
+
+  En rett linje er bestemt av to punkter. På del 1 har du ikke graftegner, så du må finne to punkter på hver linje og tegne linjene selv. Skjæringen med $y$-aksen er lett å finne, fordi den er konstantleddet $b$.
+
+  Slik gjør du det:
+  1. Skriv hver likning på formen $y = ax + b$.
+  2. Første punkt: $(0, b)$.
+  3. Andre punkt: velg en $x$-verdi, for eksempel 3, og regn ut $y$.
+  4. Tegn linjene med linjal, og les av skjæringspunktet.
+  5. Kontroller ved å sette inn i begge likningene.
+
+  Eksempel: $y = 2x - 1$ går gjennom $(0, -1)$ og $(3, 5)$. $y = -x + 5$ går gjennom $(0, 5)$ og $(3, 2)$. Linjene skjærer hverandre i $(2, 3)$. Kontroller: $2 \cdot 2 - 1 = 3$ og $-2 + 5 = 3$.
+
+  Tips: velg $x$-verdier som gir hele tall for $y$. Det gjør tegningen mer nøyaktig.
 - På del 2 kan du bruke CAS eller verktøyet «Skjæring» i GeoGebra. Dokumenter hva du gjør.
+
+  På del 2 har du digitale verktøy. Da kan GeoGebra løse systemet for deg. Sensor må likevel se hva du har gjort. Derfor må du dokumentere framgangsmåten, for eksempel med et skjermbilde eller ved å skrive hva du skrev inn.
+
+  Slik gjør du det i GeoGebra:
+  1. CAS: skriv begge likningene i en liste, for eksempel `Løs({x + y = 120, 50x + 80y = 7500}, {x, y})`.
+  2. Eller grafisk: skriv inn begge likningene i algebrafeltet, og bruk `Skjæring` for å finne skjæringspunktet.
+  3. Lim inn et skjermbilde, og skriv svaret med ord.
+
+  Eksempel: det ble solgt 120 billetter, barnebilletter til 50 kroner og voksenbilletter til 80 kroner. Salget ga 7 500 kroner. La $x$ være antall barnebilletter og $y$ antall voksenbilletter. CAS gir $x = 70$ og $y = 50$. Kontroller: $70 \cdot 50 + 50 \cdot 80 = 3500 + 4000 = 7500$.
+
+  Vanlig feil: å bare skrive svaret uten å vise hvordan du fikk det.
 
 ## Eksamensoppgaver
 ### eksamen-2: Løs ved regning og grafisk

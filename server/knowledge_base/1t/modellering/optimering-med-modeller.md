@@ -6,14 +6,115 @@ Mange praktiske spørsmål handler om størst eller minst mulig: areal, overflat
 
 ## Regler
 - **Fra to variabler til én**: $$\text{bruk betingelsen (for eksempel fast gjerdelengde eller volum) til å uttrykke den ene variabelen ved den andre}$$
+
+  En størrelse som areal eller volum avhenger ofte av to mål. Men målene er bundet sammen av en betingelse, for eksempel at du bare har 120 m gjerde. Løser du betingelsen for den ene variabelen og setter inn, får du en funksjon av én variabel. Den kan du tegne, derivere og finne topp- eller bunnpunktet til.
+
+  Fremgangsmåte:
+
+  1. Skriv formelen for størrelsen som skal optimeres, for eksempel $A = L \cdot b$.
+  2. Skriv betingelsen som en likning, for eksempel $L + 2b = 120$.
+  3. Løs betingelsen for den ene variabelen: $L = 120 - 2b$.
+  4. Sett inn i formelen: $A(b) = b(120 - 2b)$.
+
+  Eksempel: Et rektangel skal ha omkrets 40 m. Da er $2L + 2b = 40$, altså $L = 20 - b$. Arealet blir
+
+  $$A(b) = b(20 - b) = 20b - b^2$$
+
+  Toppunktet er i $b = 10$. Da er også $L = 10$, så et kvadrat gir størst areal, 100 m².
+
+  Vanlig feil: å prøve å derivere $A = L \cdot b$ med to variabler. Funksjonen må ha bare én variabel før du deriverer.
 - **Ekstremalpunkt med derivasjon**: $$f'(x) = 0 \text{ og fortegnsskifte}$$
+
+  $f'(x)$ er stigningstallet til tangenten. I et topp- eller bunnpunkt er tangenten vannrett, så $f'(x) = 0$. Men $f'(x) = 0$ alene er ikke nok. Grafen kan flate ut uten å snu, slik $x^3$ gjør i $x = 0$. Derfor må du sjekke at $f'$ skifter fortegn. Fra positiv til negativ gir toppunkt, og fra negativ til positiv gir bunnpunkt.
+
+  Fremgangsmåte:
+
+  1. Deriver funksjonen.
+  2. Løs $f'(x) = 0$.
+  3. Lag fortegnslinje for $f'$, eller regn ut $f'$ på hver side av punktet.
+  4. Regn ut funksjonsverdien i punktet.
+
+  Eksempel: $A(b) = 120b - 2b^2$ gir $A'(b) = 120 - 4b$, og $A'(b) = 0$ gir $b = 30$. Siden $A'(20) = 40 > 0$ og $A'(40) = -40 < 0$, er $b = 30$ et toppunkt. Det største arealet er
+
+  $$A(30) = 3600 - 1800 = 1800$$
+
+  Vanlig feil: å svare med $x$-verdien når oppgaven spør etter den største verdien. Regn ut $f(x)$ også.
 - **Volum og overflate av en sylinder uten lokk**: $$V = \pi r^2 h, \qquad O = \pi r^2 + 2\pi r h$$
+
+  Volumet av en sylinder er grunnflate ganger høyde. Grunnflaten er en sirkel med areal $\pi r^2$, så $V = \pi r^2 h$.
+
+  Overflaten uten lokk består av bunnen og sideflaten. Bunnen er $\pi r^2$. Klipper du opp sideflaten og bretter den ut, blir den et rektangel. Høyden er $h$, og lengden er omkretsen av sirkelen, $2\pi r$. Sideflaten er derfor $2\pi r h$. Med lokk legger du til én sirkel til.
+
+  Bruk formlene når en boks skal ha fast volum og bruke minst mulig materiale. Løs volumformelen for $h$, og sett inn i formelen for overflaten.
+
+  Eksempel: $V = 500$ cm³ gir $h = \frac{500}{\pi r^2}$. Da er
+
+  $$O(r) = \pi r^2 + 2\pi r \cdot \frac{500}{\pi r^2} = \pi r^2 + \frac{1000}{r}$$
+
+  Med $r = 5$ cm er $O(5) = 25\pi + 200 \approx 278{,}5$ cm².
+
+  Vanlig feil: å bruke diameteren i stedet for radien, eller å ta med lokket når boksen ikke har lokk.
 
 ## Nøkkelpunkter
 - Lag gjerne en tabell først. Den gir en følelse for hvor optimum ligger, og eksamen ber ofte om den.
+
+  En tabell med noen verdier gir rask oversikt. Du ser omtrent hvor optimum ligger, og om størrelsen først øker og så avtar. Tabellen er også en kontroll av funksjonsuttrykket du lager senere. Eksamen ber ofte om den i en egen deloppgave.
+
+  Fremgangsmåte:
+
+  1. Velg verdier for variabelen spredt over gyldighetsområdet.
+  2. Regn ut den andre variabelen fra betingelsen.
+  3. Regn ut størrelsen som skal optimeres.
+  4. Se hvor verdiene er størst eller minst, og prøv flere verdier rundt der.
+
+  Eksempel: Rektangel med omkrets 40 m, altså $L = 20 - b$:
+
+  | $b$ (m) | 4 | 8 | 10 | 12 | 16 |
+  |---|---|---|---|---|---|
+  | $L$ (m) | 16 | 12 | 10 | 8 | 4 |
+  | $A$ (m²) | 64 | 96 | 100 | 96 | 64 |
+
+  Arealet ser ut til å være størst for $b = 10$.
+
+  Vanlig feil: å konkludere ut fra tabellen alene. Optimum kan ligge mellom to verdier i tabellen. Bekreft med graf eller derivasjon.
 - Skriv opp gyldighetsområdet: lengder må være positive, og gjerdet kan ikke bli lengre enn det du har.
+
+  Funksjonen du lager, gjelder bare for verdier som gir mening i situasjonen. Lengder, radier og volum må være positive, og betingelsen setter ofte en øvre grense. Skriv gyldighetsområdet sammen med funksjonen. Da vet du hvor du skal lete etter optimum, og hvor grafen skal tegnes.
+
+  Fremgangsmåte: Skriv et krav for hver lengde, og løs kravene for variabelen.
+
+  Eksempel: 120 m gjerde langs en mur gir $L = 120 - 2b$. Kravene er $b > 0$ og $L > 0$:
+
+  $$120 - 2b > 0 \;\Leftrightarrow\; b < 60$$
+
+  Gyldighetsområdet er $0 < b < 60$, altså $b \in \langle 0, 60 \rangle$.
+
+  Vanlig feil: å godta en løsning utenfor gyldighetsområdet. For esken med side 30 cm gir $V'(x) = 0$ både $x = 5$ og $x = 15$. Men $x = 15$ gir bunnen $30 - 2 \cdot 15 = 0$ cm, og da er det ingen eske.
 - På del 2 kan du finne ekstremalpunktet med graftegner eller CAS. Vis kommandoen og skriv svaret med enhet.
+
+  På del 2 kan du bruke digitale verktøy, men du må vise hva du har gjort. Sensor skal kunne følge løsningen uten å gjøre den selv.
+
+  Fremgangsmåte:
+
+  1. Skriv funksjonen og gyldighetsområdet, for eksempel $A(b) = 120b - 2b^2$ med $0 < b < 60$.
+  2. Finn ekstremalpunktet med en kommando, for eksempel `Ekstremalpunkt(A)` i graftegneren, eller løs $A'(b) = 0$ i CAS.
+  3. Ta med et skjermbilde av grafen eller CAS-linjene.
+  4. Svar med en setning og enhet.
+
+  Eksempel: For $U(x) = \frac{4800}{x} + 0{,}006x^2 + 60$ gir CAS løsningen $x \approx 73{,}7$ av $U'(x) = 0$, og $U(73{,}7) \approx 157{,}7$. Svar: «Farten omtrent 74 km/h gir minst utslipp, omtrent 158 gram CO₂ per kilometer.»
+
+  Vanlig feil: å bare skrive punktet $(30, 1800)$. Oppgaven spør om mål og areal med enheter, ikke om et punkt.
 - Sjekk at svaret er rimelig: et rektangel med størst areal langs en vegg har lengden dobbelt så stor som bredden.
+
+  Et urimelig svar avslører ofte en feil i modellen. Sammenlign svaret med det du vet om situasjonen.
+
+  For et rektangel langs en vegg finnes en kjent sammenheng. Med gjerdelengde $G$ er $L = G - 2b$ og $A(b) = Gb - 2b^2$. Da gir $A'(b) = G - 4b = 0$ at $b = \frac{G}{4}$. Lengden blir $L = G - \frac{G}{2} = \frac{G}{2}$, altså $L = 2b$.
+
+  Eksempel: Med 80 m gjerde blir $b = 20$ m og $L = 40$ m, og arealet er 800 m². Får du for eksempel $b = 40$ m, blir $L = 0$, og da er det ingen innhegning.
+
+  Andre kontroller: Er alle lengder positive? Ligger svaret i gyldighetsområdet? Har svaret riktig enhet, for eksempel m² for areal?
+
+  Vanlig feil: å godta et negativt eller altfor stort mål uten å reagere.
 
 ## Eksamensoppgaver
 ### eksamen-2: Inngjerding langs en mur

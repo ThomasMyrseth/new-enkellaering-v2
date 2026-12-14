@@ -6,15 +6,115 @@ Når en størrelse endres med samme prosent hver periode, ganges den med den sam
 
 ## Regler
 - **Eksponentialfunksjon** (startverdi $c$, vekstfaktor $a$): $$f(x) = c \cdot a^x$$
+
+  En eksponentialfunksjon beskriver noe som ganges med det samme tallet hver periode. $c$ er startverdien, $a$ er vekstfaktoren, og $x$ er antall perioder, for eksempel år.
+
+  Hvorfor potens? Etter én periode har du $c \cdot a$. Etter to perioder har du ganget med $a$ én gang til, altså $c \cdot a^2$. Etter $x$ perioder har du ganget med $a$ $x$ ganger. Med $x = 0$ blir $a^0 = 1$, så $f(0) = c$.
+
+  Eksempel: en kommune har $5000$ innbyggere, og folketallet øker med $2$ prosent per år.
+
+  $$f(x) = 5000 \cdot 1{,}02^x$$
+
+  Etter $10$ år er folketallet $f(10) \approx 6095$.
+
+  Vanlig feil: å regne $(5000 \cdot 1{,}02)^{10}$. Potensen regnes før gangingen, så bare $1{,}02$ skal opphøyes. En annen feil er å blande med $c \cdot a \cdot x$, som er noe helt annet.
 - **Vekst eller nedgang**: $$a > 1 \Rightarrow \text{vekst}, \qquad 0 < a < 1 \Rightarrow \text{nedgang}$$
+
+  Vekstfaktoren avgjør om funksjonen vokser eller minker. Er $a$ større enn $1$, blir verdien større for hver periode. Er $a$ mellom $0$ og $1$, blir verdien mindre for hver periode. Med $a = 1$ står verdien stille.
+
+  Ved nedgang blir verdien mindre og mindre, men den blir aldri null. Du tar jo alltid bare en del av det som er igjen.
+
+  Eksempel: $a = 1{,}2$ betyr $20$ prosent vekst per periode. $a = 0{,}8$ betyr $20$ prosent nedgang.
+
+  Et legemiddel i blodet: det er $200$ mg i starten, og $30$ prosent forsvinner hver time. Vekstfaktoren er $0{,}7$. Etter $3$ timer er det igjen
+
+  $$200 \cdot 0{,}7^3 = 68{,}6 \text{ mg}$$
+
+  Vanlig feil: å tro at nedgang krever en negativ vekstfaktor. Vekstfaktoren er alltid positiv. Ved nedgang ligger den mellom $0$ og $1$. Og $a = 0{,}5$ betyr halvering, ikke $50$ prosent vekst.
 - **Verdi etter $n$ perioder**: $$K_n = K_0 \cdot V^n$$
+
+  Denne formelen er den samme som $c \cdot a^x$, men med bokstaver som ofte brukes i økonomi. $K_0$ er startverdien, $V$ er vekstfaktoren, og $K_n$ er verdien etter $n$ perioder.
+
+  Hver periode ganges verdien med $V$. Etter $n$ perioder har du ganget med $V$ $n$ ganger.
+
+  Bruk formelen for rentes rente, prisøkning og verditap.
+
+  Eksempel: en bolig koster $3\,000\,000$ kr, og prisen øker med $4$ prosent per år. Etter $5$ år er prisen
+
+  $$3\,000\,000 \cdot 1{,}04^5 \approx 3\,649\,959$$
+
+  Boligen koster omtrent $3{,}65$ millioner kroner.
+
+  Vanlig feil: å regne $K_0 \cdot V \cdot n$. Det gir $3\,000\,000 \cdot 1{,}04 \cdot 5 = 15\,600\,000$ kr, som er helt urimelig. Vekstfaktoren skal opphøyes i $n$, ikke ganges med $n$.
 - **Dobling hver periode**: $$f(x) = c \cdot 2^x$$
+
+  Når noe dobles hver periode, er vekstfaktoren $2$. Det er det samme som $100$ prosent vekst per periode. Funksjonen blir da $c \cdot 2^x$.
+
+  Dobling gir svært rask vekst etter hvert. Hver periode legges det til like mye som alt du hadde fra før.
+
+  Eksempel: en bakteriekultur har $50$ bakterier og dobles hver time.
+
+  $$f(x) = 50 \cdot 2^x$$
+
+  Etter $10$ timer er det $50 \cdot 2^{10} = 50 \cdot 1024 = 51\,200$ bakterier.
+
+  Det samme gjelder halvering, men da er vekstfaktoren $0{,}5$.
+
+  Vanlig feil: å tenke lineært og regne $50 \cdot 2 \cdot 10 = 1000$. Det er altfor lite. Doblingen skjer på det nye antallet hver gang.
 
 ## Nøkkelpunkter
 - Lineær vekst: samme tillegg i kroner hver periode. Eksponentiell vekst: samme prosent, altså samme faktor, hver periode.
+
+  Ved lineær vekst legges det samme beløpet til hver periode, for eksempel $500$ kr per år. Ved eksponentiell vekst er det prosenten som er den samme. Da ganges verdien med den samme faktoren hver periode, og tillegget i kroner blir større og større.
+
+  Eksempel: to kontoer starter med $10\,000$ kr. Konto A får $500$ kr hvert år. Konto B får $5$ prosent rente hvert år.
+
+  Etter ett år har begge $10\,500$ kr. Etter to år har A $11\,000$ kr, mens B har $10\,500 \cdot 1{,}05 = 11\,025$ kr. B får mer fordi $5$ prosent nå regnes av et større beløp.
+
+  I en tabell kjenner du dem igjen slik: lik differanse betyr lineær vekst, og likt forhold betyr eksponentiell vekst.
+
+  Vanlig feil: å tro at $5$ prosent av $10\,000$ kr gir $500$ kr hvert år for alltid. Det gjelder bare uten rentes rente.
 - Les startverdi og vekstfaktor rett fra uttrykket: $15\,000 \cdot 1{,}035^x$ betyr 15 000 i starten og 3,5 % vekst per periode.
+
+  I uttrykket $c \cdot a^x$ kan du lese av startverdien og vekstfaktoren direkte. Tallet foran potensen er startverdien. Tallet som opphøyes, er vekstfaktoren.
+
+  Slik finner du prosenten:
+
+  1. Er vekstfaktoren større enn $1$, trekker du fra $1$. $1{,}035 - 1 = 0{,}035$, som er $3{,}5$ prosent vekst.
+  2. Er vekstfaktoren mindre enn $1$, trekker du den fra $1$. $1 - 0{,}92 = 0{,}08$, som er $8$ prosent nedgang.
+
+  Eksempel: $15\,000 \cdot 1{,}035^x$ betyr $15\,000$ i starten og $3{,}5$ prosent vekst per periode. $2400 \cdot 0{,}92^x$ betyr $2400$ i starten og $8$ prosent nedgang per periode.
+
+  Vanlig feil: å lese $1{,}035$ som $35$ prosent eller $103{,}5$ prosent vekst. Desimalene etter komma gir prosenten: $0{,}035$ er $3{,}5$ prosent.
 - Når vil verdien passere et visst beløp? Bruk skjæring med en vannrett linje i GeoGebra, eller prøv deg fram i et regneark.
+
+  En vanlig oppgave er å finne når en verdi passerer et bestemt beløp. Da skal du finne $x$ slik at $f(x)$ blir lik beløpet. Grafisk er det skjæringspunktet mellom grafen og en vannrett linje i høyden til beløpet.
+
+  Slik gjør du det i GeoGebra:
+
+  1. Skriv `f(x) = 15000*1.035^x`. GeoGebra bruker punktum som desimaltegn.
+  2. Skriv `g(x) = 20000`. Det er en vannrett linje.
+  3. Skriv `Skjæring(f, g)`.
+
+  Eksempel: skjæringspunktet har $x \approx 8{,}36$. Legges renten til én gang per år, må du runde opp til $9$ hele år. Sjekk: $15\,000 \cdot 1{,}035^8 \approx 19\,752$ kr og $15\,000 \cdot 1{,}035^9 \approx 20\,443$ kr.
+
+  I et regneark lager du én rad per år og ser hvilket år verdien først er over beløpet.
+
+  Vanlig feil: å runde ned til $8$ år. Da er beløpet ennå ikke passert.
 - Eksponentiell vekst starter ofte sakte, men går til slutt forbi all lineær vekst. Se figuren [Lineær og eksponentiell vekst](kb:10-trinn/prosent-og-vekst/figur/lineaer-og-eksponentiell-vekst).
+
+  Figuren sammenligner to kontoer som begge starter med $1000$ kr. Konto A får et fast tillegg i kroner hvert år. Det er lineær vekst. Konto B får en fast prosent i rente hvert år. Det er eksponentiell vekst. Med glidebryterne endrer du tillegget fra $50$ til $300$ kr og renten fra $1$ til $15$ prosent. En loddrett strek viser året da B går forbi A.
+
+  Eksempel: med $100$ kr i tillegg og $5$ prosent rente går B forbi A etter $27$ år. Da har A $3700$ kr og B omtrent $3733$ kr.
+
+  Prøv selv:
+
+  1. Øk tillegget til $200$ kr. Nå tar det $49$ år før B går forbi.
+  2. Sett tillegget tilbake til $100$ kr og øk renten til $10$ prosent. Nå går B forbi etter bare $2$ år.
+
+  Hvorfor vinner B til slutt? Når B har mer enn $2000$ kr, er $5$ prosent rente mer enn $100$ kr. Fra da av vokser B mer enn A hvert år, og forspranget til A krymper til B går forbi.
+
+  Vanlig feil: å se bare på de første årene og konkludere med at fast tillegg alltid er best.
 
 ## Eksamensoppgaver
 ### eksamen-2: Tolk en sparemodell

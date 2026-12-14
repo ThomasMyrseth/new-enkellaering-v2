@@ -6,13 +6,73 @@ To størrelser $x$ og $y$ er proporsjonale når $y$ alltid er det samme tallet $
 
 ## Regler
 - **Proporsjonale størrelser** (forholdet er konstant): $$\frac{y}{x} = k \quad\Leftrightarrow\quad y = k \cdot x$$
+
+  To størrelser er proporsjonale når den ene alltid er et fast antall ganger den andre. Tallet $k$ kalles proporsjonalitetskonstanten. Det er hvor mye $y$ er for hver enhet av $x$, for eksempel prisen per kilo eller lønna per time.
+
+  Du finner $k$ ved å dele $y$ på $x$ for et kjent par. Deretter regner du ut $y$ for alle andre $x$ med $y = k \cdot x$.
+
+  Eksempel: Du tjener 1560 kroner på 8 timer.
+
+  $$k = \frac{1560}{8} = 195 \qquad y = 195x$$
+
+  Timelønna er 195 kroner. For 30 timer tjener du $195 \cdot 30 = 5850$ kroner.
+
+  Vanlig feil: å dele $x$ på $y$. $\frac{8}{1560}$ er timer per krone, ikke kroner per time.
 - **Graf** (proporsjonale størrelser): $$y = kx \text{ er en rett linje gjennom } (0, 0)$$
+
+  Når $x = 0$, blir $y = k \cdot 0 = 0$. Derfor går grafen alltid gjennom origo. For hver økning på 1 i $x$ øker $y$ med $k$. Derfor er grafen en rett linje, og $k$ er stigningstallet.
+
+  Ingen timer gir ingen lønn, og null kilo koster null kroner. Det er derfor slike grafer starter i origo.
+
+  Eksempel: Bensin koster 22 kroner per liter. Grafen til $y = 22x$ går gjennom $(0, 0)$, $(10, 220)$ og $(40, 880)$. Alle punktene ligger på den samme rette linjen.
+
+  Bruk grafen til å lese av verdier, eller til å sjekke om en sammenheng er proporsjonal. Er grafen rett og går gjennom origo, er den det.
+
+  Vanlig feil: å tro at alle rette linjer viser proporsjonale størrelser. Linjen må også gå gjennom origo.
 
 ## Nøkkelpunkter
 - Test en tabell: regn ut $\frac{y}{x}$ for alle par. Er forholdet likt, er størrelsene proporsjonale.
+
+  Proporsjonale størrelser har det samme forholdet $\frac{y}{x}$ for alle par. Får du samme tall for hvert par, er det proporsjonalitet. Er bare ett forhold ulikt, er det ikke det. Står $x = 0$ i tabellen, kan du ikke dele. Sjekk da at $y = 0$ der.
+
+  Slik gjør du det: Del $y$ på $x$ for hvert par i tabellen. Sammenlign svarene. Skriv konklusjonen og sammenhengen $y = kx$.
+
+  Eksempel: Tabellen har parene $(2, 7)$, $(5; 17{,}5)$ og $(8, 28)$.
+
+  $$\frac{7}{2} = 3{,}5 \qquad \frac{17{,}5}{5} = 3{,}5 \qquad \frac{28}{8} = 3{,}5$$
+
+  Forholdet er likt, så $y = 3{,}5x$.
+
+  Vanlig feil: å bare sjekke at $y$ øker når $x$ øker. Det gjør den også for $y = 15x + 60$, som ikke er proporsjonal.
 - En lineær sammenheng med konstantledd, som $y = 15x + 60$, er ikke proporsjonal. Grafen går ikke gjennom origo.
+
+  I $y = 15x + 60$ er 60 et fast tillegg som kommer uansett hva $x$ er. Når $x = 0$, er $y = 60$, ikke 0. Grafen starter derfor i $(0, 60)$ og går ikke gjennom origo. Forholdet $\frac{y}{x}$ er heller ikke fast.
+
+  Eksempel: Med $x = 2$ blir $y = 15 \cdot 2 + 60 = 90$, og $\frac{90}{2} = 45$. Med $x = 4$ blir $y = 120$, og $\frac{120}{4} = 30$. Forholdene er ulike.
+
+  Typiske eksempler er en taxi med startpris eller et abonnement med fast månedspris.
+
+  Vanlig feil: å kalle sammenhengen proporsjonal fordi grafen er en rett linje. En rett linje viser en lineær sammenheng. Den er bare proporsjonal når konstantleddet er 0.
 - Dobler du $x$, dobles $y$. Det er en rask sjekk.
+
+  Når $y = kx$, gir $2x$ verdien $k \cdot 2x = 2 \cdot kx = 2y$. Dobler du $x$, dobles altså $y$. Det samme gjelder for tredobling og halvering. Dette er en rask måte å teste en påstand eller sjekke et svar på.
+
+  Eksempel: 3 kg poteter koster 45 kroner, og prisen er proporsjonal med vekten. Da koster 6 kg 90 kroner, og 1,5 kg koster 22,50 kroner.
+
+  Se så på en sammenheng som ikke er proporsjonal. En taxi koster $60 + 15x$ kroner for $x$ km. 2 km koster 90 kroner, men 4 km koster 120 kroner, ikke 180. Dobling av $x$ gir ikke dobling av prisen.
+
+  Vanlig feil: å konkludere etter én sjekk av et tilfeldig par. Én dobling som stemmer, er ikke nok. Regn ut $\frac{y}{x}$ for alle parene.
 - Pris og mengde er bare proporsjonale når prisen per enhet er fast, altså uten mengderabatt eller fastpris.
+
+  Pris og mengde er proporsjonale bare når hver enhet koster det samme. Da er prisen lik enhetsprisen ganget med mengden. Mengderabatt gjør at store kjøp blir billigere per enhet. Fastpris gjør at du betaler noe selv om du kjøper lite. I begge tilfellene er forholdet mellom pris og mengde ikke fast.
+
+  Eksempel: En flaske brus på 0,5 L koster 25 kroner, og en på 1,5 L koster 40 kroner.
+
+  $$\frac{25}{0{,}5} = 50 \qquad \frac{40}{1{,}5} \approx 26{,}7$$
+
+  Literprisen er ulik, så pris og mengde er ikke proporsjonale her. Hadde de vært det, skulle 1,5 L kostet $1{,}5 \cdot 50 = 75$ kroner.
+
+  Vanlig feil: å anta proporsjonalitet uten at oppgaven sier det. Sjekk alltid om enhetsprisen er fast.
 
 ## Eksamensoppgaver
 ### eksamen-1: Pris på saft i ulike størrelser

@@ -6,16 +6,127 @@ De tre sentralmålene svarer på spørsmålet «hva er typisk?» på hver sin m�
 
 ## Regler
 - **Gjennomsnitt** ($n$ observasjoner): $$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}$$
+
+  Gjennomsnittet $\bar{x}$ finner du ved å legge sammen alle observasjonene og dele på hvor mange de er. $x_1, x_2, \ldots, x_n$ er observasjonene, og $n$ er antallet. Du kan tenke på gjennomsnittet som det alle ville fått hvis summen ble delt likt på alle.
+
+  Bruk gjennomsnittet når du vil ha ett tall som representerer hele datasettet, og det ikke er noen ekstreme verdier.
+
+  Eksempel: temperaturen fem dager på rad var 3, 7, 5, 9 og 6 grader.
+
+  $$\bar{x} = \frac{3 + 7 + 5 + 9 + 6}{5} = \frac{30}{5} = 6$$
+
+  Gjennomsnittstemperaturen var 6 grader.
+
+  Vanlig feil: å ta med en verdi som forekommer flere ganger, bare én gang. Alle observasjonene skal med i summen, og $n$ er antall observasjoner.
 - **Median** (verdiene sortert): den midterste verdien når $n$ er oddetall, og gjennomsnittet av de to midterste når $n$ er partall. Plassen til medianen er $$\frac{n + 1}{2}$$
+
+  Medianen er tallet i midten når observasjonene er sortert fra minst til størst. Halvparten av observasjonene er like store eller mindre, og halvparten er like store eller større. Brøken $\frac{n + 1}{2}$ gir plassen til medianen i den sorterte rekken. Er $n$ et partall, havner plassen midt mellom to tall. Da tar du gjennomsnittet av de to.
+
+  Eksempel med oddetall: 12, 15, 9, 20, 11, 14, 30. Sortert er det 9, 11, 12, 14, 15, 20, 30. Med $n = 7$ er plassen $\frac{7 + 1}{2} = 4$, så medianen er 14.
+
+  Eksempel med partall: legg til 18. Sortert er det 9, 11, 12, 14, 15, 18, 20, 30. Plassen er $\frac{8 + 1}{2} = 4{,}5$, altså mellom tall nummer 4 og 5:
+
+  $$\text{median} = \frac{14 + 15}{2} = 14{,}5$$
+
+  Vanlig feil: å svare med plassen, 4, i stedet for verdien på plassen, 14.
 - **Typetall**: verdien som forekommer flest ganger.
+
+  Typetallet er den verdien som forekommer flest ganger. Det er det eneste sentralmålet du ikke trenger å regne ut. Du teller bare. Et datasett kan ha flere typetall hvis flere verdier forekommer like mange ganger. Forekommer alle verdiene like ofte, finnes det ikke noe typetall.
+
+  Typetallet er nyttig når du vil vite hva som er mest vanlig. En butikk vil for eksempel vite hvilken skostørrelse den bør bestille flest av.
+
+  Eksempel: sju personer bruker skostørrelse 38, 40, 39, 40, 42, 40 og 38. Størrelse 40 forekommer tre ganger, oftere enn noen annen. Typetallet er 40.
+
+  Vanlig feil: å svare med frekvensen, 3, i stedet for verdien, 40. Typetallet er alltid en av verdiene i datasettet.
 - **Variasjonsbredde**: $$\text{største verdi} - \text{minste verdi}$$
+
+  Variasjonsbredden er avstanden mellom den største og den minste verdien. Den er et enkelt spredningsmål. Den sier hvor langt dataene strekker seg, men ingenting om hvordan verdiene ligger mellom ytterpunktene.
+
+  Bruk variasjonsbredden som et raskt mål på spredning. Husk at den bare bygger på to verdier, så én ekstrem verdi kan gjøre den mye større.
+
+  Eksempel: i datasettet 9, 11, 12, 14, 15, 20, 30 er den største verdien 30 og den minste 9.
+
+  $$\text{variasjonsbredde} = 30 - 9 = 21$$
+
+  Vanlig feil: å svare «fra 9 til 30». Variasjonsbredden er ett tall, differansen mellom dem.
 
 ## Nøkkelpunkter
 - Sorter alltid tallene før du finner medianen.
+
+  Medianen er definert som tallet i midten av den sorterte rekken. Tar du tallet i midten av en usortert liste, får du et tilfeldig tall. Det kan være hvilket som helst av tallene.
+
+  Slik gjør du det:
+  1. Skriv tallene i rekkefølge fra minst til størst. Stryk ut hvert tall etter hvert som du skriver det.
+  2. Tell at du har like mange tall som før.
+  3. Finn plassen $\frac{n + 1}{2}$, og les av medianen.
+
+  Eksempel: tallene 5, 1, 8, 3, 6. Midt i den usorterte lista står 8. Sortert er det 1, 3, 5, 6, 8. Plassen er $\frac{5 + 1}{2} = 3$, og medianen er 5.
+
+  Vanlig feil: å miste et tall når du sorterer. Da blir $n$ feil, og medianen havner på feil plass.
 - Gjennomsnittet påvirkes mye av ekstreme verdier. Medianen gjør det ikke. Ved lønn og boligpriser er medianen ofte best.
+
+  Gjennomsnittet bruker størrelsen til hver eneste verdi. Én veldig stor eller veldig liten verdi kan derfor trekke det langt opp eller ned. Medianen bryr seg bare om hvilken verdi som står i midten. Hvor store de ytterste verdiene er, spiller ingen rolle. Lønn og boligpriser har ofte noen få svært høye verdier. Da gir medianen et bedre bilde av hva som er typisk.
+
+  Slik velger du sentralmål:
+  1. Se etter verdier som skiller seg mye ut.
+  2. Finnes det slike verdier, bruk medianen.
+  3. Er dataene jevne, kan du bruke gjennomsnittet.
+
+  Eksempel: fem boliger ble solgt for 3,1, 3,4, 3,6, 3,8 og 12 millioner kroner.
+
+  $$\bar{x} = \frac{3{,}1 + 3{,}4 + 3{,}6 + 3{,}8 + 12}{5} = 5{,}18$$
+
+  Gjennomsnittet er 5,18 millioner, men fire av fem boliger kostet under 4 millioner. Medianen er 3,6 millioner og beskriver en typisk bolig bedre.
+
+  Vanlig feil: å bruke gjennomsnittet uten å se etter ekstreme verdier.
 - Ved kategorier (farge, parti) kan bare typetallet brukes.
+
+  Noen data er ikke tall, men kategorier, for eksempel farger, partier eller sporter. Kategorier som disse kan du ikke legge sammen, og de har ingen naturlig rekkefølge. Da kan du verken regne ut gjennomsnitt eller finne median. Du kan bare telle hvilken kategori som forekommer oftest. Det er typetallet.
+
+  Slik gjør du det:
+  1. Tell hvor mange som har valgt hver kategori.
+  2. Typetallet er kategorien med flest.
+  3. Vis gjerne fordelingen i et søylediagram eller sektordiagram.
+
+  Eksempel: 17 elever oppgir favorittfarge: 8 sier blå, 5 sier rød og 4 sier grønn. Typetallet er blå. Et gjennomsnitt av blå, rød og grønn gir ingen mening.
+
+  Vanlig feil: å gi kategoriene tall, for eksempel blå = 1 og rød = 2, og så regne ut et gjennomsnitt. Tallene er bare navnelapper.
 - Når én ny verdi legges til, kan du finne den nye verdien ut fra ønsket gjennomsnitt: ny sum minus gammel sum.
+
+  Gjennomsnittet er summen delt på antallet. Snur du det om, er summen gjennomsnittet ganget med antallet. Vet du hvilket gjennomsnitt du ønsker, kan du derfor regne ut hvilken sum du trenger. Den nye verdien må være forskjellen mellom den nye og den gamle summen.
+
+  Slik gjør du det:
+  1. Gammel sum = gammelt gjennomsnitt ganget med gammelt antall.
+  2. Ny sum = ønsket gjennomsnitt ganget med nytt antall.
+  3. Ny verdi = ny sum minus gammel sum.
+
+  Eksempel: du har fått fire karakterer med gjennomsnitt 4,5. Hvilken karakter trenger du på neste prøve for å få gjennomsnitt 4,6?
+
+  $$\text{gammel sum} = 4{,}5 \cdot 4 = 18 \qquad \text{ny sum} = 4{,}6 \cdot 5 = 23$$
+
+  Du trenger $23 - 18 = 5$ på neste prøve.
+
+  Vanlig feil: å bruke det gamle antallet når du regner ut den nye summen. Med én ny verdi blir antallet én større.
 - Dokumenter bruk av regneark eller programmering på del 2, for eksempel `sum(L)/len(L)` i Python.
+
+  På del 2 kan du bruke regneark, GeoGebra eller Python til å regne ut sentralmål. Sensor må kunne se hvordan du kom fram til svaret. Derfor må du vise hva du har gjort, ikke bare skrive svaret.
+
+  Slik dokumenterer du:
+  1. Vis formelen eller koden du brukte, for eksempel med et skjermbilde.
+  2. Vis resultatet.
+  3. Skriv svaret med ord, med enhet.
+
+  Eksempel i Python:
+
+  ```python
+  L = [2, 7, 4, 25, 4, 8, 2, 4, 18, 6]
+  print(sum(L) / len(L))
+  print(sorted(L))
+  ```
+
+  Programmet skriver ut `8.0` og den sorterte lista. Gjennomsnittet er 8. Den sorterte lista gjør det lett å finne medianen. I et regneark kan du bruke `=GJENNOMSNITT(B2:B11)` og `=MEDIAN(B2:B11)`.
+
+  Vanlig feil: å skrive bare «gjennomsnittet er 8» uten å vise hvordan du fant det.
 
 ## Eksamensoppgaver
 ### eksamen-1: Personer i bilene

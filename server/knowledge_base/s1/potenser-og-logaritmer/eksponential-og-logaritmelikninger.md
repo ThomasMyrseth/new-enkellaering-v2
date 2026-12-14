@@ -6,16 +6,134 @@ I en eksponentiallikning står den ukjente i eksponenten, og vi løser den med l
 
 ## Regler
 - **Samme grunntall**: $$a^u = a^v \quad\Leftrightarrow\quad u = v$$
+
+  Er to potenser med samme grunntall like, må eksponentene også være like. Grunnen er at $a^x$ enten bare vokser (når $a > 1$) eller bare avtar (når $0 < a < 1$). Da treffes hver verdi bare én gang. Regelen krever $a > 0$ og $a \neq 1$, for $1^u = 1$ uansett hva $u$ er.
+
+  Bruk regelen når begge sider kan skrives som en potens av samme tall. Det er typisk på del 1, der du ikke har kalkulator.
+
+  Eksempel: $3^{x - 1} = 81$. Siden $81 = 3^4$, får du
+
+  $$3^{x - 1} = 3^4 \quad\Rightarrow\quad x - 1 = 4 \quad\Rightarrow\quad x = 5$$
+
+  Det virker også med brøker: $2^x = \frac{1}{8} = 2^{-3}$ gir $x = -3$.
+
+  Vanlig feil: å sette eksponentene like når grunntallene er ulike. $2^x = 3^4$ gir ikke $x = 4$. Da må du ta logaritmen i stedet.
 - **Ta logaritmen** ($b > 0$, $c > 0$): $$b^x = c \quad\Leftrightarrow\quad x = \frac{\lg c}{\lg b}$$
+
+  Når den ukjente står i eksponenten, tar du logaritmen på begge sider. Potensregelen for logaritmer flytter $x$ ned som en faktor:
+
+  $$\lg b^x = \lg c \quad\Rightarrow\quad x \cdot \lg b = \lg c \quad\Rightarrow\quad x = \frac{\lg c}{\lg b}$$
+
+  Kravet $c > 0$ trengs fordi $b^x$ alltid er positiv. Er $c \le 0$, har likningen ingen løsning. Grunntallet må også være forskjellig fra 1, ellers deler du på $\lg 1 = 0$.
+
+  Eksempel: Du setter inn 20 000 kr med 3 % rente per år. Når har beløpet vokst til 30 000 kr?
+
+  $$20\,000 \cdot 1{,}03^x = 30\,000 \quad\Rightarrow\quad 1{,}03^x = 1{,}5 \quad\Rightarrow\quad x = \frac{\lg 1{,}5}{\lg 1{,}03} \approx 13{,}7$$
+
+  Renten legges til én gang i året, så beløpet passerer 30 000 kr etter 14 år.
+
+  Vanlig feil: å regne ut $\frac{\lg c}{\lg b}$ som $\lg\frac{c}{b}$. Det er to ulike tall. Del de to logaritmene på hverandre.
 - **Naturlig logaritme** ($c > 0$): $$e^{kx} = c \quad\Leftrightarrow\quad x = \frac{\ln c}{k}$$
+
+  Når grunntallet er $e$, bruker du $\ln$ i stedet for $\lg$. Da blir utregningen kortest, fordi $\ln e^{kx} = kx$. Ta $\ln$ på begge sider og del på $k$:
+
+  $$\ln e^{kx} = \ln c \quad\Rightarrow\quad kx = \ln c \quad\Rightarrow\quad x = \frac{\ln c}{k}$$
+
+  Som før må $c > 0$, siden $e^{kx}$ alltid er positiv.
+
+  Eksempel: Antall solgte enheter er $N(t) = 500e^{0{,}2t}$, der $t$ er måneder. Når er salget 2000 enheter?
+
+  $$500e^{0{,}2t} = 2000 \quad\Rightarrow\quad e^{0{,}2t} = 4 \quad\Rightarrow\quad t = \frac{\ln 4}{0{,}2} \approx 6{,}93$$
+
+  Salget når 2000 enheter etter omtrent 6,9 måneder.
+
+  Vanlig feil: å ta $\lg$ når grunntallet er $e$. Det går an, men da får du $kx \cdot \lg e$ og mer regning. En annen feil er å glemme å dele på $k$ til slutt.
 - **Opphøye**: $$\lg x = d \quad\Leftrightarrow\quad x = 10^d, \qquad \ln x = d \quad\Leftrightarrow\quad x = e^d$$
+
+  I en logaritmelikning står den ukjente inni logaritmen. Da opphøyer du 10 (eller $e$) i begge sider. Potens og logaritme opphever hverandre, så $x$ blir stående alene. Det er bare definisjonen av logaritmen brukt baklengs.
+
+  Fremgangsmåte: samle først alle logaritmene til ett ledd med logaritmereglene. Isoler $\lg x$, og opphøy til slutt.
+
+  Eksempel: I eksamensoppgaven blir venstre side $3\lg x$, så
+
+  $$3\lg x = 3 \quad\Rightarrow\quad \lg x = 1 \quad\Rightarrow\quad x = 10^1 = 10$$
+
+  Med naturlig logaritme: $\ln x = 2$ gir $x = e^2 \approx 7{,}39$.
+
+  Vanlig feil: å bytte om grunntall og eksponent. $\lg x = 2$ gir $x = 10^2 = 100$, ikke $x = 2^{10}$. Husk også å sjekke at løsningen gir et positivt tall inni hver logaritme i den opprinnelige likningen.
 - **Andregradslikning i forkledning** (sett $u = a^x$ eller $u = \ln x$): $$u^2 + pu + q = 0$$
+
+  Noen likninger er andregradslikninger der den ukjente er $a^x$ eller $\ln x$. Du kjenner dem igjen på at samme uttrykk står både i andre og i første potens. For eksempel er $e^{2x} = \left(e^x\right)^2$ og $9^x = \left(3^x\right)^2$.
+
+  Fremgangsmåte:
+
+  1. Sett $u$ lik uttrykket, for eksempel $u = 3^x$.
+  2. Løs andregradslikningen i $u$ med faktorisering eller abc-formelen.
+  3. Gå tilbake og løs for $x$ for hver gyldig $u$.
+
+  Eksempel: $9^x - 4 \cdot 3^x + 3 = 0$. Sett $u = 3^x$:
+
+  $$u^2 - 4u + 3 = (u - 1)(u - 3) = 0 \quad\Rightarrow\quad u = 1 \text{ eller } u = 3$$
+
+  $3^x = 1$ gir $x = 0$, og $3^x = 3$ gir $x = 1$.
+
+  Vanlig feil: å stoppe ved verdiene for $u$. Oppgaven spør etter $x$, så du må alltid gå tilbake.
 
 ## Nøkkelpunkter
 - Isoler potensen før du tar logaritmen: $2^{2x + 1} - 3 = 29$ gir først $2^{2x + 1} = 32$.
+
+  Logaritmereglene gjelder for produkter og potenser, ikke for summer og differanser. Står det et ledd som $-3$ ved siden av potensen, kan du ikke ta logaritmen ennå. Derfor isolerer du potensen først, akkurat som du isolerer $x$ i en vanlig likning.
+
+  Fremgangsmåte: flytt tall som legges til eller trekkes fra. Del så på tallet foran potensen. Først når potensen står alene, tar du logaritmen eller skriver begge sider med samme grunntall.
+
+  Eksempel: $2^{2x + 1} - 3 = 29$ gir $2^{2x + 1} = 32 = 2^5$. Da er $2x + 1 = 5$, så $x = 2$.
+
+  Med et tall foran: $5 \cdot 1{,}04^x = 8$. Del på 5 først, så får du $1{,}04^x = 1{,}6$.
+
+  Vanlig feil: å slå sammen tallet foran med grunntallet. $5 \cdot 1{,}04^x$ er ikke $5{,}2^x$. Eksponenten gjelder bare for $1{,}04$.
 - Ser du $4^x$ og $2^x$ i samme likning, skriv $4^x = \left(2^x\right)^2$ og sett $u = 2^x$.
+
+  $4^x$ og $2^x$ har ulike grunntall, men 4 er en potens av 2. Med potensreglene får du
+
+  $$4^x = \left(2^2\right)^x = 2^{2x} = \left(2^x\right)^2$$
+
+  Da står $2^x$ både i andre og i første potens, og likningen er en andregradslikning i $u = 2^x$.
+
+  Eksempel: $4^x - 6 \cdot 2^x = 16$. Sett $u = 2^x$:
+
+  $$u^2 - 6u - 16 = 0 \quad\Rightarrow\quad (u - 8)(u + 2) = 0$$
+
+  $u = -2$ forkastes, fordi $2^x$ er positiv. $2^x = 8$ gir $x = 3$. Kontroll: $4^3 - 6 \cdot 2^3 = 64 - 48 = 16$.
+
+  Det samme gjelder for $9^x$ og $3^x$, og for $e^{2x}$ og $e^x$.
+
+  Vanlig feil: å skrive $4^x = 2 \cdot 2^x$. Sett inn $x = 2$ for å se at det er feil: $4^2 = 16$, men $2 \cdot 2^2 = 8$.
 - $a^x$ er alltid positiv. Forkast negative løsninger for $u = a^x$ eller $u = e^x$.
+
+  Et positivt grunntall gir alltid et positivt svar, uansett eksponent. Grafen til $2^x$ ligger hele tiden over $x$-aksen. Derfor har $2^x = -2$ ingen løsning, og heller ikke $2^x = 0$.
+
+  Fremgangsmåte: når du har løst andregradslikningen i $u$, ser du på fortegnet til hver løsning. Positive verdier gir en løsning for $x$. Negative verdier og null forkaster du, med en kort begrunnelse.
+
+  Eksempel: $e^{2x} - e^x - 2 = 0$. Med $u = e^x$ får du
+
+  $$u^2 - u - 2 = (u - 2)(u + 1) = 0 \quad\Rightarrow\quad u = 2 \text{ eller } u = -1$$
+
+  $u = -1$ forkastes fordi $e^x > 0$. $e^x = 2$ gir $x = \ln 2 \approx 0{,}69$.
+
+  Vanlig feil: å skrive $x = \ln(-1)$ som svar. En annen feil er å tro at hele likningen mangler løsning. Det er bare den negative verdien av $u$ som faller bort.
 - Sjekk alltid at argumentet i logaritmen er positivt for løsningene du finner.
+
+  Logaritmen er bare definert for positive tall. Når du slår sammen logaritmer, kan du likevel få en likning med flere løsninger enn den opprinnelige. $\lg x + \lg(x - 3)$ krever at både $x$ og $x - 3$ er positive. Den sammenslåtte $\lg\big(x(x - 3)\big)$ krever bare at produktet er positivt. Det er det også når begge faktorene er negative.
+
+  Fremgangsmåte: løs likningen som vanlig. Sett så hver løsning inn i den opprinnelige likningen, og sjekk argumentet i hver logaritme.
+
+  Eksempel: $\lg x + \lg(x - 3) = 1$ gir
+
+  $$x(x - 3) = 10 \quad\Rightarrow\quad x^2 - 3x - 10 = 0 \quad\Rightarrow\quad x = 5 \text{ eller } x = -2$$
+
+  $x = -2$ gir $\lg(-2)$, som ikke finnes, så den forkastes. $x = 5$ gir $\lg 5 + \lg 2 = \lg 10 = 1$. Løsningen er $x = 5$.
+
+  Vanlig feil: å sjekke i den sammenslåtte likningen. Der passer også den falske løsningen, fordi $(-2) \cdot (-5) = 10$.
 
 ## Eksamensoppgaver
 ### eksamen-4: En eksponentiallikning og en logaritmelikning

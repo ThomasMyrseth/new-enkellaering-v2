@@ -6,15 +6,100 @@ I en eksponentialfunksjon står $x$ i eksponenten, og størrelsen endrer seg med
 
 ## Regler
 - **Eksponentialfunksjon** ($a > 0$, $b > 0$): $$f(x) = a \cdot b^x$$
+
+  Når $x$ øker med 1, ganges funksjonsverdien med $b$. Endringen er altså den samme prosenten hver gang, ikke det samme tallet. $a$ er verdien når $x = 0$, fordi $b^0 = 1$. Kravene $a > 0$ og $b > 0$ gjør at $b^x$ er definert for alle $x$, og at funksjonsverdiene alltid er positive.
+
+  Bruk modellen når en størrelse vokser eller avtar med en fast prosent per tidsenhet, som rente, befolkning eller verdifall.
+
+  Eksempel: 5000 kr står i banken med 4 % rente per år. Etter $x$ år er beløpet $f(x) = 5000 \cdot 1{,}04^x$. Etter 10 år er det
+
+  $$f(10) = 5000 \cdot 1{,}04^{10} \approx 7401$$
+
+  Vanlig feil: å bruke en lineær modell som $5000 + 200x$. Den gir bare 7000 kr etter 10 år, fordi den ikke tar med renters rente.
 - **Vekstfaktor** (økning eller nedgang på $p$ prosent per enhet): $$b = 1 + \frac{p}{100} \quad\text{eller}\quad b = 1 - \frac{p}{100}$$
+
+  Øker en størrelse med $p$ prosent, har du det du hadde (100 %) pluss $p$ prosent. Det er $100 + p$ prosent av den gamle verdien. Derfor ganger du med $1 + \frac{p}{100}$. Ved en nedgang på $p$ prosent har du $100 - p$ prosent igjen, og vekstfaktoren er $1 - \frac{p}{100}$.
+
+  Bruk vekstfaktoren som $b$ i $a \cdot b^x$.
+
+  Eksempel: En økning på 8 % gir $b = 1 + \frac{8}{100} = 1{,}08$. En nedgang på 12 % gir $b = 1 - \frac{12}{100} = 0{,}88$. Motsatt vei: $b = 0{,}9$ betyr en nedgang på 10 % per enhet.
+
+  Vanlig feil: å bruke $b = 0{,}12$ for en nedgang på 12 %. Da sier modellen at bare 12 % er igjen etter ett år. En annen feil er å skrive $b = 1{,}5$ for en økning på 5 %. Riktig er $1{,}05$.
 - **Potensfunksjon**: $$f(x) = a \cdot x^b$$
+
+  I en potensfunksjon står $x$ i grunntallet, og eksponenten $b$ er fast. Det er motsatt av en eksponentialfunksjon. Kjente eksempler er $x^2$, $x^3$, $\sqrt{x} = x^{\frac{1}{2}}$ og $\frac{1}{x} = x^{-1}$. Vanligvis ser vi bare på $x > 0$.
+
+  Formen på grafen avhenger av $b$. Med $b > 1$ stiger grafen brattere og brattere. Med $0 < b < 1$ stiger den slakere og slakere. Med $b < 0$ synker den.
+
+  Bruk potensfunksjoner når en størrelse avhenger av en annen som en potens, for eksempel areal og sidelengde, og i regresjon.
+
+  Eksempel: $f(x) = 2x^{1{,}5}$ gir
+
+  $$f(4) = 2 \cdot 4^{1{,}5} = 2 \cdot 4 \cdot \sqrt{4} = 16$$
+
+  Vanlig feil: å blande sammen $x^2$ og $2^x$. $x^2$ er en potensfunksjon, mens $2^x$ er en eksponentialfunksjon. For $x = 10$ er $x^2 = 100$, men $2^x = 1024$.
 - **Når $x$ dobles i en potensfunksjon**: $$f(2x) = 2^b \cdot f(x)$$
+
+  I en potensfunksjon gir dobling av $x$ alltid den samme faktoren, uansett hvilken $x$ du starter med. Det følger av potensreglene:
+
+  $$f(2x) = a \cdot (2x)^b = a \cdot 2^b \cdot x^b = 2^b \cdot f(x)$$
+
+  Faktoren $2^b$ avhenger bare av eksponenten. Med $b = 2$ blir verdien 4 ganger så stor, og med $b = 3$ blir den 8 ganger så stor.
+
+  Bruk regelen når en oppgave spør hvor mye større noe blir når en størrelse dobles.
+
+  Eksempel: Arealet av et kvadrat er $A(s) = s^2$. Dobler du siden, blir arealet $2^2 = 4$ ganger så stort. Volumet av en kube, $V(s) = s^3$, blir $2^3 = 8$ ganger så stort.
+
+  Vanlig feil: å tro at dobling av $x$ alltid dobler $f(x)$. Det gjelder bare når $b = 1$.
 
 ## Nøkkelpunkter
 - I $a \cdot b^x$ er $a$ startverdien, $f(0) = a$, og $b$ er vekstfaktoren per enhet.
+
+  Setter du inn $x = 0$, får du $f(0) = a \cdot b^0 = a \cdot 1 = a$. Derfor er $a$ verdien ved start. Øker $x$ med 1, ganges verdien med $b$. $b$ er altså vekstfaktoren for hver enhet $x$ måler, for eksempel per år eller per time.
+
+  Bruk dette når du lager en modell fra en tekst, eller når du skal tolke en modell du har fått.
+
+  Eksempel: «En bakteriekultur har 300 bakterier og vokser med 20 % per time.» Da er $a = 300$ og $b = 1{,}2$:
+
+  $$f(x) = 300 \cdot 1{,}2^x$$
+
+  Etter 3 timer er det $300 \cdot 1{,}2^3 = 300 \cdot 1{,}728 \approx 518$ bakterier.
+
+  Vanlig feil: å blande sammen enhetene. Måler $x$ måneder, er $b$ vekstfaktoren per måned, ikke per år.
 - $b > 1$ gir vekst, $0 < b < 1$ gir nedgang. Grafen til $a \cdot b^x$ har $y = 0$ som horisontal asymptote.
+
+  Er $b > 1$, blir verdien større for hver enhet, og grafen stiger. Er $0 < b < 1$, blir verdien mindre, og grafen synker. $b^x$ blir aldri null eller negativ. Ved nedgang blir verdien bare mindre og mindre, og grafen nærmer seg $x$-aksen uten å nå den. Linjen $y = 0$ er derfor en horisontal asymptote.
+
+  Ved vekst skjer det samme til venstre: når $x$ blir stor og negativ, nærmer $b^x$ seg 0.
+
+  Eksempel: $f(x) = 1000 \cdot 0{,}5^x$ halveres for hver enhet: $1000$, $500$, $250$, $125$ og så videre. Verdien blir aldri 0. Men etter 10 enheter er den under 1, fordi
+
+  $$1000 \cdot 0{,}5^{10} \approx 0{,}98$$
+
+  Vanlig feil: å si at en størrelse med eksponentiell nedgang til slutt «blir null». I modellen nærmer den seg bare null.
 - En modell $a \cdot b^x + k$ nærmer seg $k$ når $b < 1$. Les tolkningen av $k$ fra teksten.
+
+  Når $0 < b < 1$, går $b^x$ mot 0 når $x$ blir stor. Da går hele leddet $a \cdot b^x$ mot 0, og bare $k$ står igjen. Grafen har den horisontale asymptoten $y = k$. Startverdien er $f(0) = a + k$, ikke $a$.
+
+  Hva $k$ betyr, avhenger av situasjonen. Det kan være romtemperaturen en kopp kaffe kjøles ned mot, eller antall kunder som alltid blir værende. Les teksten for å tolke den.
+
+  Eksempel: Kaffe kjøles etter modellen $T(x) = 70 \cdot 0{,}9^x + 20$, der $x$ er minutter. Ved start er $T(0) = 70 + 20 = 90$ grader. Over tid nærmer temperaturen seg 20 grader, som er romtemperaturen.
+
+  Vanlig feil: å tro at $a$ er startverdien også her. Startverdien er $a + k$.
 - Når to modeller skal sammenlignes, løs $f(x) > g(x)$ grafisk eller med CAS. Svar med årstall når $x$ er år etter et startår.
+
+  Å finne når én modell er større enn en annen, er det samme som å løse ulikheten $f(x) > g(x)$. Med eksponentialfunksjoner kan den sjelden løses for hånd i 1T. Bruk graftegner eller CAS i stedet.
+
+  Fremgangsmåte:
+
+  1. Tegn begge grafene, eller skriv ulikheten inn i CAS.
+  2. Finn skjæringspunktet. Der er modellene like.
+  3. Avgjør hvilken side av skjæringspunktet som er svaret.
+  4. Oversett $x$ til et årstall, og sjekk de hele årene på hver side.
+
+  Eksempel: $f(x) = 1000 \cdot 1{,}1^x$ og $g(x) = 2000 \cdot 1{,}02^x$, der $x$ er år etter 2020. Grafene skjærer hverandre ved $x \approx 9{,}2$. Her er $f(9) \approx 2358 < g(9) \approx 2390$ og $f(10) \approx 2594 > g(10) \approx 2438$. Det første året med $f(x) > g(x)$ er altså 2030.
+
+  Vanlig feil: å svare $x = 9{,}2$ når oppgaven spør om et årstall, eller å runde av feil vei.
 
 ## Eksamensoppgaver
 ### eksamen-6: Papiravis og digital avis

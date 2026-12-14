@@ -6,14 +6,96 @@ Nyheter, rapporter og nettsider om samfunnet er fulle av tall: prosent, prosentp
 
 ## Regler
 - **Rate per 1000 innbyggere**: $$\text{rate} = \frac{\text{antall}}{\text{innbyggertall}} \cdot 1000$$
+
+  En rate sier hvor mange tilfeller det er per 1000 innbyggere. Du deler antallet på innbyggertallet og ganger med 1000. Raten er altså det antallet du ville fått hvis stedet hadde nøyaktig 1000 innbyggere.
+
+  Vi bruker «per 1000» fordi andelene ofte er små. 0,011 er vanskelig å lese, men 11 per 1000 er lett.
+
+  Eksempel: en kommune med 32 000 innbyggere hadde 352 fødte i fjor.
+
+  $$\text{rate} = \frac{352}{32\,000} \cdot 1000 = 11$$
+
+  Fødselsraten var 11 per 1000 innbyggere.
+
+  Vanlig feil: å glemme å gange med 1000, slik at svaret blir 0,011. Det er andelen, ikke raten. En annen feil er å lese raten som prosent. 11 per 1000 er 1,1 %, ikke 11 %.
 - **Innbyggertall fra en rate**: $$\text{innbyggertall} = \frac{\text{antall}}{\text{rate}} \cdot 1000$$
+
+  Kjenner du antallet og raten, kan du regne baklengs og finne innbyggertallet. Formelen får du ved å løse rateformelen for innbyggertallet.
+
+  Tenk slik: raten sier hvor mange tilfeller det er per 1000 innbyggere. Deler du antallet på raten, finner du hvor mange tusen innbyggere stedet har. Ganger du med 1000, får du innbyggertallet.
+
+  Eksempel: en by hadde 1620 dødsfall, og dødsraten var 8,1 per 1000 innbyggere.
+
+  $$\text{innbyggertall} = \frac{1620}{8{,}1} \cdot 1000 = 200\,000$$
+
+  Byen har 200 000 innbyggere. Sjekk svaret ved å regne raten tilbake: $\frac{1620}{200\,000} \cdot 1000 = 8{,}1$.
+
+  Vanlig feil: å gange antallet med raten. $1620 \cdot 8{,}1$ gir et tall som ikke betyr noe her.
 - **Renter for ett år**: $$\text{renter} = \text{saldo} \cdot \frac{p}{100}$$
+
+  Renten $p$ er oppgitt i prosent per år. Rentene for ett år er saldoen ganget med $\frac{p}{100}$, altså renten skrevet som desimaltall. Saldoen er beløpet som står på kontoen eller som er igjen av lånet.
+
+  En rente på 4 % betyr 4 kroner for hver 100 kroner. Har du 100 kroner, får du 4 kroner. Har du 10 000 kroner, får du 400 kroner.
+
+  Eksempel: et lån har saldo 180 000 kroner og rente 6,5 % per år.
+
+  $$\text{renter} = 180\,000 \cdot \frac{6{,}5}{100} = 11\,700$$
+
+  Rentene det første året er 11 700 kroner. Legges rentene til saldoen, regnes neste års renter av en høyere saldo. Derfor vokser sparing og gjeld eksponentielt.
+
+  Vanlig feil: å glemme å dele på 100. Sjekk at svaret er rimelig: 6,5 % av 180 000 kroner bør være litt over 10 000 kroner.
 
 ## Nøkkelpunkter
 - Les nøye hva tallet måler: antall, andel, rate per 1000 eller endring i prosentpoeng.
+
+  Det samme tallet kan bety helt ulike ting. «12» kan være 12 personer, 12 %, 12 per 1000 innbyggere eller en økning på 12 prosentpoeng. Før du regner videre, må du vite hva tallet måler.
+
+  Slik gjør du det. Se etter enheten eller ordet etter tallet. Et antall har en enhet som personer eller kroner. En andel står i prosent. En rate har «per 1000». En endring i en andel står i prosentpoeng. Skriv ned hva tallet måler før du bruker det.
+
+  Eksempel: «Fødselsraten falt fra 10 til 8.» Det betyr 8 fødte per 1000 innbyggere, ikke 8 fødte. Raten falt med 2 per 1000 innbyggere. Den prosentvise nedgangen er
+
+  $$\frac{8 - 10}{10} \cdot 100\,\% = -20\,\%$$
+
+  Vanlig feil: å behandle en rate som et antall, eller å kalle en endring i prosentpoeng for en endring i prosent.
 - En rate gjør det mulig å sammenligne steder og år med ulikt folketall.
+
+  Et stort sted har flere fødte, flere ulykker og flere av alt annet, bare fordi det bor flere der. Antall alene sier derfor lite når du sammenligner. En rate tar hensyn til folketallet, fordi alt regnes per 1000 innbyggere.
+
+  Slik gjør du det. Regn ut raten for hvert sted eller år. Sammenlign ratene, ikke antallene.
+
+  Eksempel: by A har 1200 fødte og 120 000 innbyggere. Bygd B har 90 fødte og 6000 innbyggere.
+
+  $$\text{A: } \frac{1200}{120\,000} \cdot 1000 = 10 \qquad \text{B: } \frac{90}{6000} \cdot 1000 = 15$$
+
+  By A har mange flere fødte, men bygd B har høyest fødselsrate.
+
+  Det samme gjelder ett sted over tid. Folketallet endrer seg fra år til år, så raten gir en mer rettferdig sammenligning.
+
+  Vanlig feil: å konkludere ut fra antall når stedene har svært ulikt folketall.
 - Sjekk påstander ved å regne selv. «Antall fødte gikk ned» kan stemme samtidig som folketallet øker.
+
+  Påstander i media kan være riktige og likevel gi et skjevt bilde. Regn derfor selv før du godtar en påstand. Se særlig på om antall og rate peker i samme retning.
+
+  Antall fødte kan gå ned mens folketallet øker. Da synker fødselsraten mer enn antallet. Antallet kan også gå opp mens raten går ned, hvis folketallet vokser enda raskere.
+
+  Slik gjør du det. Finn tallene påstanden bygger på. Regn ut både antall og rate, eller både prosentpoeng og prosent. Sammenlign med påstanden, og skriv om den stemmer.
+
+  Eksempel: «Flere ulykker enn før!» Antall ulykker økte fra 300 til 330. Men folketallet økte fra 100 000 til 125 000.
+
+  $$\frac{300}{100\,000} \cdot 1000 = 3{,}0 \qquad \frac{330}{125\,000} \cdot 1000 \approx 2{,}6$$
+
+  Antallet økte, men raten falt. Risikoen for hver innbygger ble altså mindre.
+
+  Vanlig feil: å godta påstanden fordi tallet i den stemmer. Tallet kan være riktig, mens konklusjonen er feil.
 - Et program som gjentar en utregning år for år, kan vise hvordan sparing eller gjeld utvikler seg. Forklar hva hver linje gjør.
+
+  Et program kan gjøre den samme utregningen mange ganger. Det er nyttig for sparing og gjeld, der saldoen endres litt hvert år. Når du skal forklare et program, går du gjennom det linje for linje og sier hva hver linje gjør.
+
+  Et typisk program har tre deler. Først settes startverdiene, for eksempel saldo og rente. Så kommer en løkke som gjentar innholdet én gang per år. Inne i løkken regnes saldoen ut på nytt, og resultatet skrives ut.
+
+  Eksempel: et lån på 100 000 kroner har 5 % rente, og du betaler 25 000 kroner hvert år. Programmet starter med `saldo = 100000`. Løkken `for aar in range(1, 4):` går tre ganger, for år 1, 2 og 3. Linjen `saldo = saldo * 1.05 - 25000` legger til rentene og trekker fra innbetalingen. Linjen `print(aar, round(saldo))` skriver ut året og saldoen. Etter tre år er saldoen 36 950 kroner.
+
+  Vanlig feil: å telle feil antall år. `range(1, 4)` gir 1, 2 og 3, men ikke 4. Sjekk hvor mange ganger løkken går.
 
 ## Eksamensoppgaver
 ### eksamen-2: Fødte i en kommune

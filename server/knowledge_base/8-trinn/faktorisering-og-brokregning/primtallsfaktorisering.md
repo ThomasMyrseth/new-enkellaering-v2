@@ -6,15 +6,101 @@ Et primtall er et helt tall større enn 1 som bare kan deles på 1 og seg selv. 
 
 ## Regler
 - **Primtall** (bare delelig med 1 og seg selv): $$2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ \ldots$$
+
+  Et primtall har nøyaktig to delere: $1$ og tallet selv. Tenk deg at du skal legge et antall knapper i et rektangel med like mange i hver rad. $12$ knapper kan ligge som $3 \cdot 4$ eller $2 \cdot 6$. $7$ knapper kan bare ligge på én lang rad. Derfor er $7$ et primtall, mens $12$ ikke er det.
+
+  Tall som ikke er primtall, kalles sammensatte tall. De kan deles opp i mindre faktorer. Primtallene er byggeklossene som alle andre hele tall er laget av.
+
+  Eksempel: Er $13$ et primtall? Verken $2$ eller $3$ går opp, og $4 \cdot 4 = 16$ er allerede større enn $13$. Så $13$ er et primtall. Tallet $15$ er ikke et primtall, fordi $15 = 3 \cdot 5$.
+
+  Vanlig feil: å tro at alle oddetall er primtall. $9 = 3 \cdot 3$, $15 = 3 \cdot 5$ og $21 = 3 \cdot 7$ er oddetall, men ikke primtall.
 - **Primtallsfaktorisering** (skriv tallet som et produkt av primtall): $$360 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^3 \cdot 3^2 \cdot 5$$
+
+  Å primtallsfaktorisere betyr å skrive et tall som et produkt der alle faktorene er primtall. Hvert helt tall større enn $1$ har bare én slik faktorisering. Rekkefølgen kan variere, men faktorene er alltid de samme.
+
+  Faktoriseringen viser hva tallet er bygd av. Den gjør det lett å forkorte brøker og finne fellesnevner.
+
+  Du finner den ved å dele på primtall om og om igjen. $360$ deles på $2$ tre ganger: $180$, $90$ og $45$. Så deles $45$ på $3$ to ganger: $15$ og $5$. Til slutt er $5$ et primtall. Faktorene er $2, 2, 2, 3, 3$ og $5$.
+
+  Eksempel: Faktoriser $150$.
+
+  $$150 = 2 \cdot 75 = 2 \cdot 3 \cdot 25 = 2 \cdot 3 \cdot 5 \cdot 5 = 2 \cdot 3 \cdot 5^2$$
+
+  Vanlig feil: å stoppe for tidlig. $360 = 2 \cdot 2 \cdot 2 \cdot 45$ er ikke ferdig, fordi $45$ ikke er et primtall.
 - **Delelig med 3** (tverrsummen er delelig med 3): $$2451: \quad 2 + 4 + 5 + 1 = 12 \;\Rightarrow\; 2451 = 3 \cdot 817$$
+
+  Tverrsummen er summen av sifrene i et tall. Er tverrsummen delelig med $3$, er tallet også delelig med $3$. Da slipper du å dele hele tallet for å sjekke.
+
+  Hvorfor virker det? $10 = 9 + 1$, $100 = 99 + 1$ og $1000 = 999 + 1$. Tallene $9$, $99$ og $999$ er alle delelige med $3$. Hvert siffer gir derfor bare «sin egen verdi» til overs. Til sammen er det som blir til overs, nettopp tverrsummen.
+
+  Eksempel: Er $471$ delelig med $3$? Tverrsummen er $4 + 7 + 1 = 12$, og $12$ er delelig med $3$. Altså er $471 = 3 \cdot 157$. Tallet $472$ har tverrsum $13$, så det er ikke delelig med $3$.
+
+  Regelen virker også for $9$: er tverrsummen delelig med $9$, er tallet delelig med $9$.
+
+  Vanlig feil: å bruke tverrsummen for å sjekke delelighet med $2$, $4$ eller $5$. Det virker ikke. Der ser du på de siste sifrene i stedet.
 - **Delelig med 2 og 5** (se på siste siffer): $$2 \text{ når siste siffer er partall} \qquad 5 \text{ når siste siffer er } 0 \text{ eller } 5$$
+
+  For å sjekke om et tall er delelig med $2$ eller $5$, holder det å se på det siste sifferet. Er det et partall ($0$, $2$, $4$, $6$ eller $8$), er tallet delelig med $2$. Er det $0$ eller $5$, er tallet delelig med $5$.
+
+  Hvorfor? Del tallet i tiere og det siste sifferet. $3478$ er $3470 + 8$. Alle hele tiere er delelige med både $2$ og $5$, fordi $10 = 2 \cdot 5$. Derfor er det bare det siste sifferet som avgjør.
+
+  Eksempel: $3478$ slutter på $8$. Det er delelig med $2$, men ikke med $5$. $2035$ slutter på $5$, så det er delelig med $5$: $2035 = 5 \cdot 407$. Det er ikke delelig med $2$. $1270$ slutter på $0$, så det er delelig med både $2$ og $5$, altså med $10$.
+
+  Vanlig feil: å se på det første sifferet eller på tverrsummen. Bare det siste sifferet teller for $2$ og $5$.
 
 ## Nøkkelpunkter
 - Bruk et faktortre, eller del med det minste primtallet som går opp, om og om igjen.
+
+  Det finnes to vanlige metoder. Begge gir samme svar.
+
+  Faktortre: Skriv tallet øverst. Del det i to faktorer, for eksempel $180 = 10 \cdot 18$. Fortsett å dele hver faktor som ikke er et primtall. Når alle grenene ender i primtall, er du ferdig. For $180$ får du $10 = 2 \cdot 5$, $18 = 2 \cdot 9$ og $9 = 3 \cdot 3$. Primtallene i endene er $2, 5, 2, 3$ og $3$.
+
+  Deletrapp: Del med det minste primtallet som går opp. Gjenta med svaret til du kommer til $1$. Primtallene til høyre er faktorene:
+
+  $$\begin{array}{r|l} 180 & 2 \\ 90 & 2 \\ 45 & 3 \\ 15 & 3 \\ 5 & 5 \\ 1 & \end{array}$$
+
+  Begge metodene gir $180 = 2^2 \cdot 3^2 \cdot 5$.
+
+  Deletrappen er grei når du vil være systematisk. Faktortreet er raskt når du ser en lett oppdeling.
+
+  Vanlig feil: å stoppe en gren ved $9$ eller $15$, som ikke er primtall. Sjekk hver ende.
 - 1 er ikke et primtall. 2 er det eneste primtallet som er et partall.
+
+  Et primtall skal ha nøyaktig to ulike delere. Tallet $1$ har bare én deler, nemlig $1$. Derfor er $1$ ikke et primtall.
+
+  Det er også en praktisk grunn. Hvis $1$ var et primtall, kunne du skrive $6 = 2 \cdot 3 = 1 \cdot 2 \cdot 3 = 1 \cdot 1 \cdot 2 \cdot 3$. Da ville ikke faktoriseringen vært entydig lenger.
+
+  $2$ er et primtall, fordi bare $1$ og $2$ går opp i det. Alle andre partall kan deles på $2$. De har derfor minst tre delere: $1$, $2$ og tallet selv. Da er de ikke primtall.
+
+  Eksempel: $4 = 2 \cdot 2$, $18 = 2 \cdot 9$ og $100 = 2 \cdot 50$. Ser du et partall større enn $2$, vet du med en gang at det ikke er et primtall.
+
+  Vanlig feil: å tro at $2$ ikke er et primtall fordi det er et partall. Eller å ta med $1$ i en primtallsfaktorisering.
 - Sjekk faktoriseringen ved å gange faktorene sammen igjen.
+
+  En faktorisering er en omskriving av tallet. Ganger du faktorene sammen, skal du få tilbake tallet du startet med. Det er en rask måte å finne feil på.
+
+  Gjør det i to steg. Gang sammen alle faktorene. Sjekk så at hver faktor er et primtall.
+
+  Eksempel: Du har funnet $180 = 2^2 \cdot 3^2 \cdot 5$. Gang sammen:
+
+  $$2^2 \cdot 3^2 \cdot 5 = 4 \cdot 9 \cdot 5 = 180$$
+
+  Det stemmer, og $2$, $3$ og $5$ er primtall. Hadde du skrevet $2 \cdot 3 \cdot 3 \cdot 5$, ville produktet blitt $90$. Da vet du at du mangler en $2$-er.
+
+  Tips: Velg en lur rekkefølge når du ganger. $4 \cdot 5 = 20$ og $20 \cdot 9 = 180$ er lettere enn $4 \cdot 9 \cdot 5$ fra venstre.
 - Skriv svaret med potenser: $2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^3 \cdot 3^2 \cdot 5$.
+
+  En potens er en kort måte å skrive gjentatt ganging. $2 \cdot 2 \cdot 2 = 2^3$, der eksponenten $3$ sier hvor mange ganger $2$ er ganget med seg selv. Faktoriseringen blir kortere, og det blir lettere å sammenligne tall.
+
+  Gjør det slik. Skriv primtallene i stigende rekkefølge. Tell hvor mange det er av hvert primtall. Skriv antallet som eksponent. Et primtall som bare er med én gang, skrives uten eksponent.
+
+  Eksempel:
+
+  $$2 \cdot 2 \cdot 3 \cdot 3 \cdot 3 \cdot 7 = 2^2 \cdot 3^3 \cdot 7$$
+
+  Sjekk: $4 \cdot 27 \cdot 7 = 756$.
+
+  Vanlig feil: å blande $2^3$ og $2 \cdot 3$. $2^3 = 2 \cdot 2 \cdot 2 = 8$, mens $2 \cdot 3 = 6$.
 
 ## Eksamensoppgaver
 

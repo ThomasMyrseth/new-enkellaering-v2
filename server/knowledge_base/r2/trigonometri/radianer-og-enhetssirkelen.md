@@ -6,15 +6,105 @@ En vinkel i radianer er buelengden delt på radien. På enhetssirkelen er punkte
 
 ## Regler
 - **Radianer** (bue $b$, radius $r$): $$v = \frac{b}{r} \qquad 180^{\circ} = \pi$$
+
+  En vinkel i radianer forteller hvor mange radier lang buen er. Legg en bue med lengde $b$ langs en sirkel med radius $r$. Da er vinkelen $v = \frac{b}{r}$. Målet har ingen enhet, fordi vi deler en lengde på en lengde.
+
+  En hel sirkel har buelengde $2\pi r$, så en hel runde er $\frac{2\pi r}{r} = 2\pi$ radianer. En hel runde er også $360^{\circ}$. Derfor er $360^{\circ} = 2\pi$, altså $180^{\circ} = \pi$.
+
+  Bruk formelen begge veier. Kjenner du vinkelen i radianer, gir $b = v \cdot r$ buelengden.
+
+  Eksempel: En sirkel har radius $4$, og sentralvinkelen er $\frac{\pi}{3}$. Buelengden er
+
+  $$b = v \cdot r = \frac{\pi}{3} \cdot 4 = \frac{4\pi}{3} \approx 4{,}19$$
+
+  Vanlig feil: å sette inn vinkelen i grader i $b = v \cdot r$. Formelen gjelder bare når $v$ er i radianer. Med $60$ i stedet for $\frac{\pi}{3}$ får du $b = 240$, som er altfor stort.
 - **Enhetssirkelen**: $$P = (\cos v, \sin v) \qquad \tan v = \frac{\sin v}{\cos v}$$
+
+  Enhetssirkelen har sentrum i origo og radius $1$. Start i punktet $(1, 0)$ og gå vinkelen $v$ mot klokka. Punktet $P$ du ender i, har førstekoordinat $\cos v$ og andrekoordinat $\sin v$. Dette er definisjonen av cosinus og sinus for alle vinkler, også stumpe og negative vinkler. En negativ vinkel går med klokka.
+
+  $\tan v$ er andrekoordinaten delt på førstekoordinaten. Det er stigningstallet til linjen fra origo gjennom $P$. Når $\cos v = 0$, er linjen loddrett, og $\tan v$ er ikke definert.
+
+  Vinklene $v$ og $v + 2\pi$ gir samme punkt, fordi du bare går én runde ekstra. Derfor gjentar sinus og cosinus seg med periode $2\pi$.
+
+  Eksempel: For $v = \frac{2\pi}{3}$ ligger $P$ i 2. kvadrant, og $P = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$. Da er
+
+  $$\tan\frac{2\pi}{3} = \frac{\frac{\sqrt{3}}{2}}{-\frac{1}{2}} = -\sqrt{3}$$
+
+  Vanlig feil: å bytte om koordinatene. Husk rekkefølgen: $\cos v$ først, som $x$-koordinat, og $\sin v$ etterpå, som $y$-koordinat.
 - **Den trigonometriske identiteten**: $$\sin^2 v + \cos^2 v = 1$$
+
+  Punktet $P = (\cos v, \sin v)$ ligger på enhetssirkelen, som har likningen $x^2 + y^2 = 1$. Setter vi inn koordinatene til $P$, får vi identiteten. Du kan også se den som Pytagoras: trekanten med hjørner i origo, $(\cos v, 0)$ og $P$ har kateter $|\cos v|$ og $|\sin v|$ og hypotenus $1$.
+
+  Identiteten gjelder for alle $v$. Skrivemåten $\sin^2 v$ betyr $(\sin v)^2$. Den gir også $\sin^2 v = 1 - \cos^2 v$ og $\cos^2 v = 1 - \sin^2 v$.
+
+  Bruk den når du kjenner én av verdiene og skal finne den andre, og når du skal forenkle uttrykk.
+
+  Eksempel: Forenkle $\frac{1 - \cos^2 v}{\sin v}$ når $\sin v \neq 0$:
+
+  $$\frac{1 - \cos^2 v}{\sin v} = \frac{\sin^2 v}{\sin v} = \sin v$$
+
+  Vanlig feil: å lese $\sin^2 v$ som $\sin(v^2)$. Det er kvadratet av sinusverdien, ikke sinus til kvadratet av vinkelen.
 - **Eksakte verdier**: $$\sin\frac{\pi}{6} = \frac{1}{2} \qquad \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2} \qquad \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$$
+
+  Disse verdiene kommer fra to trekanter. Del en likesidet trekant med side $2$ i to. Da får du en rettvinklet trekant med vinkler $\frac{\pi}{6}$ og $\frac{\pi}{3}$ og sider $1$, $\sqrt{3}$ og $2$. Det gir $\sin\frac{\pi}{6} = \frac{1}{2}$ og $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$. En likebeint rettvinklet trekant med kateter $1$ har hypotenus $\sqrt{2}$, så $\sin\frac{\pi}{4} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$.
+
+  Cosinusverdiene får du ved å bytte om, fordi $\cos v = \sin\left(\frac{\pi}{2} - v\right)$. Altså er $\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}$ og $\cos\frac{\pi}{3} = \frac{1}{2}$.
+
+  Du trenger verdiene på del 1, der du ikke har hjelpemidler. Med symmetri i enhetssirkelen finner du verdiene i de andre kvadrantene.
+
+  Eksempel: $\frac{5\pi}{4} = \pi + \frac{\pi}{4}$ ligger i 3. kvadrant, der begge koordinatene er negative. Derfor er
+
+  $$\sin\frac{5\pi}{4} = -\frac{\sqrt{2}}{2} \qquad \cos\frac{5\pi}{4} = -\frac{\sqrt{2}}{2}$$
+
+  Vanlig feil: å bytte om $\frac{1}{2}$ og $\frac{\sqrt{3}}{2}$. Sjekk med størrelsen: $\frac{\pi}{6}$ er en liten vinkel, så punktet ligger lavt, og sinus er den minste verdien, $\frac{1}{2}$.
 
 ## Nøkkelpunkter
 - Fra grader til radianer: gang med $\frac{\pi}{180}$. Fra radianer til grader: gang med $\frac{180}{\pi}$.
+
+  Begge faktorene kommer fra $180^{\circ} = \pi$. Del begge sider på $180$, så får du $1^{\circ} = \frac{\pi}{180}$. Del begge sider på $\pi$, så får du $1 \text{ radian} = \frac{180^{\circ}}{\pi} \approx 57{,}3^{\circ}$.
+
+  Slik gjør du det: Gang gradtallet med $\frac{\pi}{180}$ og forkort brøken. Gang radiantallet med $\frac{180}{\pi}$. Da forsvinner $\pi$ ofte.
+
+  Eksempel:
+
+  $$240^{\circ} = 240 \cdot \frac{\pi}{180} = \frac{4\pi}{3} \qquad \frac{5\pi}{12} = \frac{5\pi}{12} \cdot \frac{180^{\circ}}{\pi} = 75^{\circ}$$
+
+  Sjekk: $\frac{4\pi}{3}$ er litt mer enn $\pi$, og $240^{\circ}$ er litt mer enn $180^{\circ}$. Det stemmer.
+
+  Vanlig feil: å gange med feil brøk. Tenk på hva som skal bort. Skal gradene bort, må $180$ stå i nevneren. Skal $\pi$ bort, må $\pi$ stå i nevneren.
 - Fortegnet til $\sin v$ og $\cos v$ avhenger av kvadranten. I 4. kvadrant er $\cos v > 0$ og $\sin v < 0$.
+
+  Fortegnet følger av koordinatene til $P = (\cos v, \sin v)$. Til høyre for $y$-aksen er $x > 0$, så der er $\cos v > 0$. Over $x$-aksen er $y > 0$, så der er $\sin v > 0$.
+
+  I 1. kvadrant er begge positive. I 2. kvadrant er $\sin v > 0$ og $\cos v < 0$. I 3. kvadrant er begge negative. I 4. kvadrant er $\cos v > 0$ og $\sin v < 0$. Tangens er positiv når de to har likt fortegn, altså i 1. og 3. kvadrant.
+
+  Eksempel: $v = \frac{5\pi}{3}$ ligger mellom $\frac{3\pi}{2}$ og $2\pi$, altså i 4. kvadrant. Vinkelen mangler $\frac{\pi}{3}$ på en hel runde, så
+
+  $$\cos\frac{5\pi}{3} = \frac{1}{2} \qquad \sin\frac{5\pi}{3} = -\frac{\sqrt{3}}{2}$$
+
+  Vanlig feil: å glemme fortegnet når du tar rota. Når du regner ut en verdi med $\sin^2 v + \cos^2 v = 1$, gir rota alltid et positivt tall. Fortegnet må du sette selv ut fra kvadranten.
 - Kjenner du én verdi, finner du de andre med $\sin^2 v + \cos^2 v = 1$. Velg fortegn ut fra kvadranten.
+
+  Identiteten binder $\sin v$ og $\cos v$ sammen. Kjenner du den ene, gir identiteten kvadratet av den andre. Rota har to mulige fortegn, og kvadranten avgjør hvilket som gjelder. Til slutt finner du $\tan v = \frac{\sin v}{\cos v}$.
+
+  Slik gjør du det: Sett den kjente verdien inn i $\sin^2 v + \cos^2 v = 1$. Løs for kvadratet av den ukjente. Ta rota, og velg fortegn ut fra kvadranten. Regn til slutt ut $\tan v$. Kjenner du bare $\tan v$, setter du $\sin v = \tan v \cdot \cos v$ inn i identiteten.
+
+  Eksempel: $\sin v = \frac{5}{13}$, og $v$ ligger i 2. kvadrant.
+
+  $$\cos^2 v = 1 - \frac{25}{169} = \frac{144}{169}$$
+
+  I 2. kvadrant er $\cos v < 0$, så $\cos v = -\frac{12}{13}$. Da er $\tan v = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}$.
+
+  Vanlig feil: å skrive $\cos v = 1 - \sin v$. Identiteten gjelder kvadratene. Du må kvadrere først og ta rota til slutt.
 - Se figuren [Enhetssirkelen](kb:r2/trigonometri/figur/enhetssirkelen) for sammenhengen mellom vinkelen og koordinatene.
+
+  Figuren har to deler. Til venstre er enhetssirkelen med et punkt for vinkelen $v$. Til høyre er grafen til $\sin v$ for $v$ fra $0$ til $2\pi$. Med glideren velger du vinkelen i radianer. Under figuren står vinkelen i grader og verdiene til $\cos v$ og $\sin v$, avrundet til to desimaler.
+
+  Den grå streken langs $x$-aksen er $\cos v$, og den gule loddrette streken er $\sin v$. En stiplet linje viser at høyden til punktet på sirkelen er den samme som høyden på sinusgrafen.
+
+  Slik bruker du den: Dra vinkelen én hel runde. Se at $\sin v$ er positiv i 1. og 2. kvadrant og negativ i 3. og 4. Se at grafen er høyest ved $\frac{\pi}{2}$ og lavest ved $\frac{3\pi}{2}$. Sett så glideren på $0{,}52$, $0{,}79$ og $1{,}05$. Det er omtrent $\frac{\pi}{6}$, $\frac{\pi}{4}$ og $\frac{\pi}{3}$, så du kan sammenligne med de eksakte verdiene.
+
+  Eksempel: Med $v = 0{,}79 \approx \frac{\pi}{4}$ viser figuren $\cos v \approx 0{,}70$ og $\sin v \approx 0{,}71$. Begge ligger nær $\frac{\sqrt{2}}{2} \approx 0{,}707$. De er ikke helt like, fordi $0{,}79$ er litt større enn $\frac{\pi}{4}$.
 
 ## Eksamensoppgaver
 ### eksamen-1: Buelengde og eksakte verdier

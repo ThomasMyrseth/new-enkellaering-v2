@@ -6,16 +6,110 @@ rekkefølge: 1
 
 ## Regler
 - **Lineær modell** (fast økning $a$ per tidsenhet): $$f(x) = ax + b$$
+
+  I en lineær modell øker eller minker størrelsen med det samme tallet $a$ per tidsenhet. $b$ er verdien ved start, altså når $x = 0$. Modellen passer når endringen er et fast antall, ikke en fast prosent.
+
+  Eksempel: Et lager har 2400 esker og sender ut 150 esker per dag.
+
+  $$f(x) = -150x + 2400$$
+
+  Etter 10 dager er det $f(10) = -1500 + 2400 = 900$ esker igjen.
+
+  Finner du modellen fra to målinger, er $a$ endringen delt på antall tidsenheter mellom målingene.
+
+  Vanlig feil: å bruke en lineær modell for renter eller annen vekst i prosent. Da passer en eksponentiell modell bedre.
 - **Eksponentiell modell** (fast prosentvis endring): $$g(x) = a \cdot b^x, \quad b = 1 + \frac{p}{100}$$
+
+  I en eksponentiell modell endres størrelsen med samme prosent $p$ per tidsenhet. $a$ er startverdien, og $b$ er vekstfaktoren. Ved økning er $p$ positiv og $b > 1$. Ved nedgang er $p$ negativ og $b < 1$. For eksempel gir $p = -10$ at $b = 0{,}9$.
+
+  Eksempel: En bakteriekultur har 500 bakterier og øker med 30 % per time.
+
+  $$g(x) = 500 \cdot 1{,}3^x$$
+
+  Etter 4 timer er det $g(4) \approx 1428$ bakterier.
+
+  Vanlig feil: å skrive $b = 30$ eller $b = 0{,}3$. Med 30 % økning er $b = 1{,}3$.
 - **Vekstfaktor fra to målinger** som ligger $n$ tidsenheter fra hverandre: $$b = \left(\frac{\text{sluttverdi}}{\text{startverdi}}\right)^{\frac{1}{n}}$$
+
+  Mellom de to målingene er startverdien ganget med vekstfaktoren $n$ ganger. Altså er sluttverdien lik startverdien ganget med $b^n$. Deler du på startverdien, får du $b^n$. For å finne $b$ opphøyer du i $\frac{1}{n}$. Det er det samme som å ta den $n$-te roten.
+
+  Eksempel: En by hadde 8000 innbyggere for 5 år siden og har 9200 nå.
+
+  $$b = \left(\frac{9200}{8000}\right)^{\frac{1}{5}} = 1{,}15^{\frac{1}{5}} \approx 1{,}028$$
+
+  Folketallet har økt med omtrent 2,8 % per år. Du kan også løse likningen $8000 \cdot b^5 = 9200$ i CAS.
+
+  Vanlig feil: å dele den samlede økningen på antall år. 15 % på 5 år er ikke 3 % per år, fordi det blir renters rente: $1{,}03^5 \approx 1{,}159$.
 - **Regresjon** (GeoGebra, liste med punkter): $$\text{RegLin}(\text{liste}) \qquad \text{RegEksp}(\text{liste}) \qquad \text{RegPot}(\text{liste})$$
+
+  Regresjon betyr å finne den funksjonen av en bestemt type som passer best til en samling punkter. Du legger punktene inn i en liste i GeoGebra. RegLin gir den beste rette linjen, RegEksp den beste eksponentielle funksjonen og RegPot den beste potensfunksjonen.
+
+  Kommandoen du velger, bestemmer funksjonstypen. Tenk derfor først på situasjonen: er det en fast økning, en fast prosent eller noe annet?
+
+  Eksempel: Et treningssenter har 120, 135, 148 og 165 medlemmer i år 0, 1, 2 og 3. Økningen er omtrent like stor hvert år, så du velger RegLin. Den gir
+
+  $$y = 14{,}8x + 119{,}8$$
+
+  Medlemstallet øker med omtrent 15 per år.
+
+  Vanlig feil: å velge den modellen som ser best ut på skjermen uten å tenke på situasjonen. Sjekk også at modellen gir mening utenfor punktene.
 
 ## Nøkkelpunkter
 - Lineær vekst: like stor økning hver gang. Eksponentiell vekst: like stor prosentvis økning hver gang.
+
+  Ved lineær vekst kommer det til et fast antall hver gang. Ved eksponentiell vekst kommer det til en fast prosent av det som er der fra før. Det som er der, blir større og større. Derfor blir den eksponentielle økningen større og større i antall.
+
+  Slik avgjør du det fra en tabell med like steg: Regn ut differansene. Er de like, er veksten lineær. Del så hver verdi på den forrige. Er forholdene like, er veksten eksponentiell.
+
+  Eksempel: Tallene er 200, 240, 288 og $345{,}6$. Differansene er 40, 48 og $57{,}6$, så veksten er ikke lineær.
+
+  $$\frac{240}{200} = 1{,}2 \qquad \frac{288}{240} = 1{,}2 \qquad \frac{345{,}6}{288} = 1{,}2$$
+
+  Veksten er eksponentiell med 20 % per steg.
+
+  Vanlig feil: å se at tallene øker raskt og kalle det eksponentielt uten å regne ut forholdene.
 - «Vis at modellen er god»: tegn punktene og grafen i samme koordinatsystem, eller gjør regresjon og sammenlign tallene med modellen.
+
+  Det finnes to vanlige måter å vise dette på. Den første er å tegne punktene fra tabellen og grafen til modellen i samme koordinatsystem. Ligger punktene nær grafen, er modellen god. Den andre er å gjøre regresjon på punktene og sammenligne tallene med tallene i modellen.
+
+  Slik gjør du det i GeoGebra: Skriv punktene inn i regnearket, og lag en liste med punkter. Skriv inn modellen. Se om grafen går nær punktene. Ta skjermbilde, og skriv en setning om hva du ser.
+
+  Eksempel: Modellen $f(x) = 50x + 300$ skal passe til målingene $(0, 305)$, $(2, 398)$ og $(4, 502)$. Modellen gir 300, 400 og 500. Avvikene er bare 5, 2 og 2, så modellen er god.
+
+  Vanlig feil: å bare skrive «grafen passer». Begrunn med tall eller med et skjermbilde.
 - Tolk $b$ i $a \cdot b^x$ som prosent: $b = 1{,}2$ betyr 20 % økning per tidsenhet.
+
+  Vekstfaktoren er 1 pluss endringen skrevet som desimaltall. Trekker du fra 1 og ganger med 100, får du prosenten. Er svaret positivt, er det vekst. Er det negativt, er det nedgang.
+
+  $$b = 1{,}2 \quad\Rightarrow\quad 1{,}2 - 1 = 0{,}2 = 20\,\%$$
+
+  Eksempel: $b = 0{,}85$ gir $0{,}85 - 1 = -0{,}15$. Det er 15 % nedgang per tidsenhet. $b = 1{,}035$ gir 3,5 % økning.
+
+  Skriv tolkningen med tidsenheten: «Antallet øker med 20 % per måned.»
+
+  Vanlig feil: å lese $b = 1{,}2$ som 1,2 % eller 120 % økning.
 - Stigningstallet mellom to punkter på en eksponentiell graf er den gjennomsnittlige økningen per tidsenhet i den perioden.
+
+  En eksponentiell graf er krum, så økningen per tidsenhet er ikke lik hele tiden. Stigningstallet til linjen gjennom to punkter gir likevel den gjennomsnittlige økningen per tidsenhet mellom punktene. Det er den samme formelen som for gjennomsnittlig vekstfart.
+
+  Slik gjør du det: Regn ut funksjonsverdiene i de to punktene. Trekk fra, og del på avstanden i $x$. Skriv tolkningen med enheter.
+
+  Eksempel: $g(x) = 500 \cdot 1{,}3^x$ er antall bakterier etter $x$ timer. Da er $g(1) = 650$ og $g(4) \approx 1428$.
+
+  $$\frac{g(4) - g(1)}{4 - 1} \approx \frac{1428 - 650}{3} \approx 259$$
+
+  Fra time 1 til time 4 økte antallet i gjennomsnitt med omtrent 259 bakterier per time.
+
+  Vanlig feil: å tolke svaret som en prosent. Stigningstallet er et antall per tidsenhet.
 - Se figuren [Lineær og eksponentiell vekst](kb:1p/modellering/figur/lineaer-og-eksponentiell-vekst). Eksponentiell vekst starter sakte, men går alltid forbi lineær vekst til slutt.
+
+  Figuren viser en lineær og en eksponentiell størrelse som begge starter på 1000. Med glidebryterne velger du den faste økningen per år og prosenten per år. Under grafen ser du verdiene etter 20 år og når den eksponentielle går forbi.
+
+  Eksponentiell vekst starter sakte fordi prosenten først regnes av et lite tall. Men økningen blir større hvert år, mens den lineære økningen er lik. Før eller siden blir den eksponentielle økningen per år størst, og da tar den igjen forspranget.
+
+  Eksempel: Med 100 per år og 7 % går den eksponentielle forbi etter omtrent 11 år. Sett prosenten til 10. Da er økningen det første året 100 for begge, og etterpå vokser den eksponentielle raskest hele tiden.
+
+  Vanlig feil: å konkludere ut fra en kort periode. Med 100 per år og 5 % ligger den lineære øverst i alle de 20 årene figuren viser. Regner du videre, går den eksponentielle forbi etter omtrent 27 år.
 
 ## Eksamensoppgaver
 ### eksamen-1: Brukere av en app

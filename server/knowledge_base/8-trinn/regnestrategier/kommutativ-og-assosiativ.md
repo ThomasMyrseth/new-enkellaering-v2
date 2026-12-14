@@ -6,14 +6,106 @@ Ved addisjon og multiplikasjon kan vi bytte rekkefølgen på tallene (kommutativ
 
 ## Regler
 - **Kommutativ lov** (for pluss og ganging): $$a + b = b + a \qquad a \cdot b = b \cdot a$$
+
+  Den kommutative loven sier at rekkefølgen ikke spiller noen rolle når du legger sammen eller ganger. $3 + 5$ og $5 + 3$ er begge $8$. Har du $3$ epler og får $5$ til, har du like mange som om du først hadde $5$ og fikk $3$.
+
+  For ganging kan du tenke på et rektangel av prikker. $3$ rader med $5$ prikker er det samme som $5$ rader med $3$ prikker. Du har bare snudd rektangelet.
+
+  Bruk loven til å sette det letteste tallet først i hoderegning.
+
+  Eksempel: $9 + 47$ er lettere som $47 + 9$. Start på $47$ og legg til $9$:
+
+  $$9 + 47 = 47 + 9 = 56$$
+
+  I algebra bruker du loven når du skriver $x \cdot 5$ som $5x$.
+
+  Vanlig feil: å bytte rekkefølge i et minusstykke eller et delestykke. Loven gjelder bare for pluss og ganging.
 - **Assosiativ lov** (for pluss og ganging): $$(a + b) + c = a + (b + c) \qquad (a \cdot b) \cdot c = a \cdot (b \cdot c)$$
+
+  Den assosiative loven sier at du kan velge hvilke tall du regner sammen først. Parentesen viser hva som regnes først. Når det bare er pluss, eller bare ganging, kan du flytte parentesen uten at svaret endres. Tallene står i samme rekkefølge.
+
+  Bruk loven når to av tallene passer godt sammen.
+
+  Eksempel: I $(36 + 29) + 1$ er det lurt å regne $29 + 1 = 30$ først:
+
+  $$(36 + 29) + 1 = 36 + (29 + 1) = 36 + 30 = 66$$
+
+  Med ganging: $(17 \cdot 5) \cdot 2 = 17 \cdot (5 \cdot 2) = 17 \cdot 10 = 170$.
+
+  Sammen med den kommutative loven betyr det at du kan stokke om og gruppere fritt i en lang sum eller et langt produkt.
+
+  Vanlig feil: å blande de to lovene. Den kommutative loven bytter rekkefølge. Den assosiative loven flytter parentesen.
 - **Gjelder ikke for minus og deling**: $$8 - 3 \neq 3 - 8 \qquad 12 : 4 \neq 4 : 12$$
+
+  Minus og deling har en retning. Det betyr noe hva du starter med, og hva du tar bort eller deler på. Har du $8$ kr og bruker $3$, har du $5$ igjen. Har du $3$ kr og bruker $8$, mangler du $5$. Derfor er $8 - 3 = 5$, mens $3 - 8 = -5$.
+
+  Med deling er $12 : 4 = 3$, mens $4 : 12 = \frac{1}{3}$.
+
+  Heller ikke parentesen kan flyttes fritt:
+
+  $$(10 - 4) - 3 = 3 \qquad 10 - (4 - 3) = 9$$
+
+  Svarene er ulike. Det samme gjelder deling: $(48 : 8) : 2 = 3$, men $48 : (8 : 2) = 12$.
+
+  Bruk denne regelen som en advarsel. Før du bytter om eller grupperer i hodet, sjekk at det bare er pluss eller ganging.
+
+  Vanlig feil: å regne $100 - 37$ som $37 - 100$ fordi det føles lettere. Da får du feil fortegn.
 
 ## Nøkkelpunkter
 - Lag tiervenner: $17 + 46 + 3 = (17 + 3) + 46 = 66$.
+
+  Tiervenner er tall som til sammen blir $10$, $20$, $100$ eller et annet rundt tall. Runde tall er lette å regne med. Derfor lønner det seg å finne tiervennene først i en lang sum.
+
+  Det er lov på grunn av den kommutative og den assosiative loven. Du kan bytte rekkefølgen og velge hvilke tall du legger sammen først.
+
+  Gjør det i to steg. Se etter tall der enersifrene blir $10$ til sammen, som $7$ og $3$ eller $6$ og $4$. Legg dem sammen først, og legg til resten etterpå.
+
+  Eksempel:
+
+  $$26 + 58 + 14 = (26 + 14) + 58 = 40 + 58 = 98$$
+
+  I øvingsoppgaven gir $38 + 62 = 100$, så $38 + 57 + 62 = 157$.
+
+  Vanlig feil: å pare tall der enersifrene ikke blir $10$. $26 + 58$ gir ikke et rundt tall, så det hjelper lite å starte der.
 - Finn par som gir 10 eller 100: $25 \cdot 7 \cdot 4 = (25 \cdot 4) \cdot 7 = 700$.
+
+  Noen tall gir et rundt svar når du ganger dem. $2 \cdot 5 = 10$, $4 \cdot 25 = 100$ og $8 \cdot 125 = 1000$. Finner du slike par i et produkt, ganger du dem først. Resten blir lett hoderegning.
+
+  Det er lov på grunn av den kommutative og den assosiative loven for ganging.
+
+  Gjør det i to steg. Se etter $5$ sammen med et partall, eller $25$ sammen med $4$. Gang paret først, og gang med resten etterpå.
+
+  Eksempel:
+
+  $$2 \cdot 37 \cdot 5 = (2 \cdot 5) \cdot 37 = 10 \cdot 37 = 370$$
+
+  $$8 \cdot 9 \cdot 125 = (8 \cdot 125) \cdot 9 = 1000 \cdot 9 = 9000$$
+
+  Vanlig feil: å gange fra venstre mot høyre uten å se etter par. $2 \cdot 37 = 74$ og $74 \cdot 5$ er tyngre å regne i hodet enn $10 \cdot 37$.
 - Minus kan skrives som pluss et negativt tall: $8 - 3 = 8 + (-3) = (-3) + 8$. Da kan leddene byttes.
+
+  Minus kan du ikke bytte om. Men du kan skrive minus som pluss et negativt tall. $8 - 3$ er det samme som $8 + (-3)$. Nå er det et plusstykke, og da kan leddene byttes. Det viktige er at minustegnet følger med tallet det står foran.
+
+  Gjør det i to steg. Se på hvert tall sammen med tegnet foran. Flytt tallet og tegnet sammen.
+
+  Eksempel: $47 - 18 + 13$. Leddene er $47$, $-18$ og $+13$. Flytt $+13$ fram, så får du en tiervenn:
+
+  $$47 - 18 + 13 = 47 + 13 - 18 = 60 - 18 = 42$$
+
+  Et til: $56 - 29 + 4 = 56 + 4 - 29 = 60 - 29 = 31$.
+
+  Vanlig feil: å flytte tallet, men la tegnet bli igjen. Da blir $47 - 18 + 13$ til $47 - 13 + 18 = 52$, som er feil.
 - Be elevene sette navn på egenskapen de bruker når de forklarer en strategi.
+
+  Når du forklarer hvordan du regnet, bør du si hvilken lov du brukte. Da viser du at du vet hvorfor strategien er lov. Du blir også flinkere til å se når den ikke er lov, som ved minus og deling.
+
+  Gjør det slik. Spør deg selv: har jeg byttet rekkefølgen på tallene? Da har du brukt den kommutative loven. Har jeg bare flyttet parentesen? Da har du brukt den assosiative loven.
+
+  Eksempel: $4 \cdot 13 \cdot 25$. Først bytter du $13$ og $25$. Det er den kommutative loven. Så regner du $4 \cdot 25$ først. Det er den assosiative loven:
+
+  $$4 \cdot 13 \cdot 25 = 4 \cdot 25 \cdot 13 = (4 \cdot 25) \cdot 13 = 1300$$
+
+  Lars skriver $(36 + 29) + 1 = 36 + (29 + 1)$. Tallene står i samme rekkefølge, og bare parentesen er flyttet. Han bruker altså bare den assosiative loven.
 
 ## Eksamensoppgaver
 

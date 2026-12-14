@@ -6,14 +6,88 @@ Statistikk starter med å samle inn (logge) data, sortere dem og vise dem slik a
 
 ## Regler
 - **Frekvens** (antall ganger en verdi forekommer; summen er antall observasjoner $n$): $$f_1 + f_2 + \ldots + f_k = n$$
+
+  Frekvensen er hvor mange ganger en verdi forekommer i dataene. $f_1$ er frekvensen til den første verdien, $f_2$ til den andre og $f_k$ til den siste. $k$ er antall ulike verdier. $n$ er antall observasjoner, altså hvor mange svar du har til sammen.
+
+  Hvorfor blir summen $n$? Hvert svar telles nøyaktig én gang, ved den verdien det har. Legger du sammen alle frekvensene, har du derfor talt alle svarene.
+
+  Bruk dette som kontroll. Blir summen feil, har du glemt et svar eller talt et svar to ganger.
+
+  Eksempel: 15 elever svarte på hvor mange kjæledyr de har. 6 har 0, 5 har 1, 3 har 2 og 1 har 3. Frekvensene er 6, 5, 3 og 1:
+
+  $$6 + 5 + 3 + 1 = 15$$
+
+  Summen er 15, og det stemmer med antall elever.
+
+  Vanlig feil: å legge sammen verdiene i stedet for frekvensene. $0 + 1 + 2 + 3 = 6$ er ikke antall elever.
 - **Relativ frekvens** (andelen av alle observasjonene): $$\text{relativ frekvens} = \frac{\text{frekvens}}{n}$$
+
+  Relativ frekvens er hvor stor del av alle observasjonene en verdi utgjør. Du finner den ved å dele frekvensen på $n$, antall observasjoner. Svaret er en brøk eller et desimaltall, og du kan gjøre det om til prosent.
+
+  Hvorfor trenger du det? Frekvensen alene sier lite når gruppene er ulike store. 10 elever er mange i en klasse på 20, men få på en skole med 300 elever. Relativ frekvens gjør det mulig å sammenligne.
+
+  Eksempel: 15 elever svarte, og 6 har ingen kjæledyr:
+
+  $$\text{relativ frekvens} = \frac{6}{15} = 0{,}4 = 40\,\%$$
+
+  $40\,\%$ av elevene har ingen kjæledyr. Alle de relative frekvensene til sammen blir 1, altså $100\,\%$.
+
+  Vanlig feil: å dele på antall kategorier i stedet for antall observasjoner. Del alltid på $n$, som er hvor mange som svarte.
 - **Vinkel i sektordiagram**: $$\text{vinkel} = \frac{\text{frekvens}}{n} \cdot 360^\circ$$
+
+  Et sektordiagram er en sirkel delt i kakestykker, som kalles sektorer. Hele sirkelen er $360^\circ$ og står for alle observasjonene. Hver sektor får en vinkel som passer med hvor stor del den er av det hele.
+
+  Derfor ganger du den relative frekvensen med $360^\circ$. Er en kategori halvparten av svarene, får den en halv sirkel, altså $180^\circ$.
+
+  Eksempel: 15 elever svarte, og 6 har ingen kjæledyr:
+
+  $$\text{vinkel} = \frac{6}{15} \cdot 360^\circ = 0{,}4 \cdot 360^\circ = 144^\circ$$
+
+  Sektoren tegner du med gradskive. Kontroll: alle vinklene til sammen skal bli $360^\circ$. For kjæledyrene er vinklene $144^\circ$, $120^\circ$, $72^\circ$ og $24^\circ$, og $144 + 120 + 72 + 24 = 360$.
+
+  Vanlig feil: å bruke $100^\circ$ som hele sirkelen fordi du tenker på prosent. Hele sirkelen er $360^\circ$.
 
 ## Nøkkelpunkter
 - Velg diagram etter type data: søylediagram for kategorier, linjediagram for utvikling over tid og sektordiagram for andeler av en helhet.
+
+  Ulike diagrammer viser ulike ting. Velger du riktig diagram, ser leseren poenget med en gang.
+
+  Søylediagram passer når du vil sammenligne antall i ulike kategorier, for eksempel favorittfrukt. Høydene på søylene er lette å sammenligne. Linjediagram passer når noe endrer seg over tid, for eksempel temperaturen hver dag i en uke. Linjen viser om det går opp eller ned. Sektordiagram passer når kategoriene til sammen er en helhet, for eksempel hvordan lommepengene fordeler seg. Da ser du hvor stor del hver kategori er av det hele.
+
+  Eksempel: Antall elever som sykler til skolen hver måned gjennom et år. Det er utvikling over tid, så et linjediagram passer best.
+
+  Eksempel: Hvordan et døgn på 24 timer fordeler seg på søvn, skole, fritid og annet. Delene utgjør hele døgnet, så et sektordiagram passer.
+
+  Vanlig feil: å bruke sektordiagram når kategoriene ikke er deler av samme helhet. Temperaturen hver dag kan ikke vises som kakestykker.
 - Logg data med tellestreker i en frekvenstabell, og sorter før du tegner.
+
+  Å logge data betyr å skrive ned svarene mens du samler dem inn. En frekvenstabell med tellestreker er en enkel måte å gjøre det på. Du setter én strek for hvert svar ved riktig verdi. Hver femte strek tegner du på skrå over de fire forrige. Da blir strekene lette å telle i bunter på fem.
+
+  Sorter verdiene i tabellen, for eksempel fra minst til størst. Da blir diagrammet ryddig, og du ser mønstre lettere.
+
+  Eksempel: Du spør 12 elever hvor mange ganger de trente forrige uke. Svarene er 2, 3, 1, 2, 0, 3, 2, 4, 2, 1, 3, 2. Med tellestreker finner du at én svarte 0, to svarte 1, fem svarte 2, tre svarte 3 og én svarte 4. Kontroll:
+
+  $$1 + 2 + 5 + 3 + 1 = 12$$
+
+  Vanlig feil: å telle feil når strekene ikke er samlet i bunter. Bruk femmerbuntene, og sjekk alltid at summen er lik antall svar.
 - Sjekk aksene: starter den loddrette aksen på 0? Et avkuttet diagram kan få små forskjeller til å se store ut.
+
+  I et søylediagram skal høyden på søylene vise hvor store tallene er. Det stemmer bare når den loddrette aksen starter på 0. Starter aksen høyere, er bunnen av alle søylene kuttet bort. Da ser små forskjeller mye større ut enn de er.
+
+  Slik sjekker du: Se på det nederste tallet på den loddrette aksen. Er det ikke 0, må du lese tallene og ikke bare se på høyden.
+
+  Eksempel: En kiosk solgte 95 is i juni og 105 is i juli. Aksen starter på 90. Da ser søylene ut som $95 - 90 = 5$ og $105 - 90 = 15$, så juli-søylen ser tre ganger så høy ut. Men salget økte bare med 10 is, fra 95 til 105. Det er omtrent $11\,\%$ mer.
+
+  Tips: når du lager diagram selv, start den loddrette aksen på 0.
 - La elevene begrunne valget av diagram med én setning.
+
+  Når du skal forklare hvorfor du valgte et diagram, må du tenke over hva dataene viser. Det hjelper deg å velge riktig. En god begrunnelse sier hva slags data det er, og hva diagrammet får fram.
+
+  Slik gjør du det: Skriv én setning med ordet «fordi». Si hvilket diagram du valgte. Si hva dataene viser: kategorier, utvikling over tid eller deler av en helhet.
+
+  Eksempel: «Jeg valgte linjediagram fordi høyden til en solsikke endrer seg fra uke til uke.» «Jeg valgte søylediagram fordi jeg sammenligner hvor mange som har ulike kjæledyr.» «Jeg valgte sektordiagram fordi kategoriene til sammen er hele klassen.»
+
+  Vanlig feil: å begrunne med smak, som «fordi det ser fint ut». Begrunnelsen skal handle om dataene.
 
 ## Eksamensoppgaver
 

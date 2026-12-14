@@ -6,15 +6,104 @@ De fire funksjonstypene i 10. trinn har hver sin form på grafen og hver sin må
 
 ## Regler
 - **Lineær funksjon** (fast endring per enhet): $$f(x) = ax + b$$
+
+  En lineær funksjon endrer seg med like mye for hvert steg. Når $x$ øker med $1$, legger du til stigningstallet $a$. Startverdien er $b$. Grafen er en rett linje.
+
+  Du kjenner igjen uttrykket på at $x$ står alene, uten eksponent og uten å stå i en nevner. I en tabell med $x = 0, 1, 2, 3$ er differansen mellom tallene lik hele veien.
+
+  Eksempel: $f(x) = 4x + 2$ gir verdiene $2, 6, 10, 14$. Hvert tall er $4$ mer enn det forrige.
+
+  Bruk en lineær modell når noe øker eller minker med et fast antall per enhet, for eksempel kroner per time.
+
+  Vanlig feil: å blande fast endring og fast prosent. Øker en lønn med $500$ kr hvert år, er det lineært. Øker den med $3$ prosent hvert år, er det eksponentielt.
 - **Eksponentialfunksjon** (fast prosentvis endring, $c > 0$ og $a > 0$): $$f(x) = c \cdot a^x$$
+
+  En eksponentialfunksjon ganger med det samme tallet for hvert steg. $c$ er startverdien, altså verdien når $x = 0$. $a$ er vekstfaktoren. Er $a > 1$, vokser funksjonen. Er $a$ mellom $0$ og $1$, minker den.
+
+  Fast prosentvis endring gir en eksponentialfunksjon. En økning på $10$ prosent gir vekstfaktoren $1{,}10$. Økningen blir større for hvert steg, fordi du tar $10$ prosent av et stadig større tall. Grafen blir derfor brattere og brattere.
+
+  Eksempel: $f(x) = 200 \cdot 1{,}1^x$ gir verdiene $200$, $220$, $242$ og $266{,}2$. Økningene er $20$, $22$ og $24{,}2$.
+
+  Vanlig feil: å gange først og opphøye etterpå. Potensen regnes før gangingen, så $200 \cdot 1{,}1^2 = 200 \cdot 1{,}21 = 242$. Det er ikke $220^2$.
 - **Andregradsfunksjon**: $$f(x) = ax^2 + bx + c$$
+
+  En andregradsfunksjon har et ledd med $x^2$, og det er den høyeste potensen. Grafen er en parabel med et bunnpunkt eller et toppunkt. Funksjonen øker først og minker så, eller omvendt.
+
+  I en tabell er differansene ikke like. De endrer seg med like mye hver gang.
+
+  Eksempel: $f(x) = x^2 + 1$ gir verdiene $1, 2, 5, 10, 17$ for $x = 0, 1, 2, 3, 4$. Differansene er $1, 3, 5, 7$. De øker med $2$ hver gang.
+
+  Bruk en andregradsfunksjon når noe når en største eller minste verdi og så snur, som høyden til en ball eller arealet av et rektangel.
+
+  Vanlig feil: å tro at alle buede grafer er parabler. En eksponentialfunksjon er også buet, men den snur aldri. En parabel snur, og den er symmetrisk.
 - **Brøkfunksjon**: $$f(x) = \frac{k}{x}$$
+
+  En brøkfunksjon har $x$ i nevneren. Den enkle formen $\frac{k}{x}$ beskriver omvendt proporsjonalitet: produktet $x \cdot f(x)$ er alltid $k$. Grafen har to grener som kommer nærmere og nærmere aksene.
+
+  Funksjonen er ikke definert for $x = 0$, fordi du ikke kan dele på null. Derfor har grafen et brudd ved $y$-aksen.
+
+  Eksempel: $f(x) = \frac{24}{x}$ gir $24, 12, 8, 6$ for $x = 1, 2, 3, 4$. Alle produktene er $24$: $1 \cdot 24 = 2 \cdot 12 = 3 \cdot 8 = 4 \cdot 6$.
+
+  Bruk den når en fast mengde skal deles, for eksempel en premie eller en strekning.
+
+  Vanlig feil: å tro at den synker like mye hver gang, som en lineær funksjon. Fra $x = 1$ til $x = 2$ synker den med $12$. Fra $x = 3$ til $x = 4$ synker den bare med $2$.
 
 ## Nøkkelpunkter
 - Kjennetegn på grafen: rett linje (lineær), parabel (andregrads), kurve som hele tiden ligger over $x$-aksen og går gjennom $(0, c)$ (eksponentiell), to grener som nærmer seg aksene (brøk).
+
+  Hver funksjonstype har sin egen form på grafen. Når du kjenner formene, kan du raskt se hvilken type en graf er.
+
+  Slik går du fram:
+
+  1. Er grafen en rett linje? Da er den lineær.
+  2. Snur grafen i et toppunkt eller bunnpunkt, og er den symmetrisk? Da er den en andregradsfunksjon.
+  3. Ligger grafen hele tiden over $x$-aksen og skjærer $y$-aksen i $(0, c)$? Da er den en eksponentialfunksjon.
+  4. Har grafen to grener med et brudd ved $x = 0$? Da er den en brøkfunksjon.
+
+  Sjekk så detaljene: hvor grafen skjærer $y$-aksen, nullpunktene, og om den stiger eller synker.
+
+  Eksempel: en graf går gjennom $(0, 3)$, ligger over $x$-aksen og stiger brattere og brattere. Den passer med en eksponentialfunksjon med $c = 3$ og $a > 1$, for eksempel $3 \cdot 2^x$.
+
+  Vanlig feil: å blande en synkende eksponentialfunksjon med en gren av en brøkfunksjon. Eksponentialfunksjonen skjærer $y$-aksen. Brøkfunksjonen gjør det aldri.
 - I en tabell med $x = 0, 1, 2, 3$: lik differanse betyr lineær funksjon, lik faktor betyr eksponentialfunksjon.
+
+  En tabell med $x = 0, 1, 2, 3$ viser hva som skjer for hvert steg. Regn ut både differansene og forholdene mellom tall som står ved siden av hverandre.
+
+  Slik gjør du det:
+
+  1. Differanse: trekk hvert tall fra det neste. Er svaret likt hver gang, er funksjonen lineær.
+  2. Forhold: del hvert tall på det forrige. Er svaret likt hver gang, er funksjonen eksponentiell.
+  3. Lag uttrykket. Startverdien er tallet ved $x = 0$.
+
+  Eksempel 1: $3, 6, 12, 24$. Differansene er $3, 6, 12$, som ikke er like. Forholdene er $2, 2, 2$. Funksjonen er $3 \cdot 2^x$.
+
+  Eksempel 2: $80, 60, 40, 20$. Differansen er $-20$ hver gang. Funksjonen er $-20x + 80$.
+
+  Vanlig feil: å dele i feil rekkefølge. Del det neste tallet på det forrige. Ellers får du $0{,}5$ i stedet for $2$ i eksempel 1.
 - På lang sikt vokser en eksponentialfunksjon med $a > 1$ forbi både lineære funksjoner og andregradsfunksjoner.
+
+  En lineær funksjon legger til det samme tallet for hvert steg. En eksponentialfunksjon med $a > 1$ ganger med det samme tallet. Da blir økningene større og større. Før eller siden blir de større enn det den lineære funksjonen legger til, og da tar eksponentialfunksjonen igjen.
+
+  Det skjer selv om eksponentialfunksjonen starter mye lavere. Det samme gjelder mot en andregradsfunksjon.
+
+  Eksempel: $f(x) = 100x$ og $g(x) = 2^x$. Med $x = 9$ er $f(9) = 900$ og $g(9) = 512$. Med $x = 10$ er $f(10) = 1000$ og $g(10) = 1024$. Nå har $g$ gått forbi, og etter dette øker forskjellen raskt.
+
+  Bruk dette når du skal vurdere hva som lønner seg på lang sikt, for eksempel to sparetilbud.
+
+  Vanlig feil: å se bare på de første verdiene i tabellen og konkludere ut fra dem. Regn ut verdier for større $x$ også.
 - Tegn flere funksjoner i samme koordinatsystem i GeoGebra for å sammenligne dem.
+
+  I GeoGebra kan du tegne flere funksjoner i samme koordinatsystem. Da ser du med en gang hvilken som er størst, hvor de krysser hverandre og hvordan de vokser.
+
+  Slik gjør du det:
+
+  1. Skriv hver funksjon på sin egen linje i algebrafeltet, for eksempel `f(x) = 100x` og `g(x) = 2^x`.
+  2. Juster aksene slik at du ser det området oppgaven spør om.
+  3. Finn skjæringspunktene med `Skjæring(f, g)`.
+
+  Eksempel: for $f(x) = 100x$ og $g(x) = 2^x$ må du zoome ut. Skjæringen mellom $x = 9$ og $x = 10$ synes ikke hvis aksen bare går til $x = 5$. Grafene krysser hverandre to ganger: like ved $x = 0$ og igjen ved $x \approx 9{,}96$. For større $x$ ligger $g$ over $f$.
+
+  Vanlig feil: å bruke et for lite vindu. Da tror du kanskje at grafene aldri møtes. Forklar også alltid hva skjæringspunktet betyr i oppgaven.
 
 ## Eksamensoppgaver
 ### eksamen-3: Koble funksjonsuttrykk og graf

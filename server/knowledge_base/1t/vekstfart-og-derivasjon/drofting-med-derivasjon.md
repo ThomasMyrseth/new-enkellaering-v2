@@ -6,15 +6,120 @@ Fortegnet til $f'$ forteller om $f$ vokser eller avtar. Der $f'$ skifter fortegn
 
 ## Regler
 - **Voksende og avtagende**: $$f'(x) > 0 \Rightarrow f \text{ vokser}, \qquad f'(x) < 0 \Rightarrow f \text{ avtar}$$
+
+  $f'(x)$ er stigningstallet til tangenten. Er det positivt, heller tangenten oppover, og grafen stiger når du går mot høyre. Da vokser $f$. Er det negativt, heller tangenten nedover, og $f$ avtar. Fortegnet til $f'$ er altså alt du trenger for å avgjøre hvor $f$ vokser og avtar.
+
+  Fremgangsmåte:
+
+  1. Deriver, og faktoriser $f'(x)$.
+  2. Lag fortegnslinje for $f'$.
+  3. Les av intervallene der $f'$ er positiv og negativ.
+
+  Eksempel: $f(x) = x^2 - 6x$ gir $f'(x) = 2x - 6 = 2(x - 3)$. $f'$ er negativ for $x < 3$ og positiv for $x > 3$. Altså avtar $f$ for $x < 3$ og vokser for $x > 3$.
+
+  Vanlig feil: å se på fortegnet til $f(x)$ i stedet for $f'(x)$. Her er $f(4) = -8$, men $f'(4) = 2 > 0$, så funksjonen vokser selv om den er negativ.
 - **Toppunkt i $x = a$**: $$f'(a) = 0 \text{ og } f' \text{ skifter fra } + \text{ til } -$$
+
+  I et toppunkt slutter grafen å stige og begynner å synke. Til venstre for $a$ er $f' > 0$, og til høyre er $f' < 0$. I selve punktet er tangenten vannrett, så $f'(a) = 0$. Det er fortegnsskiftet fra $+$ til $-$ som gjør punktet til et toppunkt.
+
+  Fremgangsmåte:
+
+  1. Løs $f'(x) = 0$.
+  2. Lag fortegnslinje, og sjekk at $f'$ går fra $+$ til $-$.
+  3. Regn ut $f(a)$, og oppgi punktet $(a, f(a))$.
+
+  Eksempel: $f(x) = -x^2 + 4x + 1$ gir $f'(x) = -2x + 4$, og $f'(x) = 0$ gir $x = 2$. Siden $f'(1) = 2 > 0$ og $f'(3) = -2 < 0$, er det et toppunkt. $f(2) = -4 + 8 + 1 = 5$, så toppunktet er $(2, 5)$.
+
+  Vanlig feil: å bare sjekke at $f'(a) = 0$. Uten fortegnsskifte er det ikke noe toppunkt.
 - **Bunnpunkt i $x = a$**: $$f'(a) = 0 \text{ og } f' \text{ skifter fra } - \text{ til } +$$
+
+  I et bunnpunkt slutter grafen å synke og begynner å stige. $f'$ går fra negativ til positiv, og i selve punktet er $f'(a) = 0$. Funksjonsverdien $f(a)$ er da lavere enn verdiene rett ved siden av.
+
+  Eksempel: $f(x) = x^3 - 3x$ gir $f'(x) = 3x^2 - 3 = 3(x + 1)(x - 1)$.
+
+  | | $x < -1$ | $-1 < x < 1$ | $x > 1$ |
+  |---|---|---|---|
+  | $f'(x)$ | $+$ | $-$ | $+$ |
+
+  I $x = 1$ skifter $f'$ fra $-$ til $+$, så det er et bunnpunkt. $f(1) = 1 - 3 = -2$, så bunnpunktet er $(1, -2)$. I $x = -1$ er det et toppunkt, $(-1, 2)$.
+
+  Vanlig feil: å tro at bunnpunktet er funksjonens minste verdi. Et bunnpunkt er bare lavest i nærheten. Langt til venstre har $f$ mye lavere verdier, for eksempel $f(-3) = -18$.
 - **Terrassepunkt**: $$f'(a) = 0 \text{ uten fortegnsskifte}$$
+
+  I et terrassepunkt er tangenten vannrett, men grafen fortsetter i samme retning etterpå. $f'$ er null i punktet, men har samme fortegn på begge sider. Det skjer ofte når $f'$ har en dobbel faktor, som $x^2$ eller $(x - a)^2$.
+
+  Eksempel: $f(x) = x^3 - 3x^2 + 3x$ gir
+
+  $$f'(x) = 3x^2 - 6x + 3 = 3(x - 1)^2$$
+
+  $f'(1) = 0$, men $f'(x) > 0$ på begge sider av $x = 1$. Grafen stiger, flater ut i $(1, 1)$ og stiger videre. $(1, 1)$ er altså et terrassepunkt.
+
+  Vanlig feil: å kalle et punkt med $f'(a) = 0$ et toppunkt eller bunnpunkt uten å sjekke fortegnet på begge sider.
 
 ## Nøkkelpunkter
 - Lag alltid fortegnslinje for $f'$. Det er ikke nok at $f'(a) = 0$: $f(x) = x^3$ har $f'(0) = 0$, men ikke noe ekstremalpunkt.
+
+  $f'(a) = 0$ sier bare at tangenten er vannrett. Punktet kan være et toppunkt, et bunnpunkt eller et terrassepunkt. Bare fortegnet til $f'$ på hver side avgjør hva det er. Fortegnslinjen viser dette for alle punktene på én gang.
+
+  Fremgangsmåte:
+
+  1. Faktoriser $f'(x)$.
+  2. Lag én linje for hver faktor og én for $f'$.
+  3. Skriv «topp», «bunn» eller «terrasse» ved hvert nullpunkt.
+
+  Eksempel: $f(x) = x^3$ har $f'(x) = 3x^2$ og $f'(0) = 0$. Men $3x^2 > 0$ på begge sider av 0, så grafen stiger hele tiden. $(0, 0)$ er et terrassepunkt, ikke et ekstremalpunkt.
+
+  Tips: Du kan også regne ut $f'$ i ett punkt på hver side. Her er $f'(-1) = 3$ og $f'(1) = 3$, altså samme fortegn.
+
+  Vanlig feil: å løse $f'(x) = 0$ og kalle alle løsningene ekstremalpunkter.
 - Oppgi punkter med begge koordinatene: $(a, f(a))$.
+
+  Et punkt på grafen har en $x$-koordinat og en $y$-koordinat. Løsningen av $f'(x) = 0$ gir bare $x$-koordinaten. $y$-koordinaten finner du ved å sette $x$ inn i $f$, ikke i $f'$. Spør oppgaven etter koordinatene, skal begge være med.
+
+  Fremgangsmåte: Når du har funnet $x = a$, regner du ut $f(a)$ og skriver $(a, f(a))$.
+
+  Eksempel: $f(x) = x^3 - 12x + 5$ har $f'(x) = 3x^2 - 12 = 3(x + 2)(x - 2)$. Ekstremalpunktene har $x = -2$ og $x = 2$:
+
+  $$f(-2) = -8 + 24 + 5 = 21, \qquad f(2) = 8 - 24 + 5 = -11$$
+
+  Toppunktet er $(-2, 21)$, og bunnpunktet er $(2, -11)$.
+
+  Vanlig feil: å sette $x = 2$ inn i $f'$. Da får du 0, som er stigningstallet, ikke $y$-koordinaten.
 - Opplysninger om et polynom kan oversettes til likninger: «går gjennom $(1, 2)$» gir $f(1) = 2$, «toppunkt i $x = -1$» gir $f'(-1) = 0$, «tangent med stigningstall 9 i $x = 2$» gir $f'(2) = 9$.
+
+  Hver opplysning om grafen sier noe om $f$ eller $f'$ for en bestemt $x$. Skriver du den som en likning, får du en likning i de ukjente koeffisientene.
+
+  Slik oversetter du:
+
+  1. «Grafen går gjennom $(p, q)$» gir $f(p) = q$.
+  2. «Topp- eller bunnpunkt i $x = p$» gir $f'(p) = 0$.
+  3. «Toppunktet $(p, q)$» gir to likninger: $f(p) = q$ og $f'(p) = 0$.
+  4. «Tangenten i $x = p$ har stigningstall $m$» gir $f'(p) = m$.
+  5. «Skjærer $y$-aksen i $q$» gir $f(0) = q$.
+
+  Eksempel: $f(x) = ax^2 + bx + c$ har bunnpunktet $(1, 3)$ og skjærer $y$-aksen i 5. Det gir $c = 5$, $f'(1) = 2a + b = 0$ og $f(1) = a + b + c = 3$. Altså er $a + b = -2$ og $b = -2a$, så $a = 2$ og $b = -4$:
+
+  $$f(x) = 2x^2 - 4x + 5$$
+
+  Vanlig feil: å bruke bare én likning for et toppunkt. Punktet gir både $f(p) = q$ og $f'(p) = 0$.
 - Fire ukjente koeffisienter i et tredjegradspolynom krever fire likninger. Løs dem med CAS på del 2.
+
+  Et tredjegradspolynom $ax^3 + bx^2 + cx + d$ har fire ukjente koeffisienter. Hver likning låser én av dem, så du trenger fire likninger for å finne alle. Med færre likninger finnes det uendelig mange polynomer som passer.
+
+  Fremgangsmåte:
+
+  1. Skriv $f(x)$ og $f'(x) = 3ax^2 + 2bx + c$.
+  2. Oversett hver opplysning til en likning.
+  3. Skriv likningene inn i CAS, for eksempel med `Løs({likning1, likning2, likning3, likning4}, {a, b, c, d})`.
+  4. Sett svaret inn, og sjekk opplysningene. Sjekk også fortegnsskiftet for et toppunkt eller bunnpunkt.
+
+  Eksempel: «Grafen går gjennom origo og $(-1, 2)$, og den har et bunnpunkt i $(1, -2)$.» Det gir
+
+  $$d = 0, \quad -a + b - c + d = 2, \quad a + b + c + d = -2, \quad 3a + 2b + c = 0$$
+
+  CAS gir $a = 1$, $b = 0$, $c = -3$ og $d = 0$, så $f(x) = x^3 - 3x$.
+
+  Vanlig feil: å telle et toppunkt eller bunnpunkt som bare én likning. Det gir to.
 
 ## Eksamensoppgaver
 ### eksamen-3: Topp- og bunnpunkt og en elevs «regel»

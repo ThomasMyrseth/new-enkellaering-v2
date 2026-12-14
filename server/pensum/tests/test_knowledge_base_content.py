@@ -291,3 +291,56 @@ def test_rule_check_catches_bad_bullets():
     assert items == 9
     assert len(problems) == 8, problems
     assert "share the id 'delvis-integrasjon'" in problems[-1] and "empty id" in problems[-2]
+
+
+# --- explanations: every Regler and Nøkkelpunkter bullet has an explanation under it -------------
+
+_MIN_EXPLANATION_WORDS = 30
+_CODE_BLOCK = re.compile(r"```.*?```", re.S)
+
+
+def _unexplained_bullets(section_md: str) -> list[str]:
+    """Top-level '- ' bullets whose explanation (the indented text under them) is missing, too short, or has a
+    line that isn't indented: the site would show that line as part of the explanation, but it wouldn't belong to it.
+    Display math and code blocks don't count as words. Text before the first bullet is returned too: the site drops it."""
+    items: list[tuple[str, list[str]]] = []
+    stray: list[str] = []
+    for line in section_md.splitlines():
+        if line.startswith("- "):
+            items.append((line, []))
+        elif items:
+            items[-1][1].append(line)
+        elif line.strip():
+            stray.append(line)
+    return stray + [
+        head
+        for head, body in items
+        if len(_DISPLAY.sub(" ", _CODE_BLOCK.sub(" ", "\n".join(body))).split()) < _MIN_EXPLANATION_WORDS
+        or any(l.strip() and not l.startswith("  ") for l in body)
+    ]
+
+
+@pytest.mark.parametrize("path", TOPICS, ids=_rel)
+def test_knowledge_base_bullets_are_explained(path):
+    _, body = split_frontmatter(path, path.read_text(encoding="utf-8"))
+    sections = dict(split_by_heading(body, 2)[1])
+    missing = [f"## {name}: {head[:70]!r}" for name in ("Regler", "Nøkkelpunkter") for head in _unexplained_bullets(sections.get(name, ""))]
+    assert not missing, (
+        f"{_rel(path)}: bullets without an explanation (indent it two spaces under the bullet), or text before the first bullet:\n"
+        + "\n".join(missing)
+    )
+
+
+def test_explanation_check_catches_missing_and_short():
+    # guards the checker itself, so a change can't make the real check pass vacuously
+    long_enough = "  " + "ord " * _MIN_EXPLANATION_WORDS
+    md = "\n".join([
+        "- **A**: x", "", long_enough,
+        "- **B**: y",
+        "- **C**: z", "", "  for kort", "  $$" + "x " * 40 + "$$",
+        "- **D**: kode uten innrykk", "", long_enough, "```python", "print(1)", "```",
+        "- **E**: bare kode", "", "  ```python", *["  print(1, 2, 3, 4, 5)"] * 10, "  ```",
+        "- **F**: kode og nok tekst", "", long_enough, "", "  ```python", "  for i in range(5):", "      print(i)", "  ```",
+    ])
+    assert _unexplained_bullets(md) == ["- **B**: y", "- **C**: z", "- **D**: kode uten innrykk", "- **E**: bare kode"]
+    assert _unexplained_bullets("Tekst før første punkt\n\n" + md)[0] == "Tekst før første punkt"

@@ -6,16 +6,95 @@ I en rettvinklet trekant er forholdet mellom to sider bestemt av vinkelen. Disse
 
 ## Regler
 - **Sinus** (vinkel $v$ i en rettvinklet trekant): $$\sin v = \frac{\text{motstående katet}}{\text{hypotenus}}$$
+
+  Alle rettvinklede trekanter med samme vinkel $v$ har samme form. De er bare forstørrelser av hverandre. Derfor er forholdet mellom to sider alltid det samme for en gitt vinkel. Sinus er forholdet mellom kateten rett overfor vinkelen og hypotenusen. Kalkulatoren kjenner dette forholdet for alle vinkler.
+
+  Ganger du med hypotenusen på begge sider, får du $\text{motstående katet} = \text{hypotenus} \cdot \sin v$. Slik finner du en side.
+
+  Eksempel: En stige på 6 m står mot en vegg og danner $70^\circ$ med bakken. Høyden opp til toppen av stigen er motstående katet.
+
+  $$\text{høyde} = 6 \cdot \sin 70^\circ \approx 5{,}64 \text{ m}$$
+
+  Vanlig feil: at kalkulatoren står i radianer. Da blir svaret feil. Sjekk at den står i grader (DEG).
 - **Cosinus**: $$\cos v = \frac{\text{hosliggende katet}}{\text{hypotenus}}$$
+
+  Cosinus er forholdet mellom kateten som ligger inntil vinkelen og hypotenusen. Bruk cosinus når du kjenner eller skal finne den hosliggende kateten, og hypotenusen er med i regnestykket. Som for sinus er $\text{hosliggende katet} = \text{hypotenus} \cdot \cos v$.
+
+  Eksempel: Stigen på 6 m med vinkel $70^\circ$ mot bakken. Hvor langt fra veggen står foten?
+
+  $$\text{avstand} = 6 \cdot \cos 70^\circ \approx 2{,}05 \text{ m}$$
+
+  Sjekk med Pytagoras: $5{,}64^2 + 2{,}05^2 \approx 36 = 6^2$. Det stemmer.
+
+  Vanlig feil: å bruke sinus når siden ligger inntil vinkelen. Se på skissen hvilken katet du skal finne.
 - **Tangens**: $$\tan v = \frac{\text{motstående katet}}{\text{hosliggende katet}}$$
+
+  Tangens er forholdet mellom de to katetene. Hypotenusen er ikke med. Bruk tangens når du kjenner den ene kateten og skal finne den andre. Det er vanlig når du måler en avstand langs bakken og en vinkel opp mot toppen av noe.
+
+  Eksempel: Du står 20 m fra et tårn. Vinkelen opp til toppen er $32^\circ$. Høyden er motstående katet, og avstanden er hosliggende katet.
+
+  $$\text{høyde} = 20 \cdot \tan 32^\circ \approx 12{,}5 \text{ m}$$
+
+  Toppen er omtrent 12,5 m over øyehøyden din.
+
+  Vanlig feil: å bruke tangens når en av sidene er hypotenusen. Da skal du bruke sinus eller cosinus.
 - **Grafisk tolkning** (hypotenus lik 1): $$\text{punktet på enhetssirkelen er } (\cos v, \sin v)$$
+
+  Tenk deg en rettvinklet trekant der hypotenusen er 1. Da er $\sin v = \frac{\text{motstående}}{1}$, altså høyden. Og $\cos v$ er lengden langs bakken. Legger du vinkelen i origo, ligger toppen av hypotenusen på en sirkel med radius 1. Denne sirkelen kalles enhetssirkelen. Punktet har koordinatene $(\cos v, \sin v)$.
+
+  Eksempel: For $v = 35^\circ$ er $\cos 35^\circ \approx 0{,}819$ og $\sin 35^\circ \approx 0{,}574$. Punktet er omtrent $(0{,}819; 0{,}574)$.
+
+  Er hypotenusen 4 i stedet for 1, blir alle sidene 4 ganger så lange. Høyden blir da $4 \cdot 0{,}574 \approx 2{,}29$.
 
 ## Nøkkelpunkter
 - Motstående katet ligger rett overfor vinkelen, og hosliggende katet er den kateten som danner vinkelen sammen med hypotenusen.
+
+  Hvilken katet som er motstående og hosliggende, avhenger av hvilken vinkel du ser fra. Hypotenusen er alltid den samme, den lengste siden rett overfor den rette vinkelen.
+
+  Slik finner du sidene:
+  - Marker vinkelen $v$ du skal bruke.
+  - Finn hypotenusen rett overfor den rette vinkelen.
+  - Den andre siden som går ut fra $v$, er hosliggende katet.
+  - Siden som ikke berører $v$, er motstående katet.
+
+  Eksempel: En trekant har katetene 3 og 4 og hypotenusen 5. Vinkelen $v$ ligger mellom siden 4 og hypotenusen. Da er 4 hosliggende og 3 motstående, så $\sin v = \frac{3}{5} = 0{,}6$ og $\cos v = \frac{4}{5} = 0{,}8$. For den andre spisse vinkelen bytter katetene roller.
 - Når hypotenusen er 1, er $\cos v$ lengden langs bakken og $\sin v$ høyden. Det er den grafiske tolkningen.
+
+  Med hypotenus 1 blir brøkene i definisjonene delt på 1. Da er sinus og cosinus selve sidelengdene. Det gir et bilde av hva tallene betyr. Øker vinkelen, blir trekanten høyere og smalere. Da øker $\sin v$, og $\cos v$ minker. Ved $45^\circ$ er de like store, omtrent 0,707.
+
+  Er hypotenusen $c$ i stedet for 1, blir alle sidene $c$ ganger så lange: høyden er $c \cdot \sin v$, og lengden langs bakken er $c \cdot \cos v$.
+
+  Eksempel: En rampe er 3 m lang og har vinkelen $10^\circ$ med bakken.
+
+  $$\text{høyde} = 3 \cdot \sin 10^\circ \approx 0{,}52 \text{ m} \qquad \text{lengde langs bakken} = 3 \cdot \cos 10^\circ \approx 2{,}95 \text{ m}$$
 - Sinus og cosinus ligger alltid mellom 0 og 1 for vinkler i en rettvinklet trekant. Tangens kan bli større enn 1.
+
+  En katet er alltid kortere enn hypotenusen. Brøken katet delt på hypotenus blir derfor alltid mindre enn 1. Tangens sammenligner de to katetene med hverandre. Er vinkelen over $45^\circ$, er motstående katet lengst, og da blir tangens større enn 1.
+
+  Eksempel: $\tan 45^\circ = 1$, mens $\tan 60^\circ \approx 1{,}73$. Til sammenligning er $\sin 60^\circ \approx 0{,}87$.
+
+  Bruk dette som kontroll. Får du $\sin v = 1{,}2$ eller $\cos v = 1{,}5$, har du delt feil vei, for eksempel hypotenusen på kateten.
 - I elektro beskriver sinuskurven vekselspenning, og cosinus til fasevinkelen er effektfaktoren.
+
+  Spenningen i en vanlig stikkontakt er vekselspenning. Den går opp og ned i en jevn bølge 50 ganger i sekundet. Bølgen har samme form som grafen til sinus.
+
+  I en vekselstrømskrets kan effekten tegnes som en rettvinklet trekant, effekttrekanten. Hypotenusen er den tilsynelatende effekten $S$ i kVA. Den hosliggende kateten er den aktive effekten $P$ i kW, som gjør nyttig arbeid. Den motstående kateten er den reaktive effekten $Q$ i kVAr. Vinkelen $\varphi$ mellom $S$ og $P$ er fasevinkelen. Effektfaktoren er $\cos \varphi = \frac{P}{S}$.
+
+  Eksempel: En motor har $S = 10$ kVA og effektfaktor $\cos \varphi = 0{,}85$.
+
+  $$P = 10 \cdot 0{,}85 = 8{,}5 \text{ kW}$$
+
+  Vanlig feil: å bruke sinus for å finne $P$. $P$ ligger inntil fasevinkelen, så du bruker cosinus.
 - Se figuren [Rettvinklet trekant](kb:1p-y/trigonometri/figur/rettvinklet-trekant) og se hvordan sidene endres med vinkelen.
+
+  Figuren viser en rettvinklet trekant der hypotenusen alltid er 1, med vinkelen $v$ nede til venstre. Den loddrette kateten er $\sin v$, og den vannrette er $\cos v$. Med glideren endrer du vinkelen fra $5^\circ$ til $85^\circ$. En tabell under viser verdiene av sinus, cosinus og tangens.
+
+  Slik kan du bruke den:
+  - Sett $v = 30^\circ$. Sjekk at $\sin v = 0{,}500$, altså at høyden er halve hypotenusen.
+  - Sett $v = 45^\circ$. Da er $\sin v$ og $\cos v$ like, og $\tan v = 1$.
+  - Dra mot $85^\circ$. Høyden nærmer seg 1, bakken nærmer seg 0, og tangens blir svært stor, omtrent 11,4.
+
+  Sammenlign med kalkulatoren, så ser du at den gir de samme tallene.
 
 ## Eksamensoppgaver
 

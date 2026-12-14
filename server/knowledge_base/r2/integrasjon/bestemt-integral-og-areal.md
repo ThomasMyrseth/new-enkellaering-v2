@@ -6,13 +6,77 @@ Når $f(x) \geq 0$, er $\int_a^b f(x)\,dx$ arealet mellom grafen og $x$-aksen. A
 
 ## Regler
 - **Areal under en graf** ($f(x) \geq 0$ på $[a, b]$): $$A = \int_a^b f(x)\,dx$$
+
+  Når grafen ligger over $x$-aksen, er integralet arealet mellom grafen og $x$-aksen fra $x = a$ til $x = b$. Det følger av riemannsummen. Hvert rektangel har høyde $f(x_i) \geq 0$ og bredde $\Delta x$, så summen er en tilnærming til arealet. Når $n \to \infty$, blir tilnærmingen eksakt.
+
+  Slik gjør du det: Sjekk at $f(x) \geq 0$ på hele intervallet. Finn en antiderivert $F$, og regn ut $F(b) - F(a)$.
+
+  Eksempel: Arealet under grafen til $f(x) = \sqrt{x}$ fra $x = 0$ til $x = 4$ er
+
+  $$\int_0^4 \sqrt{x}\,dx = \Big[\frac{2}{3}x^{\frac{3}{2}}\Big]_0^4 = \frac{2}{3} \cdot 8 = \frac{16}{3}$$
+
+  Vanlig feil: å bruke formelen uten å sjekke fortegnet. Ligger en del av grafen under $x$-aksen, gir integralet ikke arealet. Se nøkkelpunktet om nullpunkter.
 - **Areal mellom to grafer** ($f(x) \geq g(x)$ på $[a, b]$): $$A = \int_a^b \big(f(x) - g(x)\big)\,dx$$
+
+  Når grafen til $f$ ligger over grafen til $g$, er høyden av området i punktet $x$ lik $f(x) - g(x)$. Riemannsummen av disse høydene gir arealet mellom grafene. Formelen gjelder også når en av grafene, eller begge, ligger under $x$-aksen. Det er bare forskjellen mellom dem som teller.
+
+  Grensene $a$ og $b$ er ofte skjæringspunktene mellom grafene.
+
+  Eksempel: $f(x) = 2x$ og $g(x) = x^2$ skjærer hverandre der $x^2 = 2x$, altså i $x = 0$ og $x = 2$. For $x = 1$ er $f(1) = 2 > g(1) = 1$, så $f$ ligger øverst:
+
+  $$A = \int_0^2 \left(2x - x^2\right)dx = \Big[x^2 - \frac{x^3}{3}\Big]_0^2 = 4 - \frac{8}{3} = \frac{4}{3}$$
+
+  Vanlig feil: å trekke fra i feil rekkefølge. Da får du et negativt tall, men et areal er aldri negativt.
 - **Funksjon fra den deriverte og ett punkt** ($f(x_0) = y_0$): $$f(x) = \int f'(x)\,dx \quad\text{der } C \text{ bestemmes av } f(x_0) = y_0$$
+
+  Kjenner du $f'(x)$, gir integrasjon $f(x)$ bortsett fra en konstant $C$. Alle antideriverte har samme form, men grafene er forskjøvet loddrett i forhold til hverandre. Ett kjent punkt $(x_0, y_0)$ på grafen plukker ut den ene grafen som går gjennom punktet.
+
+  Slik gjør du det: Integrer $f'(x)$ og ta med $+ C$. Sett inn $x = x_0$, og sett uttrykket lik $y_0$. Løs for $C$, og skriv opp $f(x)$. Samme metode bruker du når du finner posisjonen fra farten og startposisjonen.
+
+  Eksempel: $f'(x) = 6x^2 - 2$ og $f(1) = 5$.
+
+  $$f(x) = 2x^3 - 2x + C \qquad f(1) = 2 - 2 + C = 5 \;\Rightarrow\; C = 5$$
+
+  Altså er $f(x) = 2x^3 - 2x + 5$. Sjekk: $f'(x) = 6x^2 - 2$ og $f(1) = 5$.
+
+  Vanlig feil: å glemme $C$ og svare $f(x) = 2x^3 - 2x$. Da går grafen ikke gjennom punktet.
 
 ## Nøkkelpunkter
 - Integralet blir negativt der grafen ligger under $x$-aksen. Arealet er da tallverdien, så del opp ved nullpunktene.
+
+  Der $f(x) < 0$, har rektanglene i riemannsummen negativ høyde. Integralet blir da negativt, men arealet er positivt. Ligger grafen dels over og dels under $x$-aksen, kan positive og negative deler oppheve hverandre.
+
+  Slik gjør du det: Finn nullpunktene til $f$ i intervallet. Del integralet opp ved dem. Regn ut hver del, og legg sammen tallverdiene.
+
+  Eksempel: $f(x) = x^2 - 1$ på $[0, 2]$ har nullpunktet $x = 1$. Grafen ligger under $x$-aksen på $[0, 1]$ og over på $[1, 2]$:
+
+  $$\int_0^1 \left(x^2 - 1\right)dx = -\frac{2}{3} \qquad \int_1^2 \left(x^2 - 1\right)dx = \frac{4}{3}$$
+
+  Arealet er $\frac{2}{3} + \frac{4}{3} = 2$. Integralet over hele $[0, 2]$ er bare $-\frac{2}{3} + \frac{4}{3} = \frac{2}{3}$, og det er ikke arealet.
+
+  Vanlig feil: å integrere over hele intervallet uten å dele opp ved nullpunktene.
 - Areal mellom grafer: finn skjæringspunktene først, og sjekk hvilken graf som ligger øverst.
+
+  Grensene for integralet er ofte ikke oppgitt. De er $x$-verdiene der grafene møtes. Mellom to skjæringspunkter bytter grafene ikke plass, så det holder å teste ett punkt i hvert delintervall.
+
+  Slik gjør du det: Løs $f(x) = g(x)$. Velg en $x$-verdi mellom to skjæringspunkter, og regn ut begge funksjonsverdiene. Integrer den øverste minus den nederste. Har grafene tre eller flere skjæringspunkter, deler du opp og sjekker hvert delintervall for seg.
+
+  Eksempel: $f(x) = x^3$ og $g(x) = x$ skjærer hverandre der $x^3 - x = 0$, altså i $x = -1$, $x = 0$ og $x = 1$. I $x = -\frac{1}{2}$ er $f = -\frac{1}{8}$ og $g = -\frac{1}{2}$, så $f$ ligger øverst. I $x = \frac{1}{2}$ ligger $g$ øverst. Da er
+
+  $$A = \int_{-1}^{0} \left(x^3 - x\right)dx + \int_0^1 \left(x - x^3\right)dx = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$$
+
+  Vanlig feil: å integrere $x^3 - x$ fra $-1$ til $1$ i ett. Da blir svaret $0$, fordi de to delene opphever hverandre.
 - $\ln$-ledd dukker opp når du integrerer $\frac{1}{x}$. Skriv svaret eksakt, for eksempel $\frac{15}{2} - 8\ln 2$.
+
+  En antiderivert til $\frac{1}{x}$ er $\ln|x|$. Derfor får du $\ln$-ledd når integranden har et ledd som $\frac{k}{x}$. Setter du inn grensene, får du verdier som $\ln 3$ og $\ln 1 = 0$. Slike tall er irrasjonale, så et desimaltall er bare en tilnærming. På del 1 skal du svare eksakt.
+
+  Slik gjør du det: Bruk $\ln 1 = 0$ med en gang. Samle $\ln$-leddene og forenkle med logaritmereglene, for eksempel $\ln 4 = 2\ln 2$. Samle de rasjonale tallene for seg.
+
+  Eksempel:
+
+  $$\int_1^3 \left(x + \frac{2}{x}\right)dx = \Big[\frac{x^2}{2} + 2\ln x\Big]_1^3 = \left(\frac{9}{2} + 2\ln 3\right) - \frac{1}{2} = 4 + 2\ln 3$$
+
+  Vanlig feil: å svare med et avrundet desimaltall, som $6{,}20$, når oppgaven ber om eksakt svar. Husk også tallverdien: skriv $\ln|x|$ når $x$ kan være negativ.
 
 ## Eksamensoppgaver
 ### eksamen-4: Finn f og et areal mellom grafer

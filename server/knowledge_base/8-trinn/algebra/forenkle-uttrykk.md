@@ -6,14 +6,100 @@ rekkefølge: 2
 
 ## Regler
 - **Samle like ledd** (bare ledd med samme bokstav): $$3x + 5x = 8x \qquad 4a + 2b - a = 3a + 2b$$
+
+  Like ledd er ledd med samme bokstav. De kan du legge sammen eller trekke fra hverandre. Tenk på bokstaven som en ting. $3x + 5x$ er tre $x$-er og fem $x$-er, til sammen åtte $x$-er. Det er som $3$ epler og $5$ epler, som blir $8$ epler.
+
+  Ledd med ulike bokstaver kan ikke slås sammen. I $4a + 2b - a$ er $a$ og $b$ som epler og bananer. Du samler $a$-ene for seg: $4a - a = 3a$. Leddet $2b$ blir stående.
+
+  Eksempel: Samle like ledd i $6y + 4 - 2y + 1$. Ta $y$-leddene for seg og tallene for seg:
+
+  $$6y - 2y + 4 + 1 = 4y + 5$$
+
+  Vanlig feil: å glemme fortegnet foran leddet. Minus foran $a$ i $4a + 2b - a$ hører til $a$. En annen feil er å tro at $4a - a = 4$. Husk at $a$ er $1a$, så svaret er $3a$.
 - **Gange ut parentes**: $$3(x + 4) = 3x + 12$$
+
+  Tallet foran parentesen skal ganges med hvert ledd inni parentesen. $3(x + 4)$ betyr tre ganger hele $(x + 4)$. Det er det samme som å legge sammen parentesen tre ganger:
+
+  $$(x + 4) + (x + 4) + (x + 4) = 3x + 12$$
+
+  Du får tre $x$-er og tre firere. Derfor blir både $x$ og $4$ ganget med $3$.
+
+  Bruk regelen når en parentes står i veien for å samle like ledd.
+
+  Eksempel: Gang ut $5(2x - 3)$. Gang $5$ med begge leddene:
+
+  $$5(2x - 3) = 5 \cdot 2x - 5 \cdot 3 = 10x - 15$$
+
+  Vanlig feil: å bare gange det første leddet, slik at $3(x + 4)$ blir $3x + 4$. Sjekk med $x = 2$: $3(2 + 4) = 18$ og $3 \cdot 2 + 12 = 18$, mens $3 \cdot 2 + 4 = 10$. Svarene er ulike, så $3x + 4$ er feil.
 - **Minus foran parentes** (bytt fortegn på alle leddene inni): $$-(x - 5) = -x + 5$$
+
+  Står det minus foran en parentes, skal du trekke fra hele innholdet. Da må hvert ledd inni bytte fortegn når du fjerner parentesen. Pluss blir minus, og minus blir pluss.
+
+  Hvorfor? Tenk deg at du har $10$ kr. Du skal betale $3$ kr, men får $2$ kr i rabatt. Du betaler $3 - 2 = 1$ kr og har $9$ kr igjen. Det er det samme som å trekke fra $3$ og legge til $2$:
+
+  $$10 - (3 - 2) = 10 - 3 + 2 = 9$$
+
+  Rabatten var et minus inni parentesen, men den blir et pluss når parentesen forsvinner.
+
+  Eksempel: Forenkle $7 - (2x + 4)$. Bytt fortegn på begge leddene inni:
+
+  $$7 - (2x + 4) = 7 - 2x - 4 = 3 - 2x$$
+
+  Vanlig feil: å bare bytte fortegn på det første leddet. Da blir $-(x - 5)$ feilaktig $-x - 5$. Riktig er $-x + 5$.
 
 ## Nøkkelpunkter
 - Bare like ledd kan slås sammen: $3x + 2$ kan ikke skrives som $5x$.
+
+  Et ledd med bokstav og et tall uten bokstav er ikke like ledd. $3x$ betyr tre ganger et tall du ikke kjenner. $2$ er bare tallet to. Du vet ikke hva $3x$ er før du vet $x$, så du kan ikke legge det sammen med $2$.
+
+  Tenk på $x$ som en pose med klinkekuler. $3x + 2$ er tre poser og to løse kuler. Det er ikke det samme som fem poser.
+
+  Du kan sjekke med et tall. Sett inn $x = 10$:
+
+  $$3 \cdot 10 + 2 = 32 \qquad 5 \cdot 10 = 50$$
+
+  Svarene er ulike, så $3x + 2$ er ikke $5x$.
+
+  Eksempel: $4x + 3 + 2x$ kan forenkles til $6x + 3$. Lenger kommer du ikke. Svaret har to ledd, og det er helt riktig.
+
+  Vanlig feil: å tro at svaret må være ett ledd. Et uttrykk er ferdig forenklet når alle like ledd er samlet.
 - Sjekk forenklingen ved å sette inn et tall, for eksempel $x = 2$, i både det opprinnelige og det forenklede uttrykket.
+
+  Et forenklet uttrykk skal ha samme verdi som det opprinnelige, uansett hva $x$ er. Derfor kan du teste forenklingen. Sett inn samme tall i begge uttrykkene. Får du ulike svar, har du gjort en feil.
+
+  Gjør det slik. Velg et enkelt tall, for eksempel $x = 2$. Unngå $0$ og $1$, fordi de kan skjule feil. Regn ut det opprinnelige uttrykket. Regn ut det forenklede uttrykket. Sammenlign.
+
+  Eksempel: Du har forenklet $4(2x - 3) - 5x$ til $3x - 12$. Sett inn $x = 2$:
+
+  $$4(2 \cdot 2 - 3) - 5 \cdot 2 = 4 - 10 = -6$$
+
+  $$3 \cdot 2 - 12 = -6$$
+
+  Begge gir $-6$, så forenklingen stemmer trolig. Hadde du skrevet $3x - 3$, ville du fått $3$. Da vet du at noe er galt.
+
+  Tips: like svar for ett tall er et godt tegn, men ulike svar er et sikkert tegn på feil.
 - Forenkle før du setter inn tall. Det gir færre utregninger.
+
+  Skal du regne ut et uttrykk for en bestemt verdi, lønner det seg å forenkle først. Et kort uttrykk har færre regnestykker, og da blir det færre steder å gjøre feil. Spesielt lønner det seg når du skal sette inn flere verdier.
+
+  Gjør det i to steg. Forenkle uttrykket. Sett inn tallet i det forenklede uttrykket.
+
+  Eksempel: Omkretsen av rektangelet er $2(x + 3) + 2(2x - 1)$. Forenklet blir det $6x + 4$. Med $x = 5$ får du
+
+  $$6 \cdot 5 + 4 = 34$$
+
+  Uten forenkling må du regne $2(5 + 3) + 2(10 - 1) = 16 + 18 = 34$. Det gir samme svar, men med flere steg. Skal du også finne omkretsen for $x = 10$ og $x = 20$, gir $6x + 4$ raskt $64$ og $124$.
 - Bruk algebrabrikker eller tegninger av rektangler for å vise hvorfor $3(x + 4) = 3x + 12$.
+
+  En tegning viser hvorfor du må gange tallet utenfor med hvert ledd inni parentesen. Tegn et rektangel med høyde $3$ og bredde $x + 4$. Arealet er høyde ganger bredde, altså $3(x + 4)$.
+
+  Del nå rektangelet i to deler med en loddrett strek. Den ene delen har bredde $x$, og den andre har bredde $4$. Den første delen har arealet $3 \cdot x = 3x$. Den andre har arealet $3 \cdot 4 = 12$. Hele arealet er summen av delene:
+
+  $$3(x + 4) = 3x + 12$$
+
+  Med algebrabrikker legger du tre rader. Hver rad har én $x$-brikke og fire enerbrikker. Til sammen teller du tre $x$-brikker og tolv enerbrikker.
+
+  Eksempel: Et rektangel med høyde $2$ og bredde $x + 5$ har arealet $2x + 10$. Med $x = 3$ er hele arealet $2 \cdot 8 = 16$, og delene gir $6 + 10 = 16$.
 
 ## Eksamensoppgaver
 

@@ -6,14 +6,96 @@ En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller 
 
 ## Regler
 - **Lineær funksjon**: $$f(x) = ax + b$$
+
+  En lineær funksjon har formen $f(x) = ax + b$. Tallet $a$ er stigningstallet, og tallet $b$ er konstantleddet. Grafen er alltid en rett linje.
+
+  Hvorfor en rett linje? Hver gang $x$ øker med $1$, legger du til den samme mengden $a$. Funksjonen vokser like mye i hvert steg. Da får grafen samme helning hele veien.
+
+  Eksempel: $f(x) = 3x + 1$ har $a = 3$ og $b = 1$. Tabellen viser at verdien øker med $3$ for hvert steg:
+
+  $$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline f(x) & 1 & 4 & 7 & 10 \end{array}$$
+
+  Sammenlign med $x^2$, som gir $0, 1, 4, 9$. Der øker verdien med $1$, $3$ og $5$. Økningen er ikke lik, så grafen er ikke en rett linje.
+
+  Vanlig feil: å lese feil tall når leddene står i en annen rekkefølge. I $h(t) = 24 - 1{,}5t$ er $a = -1{,}5$ og $b = 24$. Stigningstallet er tallet som står sammen med variabelen.
 - **Stigningstall** (endring i $y$ når $x$ øker med 1): $$a = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+  Stigningstallet $a$ sier hvor mye $y$ endrer seg når $x$ øker med $1$. Tegnet $\Delta$ betyr «endring». $\Delta y$ er hvor mye $y$ endrer seg, og $\Delta x$ er hvor mye $x$ endrer seg. Deler du de to, får du endringen per steg i $x$.
+
+  Bruk formelen når du kjenner to punkter $(x_1, y_1)$ og $(x_2, y_2)$ på linjen. Trekk fra i samme rekkefølge over og under brøkstreken.
+
+  Eksempel: Linjen går gjennom $(2, 5)$ og $(6, 13)$.
+
+  $$a = \frac{13 - 5}{6 - 2} = \frac{8}{4} = 2$$
+
+  $x$ øker med $4$, og $y$ øker med $8$. Det er $2$ per steg.
+
+  Stearinlyset er $24$ cm ved start og $15$ cm etter $6$ timer. Da er $a = \frac{15 - 24}{6 - 0} = \frac{-9}{6} = -1{,}5$. Lyset blir $1{,}5$ cm kortere hver time.
+
+  Vanlig feil: å bytte rekkefølge bare på den ene linjen, for eksempel $\frac{13 - 5}{2 - 6}$. Da får du feil fortegn. En annen feil er å sette $x$-ene over brøkstreken.
 - **Konstantledd** (skjæringen med $y$-aksen): $$f(0) = b$$
+
+  Konstantleddet $b$ er verdien til funksjonen når $x = 0$. Setter du inn $x = 0$, blir $a \cdot 0 = 0$, og bare $b$ er igjen. På grafen er $x = 0$ akkurat $y$-aksen. Derfor skjærer linjen $y$-aksen i punktet $(0, b)$.
+
+  I praktiske oppgaver er $b$ ofte startverdien. Det er verdien før noe har skjedd.
+
+  Eksempel: $f(x) = -2x + 4$. Her er
+
+  $$f(0) = -2 \cdot 0 + 4 = 4$$
+
+  Linjen skjærer $y$-aksen i $(0, 4)$. For stearinlyset $h(t) = 24 - 1{,}5t$ er $h(0) = 24$. Lyset er $24$ cm høyt når det tennes.
+
+  Vanlig feil: å tro at $b$ er der linjen skjærer $x$-aksen. $f(x) = -2x + 4$ skjærer $x$-aksen i $x = 2$, ikke i $x = 4$.
 
 ## Nøkkelpunkter
 - To punkter holder for å tegne en rett linje. Bruk gjerne et tredje punkt som kontroll.
+
+  Gjennom to punkter går det nøyaktig én rett linje. Tenk på en linjal som du legger inntil to prikker. Derfor holder det å regne ut to punkter for en lineær funksjon. Et tredje punkt er en kontroll. Ligger det på linjen, har du trolig regnet riktig. Ligger det utenfor, er det en regnefeil et sted.
+
+  Gjør det slik. Velg to $x$-verdier som ligger et stykke fra hverandre, så linjen blir nøyaktig. Velg verdier som gir hele tall. Regn ut et tredje punkt mellom dem.
+
+  Eksempel: $f(x) = \frac{1}{2}x - 1$. Velg $x = 0$ og $x = 4$, fordi de gir hele tall:
+
+  $$f(0) = -1 \qquad f(4) = \frac{1}{2} \cdot 4 - 1 = 1$$
+
+  Tegn linjen gjennom $(0, -1)$ og $(4, 1)$. Kontroll: $f(2) = 0$, og punktet $(2, 0)$ ligger på linjen.
+
+  Vanlig feil: å velge to punkter som ligger helt inntil hverandre. Da blir en liten unøyaktighet i tegningen til en stor feil lenger ut.
 - $a$ forteller hvor mye $y$ endrer seg når $x$ øker med 1. Negativ $a$ gir en synkende graf.
+
+  Tenk deg at du går langs grafen fra venstre mot høyre. For hvert steg på $1$ mot høyre går du $a$ opp. Er $a$ positiv, stiger grafen. Er $a$ negativ, går du ned, og grafen synker. Er $a = 0$, er grafen vannrett. Jo større tallverdien av $a$ er, desto brattere er linjen.
+
+  Eksempel: Stearinlyset har $h(t) = 24 - 1{,}5t$. Stigningstallet er $-1{,}5$, så høyden minker med $1{,}5$ cm hver time:
+
+  $$h(0) = 24 \qquad h(1) = 22{,}5 \qquad h(2) = 21$$
+
+  Sammenlign $f(x) = 3x$ og $g(x) = \frac{1}{2}x$. Begge stiger, men $f$ stiger seks ganger så bratt.
+
+  Vanlig feil: å tro at negativ $a$ betyr at grafen ligger under $x$-aksen. Grafen til $h$ synker, men den ligger over $x$-aksen helt til $t = 16$. Stigningstallet sier noe om retningen, ikke om hvor grafen ligger.
 - I praktiske situasjoner er $b$ ofte en startverdi (fastpris, starthøyde) og $a$ en pris eller fart per enhet.
+
+  I praktiske oppgaver har $a$ og $b$ en betydning. $b$ er det som er der fra start, når $x = 0$. Det kan være en fastpris, en starthøyde eller et beløp du allerede har. $a$ er det som kommer til eller forsvinner for hver enhet, for eksempel pris per kilometer eller fart per time.
+
+  Gjør det i tre steg. Finn verdien ved start. Den blir $b$. Finn endringen per enhet. Den blir $a$. Gi $a$ minus som fortegn hvis noe minker.
+
+  Eksempel: Et basseng har $200$ liter vann og fylles med $30$ liter per minutt. Startverdien er $200$, og endringen er $30$ per minutt:
+
+  $$V(t) = 30t + 200$$
+
+  Etter $10$ minutter er det $30 \cdot 10 + 200 = 500$ liter i bassenget.
+
+  For taxien $P = 65 + 18x$ er $b = 65$ kr i startpris og $a = 18$ kr per km.
+
+  Vanlig feil: å bytte om tallene og skrive $V(t) = 200t + 30$. Spør deg selv: hva har jeg fra start, og hva skjer per minutt?
 - Se figuren [Lineær funksjon](kb:8-trinn/funksjoner/figur/lineaer-funksjon) for hvordan $a$ og $b$ endrer grafen og tabellen.
+
+  Figuren viser grafen og en tabell for $f(x) = ax + b$. Du endrer $a$ og $b$ med to glidebrytere. $a$ går fra $-3$ til $3$, og $b$ går fra $-5$ til $5$. Den gule trekanten går ett steg til høyre og $a$ opp eller ned. Den viser hva stigningstallet betyr. Det gule punktet på $y$-aksen viser konstantleddet $b$.
+
+  Prøv dette. Endre bare $b$. Linjen flytter seg opp eller ned, men helningen er den samme. Endre bare $a$. Linjen dreier rundt punktet $(0, b)$. Sett $a = 0$, så blir linjen vannrett. Sett $a$ negativ, så synker linjen.
+
+  Se også på tabellen. Verdiene øker med $a$ fra kolonne til kolonne.
+
+  Eksempel: Figuren starter med $f(x) = 2x + 1$. For $x = -2, -1, 0, 1, 2, 3$ gir tabellen $-3, -1, 1, 3, 5, 7$. Sett $b = -2$. Da blir alle verdiene $3$ lavere: $-6, -4, -2, 0, 2, 4$. Linjen har flyttet seg $3$ ned, men er like bratt.
 
 ## Eksamensoppgaver
 

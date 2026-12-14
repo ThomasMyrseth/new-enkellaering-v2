@@ -6,17 +6,128 @@ En potens $a^n$ er grunntallet $a$ multiplisert med seg selv $n$ ganger. Reglene
 
 ## Regler
 - **Produkt med samme grunntall**: $$a^m \cdot a^n = a^{m + n}$$
+
+  Når du ganger to potenser med samme grunntall $a$, legger du sammen eksponentene. $a^m$ er $m$ faktorer $a$, og $a^n$ er $n$ faktorer $a$. Til sammen blir det $m + n$ faktorer, altså $a^{m + n}$.
+
+  Eksempel: $2^3 \cdot 2^4 = 2^{3 + 4} = 2^7 = 128$. Kontroll: $8 \cdot 16 = 128$.
+
+  Med bokstaver: $x^2 \cdot x^5 = x^7$. Regelen gjelder også for negative eksponenter, for eksempel $x^5 \cdot x^{-2} = x^3$.
+
+  Vanlig feil: å gange eksponentene og skrive $x^2 \cdot x^5 = x^{10}$. En annen feil er å gange grunntallene: $2^3 \cdot 2^4$ er ikke $4^7$. Regelen gjelder bare når grunntallet er det samme. $2^3 \cdot 3^4$ kan ikke slås sammen på denne måten.
 - **Brøk med samme grunntall** ($a \neq 0$): $$\frac{a^m}{a^n} = a^{m - n}$$
+
+  Når du deler to potenser med samme grunntall, trekker du eksponenten i nevneren fra eksponenten i telleren. Grunnen er at like faktorer i teller og nevner kan forkortes. I $\frac{a^m}{a^n}$ forsvinner $n$ faktorer $a$, og $m - n$ faktorer blir igjen.
+
+  Kravet $a \neq 0$ kommer av at vi ikke kan dele på null.
+
+  Eksempel: $\frac{5^6}{5^4} = 5^{6 - 4} = 5^2 = 25$.
+
+  Blir differansen negativ, får du en negativ eksponent: $\frac{x^2}{x^5} = x^{2 - 5} = x^{-3} = \frac{1}{x^3}$.
+
+  Vanlig feil: å dele eksponentene og skrive $\frac{x^6}{x^2} = x^3$. Riktig er $x^{6 - 2} = x^4$. Pass også på fortegnet når nevneren har negativ eksponent: $\frac{a}{a^{-1}} = a^{1 - (-1)} = a^2$.
 - **Potens av en potens**: $$\left(a^m\right)^n = a^{m \cdot n}$$
+
+  Når en potens opphøyes i en ny eksponent, ganger du eksponentene. $\left(a^m\right)^n$ betyr $n$ faktorer $a^m$. Hver av dem har $m$ faktorer $a$, så til sammen blir det $m \cdot n$ faktorer.
+
+  Eksempel: $\left(2^3\right)^2 = 2^{3 \cdot 2} = 2^6 = 64$. Kontroll: $8^2 = 64$.
+
+  Regelen gjelder også for negative eksponenter: $\left(x^{-2}\right)^3 = x^{-6}$.
+
+  Bruk den når du skal forenkle en parentes med eksponent utenfor, som $\left(ab^{-1}\right)^{-3}$ i eksamensoppgaven. Der blir eksponenten $-1 \cdot (-3) = 3$ for $b$.
+
+  Vanlig feil: å legge sammen eksponentene og skrive $\left(x^3\right)^2 = x^5$. Det er produktregelen, som gjelder for $x^3 \cdot x^2$. Ved potens av en potens skal eksponentene ganges.
 - **Potens av et produkt**: $$(a \cdot b)^n = a^n \cdot b^n$$
+
+  En eksponent utenfor en parentes gjelder for hver faktor inne i parentesen. $(a \cdot b)^n$ er $n$ faktorer $a \cdot b$. Vi kan bytte om rekkefølgen og samle alle $a$-ene og alle $b$-ene for seg. Da får vi $a^n \cdot b^n$.
+
+  Eksempel: $(2 \cdot 5)^3 = 10^3 = 1000$, og $2^3 \cdot 5^3 = 8 \cdot 125 = 1000$.
+
+  Med bokstaver: $(3x)^2 = 3^2 \cdot x^2 = 9x^2$. Har parentesen potenser inni, bruker du også regelen for potens av en potens: $\left(3a^2b\right)^2 = 9a^4b^2$.
+
+  Det samme gjelder for en brøk: $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$.
+
+  Vanlig feil: å bruke regelen på en sum. $(a + b)^2$ er ikke $a^2 + b^2$. Regelen gjelder bare for produkter og brøker, ikke for ledd som legges sammen.
 - **Null og negativ eksponent** ($a \neq 0$): $$a^0 = 1, \qquad a^{-n} = \frac{1}{a^n}$$
+
+  Disse to definisjonene sørger for at brøkregelen alltid virker. Deler vi en potens på seg selv, får vi 1. Med brøkregelen får vi også
+
+  $$\frac{a^n}{a^n} = a^{n - n} = a^0$$
+
+  Derfor må $a^0 = 1$. På samme måte er $a^{-n} = a^{0 - n} = \frac{a^0}{a^n} = \frac{1}{a^n}$. En negativ eksponent betyr altså «én delt på».
+
+  Kravet $a \neq 0$ trengs fordi vi ikke kan dele på null.
+
+  Eksempel: $5^0 = 1$ og $2^{-3} = \frac{1}{2^3} = \frac{1}{8} = 0{,}125$.
+
+  Vanlig feil: å tro at en negativ eksponent gir et negativt tall, for eksempel $2^{-3} = -8$. Svaret er positivt, bare mindre enn 1. En annen feil er $a^0 = 0$. Husk at $a^0 = 1$ for alle $a \neq 0$.
 - **Rasjonal eksponent** ($a > 0$): $$a^{\frac{1}{n}} = \sqrt[n]{a}$$
+
+  Eksponenten $\frac{1}{n}$ betyr $n$-te rot. Grunnen ser du med regelen for potens av en potens:
+
+  $$\left(a^{\frac{1}{n}}\right)^n = a^{\frac{1}{n} \cdot n} = a^1 = a$$
+
+  $a^{\frac{1}{n}}$ er altså tallet som gir $a$ når det opphøyes i $n$. Det er nettopp $\sqrt[n]{a}$. Kravet $a > 0$ sikrer at roten finnes, for eksempel har $\sqrt{-4}$ ingen reell verdi.
+
+  Eksempel: $8^{\frac{1}{3}} = \sqrt[3]{8} = 2$, og $27^{\frac{2}{3}} = \left(27^{\frac{1}{3}}\right)^2 = 3^2 = 9$.
+
+  Bruk regelen når du skal finne en årlig vekstfaktor. Øker en verdi med faktoren $1{,}21$ på to år, er den årlige vekstfaktoren $1{,}21^{\frac{1}{2}} = 1{,}1$. Det er en vekst på 10 % per år.
+
+  Vanlig feil: å tro at $a^{\frac{1}{2}} = \frac{a}{2}$. For eksempel er $16^{\frac{1}{2}} = 4$, ikke 8.
 
 ## Nøkkelpunkter
 - Samle like grunntall og bruk én regel om gangen. Skriv mellomregningene på del 1.
+
+  Store potensuttrykk blir oversiktlige når du tar ett steg om gangen. Hvert steg bruker bare én regel. Da er det lett å se hvor en eventuell feil oppstår. På del 1 har du ingen hjelpemidler, og mellomregningene viser hvordan du har tenkt.
+
+  Gjør det i denne rekkefølgen:
+
+  1. Regn ut parentesene med potens av et produkt og potens av en potens.
+  2. Samle like grunntall i telleren og i nevneren med produktregelen.
+  3. Del med brøkregelen, ett grunntall om gangen.
+  4. Skriv svaret uten negative eksponenter.
+
+  Eksempel: Forenkle $\frac{\left(2x^2\right)^3 \cdot x^{-1}}{4x^3}$.
+
+  Parentesen gir $\left(2x^2\right)^3 = 8x^6$. Telleren blir $8x^6 \cdot x^{-1} = 8x^5$. Til slutt deler du tall med tall og $x$ med $x$:
+
+  $$\frac{8x^5}{4x^3} = 2x^{5 - 3} = 2x^2$$
 - Vanlig feil: $(2a)^3 = 2a^3$. Riktig er $(2a)^3 = 8a^3$.
+
+  Eksponenten utenfor parentesen gjelder for alt inne i parentesen, også tallet. Skriver du $2a^3$, er det bare $a$ som er opphøyd i tredje. Det er derfor $(2a)^3$ og $2a^3$ er forskjellige uttrykk.
+
+  Skriv det ut for å se det:
+
+  $$(2a)^3 = 2a \cdot 2a \cdot 2a = 2 \cdot 2 \cdot 2 \cdot a \cdot a \cdot a = 8a^3$$
+
+  Raskere går det med regelen for potens av et produkt: $(2a)^3 = 2^3 \cdot a^3 = 8a^3$.
+
+  Eksempel: $(-3x)^2 = (-3)^2 \cdot x^2 = 9x^2$, mens $-3x^2$ er noe annet.
+
+  Tips: test svaret med et tall. Sett $a = 1$. Da er $(2 \cdot 1)^3 = 8$, men $2 \cdot 1^3 = 2$. Siden svarene er ulike, kan ikke $(2a)^3$ være lik $2a^3$.
 - Negative eksponenter flyttes over eller under brøkstreken: $\frac{1}{b^{-3}} = b^3$.
+
+  En faktor med negativ eksponent kan flyttes til den andre siden av brøkstreken. Samtidig skifter eksponenten fortegn. Det følger av at $b^{-3} = \frac{1}{b^3}$:
+
+  $$\frac{1}{b^{-3}} = \frac{1}{\frac{1}{b^3}} = b^3$$
+
+  Fremgangsmåte: finn hver faktor med negativ eksponent. Flytt den over eller under brøkstreken, og gjør eksponenten positiv. Faktorer med positiv eksponent blir stående.
+
+  Eksempel: $\frac{3a^{-2}}{b^{-1}} = \frac{3b}{a^2}$. Her flyttet $a^{-2}$ ned og ble $a^2$, og $b^{-1}$ flyttet opp og ble $b$.
+
+  Vanlig feil: å flytte koeffisienten også. $3a^{-2}$ er $\frac{3}{a^2}$, ikke $\frac{1}{3a^2}$. Det er bare $a$ som har eksponenten $-2$. Regelen gjelder dessuten bare for faktorer. I $\frac{1}{a^{-1} + b}$ kan du ikke flytte $a^{-1}$ alene.
 - Svaret skal normalt være uten negative eksponenter når oppgaven sier «så enkelt som mulig».
+
+  «Så enkelt som mulig» betyr at hvert grunntall står én gang, at tall er regnet ut, og at alle eksponenter er positive. Negative eksponenter skriver du om til brøk til slutt. Da blir svaret lett å lese og lett å sammenligne med fasiten.
+
+  Fremgangsmåte: forenkle først med potensreglene, slik at du har én potens for hvert grunntall. Flytt deretter faktorer med negativ eksponent under brøkstreken.
+
+  Eksempel: Forenkle $\frac{x^2y^{-3}}{x^5}$.
+
+  Brøkregelen gir $x^{2 - 5} = x^{-3}$, så uttrykket er $x^{-3}y^{-3}$. Skriv det uten negative eksponenter:
+
+  $$x^{-3}y^{-3} = \frac{1}{x^3y^3}$$
+
+  Vanlig feil: å stoppe ved $x^{-3}y^{-3}$. Det er riktig regnet, men ikke ferdig forenklet. Står det $\frac{1}{x^{-2}}$ i svaret, skriver du $x^2$ i stedet.
 
 ## Eksamensoppgaver
 ### eksamen-1: Forenkle et potensuttrykk

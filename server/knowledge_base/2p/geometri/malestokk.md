@@ -6,14 +6,108 @@ Målestokken forteller hvor mye mindre eller større en tegning eller et kart er
 
 ## Regler
 - **Målestokk** (samme enhet i teller og nevner): $$\text{målestokk} = \frac{\text{lengde på tegningen}}{\text{lengde i virkeligheten}}$$
+
+  Målestokken er forholdet mellom en lengde på tegningen og den samme lengden i virkeligheten. Begge lengdene må ha samme enhet. Da forsvinner enheten, og målestokken blir et rent tall. Vi skriver den vanligvis som $1 : k$. Det betyr at 1 enhet på tegningen er $k$ enheter i virkeligheten.
+
+  Bruk regelen når du kjenner både en lengde på tegningen og den virkelige lengden, og skal finne målestokken.
+
+  Eksempel: et hus er 12 m langt. På en tegning er det 6 cm. Gjør om til samme enhet: $12 \text{ m} = 1200 \text{ cm}$.
+
+  $$\text{målestokk} = \frac{6 \text{ cm}}{1200 \text{ cm}} = \frac{1}{200}$$
+
+  Målestokken er $1 : 200$. 1 cm på tegningen er 200 cm, altså 2 m, i virkeligheten.
+
+  Vanlig feil: å dele 6 på 12 uten å gjøre om til samme enhet. Da får du $\frac{1}{2}$, som er helt feil.
 - **Virkelig lengde** (målestokk $1 : k$): $$\text{virkelig lengde} = \text{lengde på kartet} \cdot k$$
+
+  Med målestokk $1 : k$ er alt i virkeligheten $k$ ganger så langt som på kartet. Du finner derfor den virkelige lengden ved å gange kartlengden med $k$. Svaret får samme enhet som du målte på kartet, oftest cm. Gjør det om til m eller km til slutt.
+
+  Skal du gå motsatt vei, fra virkelighet til kart, deler du på $k$.
+
+  Eksempel: et kart har målestokk $1 : 50\,000$. To steder ligger 3,4 cm fra hverandre på kartet.
+
+  $$3{,}4 \cdot 50\,000 = 170\,000 \text{ cm} = 1700 \text{ m} = 1{,}7 \text{ km}$$
+
+  Kontroller med overslag: 1 cm er $50\,000$ cm, altså 500 m. Da er 3,4 cm litt under 2 km. Det stemmer.
+
+  Vanlig feil: å glemme å gjøre om fra cm. Svaret 170 000 m ville betydd 170 km, og det er urimelig på et turkart.
 - **Areal i målestokk** ($1 : k$): $$\text{virkelig areal} = \text{areal på kartet} \cdot k^2$$
+
+  Et areal har to retninger, lengde og bredde. Begge blir $k$ ganger så store i virkeligheten. Derfor blir arealet $k \cdot k = k^2$ ganger så stort. Det er den samme regelen som for formlike figurer.
+
+  Du kan også regne ut de virkelige sidelengdene først og så finne arealet. Det gir samme svar, og det er ofte tryggere.
+
+  Eksempel: en tomt er et rektangel på $4 \text{ cm} \cdot 3 \text{ cm}$ på et kart i målestokk $1 : 500$. Kartarealet er $12 \text{ cm}^2$:
+
+  $$12 \cdot 500^2 = 12 \cdot 250\,000 = 3\,000\,000 \text{ cm}^2 = 300 \text{ m}^2$$
+
+  Kontroller med sidene: $4 \cdot 500 = 2000$ cm, altså 20 m, og $3 \cdot 500 = 1500$ cm, altså 15 m. Arealet blir $20 \cdot 15 = 300 \text{ m}^2$.
+
+  Vanlig feil: å gjøre om $\text{cm}^2$ til $\text{m}^2$ ved å dele på 100. Siden $1 \text{ m}^2 = 100 \cdot 100 \text{ cm}^2$, må du dele på $10\,000$.
 
 ## Nøkkelpunkter
 - Gjør om til samme enhet før du deler. $1\text{ m} = 100\text{ cm}$ og $1\text{ cm} = 10\text{ mm}$.
+
+  Målestokken er et forhold uten enhet. Det fungerer bare når telleren og nevneren har samme enhet. Har du for eksempel cm på kartet og km i virkeligheten, må du gjøre om først.
+
+  Slik gjør du det:
+  1. Velg den minste enheten, ofte cm eller mm.
+  2. Gjør om den andre lengden: $1 \text{ m} = 100 \text{ cm}$, $1 \text{ km} = 100\,000 \text{ cm}$ og $1 \text{ cm} = 10 \text{ mm}$.
+  3. Del den virkelige lengden på kartlengden. Da får du $k$.
+
+  Eksempel: 2,5 km i virkeligheten er 5 cm på kartet. Gjør om: $2{,}5 \text{ km} = 250\,000 \text{ cm}$.
+
+  $$\frac{250\,000}{5} = 50\,000$$
+
+  Målestokken er $1 : 50\,000$.
+
+  Vanlig feil: å regne $1 \text{ km} = 1000 \text{ cm}$. Riktig er $1 \text{ km} = 1000 \text{ m} = 100\,000 \text{ cm}$.
 - Forstørrelser har målestokk større enn 1, for eksempel $40 : 1$ for en tegning av en liten skrue.
+
+  Når tegningen er større enn virkeligheten, er målestokken $k : 1$. Det betyr at $k$ enheter på tegningen er 1 enhet i virkeligheten. Slike tegninger brukes for små ting, som skruer, insekter og deler i en mobiltelefon.
+
+  Slik gjør du det:
+  1. Gjør om til samme enhet.
+  2. Del lengden på tegningen på den virkelige lengden. Svaret er $k$.
+  3. Skriv målestokken som $k : 1$.
+
+  Eksempel: et insekt er 4 mm langt, og på tegningen er det 6 cm, altså 60 mm.
+
+  $$\frac{60 \text{ mm}}{4 \text{ mm}} = 15$$
+
+  Målestokken er $15 : 1$. Den virkelige lengden finner du da ved å dele lengden på tegningen på 15.
+
+  Vanlig feil: å skrive $1 : 15$. Det ville betydd at tegningen er mindre enn insektet.
 - Arealer skaleres med $k^2$, ikke med $k$. Det er en vanlig feil.
+
+  Når lengdene i virkeligheten er $k$ ganger så store som på kartet, blir arealene $k^2$ ganger så store. Det er fordi både lengden og bredden blir $k$ ganger så store. Mange elever ganger arealet med bare $k$, og får et svar som er altfor lite.
+
+  Slik gjør du det:
+  1. Finn arealet på kartet.
+  2. Gang med $k^2$, ikke med $k$.
+  3. Gjør om enheten til slutt. $1 \text{ m}^2 = 10\,000 \text{ cm}^2$.
+
+  Eksempel: et område er $5 \text{ cm}^2$ på et kart i målestokk $1 : 1000$.
+
+  $$5 \cdot 1000^2 = 5\,000\,000 \text{ cm}^2 = 500 \text{ m}^2$$
+
+  Ganger du bare med 1000, får du $5000 \text{ cm}^2$, som er bare $0{,}5 \text{ m}^2$. Det er tusen ganger for lite.
+
+  Tips: er du usikker, regn ut de virkelige sidelengdene først og gang dem sammen.
 - Skriv målestokken som $1 : k$ eller $k : 1$ med hele tall der det går.
+
+  En målestokk som $2 : 50\,000$ er riktig, men vanskelig å lese. Med 1 på den ene siden ser du straks hvor mye 1 cm på kartet svarer til. Derfor er det vanlig å skrive $1 : k$ for forminskelser og $k : 1$ for forstørrelser.
+
+  Slik gjør du det:
+  1. Skriv forholdet med samme enhet på begge sider.
+  2. Del begge tallene på det minste av dem.
+  3. Fjern enhetene.
+
+  Eksempel: 2 cm på kartet er 500 m i virkeligheten. $500 \text{ m} = 50\,000 \text{ cm}$, så forholdet er $2 : 50\,000$. Del begge på 2:
+
+  $$2 : 50\,000 = 1 : 25\,000$$
+
+  Vanlig feil: å skrive «1 cm : 250 m». Det er en god beskrivelse, men ikke en målestokk. I en målestokk har begge sidene samme enhet, og enheten skrives ikke.
 
 ## Eksamensoppgaver
 ### eksamen-1: Målestokk for en forstørrelse

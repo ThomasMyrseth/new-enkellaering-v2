@@ -6,14 +6,104 @@ Hva skjer med areal og volum når vi gjør en figur større eller endrer bare et
 
 ## Regler
 - **Alle lengder ganges med $k$**: $$A_{\text{ny}} = k^2 \cdot A, \qquad V_{\text{ny}} = k^3 \cdot V$$
+
+  Når du forstørrer en figur slik at alle lengdene ganges med det samme tallet $k$, ganges arealet med $k^2$ og volumet med $k^3$. $A$ og $V$ er areal og volum før, og $A_{\text{ny}}$ og $V_{\text{ny}}$ er areal og volum etter.
+
+  Hvorfor? Et areal er to lengder ganget sammen, for eksempel lengde ganger bredde. Hver av dem ganges med $k$, så arealet ganges med $k \cdot k = k^2$. Et volum er tre lengder ganget sammen, så det ganges med $k \cdot k \cdot k = k^3$.
+
+  Eksempel: En eske er 2 cm ganger 3 cm ganger 4 cm. Volumet er 24 cm³ og overflaten er 52 cm². Med $k = 2$ blir esken 4 cm ganger 6 cm ganger 8 cm.
+
+  $$V_{\text{ny}} = 4 \cdot 6 \cdot 8 = 192 = 2^3 \cdot 24, \qquad A_{\text{ny}} = 208 = 2^2 \cdot 52$$
+
+  Vanlig feil: å bruke $k^2$ for volum. Areal har to lengder i seg, volum har tre.
 - **Bare én lengde ganges med $k$** (eske): $$V_{\text{ny}} = (k \cdot l) \cdot b \cdot h = k \cdot V$$
+
+  Endrer du bare én av lengdene i en eske, blir volumet bare $k$ ganger så stort. $l$, $b$ og $h$ er lengde, bredde og høyde. Bare $l$ ganges med $k$, og de andre målene er de samme. Siden rekkefølgen ikke spiller noen rolle når du ganger, kan du flytte $k$ fram foran.
+
+  Tenk på esken som lag med terninger. Tredobler du høyden, får du tre ganger så mange lag. Det blir tre ganger så mange terninger.
+
+  Eksempel: En eske er 10 cm ganger 5 cm ganger 4 cm, så $V = 200$ cm³. Du tredobler høyden til 12 cm.
+
+  $$V_{\text{ny}} = 10 \cdot 5 \cdot 12 = 600 \text{ cm}^3 = 3 \cdot 200 \text{ cm}^3$$
+
+  Vanlig feil: å tro at volumet blir $3^3 = 27$ ganger så stort. Det gjelder bare når alle tre lengdene ganges med 3.
 - **Radius i en sylinder dobles**: $$\pi (2r)^2 h = 4 \cdot \pi r^2 h$$
+
+  Volumet av en sylinder er $\pi r^2 h$. Radius står i andre potens. Dobler du radius, blir $r^2$ til $(2r)^2 = 2r \cdot 2r = 4r^2$. Volumet blir derfor fire ganger så stort, selv om du bare endret ett mål.
+
+  Sammenlign med høyden. Høyden står ikke i andre potens. Dobler du høyden, blir volumet bare dobbelt så stort.
+
+  Eksempel: En sylinder har radius 3 cm og høyde 10 cm.
+
+  $$V = \pi \cdot 3^2 \cdot 10 = 90\pi \approx 282{,}7 \text{ cm}^3$$
+
+  Med radius 6 cm blir volumet $\pi \cdot 6^2 \cdot 10 = 360\pi \approx 1131{,}0$ cm³. Det er $4 \cdot 90\pi$.
+
+  Vanlig feil: å regne $(2r)^2$ som $2r^2$. Det er hele parentesen som skal opphøyes, også 2-tallet.
 
 ## Nøkkelpunkter
 - Dobbelt så lange sider gir fire ganger så stort areal og åtte ganger så stort volum. Mange elever tror at alt dobles.
+
+  Mange tror at alt blir dobbelt så stort når sidene dobles. Det stemmer bare for lengder, som omkrets.
+
+  Tenk på en terning med side 1 cm. Dobler du sidene, får du en terning med side 2 cm. Hver flate er nå 2 ganger 2 små ruter, altså 4 ruter. Hele terningen kan bygges av 2 ganger 2 ganger 2 = 8 små terninger.
+
+  Eksempel: En kube har side 5 cm. Volumet er $5^3 = 125$ cm³ og overflaten er $6 \cdot 5^2 = 150$ cm². Med side 10 cm blir det
+
+  $$V = 10^3 = 1000 \text{ cm}^3 = 8 \cdot 125, \qquad O = 6 \cdot 10^2 = 600 \text{ cm}^2 = 4 \cdot 150$$
+
+  I hverdagen betyr det at en gryte som er dobbelt så stor i alle retninger, rommer åtte ganger så mye suppe.
 - Prøv først med tall, og vis det så algebraisk ved å sette inn $2l$, $2b$ og $2h$ i formelen.
+
+  Med tall kan du se et mønster. Men noen eksempler viser ikke at det gjelder for alle esker. Med bokstaver viser du at det alltid stemmer.
+
+  Slik gjør du det:
+
+  1. Velg noen mål og regn ut volumet før og etter.
+  2. Se etter et mønster, for eksempel at volumet blir 8 ganger så stort.
+  3. Skriv formelen med bokstaver: $V = l \cdot b \cdot h$.
+  4. Bytt ut hver lengde med det dobbelte: $2l$, $2b$ og $2h$.
+  5. Samle tallene foran.
+
+  Eksempel med tall: En eske på 2 ganger 3 ganger 5 cm har volum 30 cm³. Med doble sider blir den 4 ganger 6 ganger 10 cm, og volumet blir 240 cm³. Det er 8 ganger så mye.
+
+  Med bokstaver:
+
+  $$V_{\text{ny}} = 2l \cdot 2b \cdot 2h = 2 \cdot 2 \cdot 2 \cdot l \cdot b \cdot h = 8V$$
+
+  Nå vet du at det gjelder for alle esker.
 - Med fast omkrets eller fast volum kan formen variere. Prøv systematisk i en tabell eller et regneark for å finne den beste formen.
+
+  Når omkretsen eller volumet er bestemt, kan figuren likevel ha mange ulike former. Ofte vil du finne den formen som gir størst areal eller bruker minst materiale. Da prøver du deg fram på en ordnet måte.
+
+  Slik gjør du det:
+
+  1. Velg ett mål som du endrer, for eksempel lengden.
+  2. Regn ut det andre målet fra kravet i oppgaven.
+  3. Regn ut arealet eller overflaten for hvert valg.
+  4. Se hvilket valg som gir det beste svaret.
+
+  Eksempel: Du har 20 m gjerde og skal lage en rektangulær hage. Lengde pluss bredde blir 10 m.
+
+  | Lengde (m) | Bredde (m) | Areal (m²) |
+  |---|---|---|
+  | 2 | 8 | 16 |
+  | 4 | 6 | 24 |
+  | 5 | 5 | 25 |
+  | 7 | 3 | 21 |
+
+  Kvadratet på 5 m ganger 5 m gir størst areal. I et regneark kan du prøve mange lengder raskt. Skriv lengden i én kolonne, regn ut bredden som 10 minus lengden, og arealet som lengde ganger bredde.
 - Kuben er den esken som bruker minst materiale for et gitt volum.
+
+  For et gitt volum kan esken være lang og smal, flat og bred, eller like lang i alle retninger. Kuben er den mest samlede formen. Den har minst flate utenpå i forhold til hvor mye den rommer. Lange eller flate esker har store flater som ikke gir mer plass inni.
+
+  Eksempel: Tre esker rommer alle 64 cm³.
+
+  $$4 \cdot 4 \cdot 4: \ O = 96 \text{ cm}^2, \qquad 8 \cdot 8 \cdot 1: \ O = 160 \text{ cm}^2, \qquad 2 \cdot 2 \cdot 16: \ O = 136 \text{ cm}^2$$
+
+  Kuben bruker minst papp.
+
+  Dette betyr noe i virkeligheten. Mindre materiale gir billigere og mer miljøvennlig emballasje. Likevel er mange pakker ikke kuber, for eksempel fordi de skal være lette å holde eller passe i en hylle.
 
 ## Eksamensoppgaver
 

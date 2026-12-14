@@ -6,15 +6,120 @@ På del 2 lager eleven modeller fra tabeller med regresjon i CAS eller regneark.
 
 ## Regler
 - **Eksponentiell regresjon** (fast prosentvis vekst): $$f(t) = a \cdot b^t$$
+
+  Regresjon finner den kurven av en valgt type som passer best til punktene i en tabell. Eksponentiell regresjon gir en modell der størrelsen ganges med den samme faktoren $b$ for hver tidsenhet.
+
+  Når passer den: når forholdet mellom verdier med like lang avstand i tid er omtrent det samme. Da er veksten en fast prosent.
+
+  Slik gjør du det: legg $t$ og verdiene inn i regnearket, velg eksponentiell modell i regresjonsanalysen og les av $a$ og $b$. Får du modellen på formen $a\,e^{kt}$, finner du vekstfaktoren med $b = e^k$.
+
+  Eksempel: utlån av bysykler, i tusen, er $50$, $62$, $77$ og $95$ ved $t = 0$, $2$, $4$ og $6$ år. Forholdene $\frac{62}{50}$, $\frac{77}{62}$ og $\frac{95}{77}$ er alle om lag $1{,}24$. Regresjon gir
+
+  $$f(t) \approx 50{,}0 \cdot 1{,}113^t$$
+
+  Utlånet øker med om lag $11\,\%$ per år.
+
+  Vanlig feil: å tolke $b = 1{,}113$ som $1{,}113\,\%$ vekst. Det betyr $11{,}3\,\%$ vekst per år.
 - **Logistisk regresjon** (vekst som flater ut): $$f(t) = \frac{B}{1 + a\,e^{-kt}}$$
+
+  Logistisk regresjon gir en modell som vokser raskt først og så flater ut mot en øvre grense $B$. Den passer når dataene har en S-form.
+
+  Kjennetegn i en tabell: økningen fra ett tidspunkt til det neste blir først større og så mindre. Verdiene nærmer seg et tak, for eksempel $100\,\%$ eller hele markedet.
+
+  Slik gjør du det: legg dataene inn i regnearket og velg logistisk modell i regresjonsanalysen. Les av $B$, $a$ og $k$, og tegn kurven sammen med punktene.
+
+  Eksempel: andelen husstander med fiber, i prosent, er $10$, $23$, $45$, $69$, $86$ og $94$ ved $t = 0, 2, 4, 6, 8, 10$. Økningene er $13$, $22$, $24$, $17$ og $8$. De vokser først og avtar så. Regresjon gir om lag
+
+  $$f(t) = \frac{100}{1 + 9e^{-0{,}5t}}$$
+
+  Bæreevnen er om lag $100\,\%$, som passer med at andelen ikke kan bli større.
+
+  Vanlig feil: å velge eksponentiell modell fordi de første punktene vokser raskt. Se på hele datasettet før du velger.
 - **Modell gjennom to punkter** $(0, y_0)$ og $(t_1, y_1)$: $$b = \left(\frac{y_1}{y_0}\right)^{\frac{1}{t_1}}$$
+
+  Med bare to målinger kan du likevel lage en eksponentiell modell. Den første målingen ved $t = 0$ gir startverdien $a = y_0$. Den andre gir vekstfaktoren $b$.
+
+  Hvorfor: modellen skal gå gjennom $(t_1, y_1)$, så $y_0 \cdot b^{t_1} = y_1$. Det gir $b^{t_1} = \frac{y_1}{y_0}$. Du tar så $t_1$-te rot på begge sider, altså opphøyer i $\frac{1}{t_1}$.
+
+  Bruk formelen når oppgaven gir to verdier og ber om en eksponentiell modell.
+
+  Eksempel: en vare kostet 30 kroner i 2018 og 39 kroner i 2024. Med $t = 0$ i 2018 er $t_1 = 6$, og
+
+  $$b = \left(\frac{39}{30}\right)^{\frac{1}{6}} = 1{,}3^{\frac{1}{6}} \approx 1{,}0447$$
+
+  Prisen har økt med om lag $4{,}5\,\%$ per år, og modellen er $f(t) = 30 \cdot 1{,}0447^t$.
+
+  Vanlig feil: å dele $\frac{39}{30}$ på $6$ i stedet for å ta sjette rot. Det gir om lag $0{,}22$, som ville betydd at prisen synker kraftig.
 - **Gjennomsnittsverdi** av $f$ på $[a, b]$: $$\bar f = \frac{1}{b - a}\int_a^b f(t)\,dt$$
+
+  Gjennomsnittsverdien er den konstante verdien som gir samme integral over intervallet som $f$. Grafisk er integralet arealet under grafen. Gjennomsnittet er høyden på et rektangel med samme areal og bredde $b - a$.
+
+  Bruk formelen når oppgaven spør etter gjennomsnittlig mengde, temperatur, salg eller pris over en periode, og $f$ er en kontinuerlig modell.
+
+  Eksempel: $f(t) = 100\,e^{0{,}1t}$ på $[0, 10]$. Da er
+
+  $$\bar f = \frac{1}{10}\int_0^{10} 100\,e^{0{,}1t}\,dt = \frac{1}{10}\Big[1000\,e^{0{,}1t}\Big]_0^{10} = 100(e - 1) \approx 171{,}8$$
+
+  Gjennomsnittet av endepunktene, $\frac{f(0) + f(10)}{2} \approx 185{,}9$, er for høyt. Grafen krummer, så det er ikke det samme.
+
+  Vanlig feil: å glemme å dele på lengden $b - a$. Da får du den samlede mengden, ikke gjennomsnittet.
 
 ## Nøkkelpunkter
 - Velg $t$ slik oppgaven sier, for eksempel $t = 0$ i 2016. Feil nullpunkt gir feil $a$.
+
+  Startpunktet for $t$ bestemmer hva $a$ betyr. $a$ er modellens verdi når $t = 0$. Velger du et annet nullpunkt enn oppgaven, får du en annen $a$, og tolkningen blir feil.
+
+  Slik gjør du det:
+
+  1. Les hvilket år eller tidspunkt som skal være $t = 0$.
+  2. Regn om alle årstallene til $t$-verdier før du legger dem inn.
+  3. Kontroller at $a$ ligger nær den første målingen.
+
+  Eksempel: plastmengden er $120$ tonn i 2016 og øker med $6\,\%$ per år. Med $t = 0$ i 2016 blir årene 2016, 2019, 2022 og 2025 til $t = 0$, $3$, $6$ og $9$, og $a \approx 120$. Med $t = 0$ i 2015 blir $a \approx \frac{120}{1{,}06} \approx 113$. Det er mengden i 2015, ikke i 2016.
+
+  Vanlig feil: å legge inn årstallene direkte. Da blir $t = 0$ år 0, og $a$ blir et meningsløst tall.
 - Begrunn modellvalget: fast prosentvis vekst gir eksponentiell modell. Vekst som flater ut mot et tak gir logistisk modell.
+
+  Oppgaven vil vite hvorfor du velger en modell, ikke bare at den passer. Begrunnelsen skal bygge på mønsteret i dataene og på situasjonen.
+
+  Slik gjør du det:
+
+  1. Regn ut differansene mellom verdier med like lang avstand. Er de omtrent like, passer en lineær modell.
+  2. Regn ut forholdene. Er de omtrent like, passer en eksponentiell modell.
+  3. Øker differansene først og avtar så, og finnes det et naturlig tak, passer en logistisk modell.
+
+  Eksempel: bysykkeldataene $50$, $62$, $77$, $95$ har forhold om lag $1{,}24$ hver gang. Det er fast prosentvis vekst, så eksponentiell modell passer. Fiberdataene har et tak på $100\,\%$ og økninger som først vokser og så avtar. Da passer logistisk modell.
+
+  Vanlig feil: å velge modell bare fordi den passer best på punktene. En eksponentiell modell kan passe godt på de første årene, men gi over $100\,\%$ senere.
 - Gyldighetsområde: modellen gjelder i og like utenfor perioden vi har data for. Lange framskrivinger må diskuteres.
+
+  En modell fra data er bare testet der det finnes data. Innenfor dette området og litt utenfor er den ofte god. Langt utenfor kan forholdene endre seg, og da kan modellen bomme kraftig.
+
+  Slik diskuterer du gyldighetsområdet:
+
+  1. Si hvilken periode dataene dekker.
+  2. Si hvor langt fram prognosen går, sammenlignet med datagrunnlaget.
+  3. Nevn konkrete forhold som kan endre utviklingen.
+
+  Eksempel: plastmodellen $120 \cdot 1{,}06^t$ bygger på data fra 2016 til 2025. Den gir om lag $1558$ tonn i 2060, nesten 13 ganger så mye som i 2016. Det forutsetter at folketall, forbruk og innsamlingsvaner utvikler seg som før i 35 år. Det er lite sannsynlig, så prognosen er svært usikker.
+
+  Vanlig feil: å skrive bare «modellen gjelder ikke langt fram». Gi en grunn som passer til situasjonen.
 - En sum $\sum f(i)$ og et integral $\int f(t)\,dt$ over samme periode gir ikke samme svar. Summen bruker bare heltallsverdiene, integralet tar med alt imellom.
+
+  Summen $\sum f(i)$ legger sammen funksjonsverdiene i heltallene, for eksempel én verdi for hvert år. Integralet $\int f(t)\,dt$ legger sammen alle verdiene i hele intervallet. For en voksende funksjon er verdiene inne i hvert år større enn verdien i starten av året. Da blir integralet større.
+
+  Slik velger du:
+
+  - Er $f(i)$ mengden i år $i$, bruk summen.
+  - Er $f(t)$ en rate som endrer seg kontinuerlig, for eksempel tonn per år, bruk integralet.
+
+  Eksempel: $f(t) = 100 \cdot 1{,}1^t$. Summen over tre år er $f(0) + f(1) + f(2) = 100 + 110 + 121 = 331$. Integralet over de samme tre årene er
+
+  $$\int_0^3 100 \cdot 1{,}1^t\,dt = \frac{100\left(1{,}1^3 - 1\right)}{\ln 1{,}1} \approx 347{,}3$$
+
+  Merk at summen fra $i = 0$ til $i = 2$ svarer til integralet fra $0$ til $3$. Hvert ledd dekker ett helt år.
+
+  Vanlig feil: å tro at summen og integralet alltid gir samme svar. Forskjellen er størst når funksjonen endrer seg mye innenfor hvert år.
 
 ## Eksamensoppgaver
 ### eksamen-1: Eksponentiell modell, sum og integral

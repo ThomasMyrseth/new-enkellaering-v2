@@ -6,14 +6,92 @@ En formel er en regel skrevet med bokstaver. Du setter inn kjente verdier for å
 
 ## Regler
 - **Regnerekkefølge**: $$\text{parenteser} \;\to\; \text{potenser} \;\to\; \text{ganging og deling} \;\to\; \text{pluss og minus}$$
+
+  Regnerekkefølgen er en avtale om hvilke regneoperasjoner du gjør først. Uten avtalen kunne det samme uttrykket gi flere svar. Først regner du ut det som står i parentes. Så regner du ut potenser. Deretter ganger og deler du, og til slutt legger du sammen og trekker fra. Operasjoner på samme nivå gjør du fra venstre mot høyre.
+
+  En brøkstrek virker som en parentes rundt telleren og en rundt nevneren. Regn ut teller og nevner hver for seg før du deler.
+
+  Eksempel:
+
+  $$3 + 4 \cdot 2^2 = 3 + 4 \cdot 4 = 3 + 16 = 19$$
+
+  Med parentes blir svaret et annet: $(3 + 4) \cdot 2^2 = 7 \cdot 4 = 28$.
+
+  Vanlig feil: å regne pluss før ganging fordi det står først. Da blir $3 + 4 \cdot 4$ til $7 \cdot 4 = 28$ i stedet for 19.
 - **Snu en formel** (gjør det samme på begge sider): $$A = l \cdot b \quad\Rightarrow\quad b = \frac{A}{l}$$
+
+  En formel er en likning. Du kan derfor gjøre det samme på begge sider av likhetstegnet uten at den blir feil. Målet er å få den størrelsen du vil finne, alene på den ene siden. Du gjør det motsatte av det som er gjort med størrelsen.
+
+  I $A = l \cdot b$ er $b$ ganget med $l$. Det motsatte av å gange med $l$ er å dele på $l$. Deler du begge sider på $l$, står $b$ alene.
+
+  Eksempel: Et rektangulært gulv har arealet $24 \text{ m}^2$ og lengden 6 m.
+
+  $$b = \frac{A}{l} = \frac{24}{6} = 4$$
+
+  Bredden er 4 m.
+
+  Har formelen flere ledd, fjerner du først det som ligger lengst unna. I $F = 1{,}8 \cdot C + 32$ trekker du fra 32 før du deler på $1{,}8$.
+
+  Vanlig feil: å gjøre noe bare på den ene siden. Da er likheten ikke lenger sann.
 - **Lineær formel**: $$y = a \cdot x + b$$
+
+  I en lineær formel er $a$ og $b$ faste tall. $b$ er startverdien, altså verdien av $y$ når $x = 0$. $a$ er hvor mye $y$ endrer seg når $x$ øker med 1. Grafen er en rett linje.
+
+  Slike formler passer når noe har en fast del og en del som øker med like mye hver gang. Eksempler er en mobilregning med fast månedspris og en håndverker med oppmøtepris og timepris.
+
+  Eksempel: En snekker tar 500 kroner i oppmøte og 650 kroner per time.
+
+  $$y = 650x + 500$$
+
+  En jobb på 4 timer koster $650 \cdot 4 + 500 = 3100$ kroner.
+
+  Vanlig feil: å bytte om $a$ og $b$. Tallet som ganges med $x$, er det som kommer til for hver enhet. Det faste tallet står alene.
 
 ## Nøkkelpunkter
 - Skriv formelen, sett inn tallene og regn ut. Da ser sensor hva du har gjort.
+
+  Når du viser hvert steg, kan leseren følge tankegangen din. Det gjør det også lettere for deg å finne feil. Gjør du en slurvefeil i siste steg, viser de første stegene at metoden er riktig.
+
+  Slik gjør du det i tre steg. Skriv formelen med bokstaver. Skriv den på nytt med tallene satt inn. Regn ut, og skriv svaret med enhet.
+
+  Eksempel: Arealet av en trekant er $A = \frac{g \cdot h}{2}$. Med $g = 8$ cm og $h = 5$ cm får du
+
+  $$A = \frac{g \cdot h}{2} = \frac{8 \cdot 5}{2} = \frac{40}{2} = 20$$
+
+  Arealet er $20 \text{ cm}^2$.
+
+  Vanlig feil: å skrive bare svaret. Er svaret feil, er det da ingenting som viser hva du har tenkt.
 - Pass på enhetene i formelen. Står det at $t$ er i minutter, er svaret i minutter.
+
+  En formel fungerer bare når tallene står i de enhetene formelen er laget for. Står det at $t$ er i minutter, må du sette inn minutter. Svaret får også den enheten formelen oppgir. Les derfor teksten under formelen nøye.
+
+  Slik gjør du det: Finn enheten for hver bokstav. Gjør om tallene dine til disse enhetene før du setter inn. Skriv enheten på svaret.
+
+  Eksempel: Formelen $\text{KMI} = \frac{m}{h^2}$ krever $m$ i kg og $h$ i meter. En person er 165 cm høy og veier 60 kg. Gjør om 165 cm til $1{,}65$ m:
+
+  $$\text{KMI} = \frac{60}{1{,}65^2} = \frac{60}{2{,}7225} \approx 22{,}0$$
+
+  Vanlig feil: å sette inn $h = 165$. Da blir KMI omtrent $0{,}002$, og det gir ingen mening.
 - Når du skal vise at en formel kan skrives på en annen måte, start med den gitte formelen og forenkle steg for steg til du kommer fram.
+
+  Når oppgaven sier «vis at», kjenner du svaret allerede. Det oppgaven vil se, er veien dit. Start med den formelen du har fått. Gjør ett steg om gangen, og skriv hvert steg. Stopp når du har kommet fram til formelen oppgaven ber om.
+
+  Slik gjør du det: Sett inn de tallene som er kjente, og la bokstavene stå. Gang ut parenteser. Trekk sammen like ledd.
+
+  Eksempel: Vis at $y = 3(x + 2) - 4$ kan skrives som $y = 3x + 2$.
+
+  $$y = 3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2$$
+
+  Vanlig feil: å sette inn ett tall og vise at begge formlene gir det samme. Det viser bare at de er like for det ene tallet, ikke for alle.
 - En formel $y = ax + b$ med $b \neq 0$ gir ikke proporsjonale størrelser. Grafen går ikke gjennom origo.
+
+  Proporsjonale størrelser har formen $y = kx$, uten konstantledd. Da er $y = 0$ når $x = 0$. Med $b \neq 0$ er $y = b$ når $x = 0$, så grafen går ikke gjennom origo. Forholdet $\frac{y}{x}$ er heller ikke fast.
+
+  Eksempel: En taxitur koster $y = 15x + 50$ kroner for $x$ km. 2 km koster 80 kroner. 4 km koster 110 kroner, ikke 160. Når $x$ dobles, dobles ikke $y$.
+
+  Bruk dette når en oppgave spør om to størrelser er proporsjonale. Pek på konstantleddet, eller vis med tall at dobling ikke gir dobling.
+
+  Vanlig feil: å svare ja fordi grafen er en rett linje. Linjen må også gå gjennom origo.
 
 ## Eksamensoppgaver
 ### eksamen-1: Regn om en utenlandsk karakter

@@ -6,14 +6,110 @@ En stokastisk variabel $X$ er et tall som bestemmes av utfallet i et tilfeldig f
 
 ## Regler
 - **Sannsynlighetsfordeling**: $$\sum_{k} P(X = k) = 1$$
+
+  En sannsynlighetsfordeling lister opp alle verdiene $X$ kan ha, med sannsynligheten for hver av dem. Tegnet $\sum_{k}$ betyr at du legger sammen over alle verdiene $k$. Summen må bli 1, fordi $X$ alltid får nøyaktig én av verdiene. Hendelsene $X = 0$, $X = 1$ og så videre kan ikke skje samtidig, og til sammen dekker de alle utfall.
+
+  Eksempel: Et lodd gir 0 kr med sannsynlighet $0{,}9$, 50 kr med sannsynlighet $0{,}08$ og 500 kr med sannsynlighet $0{,}02$. La $X$ være gevinsten. Da er
+
+  $$P(X = 0) + P(X = 50) + P(X = 500) = 0{,}9 + 0{,}08 + 0{,}02 = 1$$
+
+  Fordelingen er gyldig.
+
+  Bruk regelen til å kontrollere en fordeling du har regnet ut, eller til å finne én manglende sannsynlighet.
+
+  Vanlig feil: å glemme en verdi, ofte $X = 0$. Da blir summen mindre enn 1.
 - **Relativ frekvens som estimat** ($N$ gjentak): $$P(A) \approx \frac{\text{antall ganger } A \text{ inntraff}}{N}$$
+
+  Den relative frekvensen er andelen av gjentakene der $A$ inntraff. $N$ er antall gjentak. Når du ikke kan regne ut sannsynligheten eksakt, kan du gjenta forsøket mange ganger og bruke andelen som et anslag. Det kan være ekte data eller en simulering på datamaskinen.
+
+  Eksempel: En nettbutikk har 1000 bestillinger, og 230 av dem blir returnert. Et anslag for sannsynligheten for retur er
+
+  $$P(\text{retur}) \approx \frac{230}{1000} = 0{,}23$$
+
+  I en simulering gjør du det samme. Kjører du 10 000 gjentak og $A$ inntreffer 1683 ganger, er anslaget $\frac{1683}{10\,000} \approx 0{,}168$.
+
+  Vanlig feil: å tro at anslaget er eksakt. Med få gjentak kan den relative frekvensen ligge langt fra den sanne sannsynligheten. Skriv derfor «omtrent» eller $\approx$ i svaret.
 - **Store talls lov**: $$\frac{\text{antall ganger } A \text{ inntraff}}{N} \to P(A) \quad\text{når } N \to \infty$$
+
+  Store talls lov sier at den relative frekvensen kommer nærmere og nærmere $P(A)$ når antall gjentak $N$ vokser. Hvert enkelt forsøk er tilfeldig, men den tilfeldige variasjonen jevner seg ut over mange gjentak. Det er derfor simulering virker.
+
+  Eksempel: Kaster du en mynt 10 ganger, er det ikke uvanlig å få 7 kron. Den relative frekvensen blir da $0{,}7$. Kaster du 10 000 ganger, havner andelen kron nesten alltid mellom $0{,}49$ og $0{,}51$.
+
+  Variasjonen blir mindre jo større $N$ er. Den blir omtrent halvert når du firedobler antall gjentak.
+
+  Vanlig feil: å tro at loven gjelder på kort sikt. Har mynten gitt kron fem ganger på rad, er sannsynligheten for kron fortsatt $0{,}5$ i neste kast. Loven sier ikke at mynten «tar igjen» det den skylder. Den sier at enkeltutslag betyr mindre og mindre når $N$ blir stor.
 
 ## Nøkkelpunkter
 - Skriv opp hvilke verdier $X$ kan ha, og kontroller at sannsynlighetene summerer til 1.
+
+  En liste over verdiene gjør det tydelig hva $X$ teller, og hjelper deg å oppdage verdier du har glemt. Summen er en enkel kontroll av hele utregningen. Blir den ikke 1, er noe galt.
+
+  Fremgangsmåte:
+
+  1. Finn den minste og den største verdien $X$ kan ha.
+  2. Skriv opp alle verdiene mellom.
+  3. Regn ut sannsynligheten for hver.
+  4. Legg sammen og kontroller at summen er 1.
+
+  Eksempel: $X$ er antall seksere på to terningkast. $X$ kan være 0, 1 eller 2. Én sekser kan komme i første eller andre kast, så
+
+  $$P(X = 0) = \frac{25}{36}, \qquad P(X = 1) = \frac{10}{36}, \qquad P(X = 2) = \frac{1}{36}$$
+
+  Summen er $\frac{36}{36} = 1$.
+
+  Vanlig feil: å regne $P(X = 1) = \frac{5}{36}$ og glemme at sekseren kan komme i begge kastene. Da blir summen $\frac{31}{36}$, og kontrollen avslører feilen.
 - En simulering gir bare et estimat. Bruk mange gjentak (10 000 eller flere), og kjør gjerne programmet flere ganger for å se hvor mye svaret varierer.
+
+  En simulering bygger på tilfeldige tall. Kjører du programmet på nytt, får du et litt annet svar. Svaret er derfor et anslag, ikke en eksakt verdi. Jo flere gjentak, desto mindre varierer svaret.
+
+  Fremgangsmåte: bruk minst 10 000 gjentak. Kjør programmet tre eller fire ganger, og se hvor mange desimaler som er stabile. Oppgi bare de desimalene.
+
+  Eksempel: Den eksakte sannsynligheten for sum 8 med to terninger er $\frac{5}{36} \approx 0{,}139$. Med $N = 100$ kan simuleringen like gjerne gi $0{,}10$ som $0{,}18$. Med $N = 100\,000$ ligger svaret nesten alltid mellom $0{,}136$ og $0{,}142$.
+
+  Er sannsynligheten svært liten, trenger du enda flere gjentak. Ellers inntreffer hendelsen nesten aldri i simuleringen.
+
+  Vanlig feil: å oppgi mange desimaler fra én kjøring, som om svaret var eksakt.
 - Bruk `random.randint(1, 6)` for en terning og `random.random() < p` for en hendelse med sannsynlighet $p$.
+
+  `random.randint(1, 6)` gir et tilfeldig heltall fra og med 1 til og med 6. Hvert tall har sannsynlighet $\frac{1}{6}$, akkurat som en terning. `random.random()` gir et tilfeldig desimaltall mellom 0 og 1. Det er mindre enn $p$ med sannsynlighet $p$. Derfor simulerer `random.random() < p` en hendelse med sannsynlighet $p$.
+
+  Eksempel: 20 kunder kommer inn, og hver kjøper med sannsynlighet $0{,}3$. Programmet anslår sannsynligheten for at minst 8 kjøper:
+
+  ```python
+  import random
+
+  N = 10000
+  treff = 0
+  for i in range(N):
+      kjop = 0
+      for j in range(20):
+          if random.random() < 0.3:
+              kjop = kjop + 1
+      if kjop >= 8:
+          treff = treff + 1
+  print(treff / N)
+  ```
+
+  Programmet gir omtrent $0{,}23$. Binomisk fordeling gir det eksakte svaret $P(X \geq 8) \approx 0{,}228$.
+
+  Vanlig feil: å skrive `random.randint(0, 6)`. Det gir sju mulige verdier, også 0, og da er det ikke en terning.
 - Simulering er nyttig når forsøket har mange steg eller regler som er vanskelige å regne på. Sammenlign med eksakt utregning når det går.
+
+  Noen forsøk har mange steg, eller regler som gjør det vanskelig å telle utfall. Et eksempel er et spill som varer til én spiller har 50 poeng. Da er simulering ofte den enkleste veien. Programmet trenger bare reglene, ikke en formel.
+
+  Fremgangsmåte:
+
+  1. Skriv en funksjon som simulerer ett forsøk etter reglene.
+  2. Gjenta forsøket mange ganger, og tell hvor ofte hendelsen inntreffer.
+  3. Test programmet på en enklere versjon der du kan regne ut svaret eksakt.
+
+  Eksempel på steg 3: Sannsynligheten for minst to seksere på fem kast er eksakt
+
+  $$1 - \left(\frac{5}{6}\right)^5 - 5 \cdot \frac{1}{6} \cdot \left(\frac{5}{6}\right)^4 \approx 0{,}196$$
+
+  Gir simuleringen omtrent $0{,}196$, kan du stole mer på programmet når du bruker det på det vanskelige spillet.
+
+  Vanlig feil: å stole blindt på et program med en feil. En sammenligning med eksakt utregning avslører feil som `random.randint(0, 6)` eller en løkke som går én gang for lite.
 
 ## Eksamensoppgaver
 ### eksamen-1: Glemt kode på en lås

@@ -6,14 +6,102 @@ Etterspørselen sier hvor mange enheter kundene vil kjøpe til en gitt pris. Hø
 
 ## Regler
 - **Inntekt som funksjon av prisen** (etterspørsel $E(p)$): $$I(p) = p \cdot E(p)$$
+
+  Etterspørselen $E(p)$ er hvor mange enheter kundene vil kjøpe når prisen er $p$. Inntekten er prisen ganger antallet som blir solgt. Her står $E$ for etterspørsel, ikke for enhetskostnad.
+
+  Hvorfor inntekten har et toppunkt: med lav pris selger du mye, men tjener lite per enhet. Med høy pris tjener du mye per enhet, men selger lite. Et sted mellom gir den største inntekten.
+
+  Eksempel: etterspørselen er $E(p) = 900 - 15p$ enheter per uke. Da er
+
+  $$I(p) = p\left(900 - 15p\right) = 900p - 15p^2$$
+
+  Med prisen $20$ kroner selges $E(20) = 600$ enheter, og inntekten er $I(20) = 12\,000$ kroner per uke.
+
+  Vanlig feil: å bruke $E(p)$ som inntekt. $E(p)$ er et antall enheter, ikke et kronebeløp.
 - **Pris som gir størst inntekt**: $$I'(p) = 0$$
+
+  Den største inntekten finner du som et vanlig toppunkt: deriver $I(p)$ med hensyn på prisen, sett lik null og sjekk fortegnet.
+
+  $I'(p)$ er hvor mye inntekten endrer seg når prisen øker med én krone. Er $I'(p) > 0$, lønner det seg å øke prisen. Er $I'(p) < 0$, lønner det seg å sette den ned.
+
+  Eksempel: $I(p) = 900p - 15p^2$ gir
+
+  $$I'(p) = 900 - 30p = 0 \;\Rightarrow\; p = 30$$
+
+  $I'$ er positiv for $p < 30$ og negativ for $p > 30$, så det er et toppunkt. Prisen $30$ kroner gir størst inntekt: $I(30) = 13\,500$ kroner, med $E(30) = 450$ solgte enheter.
+
+  Er $E(p)$ eksponentiell, trenger du produktregelen for å derivere $p \cdot E(p)$.
+
+  Vanlig feil: å derivere etterspørselen i stedet for inntekten. $E'(p) = 0$ sier ingenting om største inntekt.
 - **Fra etterspørsel til pris** (løs $x = E(p)$ for $p$): $$I(x) = p(x) \cdot x$$
+
+  Kostnaden avhenger av hvor mange enheter du lager, $x$. For å kunne regne med både inntekt og kostnad må inntekten også være en funksjon av $x$. Da snur du etterspørselen: i stedet for «antall som funksjon av pris» får du «pris som funksjon av antall».
+
+  Slik gjør du det: sett $x = E(p)$, løs likningen for $p$, og bruk $I(x) = p(x) \cdot x$.
+
+  Eksempel: $x = 900 - 15p$ gir $15p = 900 - x$, altså
+
+  $$p(x) = 60 - \frac{x}{15} \qquad I(x) = 60x - \frac{x^2}{15}$$
+
+  Kontroll: $I'(x) = 60 - \frac{2x}{15} = 0$ gir $x = 450$, og $p(450) = 30$. Det er samme pris som vi fant med $I(p)$. De to måtene gir alltid samme svar.
+
+  Vanlig feil: å bytte fortegn feil når du løser for $p$. Sett inn et tall og kontroller: $p(600)$ skal gi $20$, fordi $E(20) = 600$.
 
 ## Nøkkelpunkter
 - Pass på hvilken variabel oppgaven bruker: $I(p)$ er inntekt som funksjon av pris, $I(x)$ som funksjon av antall.
+
+  $I(p)$ og $I(x)$ beskriver den samme inntekten, men med ulik variabel. Derfor betyr de deriverte forskjellige ting. $I'(p)$ er endringen i inntekt per krone prisøkning. $I'(x)$ er grenseinntekten, endringen per ekstra solgte enhet.
+
+  Slik gjør du det: les hva oppgaven gir og hva den spør etter. Svar med pris i kroner når den spør etter pris, og med antall når den spør etter antall.
+
+  Eksempel: med $E(p) = 900 - 15p$ er $I'(p) = 900 - 30p$ og $I'(20) = 300$. Å øke prisen fra 20 til 21 kroner gir om lag 300 kroner mer i inntekt. Ved samme salg, $x = 600$, er $I'(x) = 60 - \frac{2 \cdot 600}{15} = -20$. Å selge én enhet til ved å senke prisen gir om lag 20 kroner mindre. Begge sier at prisen bør opp.
+
+  Vanlig feil: å svare $x = 450$ når oppgaven spør hvilken pris som gir størst inntekt. Svaret er $p = 30$ kroner.
 - Når både kostnad og etterspørsel er gitt, skriv prisen som funksjon av $x$ først. Da kan $O(x) = I(x) - K(x)$ maksimeres.
+
+  Kostnaden $K(x)$ avhenger av antall enheter, mens etterspørselen gir antallet ut fra prisen. For å finne største overskudd må alt stå med samme variabel. Det enkleste er $x$.
+
+  Slik gjør du det:
+
+  1. Løs etterspørselen for $p$, så du får $p(x)$.
+  2. Sett opp $O(x) = p(x) \cdot x - K(x)$.
+  3. Løs $O'(x) = 0$ og sjekk fortegnet.
+  4. Regn ut prisen $p(x)$ og overskuddet $O(x)$.
+
+  Eksempel: $x = 1200 - 20p$ gir $p(x) = 60 - 0{,}05x$. Med $K(x) = 0{,}03x^2 + 12x + 1500$ blir
+
+  $$O(x) = 60x - 0{,}05x^2 - 0{,}03x^2 - 12x - 1500 = -0{,}08x^2 + 48x - 1500$$
+
+  $O'(x) = -0{,}16x + 48 = 0$ gir $x = 300$. Prisen er $p(300) = 45$ kroner, og overskuddet er $O(300) = 5700$ kroner.
+
+  Vanlig feil: å blande $p$ og $x$ i samme uttrykk. Da kan du ikke derivere riktig.
 - Sjekk at prisen ligger innenfor definisjonsmengden til modellen.
+
+  En etterspørselsmodell gjelder bare for priser der den gir mening. Etterspørselen kan ikke være negativ, og modellen er ofte bare testet for et visst prisområde. Ligger toppunktet utenfor, er det ikke svaret.
+
+  Slik gjør du det: finn toppunktet, sjekk at det ligger i definisjonsmengden, og se på endepunktene hvis det ikke gjør det.
+
+  Eksempel: $E(p) = 900 - 15p$ gjelder bare for $p \in [10, 25]$. Toppunktet $p = 30$ ligger utenfor. $I'(p) = 900 - 30p$ er positiv på hele $[10, 25]$, så inntekten vokser hele veien. Største inntekt er i endepunktet:
+
+  $$I(25) = 900 \cdot 25 - 15 \cdot 25^2 = 13\,125$$
+
+  Prisen $25$ kroner gir størst inntekt innenfor modellen.
+
+  Vanlig feil: å oppgi en pris der modellen gir negativ etterspørsel. Med $E(p) = 900 - 15p$ gir alle priser over 60 kroner et negativt antall.
 - Regresjon på en tabell med pris og etterspørsel gir ofte en eksponentiell modell.
+
+  Øker prisen med én krone, mister bedriften ofte en fast prosent av kundene, ikke et fast antall. Da avtar etterspørselen eksponentielt med prisen, og modellen blir $E(p) = a \cdot b^p$ med $0 < b < 1$.
+
+  Slik gjør du det på del 2:
+
+  1. Legg prisene og etterspørselen inn i et regneark.
+  2. Velg eksponentiell regresjon og les av $a$ og $b$.
+  3. Sjekk at kurven ligger nær punktene.
+  4. Sett opp $I(p) = p \cdot E(p)$ og finn toppunktet med CAS.
+
+  Eksempel: en tabell gir etterspørselen 668, 446, 298 og 199 enheter ved prisene 20, 40, 60 og 80 kroner. Eksponentiell regresjon gir $E(p) \approx 1000 \cdot 0{,}98^p$. Hver krone i prisøkning koster altså om lag $2\,\%$ av kundene. Da er $I(p) = 1000p \cdot 0{,}98^p$, og $I'(p) = 0$ gir $p = -\frac{1}{\ln 0{,}98} \approx 49{,}5$ kroner. Prisen ligger innenfor prisene i tabellen, så svaret bygger ikke på at modellen gjelder utenfor dataene.
+
+  Vanlig feil: å velge lineær regresjon uten å se på punktene. Avtar etterspørselen med en fast faktor, bommer en rett linje for høye priser.
 
 ## Eksamensoppgaver
 ### eksamen-4: Pris som gir høyest inntekt

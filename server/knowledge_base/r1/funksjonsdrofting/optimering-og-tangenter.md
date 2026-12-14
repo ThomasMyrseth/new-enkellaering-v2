@@ -6,14 +6,86 @@ Optimering betyr å finne største eller minste verdi av en størrelse. Vi uttry
 
 ## Regler
 - **Størst eller minst verdi** ($f$ kontinuerlig på $[a, b]$): $$\text{sammenlign } f(a),\; f(b) \text{ og } f(x_0) \text{ der } f'(x_0) = 0$$
+
+  En kontinuerlig funksjon på et lukket intervall har alltid en største og en minste verdi. De ligger enten i et punkt inne i intervallet der tangenten er vannrett, eller i et av endepunktene. Derfor holder det å regne ut $f$ i disse kandidatene og velge den største og den minste.
+
+  Eksempel: $f(x) = -x^2 + 4x$ på $[0, 5]$. $f'(x) = -2x + 4 = 0$ gir $x_0 = 2$.
+
+  $$f(0) = 0 \qquad f(2) = 4 \qquad f(5) = -25 + 20 = -5$$
+
+  Største verdi er 4, i $x = 2$. Minste verdi er $-5$, i endepunktet $x = 5$.
+
+  Vanlig feil: å bare se på punktene der $f'(x) = 0$. Da går du glipp av endepunktene, som ofte gir svaret.
 - **Tangenten i** $(t, f(t))$: $$y = f'(t)(x - t) + f(t)$$
+
+  Dette er den vanlige tangentformelen, men tangeringspunktet har fått navnet $t$. Da er $x$ og $y$ fortsatt ledige til å beskrive linjen, mens $t$ er det ukjente punktet vi leter etter. Bruk formen når du ikke vet hvor tangenten treffer grafen, for eksempel når stigningstallet er gitt.
+
+  Eksempel: Finn tangenten til $f(x) = x^2$ med stigningstall 4. Da er $f'(t) = 2t = 4$, så $t = 2$ og $f(2) = 4$:
+
+  $$y = 4(x - 2) + 4 = 4x - 4$$
+
+  Vanlig feil: å bruke $x$ både for tangeringspunktet og som variabel i linjen. Da blandes de to sammen, og likningen blir feil.
 - **Tangent gjennom et gitt punkt** $(p, q)$ (løs for $t$): $$q = f'(t)(p - t) + f(t)$$
+
+  Punktet $(p, q)$ ligger på tangenten, men ikke nødvendigvis på grafen. Tangentlinjen må gå gjennom punktet, så vi setter $x = p$ og $y = q$ inn i tangentlikningen. Da får vi en likning der bare $t$ er ukjent. Hver løsning $t$ gir én tangent, så det kan finnes flere.
+
+  Eksempel: Tangenter til $f(x) = x^2$ gjennom $(1, -3)$:
+
+  $$-3 = 2t(1 - t) + t^2 \quad\Rightarrow\quad t^2 - 2t - 3 = 0 \quad\Rightarrow\quad t = 3 \;\text{ eller }\; t = -1$$
+
+  Det gir tangentene $y = 6x - 9$ og $y = -2x - 1$. Begge går gjennom $(1, -3)$.
+
+  Vanlig feil: å bruke $(p, q)$ som tangeringspunkt og regne ut $f'(p)$. Punktet ligger ikke på grafen.
 
 ## Nøkkelpunkter
 - Lag en skisse og sett navn på variabelen. Skriv størrelsen som funksjon av denne ene variabelen.
+
+  Du kan bare derivere en funksjon av én variabel. Skissen viser hvilke lengder som henger sammen. Har du to ukjente, bruker du en opplysning fra teksten til å uttrykke den ene ved den andre.
+
+  Slik gjør du det: tegn, sett navn på lengdene, skriv en formel for størrelsen, og bytt ut den ekstra variabelen.
+
+  Eksempel: Et rektangulært område langs en mur skal gjerdes inn på tre sider med 100 m gjerde. Kall sidene vinkelrett på muren $x$. Da blir siden langs muren $100 - 2x$, og arealet er
+
+  $$A(x) = x(100 - 2x) = 100x - 2x^2$$
+
+  $A'(x) = 100 - 4x = 0$ gir $x = 25$ og $A(25) = 25 \cdot 50 = 1250$ m².
+
+  Vanlig feil: å sette opp $A = x \cdot y$ og prøve å derivere uten å bli kvitt $y$.
 - Finn definisjonsmengden ut fra situasjonen, og husk endepunktene.
+
+  Situasjonen setter grenser: lengder kan ikke være negative, og du kan ikke klippe bort mer enn det finnes. Definisjonsmengden avgjør hvilke løsninger av $f'(x) = 0$ som gjelder, og hvilke endepunkter du må sjekke.
+
+  Eksempel: Fra et kvadratisk ark med side 12 cm klipper du bort et kvadrat med side $x$ i hvert hjørne og bretter til en eske. Volumet er $V(x) = x(12 - 2x)^2$, og $12 - 2x > 0$ gir $0 < x < 6$. Derivasjon gir
+
+  $$V'(x) = 12(x - 2)(x - 6)$$
+
+  $x = 6$ er utenfor $D_V$. I endepunktene er volumet 0, så $x = 2$ gir det største volumet, $V(2) = 2 \cdot 8^2 = 128$ cm³.
+
+  Vanlig feil: å beholde en løsning utenfor definisjonsmengden, eller å glemme endepunktene når intervallet er lukket.
 - En tangent gjennom origo: sett $x = 0$ og $y = 0$ i tangentlikningen.
+
+  Dette er regelen for tangent gjennom et gitt punkt, med punktet $(0, 0)$. Skriv tangenten i et ukjent punkt $(t, f(t))$, og krev at linjen går gjennom origo. Da får du likningen $0 = f'(t)(0 - t) + f(t)$, altså $f(t) = t \cdot f'(t)$.
+
+  Eksempel: $f(x) = e^x$. Tangenten i $t$ er $y = e^t(x - t) + e^t$. Med $x = 0$ og $y = 0$:
+
+  $$0 = -t e^t + e^t = e^t(1 - t) \quad\Rightarrow\quad t = 1$$
+
+  Tangeringspunktet er $(1, e)$, og tangenten er $y = ex$.
+
+  Vanlig feil: å sette $t = 0$ i stedet for $x = 0$. Da finner du tangenten i punktet med $x = 0$, som sjelden går gjennom origo.
 - På del 2 kan du løse $f'(x) = 0$ med CAS, men vis hvilken funksjon du deriverer.
+
+  Sensor skal kunne følge tankegangen. CAS-utskriften må derfor vise hvordan du har satt opp funksjonen, ikke bare svaret. Skriv også en kort setning om hva du gjør og hva svaret betyr.
+
+  Slik gjør du det: definer funksjonen i CAS, løs $f'(x) = 0$ med riktig betingelse, regn ut funksjonsverdien, og sjekk endepunktene.
+
+  Eksempel: En eske uten lokk har kvadratisk bunn med side $x$ og volum 500 cm³. Overflaten er $O(x) = x^2 + \frac{2000}{x}$. I CAS:
+
+  $$O'(x) = 0 \;\Rightarrow\; x = 10 \qquad O(10) = 100 + 200 = 300$$
+
+  Svar: Overflaten er minst, 300 cm², når siden i bunnen er 10 cm.
+
+  Vanlig feil: å bare skrive «$x = 10$» uten å vise funksjonen, eller å glemme å avgjøre om det er et maksimum eller et minimum.
 
 ## Eksamensoppgaver
 ### eksamen-3: Største rektangel under en graf

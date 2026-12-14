@@ -6,19 +6,165 @@ Mange praktiske oppgaver handler om å dele en figur i kjente deler: trekanter, 
 
 ## Regler
 - **Trekant**: $$A = \frac{g \cdot h}{2}$$
+
+  $g$ er grunnlinjen, altså en av sidene i trekanten. $h$ er høyden, som er den vinkelrette avstanden fra grunnlinjen opp til det motsatte hjørnet. Arealet er grunnlinjen ganget med høyden, delt på 2.
+
+  Hvorfor deler vi på 2? Tegn et rektangel med samme grunnlinje og høyde rundt trekanten. Trekanten fyller nøyaktig halvparten av rektangelet.
+
+  Bruk formelen på alle trekanter, og når du deler en sammensatt figur i enklere deler.
+
+  Eksempel: gavlen på et hus er en trekant med grunnlinje 8 m og høyde 3 m.
+
+  $$A = \frac{8 \cdot 3}{2} = 12 \text{ m}^2$$
+
+  Vanlig feil: å bruke en skrå side som høyde. Høyden må stå vinkelrett på grunnlinjen.
 - **Parallellogram**: $$A = g \cdot h$$
+
+  Et parallellogram er en firkant der motstående sider er parallelle. $g$ er grunnlinjen, og $h$ er høyden, altså den vinkelrette avstanden mellom grunnlinjen og siden overfor.
+
+  Hvorfor er arealet $g \cdot h$? Klipp av trekanten på den ene siden og flytt den over til den andre. Da får du et rektangel med samme grunnlinje og høyde. Arealet endrer seg ikke når du flytter biter.
+
+  Eksempel: et parallellogram har grunnlinje 6 m, høyde 4 m og skrå sider på 5 m.
+
+  $$A = 6 \cdot 4 = 24 \text{ m}^2$$
+
+  Vanlig feil: å gange grunnlinjen med den skrå siden, $6 \cdot 5 = 30$. Den skrå siden er lengre enn høyden, så svaret blir for stort.
 - **Trapes** (parallelle sider $a$ og $b$): $$A = \frac{(a + b) \cdot h}{2}$$
+
+  Et trapes er en firkant med to parallelle sider, $a$ og $b$. Høyden $h$ er den vinkelrette avstanden mellom dem. Formelen tar gjennomsnittet av de to parallelle sidene, $\frac{a + b}{2}$, og ganger med høyden.
+
+  Hvorfor? Legg to like trapeser sammen, det ene opp ned. Da får du et parallellogram med grunnlinje $a + b$ og høyde $h$. Ett trapes er halvparten av det.
+
+  Eksempel: et hagebed har parallelle sider på 7 m og 4 m, og avstanden mellom dem er 3 m.
+
+  $$A = \frac{(7 + 4) \cdot 3}{2} = \frac{33}{2} = 16{,}5 \text{ m}^2$$
+
+  Vanlig feil: å bruke en av de skrå sidene som $a$ eller $b$. Bare de to parallelle sidene skal inn i parentesen. Husk også å dele på 2.
 - **Sirkel**: $$A = \pi r^2 \qquad O = 2\pi r$$
+
+  $r$ er radien, altså avstanden fra sentrum ut til sirkelen. Diameteren er $d = 2r$. $\pi \approx 3{,}14$ er forholdet mellom omkretsen og diameteren. Det er likt for alle sirkler. Derfor er omkretsen $O = \pi \cdot d = 2\pi r$. Arealet $A = \pi r^2$ sier hvor stor flate sirkelen dekker.
+
+  Arealet har enhet i kvadrat, for eksempel $\text{m}^2$. Omkretsen er en lengde, for eksempel m.
+
+  Eksempel: et rundt bord har radius 0,6 m.
+
+  $$A = \pi \cdot 0{,}6^2 \approx 1{,}13 \text{ m}^2 \qquad O = 2\pi \cdot 0{,}6 \approx 3{,}77 \text{ m}$$
+
+  Vanlig feil: å sette inn diameteren som $r$. Står det at bordet er 1,2 m i diameter, er radien 0,6 m. En annen feil er å bytte om formlene. Husk at arealet har $r^2$, og at kvadratet hører til kvadratmeter.
 - **Sylinder**: $$V = \pi r^2 h$$
+
+  En sylinder er et rett prisme med en sirkel som grunnflate, for eksempel en boks eller en tank. Volumet er grunnflaten ganget med høyden. Grunnflaten er en sirkel med areal $\pi r^2$. Derfor er $V = \pi r^2 h$, der $r$ er radien i bunnen og $h$ er høyden.
+
+  Tenk deg at du stabler sirkelskiver oppå hverandre til høyden $h$. Volumet blir arealet av én skive ganget med hvor høy stabelen er.
+
+  Eksempel: et glass har radius 4 cm og høyde 10 cm.
+
+  $$V = \pi \cdot 4^2 \cdot 10 = 160\pi \approx 503 \text{ cm}^3$$
+
+  Siden 1 liter er $1000 \text{ cm}^3$, rommer glasset omtrent en halv liter.
+
+  Vanlig feil: å bruke diameteren i stedet for radien. Da blir volumet fire ganger for stort.
 - **Kjegle**: $$V = \frac{\pi r^2 h}{3}$$
+
+  En kjegle har en sirkel som grunnflate og en spiss på toppen. $r$ er radien i grunnflaten, og $h$ er høyden, som er den loddrette avstanden fra grunnflaten opp til spissen. Volumet er en tredel av volumet til en sylinder med samme grunnflate og høyde.
+
+  Hvorfor en tredel? Fyller du en kjegle med vann og heller den over i en sylinder med samme radius og høyde, må du gjøre det tre ganger for å fylle sylinderen.
+
+  Eksempel: en iskremkjeks har radius 3 cm og høyde 12 cm.
+
+  $$V = \frac{\pi \cdot 3^2 \cdot 12}{3} = 36\pi \approx 113 \text{ cm}^3$$
+
+  Vanlig feil: å bruke den skrå sidekanten som høyde. Høyden er den loddrette avstanden. Finner du bare sidekanten, kan du bruke Pytagoras for å finne høyden. En annen feil er å glemme å dele på 3.
 - **Pytagoras** (rettvinklet trekant, hypotenus $c$): $$a^2 + b^2 = c^2$$
+
+  Pytagoras gjelder bare i rettvinklede trekanter. $a$ og $b$ er katetene, de to sidene som danner den rette vinkelen. $c$ er hypotenusen, den lengste siden, som ligger rett overfor den rette vinkelen. Kvadratet av hypotenusen er lik summen av kvadratene av katetene.
+
+  Bruk setningen når du kjenner to sider og skal finne den tredje. Det gjelder for eksempel skrå sider i takstoler, avstander på kart og diagonaler. Du kan også bruke den til å sjekke om en vinkel er rett.
+
+  Eksempel: en stige står 1,5 m fra veggen og når 4 m opp på veggen. Hvor lang er stigen?
+
+  $$c^2 = 1{,}5^2 + 4^2 = 2{,}25 + 16 = 18{,}25 \quad\Rightarrow\quad c = \sqrt{18{,}25} \approx 4{,}27 \text{ m}$$
+
+  Skal du finne en katet, trekker du fra: er $c = 5$ og $a = 3$, blir $b^2 = 25 - 9 = 16$, så $b = 4$.
+
+  Vanlig feil: å legge sammen kvadratene når du skal finne en katet. Sjekk at hypotenusen blir den lengste siden.
 
 ## Nøkkelpunkter
 - Omkretsen av en halvsirkel er halve sirkelbuen pluss diameteren.
+
+  Omkretsen er hele veien rundt figuren. En halvsirkel har to deler: den buede delen og den rette kanten. Den buede delen er halvparten av omkretsen til hele sirkelen, altså $\frac{2\pi r}{2} = \pi r$. Den rette kanten er diameteren, $2r$.
+
+  Slik regner du:
+  1. Regn ut halve sirkelbuen: $\pi r$.
+  2. Legg til diameteren: $2r$.
+  3. Omkretsen er $\pi r + 2r$.
+
+  Eksempel: et bed har form som en halvsirkel med radius 3 m.
+
+  $$O = \pi \cdot 3 + 2 \cdot 3 = 3\pi + 6 \approx 15{,}4 \text{ m}$$
+
+  Det trengs altså omtrent 15,4 m kantstein rundt bedet.
+
+  Vanlig feil: å bare ta halve sirkelbuen og glemme den rette kanten. Tegn figuren og følg kanten hele veien rundt.
 - Høyden i en trekant står vinkelrett på grunnlinjen. Den kan ligge utenfor trekanten.
+
+  Høyden er den korteste avstanden fra grunnlinjen til hjørnet overfor. Den står derfor vinkelrett, altså i $90^\circ$, på grunnlinjen. Har trekanten en stump vinkel, kan høyden falle utenfor trekanten. Da må du tenke deg grunnlinjen forlenget.
+
+  Slik finner du høyden:
+  1. Velg en side som grunnlinje.
+  2. Gå fra hjørnet overfor rett ned mot linjen gjennom grunnlinjen.
+  3. Avstanden er høyden, også om den treffer utenfor selve siden.
+
+  Eksempel: en trekant har hjørnene $(0, 0)$, $(4, 0)$ og $(6, 3)$. Grunnlinjen langs $x$-aksen er 4. Hjørnet $(6, 3)$ ligger 3 over $x$-aksen, men til høyre for grunnlinjen. Høyden er likevel 3:
+
+  $$A = \frac{4 \cdot 3}{2} = 6$$
+
+  Vanlig feil: å bruke en skrå side som høyde fordi høyden ikke ligger inne i trekanten.
 - På del 1 svarer du med $\pi$, for eksempel $3\pi$, eller bruker $\pi \approx 3{,}14$.
+
+  På del 1 har du ikke kalkulator. Derfor kan du la $\pi$ stå i svaret, for eksempel $3\pi$. Det er et eksakt svar. Vil du ha et tall, bruker du $\pi \approx 3{,}14$ og skriver at svaret er omtrentlig.
+
+  Slik gjør du det:
+  1. Regn ut alt annet enn $\pi$ først.
+  2. Skriv svaret som et tall ganger $\pi$.
+  3. Trenger du et tall, ganger du med 3,14 til slutt og bruker $\approx$.
+
+  Eksempel: en sirkel har radius 5 m.
+
+  $$A = \pi \cdot 5^2 = 25\pi \approx 25 \cdot 3{,}14 = 78{,}5 \text{ m}^2$$
+
+  Svaret $25\pi \text{ m}^2$ er like godt. Skal du sammenligne med et annet areal, er tallet ofte enklest.
+
+  Vanlig feil: å runde $\pi$ til 3 uten å si det. Skriv alltid $\approx$ når svaret er avrundet.
 - Avkortet kjegle: finn høyden til hele kjeglen med formlikhet, og regn ut volum av hel kjegle minus toppen.
+
+  En avkortet kjegle er en kjegle der toppen er skåret av, for eksempel en blomsterpotte eller en bøtte. Det finnes ingen enkel formel i 2P for den. Tenk deg i stedet at du har en hel kjegle og fjerner en liten kjegle på toppen. Den lille kjeglen er formlik med den store, så forholdet mellom radiene er likt forholdet mellom høydene.
+
+  Slik gjør du det:
+  1. Kall høyden til hele kjeglen $H$. Toppen har høyde $H$ minus høyden til den avkortede kjeglen.
+  2. Sett opp formlikhet: toppradius delt på bunnradius er lik topphøyde delt på $H$. Løs for $H$.
+  3. Regn ut volumet av hel kjegle minus volumet av toppen.
+
+  Eksempel: bunnen har radius 0,9 m, toppen 0,3 m, og høyden er 1,2 m. Forholdet er $\frac{0{,}3}{0{,}9} = \frac{1}{3}$:
+
+  $$\frac{H - 1{,}2}{H} = \frac{1}{3} \quad\Rightarrow\quad H = 1{,}8$$
+
+  Toppen har høyde 0,6 m.
+
+  $$V = \frac{\pi \cdot 0{,}9^2 \cdot 1{,}8}{3} - \frac{\pi \cdot 0{,}3^2 \cdot 0{,}6}{3} = 0{,}486\pi - 0{,}018\pi \approx 1{,}47 \text{ m}^3$$
+
+  Vanlig feil: å bruke 1,2 m som høyden til hele kjeglen.
 - $1\text{ m}^3 = 1000$ liter.
+
+  En liter er det samme som én kubikkdesimeter, $1 \text{ dm}^3$. En meter er 10 desimeter. En kube på 1 m i hver retning har derfor plass til $10 \cdot 10 \cdot 10 = 1000$ små kuber på $1 \text{ dm}^3$. Altså er $1 \text{ m}^3 = 1000$ liter. På samme måte er $1 \text{ liter} = 1000 \text{ cm}^3$.
+
+  Bruk dette når du har regnet ut et volum i kubikkmeter og skal svare i liter, for eksempel for tanker, bassenger og akvarier.
+
+  Eksempel: et basseng er 5 m langt, 3 m bredt og 1,2 m dypt.
+
+  $$V = 5 \cdot 3 \cdot 1{,}2 = 18 \text{ m}^3 = 18\,000 \text{ liter}$$
+
+  Vanlig feil: å gange med 10 eller 100, slik som når du gjør om lengder. Volum har tre dimensjoner, så faktoren blir $10^3 = 1000$.
 
 ## Eksamensoppgaver
 ### eksamen-5: Areal av fire figurer

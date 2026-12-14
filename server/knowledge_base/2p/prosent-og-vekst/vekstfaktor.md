@@ -6,17 +6,148 @@ Vekstfaktoren er tallet du ganger med for å få den nye verdien etter en prosen
 
 ## Regler
 - **Vekstfaktor ved økning** ($p\,\%$ økning): $$V = 1 + \frac{p}{100}$$
+
+  Vekstfaktoren $V$ er tallet du ganger med for å gå rett fra gammel til ny verdi. Den gamle verdien er $100\,\%$, altså 1. Øker verdien med $p\,\%$, har du $100\,\% + p\,\%$ etterpå. Det er derfor vi skriver $1 + \frac{p}{100}$.
+
+  Bruk vekstfaktor i stedet for å regne ut økningen og legge den til. Det sparer et steg, og det gjør det lett å regne flere endringer etter hverandre.
+
+  Eksempel: en sykkel koster 8 000 kroner, og prisen øker med 15 %. Da er $V = 1 + \frac{15}{100} = 1{,}15$, og
+
+  $$8000 \cdot 1{,}15 = 9200 \text{ kroner}$$
+
+  Vanlig feil: å skrive $V = 1{,}25$ for en økning på 2,5 %. Riktig er $V = 1 + \frac{2{,}5}{100} = 1{,}025$.
 - **Vekstfaktor ved nedgang** ($p\,\%$ nedgang): $$V = 1 - \frac{p}{100}$$
+
+  Ved en nedgang på $p\,\%$ har du igjen $100\,\% - p\,\%$ av den gamle verdien. Som desimaltall er det $1 - \frac{p}{100}$. Vekstfaktoren er da mindre enn 1, men større enn 0.
+
+  Bruk regelen ved salg og rabatter, verditap på bil og andre ting som synker i verdi, og når folketallet går ned.
+
+  Eksempel: en bil er verdt 250 000 kroner og taper 30 % av verdien. Vekstfaktoren er $V = 1 - \frac{30}{100} = 0{,}70$:
+
+  $$250\,000 \cdot 0{,}70 = 175\,000 \text{ kroner}$$
+
+  Vanlig feil: å gange med $0{,}30$. Da finner du hvor mye bilen har tapt i verdi, ikke hva den er verdt etterpå. Et annet typisk feilsvar er $V = 0{,}6$ for en nedgang på 4 %. Riktig er $V = 1 - 0{,}04 = 0{,}96$.
 - **Ny verdi**: $$\text{ny verdi} = \text{gammel verdi} \cdot V$$
+
+  Når du kjenner vekstfaktoren, finner du den nye verdien med én multiplikasjon. Regelen gjelder både for økning og nedgang. Det er bare $V$ som er ulik.
+
+  Tenk på det slik: ganger du med 1, endrer ingenting seg. Ganger du med litt mer enn 1, blir tallet litt større. Ganger du med litt mindre enn 1, blir tallet litt mindre.
+
+  Eksempel: en lønn på 420 000 kroner øker med 3,5 %. Da er $V = 1{,}035$, og
+
+  $$420\,000 \cdot 1{,}035 = 434\,700 \text{ kroner}$$
+
+  Kontroller med overslag: 1 % av lønnen er 4 200 kroner, så 3,5 % er litt under $15\,000$ kroner. Den nye lønnen skal da være litt under $435\,000$ kroner. Det stemmer.
+
+  Vanlig feil: å gange med 3,5 eller 0,035. Da finner du ikke den nye lønnen.
 - **Verdien før endringen**: $$\text{gammel verdi} = \frac{\text{ny verdi}}{V}$$
+
+  Her går du baklengs. Du kjenner den nye verdien og vekstfaktoren, og vil finne verdien før endringen. Siden ny verdi er gammel verdi ganget med $V$, må du dele på $V$ for å komme tilbake.
+
+  Bruk regelen når oppgaven gir prisen etter et salg eller etter en prisøkning, og spør hva det kostet før.
+
+  Eksempel: en vare koster 960 kroner etter at prisen økte med 20 %. Vekstfaktoren er $1{,}20$:
+
+  $$\text{gammel verdi} = \frac{960}{1{,}20} = 800 \text{ kroner}$$
+
+  Kontroller: $800 \cdot 1{,}20 = 960$. Det stemmer.
+
+  Vanlig feil: å trekke fra 20 % av 960, altså $960 \cdot 0{,}80 = 768$. Det blir feil, fordi økningen på 20 % ble regnet av den gamle prisen, ikke av 960 kroner.
 - **Flere endringer etter hverandre**: $$\text{ny verdi} = \text{gammel verdi} \cdot V_1 \cdot V_2 \cdots V_n$$
+
+  Hver endring har sin egen vekstfaktor. Den nye verdien etter første endring blir grunnlaget for den neste. Derfor kan du gange alle vekstfaktorene etter hverandre. $V_1$ er vekstfaktoren for første endring, $V_2$ for den andre, og så videre opp til $V_n$.
+
+  Produktet av vekstfaktorene er den samlede vekstfaktoren. Den forteller hvor stor den samlede endringen er.
+
+  Eksempel: et fond på 5 000 kroner øker med 8 %, synker med 5 % og øker så med 3 %.
+
+  $$5000 \cdot 1{,}08 \cdot 0{,}95 \cdot 1{,}03 \approx 5284 \text{ kroner}$$
+
+  Den samlede vekstfaktoren er $1{,}08 \cdot 0{,}95 \cdot 1{,}03 \approx 1{,}057$. Det er en samlet økning på omtrent 5,7 %.
+
+  Er alle endringene like, kan du bruke potens: fem økninger på 4 % gir $V = 1{,}04^5$.
+
+  Vanlig feil: å legge sammen prosentene, $8 - 5 + 3 = 6\,\%$. Det gir feil svar, fordi hver endring har sitt eget grunnlag.
 
 ## Nøkkelpunkter
 - $V > 1$ betyr økning og $V < 1$ betyr nedgang. $V = 0{,}72$ betyr 28 % nedgang, ikke 72 %.
+
+  Vekstfaktoren viser både retningen og størrelsen på endringen. Er $V$ større enn 1, øker verdien. Er $V$ mindre enn 1, synker den. Er $V = 1$, er det ingen endring.
+
+  Slik finner du prosenten fra vekstfaktoren:
+  1. Regn ut $V - 1$.
+  2. Gang med $100\,\%$.
+  3. Positivt svar er økning, negativt svar er nedgang.
+
+  Eksempel:
+
+  $$V = 0{,}72: \quad (0{,}72 - 1) \cdot 100\,\% = -28\,\%$$
+
+  Det er en nedgang på 28 %. Verdien er 72 % av det den var, så den har mistet 28 %. På samme måte gir $V = 1{,}035$ en økning på 3,5 %, og $V = 2$ gir en økning på 100 %, altså en dobling.
+
+  Vanlig feil: å lese $V = 0{,}72$ som en nedgang på 72 %. De 72 % er det som er igjen, ikke det som forsvant.
 - 10 % ned og så 10 % opp gir ikke tilbake startverdien: $0{,}9 \cdot 1{,}1 = 0{,}99$.
+
+  De to endringene har ulikt grunnlag. Nedgangen regnes av startverdien. Økningen regnes av den nye, lavere verdien. Derfor er økningen i kroner mindre enn nedgangen.
+
+  Slik ser du det med vekstfaktorer:
+  1. Skriv opp begge vekstfaktorene: $0{,}9$ og $1{,}1$.
+  2. Gang dem sammen for å få den samlede vekstfaktoren.
+  3. Les av den samlede endringen.
+
+  $$0{,}9 \cdot 1{,}1 = 0{,}99$$
+
+  Det betyr at verdien ender på 99 % av startverdien. Den har altså sunket med 1 %. Rekkefølgen spiller ingen rolle: $1{,}1 \cdot 0{,}9$ gir også $0{,}99$.
+
+  Eksempel: en aksje koster 500 kroner og faller 10 % til 450 kroner. Så stiger den 10 %. Økningen er 10 % av 450, altså 45 kroner. Aksjen ender på 495 kroner, ikke på 500.
+
+  Vanlig feil: å tro at de to endringene opphever hverandre fordi prosenttallet er likt.
 - Lik økning i kroner hvert år gir minkende prosentvis økning. Lik prosentvis økning gir voksende økning i kroner.
+
+  Dette er forskjellen mellom lineær og eksponentiell vekst. Ved lineær vekst øker verdien med det samme beløpet hvert år. Ved eksponentiell vekst øker den med den samme prosenten hvert år.
+
+  Ved lik økning i kroner blir grunnlaget større for hvert år. Det samme kronebeløpet utgjør da en stadig mindre prosent. Ved lik prosentvis økning er det motsatt. Prosenten regnes av en stadig større verdi, så økningen i kroner vokser.
+
+  Eksempel: start med 10 000 kroner.
+
+  Lineær vekst med 1 000 kroner per år: 10 000, 11 000, 12 000. Økningen er først $\frac{1000}{10\,000} = 10\,\%$, så $\frac{1000}{11\,000} \approx 9{,}1\,\%$, så $\frac{1000}{12\,000} \approx 8{,}3\,\%$.
+
+  Eksponentiell vekst med 10 % per år: 10 000, 11 000, 12 100, 13 310. Økningen i kroner er 1 000, så 1 100, så 1 210.
+
+  Bruk dette til å avgjøre om en tabell viser lineær eller eksponentiell vekst. Se på differansene og på forholdet mellom tallene som følger etter hverandre.
 - Eksamen spør ofte hva et uttrykk som $\frac{30\,000}{1{,}08 \cdot 0{,}95^2}$ forteller. Les hver faktor som én prosentvis endring.
+
+  Slike oppgaver tester om du kan lese et regnestykke baklengs. Hvert tall i uttrykket har en betydning. Tallet over brøkstreken er verdien etter endringene. Hver faktor under brøkstreken er en vekstfaktor. Å dele på vekstfaktorer betyr å regne tilbake til verdien før.
+
+  Slik leser du uttrykket:
+  1. Telleren, 30 000, er verdien i dag.
+  2. $1{,}08$ er én økning på 8 %.
+  3. $0{,}95^2 = 0{,}95 \cdot 0{,}95$ er to nedganger på 5 %.
+  4. Siden vi deler, er svaret verdien før de tre endringene.
+
+  Eksempel:
+
+  $$\frac{30\,000}{1{,}08 \cdot 0{,}95^2} = \frac{30\,000}{0{,}9747} \approx 30\,779$$
+
+  Verdien var omtrent 30 779 kroner før prisen gikk opp 8 % én gang og ned 5 % to ganger.
+
+  Vanlig feil: å tro at $0{,}95^2$ betyr én nedgang på 10 %. To nedganger på 5 % gir den samlede faktoren $0{,}9025$, altså en nedgang på 9,75 %. Et annet feilsvar er å si at uttrykket gir verdien etter endringene. Når vi deler, går vi bakover.
 - Se figuren [Vekstfaktor og vekst over tid](kb:2p/prosent-og-vekst/figur/vekstfaktor-graf) for hvordan $V$ styrer veksten.
+
+  Figuren starter med verdien 1 000 og viser grafen til $1000 \cdot V^x$, der $x$ er antall år. Du velger prosentvis endring per år og antall år $n$ med glidebrytere. Figuren viser vekstfaktoren $V$, og den gule søylen viser verdien etter $n$ år.
+
+  Slik bruker du figuren:
+  1. Sett endringen til +5 % og $n = 10$. Da er $V = 1{,}05$, og verdien blir omtrent 1 629.
+  2. Sett endringen til −5 %. Da er $V = 0{,}95$, og grafen synker. Etter 10 år er verdien omtrent 599.
+  3. Sett endringen til 0 %. Da er $V = 1$, og grafen er en vannrett linje.
+
+  Legg merke til at grafen med $V > 1$ blir brattere og brattere. Det er fordi økningen hvert år regnes av en stadig større verdi.
+
+  Eksempel: sammenlign +5 % og +10 % etter 15 år.
+
+  $$1000 \cdot 1{,}05^{15} \approx 2079 \qquad 1000 \cdot 1{,}10^{15} \approx 4177$$
+
+  Dobbelt så høy prosent gir altså mer enn dobbelt så stor økning over tid.
 
 ## Eksamensoppgaver
 ### eksamen-3: Fyll ut tabellen med vekstfaktorer

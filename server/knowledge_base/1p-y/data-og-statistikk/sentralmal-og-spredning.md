@@ -6,15 +6,94 @@ Sentralmål beskriver hva som er typisk i et datasett. Spredningsmål beskriver 
 
 ## Regler
 - **Gjennomsnitt**: $$\bar{x} = \frac{x_1 + x_2 + \ldots + x_n}{n}$$
+
+  Gjennomsnittet finner du ved å legge sammen alle verdiene og dele på hvor mange verdier det er. Her er $x_1, x_2, \ldots, x_n$ verdiene, og $n$ er antall verdier. Symbolet $\bar{x}$ leses «x strek» og betyr gjennomsnittet.
+
+  Tenk deg at du fordeler totalen helt likt. Gjennomsnittet er det hver verdi ville blitt da. Bruk det når du vil vite hva som er typisk, og dataene ikke har ekstreme verdier.
+
+  Eksempel: En frisør hadde 12, 15, 9, 14 og 10 kunder fem dager på rad.
+
+  $$\bar{x} = \frac{12 + 15 + 9 + 14 + 10}{5} = \frac{60}{5} = 12$$
+
+  Frisøren hadde i gjennomsnitt 12 kunder per dag.
+
+  Vanlig feil: å dele på feil antall. Tell verdiene nøye, også de som er like.
 - **Gjennomsnitt fra en frekvenstabell**: $$\bar{x} = \frac{\text{summen av verdi ganget med frekvens}}{\text{totalt antall}}$$
+
+  I en frekvenstabell står hver verdi bare én gang, sammen med hvor mange ganger den forekommer. Det tallet kalles frekvensen. I stedet for å skrive verdien mange ganger, ganger du verdien med frekvensen. Så legger du sammen produktene og deler på totalt antall observasjoner.
+
+  Eksempel: Et verksted telte feil på 20 biler ved EU-kontroll.
+
+  | Antall feil | 0 | 1 | 2 | 3 |
+  |---|---|---|---|---|
+  | Antall biler | 5 | 8 | 4 | 3 |
+
+  $$\bar{x} = \frac{0 \cdot 5 + 1 \cdot 8 + 2 \cdot 4 + 3 \cdot 3}{20} = \frac{25}{20} = 1{,}25$$
+
+  Bilene hadde i gjennomsnitt 1,25 feil.
+
+  Vanlig feil: å dele på antall kolonner (4) i stedet for antall biler (20). Del alltid på summen av frekvensene.
 - **Median**: den midterste verdien når dataene er sortert. Med et partall antall verdier tar du gjennomsnittet av de to midterste: $$\text{median} = \frac{x_{\frac{n}{2}} + x_{\frac{n}{2} + 1}}{2}$$
+
+  Medianen deler dataene i to like store halvdeler. Halvparten av verdiene er mindre enn eller lik medianen, og halvparten er større eller lik. Først sorterer du verdiene fra minst til størst. Er antallet $n$ et oddetall, er medianen verdien midt i rekka. Er $n$ et partall, er det ingen verdi i midten. Da tar du gjennomsnittet av verdi nummer $\frac{n}{2}$ og verdi nummer $\frac{n}{2} + 1$.
+
+  Eksempel: Temperaturen i et kjølerom ble målt seks ganger: 3, 5, 4, 6, 2 og 5 grader. Sortert blir det 2, 3, 4, 5, 5, 6. Med $n = 6$ er de midterste verdi nummer 3 og 4:
+
+  $$\text{median} = \frac{4 + 5}{2} = 4{,}5$$
+
+  Vanlig feil: å ta den midterste verdien uten å sortere først.
 - **Variasjonsbredde**: $$\text{største verdi} - \text{minste verdi}$$
+
+  Variasjonsbredden er et spredningsmål. Den sier hvor langt det er fra den minste til den største verdien. En liten variasjonsbredde betyr at verdiene ligger tett. En stor variasjonsbredde betyr at de varierer mye.
+
+  Eksempel: Et budfirma målte leveringstider på 25, 40, 18, 33 og 52 minutter.
+
+  $$52 - 18 = 34$$
+
+  Leveringstiden varierte med 34 minutter.
+
+  Husk at variasjonsbredden bare bruker to verdier. Én uvanlig verdi kan derfor gjøre den mye større. Svaret er ett tall med enhet, ikke et intervall som «fra 18 til 52».
 
 ## Nøkkelpunkter
 - Typetall er verdien som forekommer flest ganger.
+
+  Typetallet er det vanligste svaret. Du finner det ved å telle hvor mange ganger hver verdi forekommer. Et datasett kan ha flere typetall hvis flere verdier forekommer like mange ganger. Typetall passer godt når du vil vite hva som er mest populært. Et eksempel er hvilken størrelse en butikk bør ha flest av på lager.
+
+  Eksempel: En skobutikk solgte sko i størrelse 42, 43, 42, 44, 41, 42 og 43. Størrelse 42 forekommer tre ganger, oftere enn noen annen. Typetallet er 42.
+
+  Vanlig feil: å svare med frekvensen (3) i stedet for verdien (42). I en frekvenstabell er typetallet verdien i kolonnen med høyest frekvens.
 - Én ekstrem verdi trekker gjennomsnittet, men påvirker medianen lite. Velg medianen når det finnes uteliggere, for eksempel ved lønn eller boligpriser.
+
+  En uteligger er en verdi som er mye større eller mye mindre enn resten. Gjennomsnittet bruker alle verdiene, så én stor verdi drar det opp. Medianen bryr seg bare om hvilken verdi som står i midten. Derfor endrer den seg lite.
+
+  Eksempel: Et lite firma har fem ansatte. Fire tjener 450 000, 470 000, 480 000 og 500 000 kroner i året. Eieren tjener 2 000 000 kroner. Regnet i tusen kroner:
+
+  $$\bar{x} = \frac{450 + 470 + 480 + 500 + 2000}{5} = 780$$
+
+  Gjennomsnittet er 780 000 kroner, men ingen av de fire andre tjener så mye. Medianen er 480 000 kroner, og den beskriver en typisk ansatt mye bedre.
+
+  Tips: begrunn alltid valget av sentralmål. Skriv for eksempel at medianen er best fordi én verdi skiller seg ut.
 - Regneark: GJENNOMSNITT, MEDIAN, MODUS, STØRST og MINST.
+
+  I regneark slipper du å regne for hånd. Skriv dataene i en kolonne, og bruk en funksjon på hele området. MODUS gir typetallet. STØRST og MINST gir største og minste verdi, så variasjonsbredden får du som differansen mellom dem.
+
+  Eksempel: Omsetningen i en kiosk de sju dagene i en uke står i cellene B2 til B8. Da skriver du:
+  - `=GJENNOMSNITT(B2:B8)` gir 4500.
+  - `=MEDIAN(B2:B8)` gir 4200.
+  - `=MODUS(B2:B8)` gir 3800.
+  - `=STØRST(B2:B8)-MINST(B2:B8)` gir variasjonsbredden 3700.
+
+  Vanlig feil: å velge feil celleområde, for eksempel med overskriften. Sjekk også svaret med et overslag. MODUS viser bare ett typetall, selv om det finnes flere.
 - Tolk svaret i situasjonen: «En typisk dag selger butikken for omtrent 4200 kroner.»
+
+  Et tall alene er ikke et fullstendig svar. Den som leser, vil vite hva tallet betyr i praksis. Skriv derfor en hel setning med enhet, og bruk ordene fra oppgaven.
+
+  Slik gjør du det:
+  - Si hva tallet beskriver, for eksempel omsetning per dag.
+  - Ta med enheten, for eksempel kroner eller netter.
+  - Rund av til et fornuftig antall sifre.
+
+  Eksempel: Et hotell fant at gjestene i gjennomsnitt overnattet 1,87 netter. En god tolkning er: «En gjest overnatter i gjennomsnitt knapt to netter.» For en variasjonsbredde på 3700 kroner kan du skrive: «Omsetningen varierte med 3700 kroner fra den dårligste til den beste dagen.»
 
 ## Eksamensoppgaver
 

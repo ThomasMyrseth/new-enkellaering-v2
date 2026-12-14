@@ -6,17 +6,115 @@ Med noen få grunnregler og reglene for produkt, brøk og kjerne kan vi derivere
 
 ## Regler
 - **Potens**: $$\left(x^n\right)' = n x^{n-1}$$
+
+  Eksponenten flyttes ned som faktor, og den nye eksponenten blir én mindre. Regelen gjelder for alle reelle $n$, også negative tall og brøker. For hele $n$ ser du det slik: $(x + h)^n = x^n + n x^{n-1} h + \text{ledd med } h^2$. Trekker du fra $x^n$, deler på $h$ og lar $h \to 0$, står bare $n x^{n-1}$ igjen. En konstant faktor blir stående: $\left(4x^3\right)' = 12x^2$.
+
+  Skriv røtter og brøker som potenser før du deriverer.
+
+  Eksempel: $\sqrt{x} = x^{\frac{1}{2}}$ og $\frac{1}{x^2} = x^{-2}$ gir
+
+  $$\left(\sqrt{x}\right)' = \frac{1}{2}x^{-\frac{1}{2}} = \frac{1}{2\sqrt{x}} \qquad \left(x^{-2}\right)' = -2x^{-3} = -\frac{2}{x^3}$$
+
+  Vanlig feil: å gå feil vei med negative eksponenter. $-2 - 1 = -3$, ikke $-1$.
 - **Eksponential og logaritme** ($a > 0$, $x > 0$ for $\ln x$): $$\left(e^{x}\right)' = e^{x} \qquad \left(a^{x}\right)' = a^{x}\ln a \qquad \left(\ln x\right)' = \frac{1}{x}$$
+
+  Tallet $e \approx 2{,}718$ er valgt slik at grafen til $e^x$ har stigningstall lik funksjonsverdien i hvert punkt. Derfor er $\left(e^x\right)' = e^x$. Andre grunntall skriver vi om: $a^x = e^{x \ln a}$. Kjerneregelen gir da $a^x \cdot \ln a$. $\ln x$ er den omvendte funksjonen til $e^x$, og den deriverte er $\frac{1}{x}$.
+
+  Eksempel: $f(x) = 2^x$ gir $f'(x) = 2^x \ln 2$, så $f'(3) = 8\ln 2 \approx 5{,}55$. Og $g(x) = \ln x$ gir $g'(4) = \frac{1}{4}$.
+
+  Vanlig feil: å bruke potensregelen på $a^x$ og skrive $x \cdot a^{x-1}$. I $x^n$ er det grunntallet som varierer. I $a^x$ er det eksponenten, og da gjelder regelen for eksponentialfunksjoner.
 - **Produktregelen**: $$(u \cdot v)' = u' v + u v'$$
+
+  Den deriverte av et produkt er ikke produktet av de deriverte. Tenk på $u \cdot v$ som arealet av et rektangel med sider $u$ og $v$. Når $x$ øker litt, vokser begge sidene. Arealet øker da med en stripe $u' \cdot v$ langs den ene siden og en stripe $u \cdot v'$ langs den andre.
+
+  Bruk regelen når to funksjoner av $x$ er ganget sammen, for eksempel $x^2 \cdot e^x$ eller $x \cdot \ln x$.
+
+  Eksempel: $f(x) = x^2 e^x$ med $u = x^2$ og $v = e^x$:
+
+  $$f'(x) = 2x \cdot e^x + x^2 \cdot e^x = x e^x(x + 2)$$
+
+  Vanlig feil: å skrive $(u \cdot v)' = u' \cdot v'$. Sjekk med $x \cdot x = x^2$: den deriverte er $2x$, men $u' \cdot v' = 1 \cdot 1 = 1$.
 - **Brøkregelen**: $$\left(\frac{u}{v}\right)' = \frac{u' v - u v'}{v^2}$$
+
+  $u$ er telleren og $v$ er nevneren. Husk rekkefølgen i telleren: «den deriverte av telleren ganger nevneren, minus telleren ganger den deriverte av nevneren». Nevneren kvadreres. Regelen følger av produktregelen og kjerneregelen på $u \cdot v^{-1}$:
+
+  $$u' v^{-1} + u \cdot \left(-v^{-2}\right) v' = \frac{u' v - u v'}{v^2}$$
+
+  Eksempel: $f(x) = \frac{x}{x + 1}$ har $u = x$, $u' = 1$, $v = x + 1$ og $v' = 1$:
+
+  $$f'(x) = \frac{1 \cdot (x + 1) - x \cdot 1}{(x + 1)^2} = \frac{1}{(x + 1)^2}$$
+
+  Vanlig feil: å bytte om leddene i telleren. Da får svaret feil fortegn. Ikke gang ut $v^2$ i nevneren, det gir bare mer arbeid.
 - **Kjerneregelen**: $$\big(g(u(x))\big)' = g'(u) \cdot u'(x)$$
+
+  En sammensatt funksjon har en ytre funksjon $g$ og en kjerne $u(x)$ inni. Deriver den ytre funksjonen og la kjernen stå urørt inni. Gang så med den deriverte av kjernen, den indre deriverte. Tenk på det som farter: endrer $u$ seg 3 ganger så fort som $x$, og $g$ 2 ganger så fort som $u$, endrer $g$ seg $2 \cdot 3 = 6$ ganger så fort som $x$.
+
+  Eksempel: $f(x) = (3x^2 + 1)^4$ har kjernen $u = 3x^2 + 1$ og $g(u) = u^4$:
+
+  $$f'(x) = 4(3x^2 + 1)^3 \cdot 6x = 24x(3x^2 + 1)^3$$
+
+  Vanlig feil: å glemme den indre deriverte $u'(x)$, eller å gange ut parentesen før du deriverer. Det siste er lov, men tar mye lengre tid.
 
 ## Nøkkelpunkter
 - Konstantledd forsvinner. $\left(2\pi\right)' = 0$ og $\left(\pi^2\right)' = 0$ er vanlige feller på del 1.
+
+  Et konstantledd er et tall som ikke avhenger av $x$. Grafen til en konstant er en vannrett linje, så stigningstallet er 0. Tall som $\pi^2$, $e^3$ og $\ln 5$ ser ut som funksjoner, men er bare tall. En konstant faktor foran $x$ blir derimot stående.
+
+  Slik gjør du det: gå gjennom leddene ett for ett og spør «finnes $x$ i dette leddet?» Hvis ikke, blir den deriverte 0.
+
+  Eksempel:
+
+  $$f(x) = \pi x^2 + e^3 - \ln 5 \quad\Rightarrow\quad f'(x) = 2\pi x$$
+
+  Vanlig feil: å derivere $\pi^2$ til $2\pi$ som om det var $x^2$, eller $e^2$ til $e^2$ som om det var $e^x$.
 - $\left(\ln(kx)\right)' = \frac{1}{x}$ for $k > 0$, fordi $\ln(kx) = \ln k + \ln x$.
+
+  Etter logaritmeregelen er $\ln(kx)$ summen av konstanten $\ln k$ og $\ln x$. Konstanten forsvinner, og $\left(\ln x\right)' = \frac{1}{x}$ blir igjen. Kjerneregelen gir det samme: $\frac{1}{kx} \cdot k = \frac{1}{x}$. Grafen til $\ln(kx)$ er bare grafen til $\ln x$ flyttet opp $\ln k$, og har derfor samme stigning.
+
+  Eksempel: $f(x) = x\ln(3x)$. Produktregelen gir
+
+  $$f'(x) = 1 \cdot \ln(3x) + x \cdot \frac{1}{x} = \ln(3x) + 1$$
+
+  Vanlig feil: å svare $\frac{1}{kx}$ eller $\frac{k}{x}$. Pass også på at $\ln(x + k)$ er noe annet: $\left(\ln(x + 2)\right)' = \frac{1}{x + 2}$.
 - Skriv $\frac{3}{x - 2} = 3(x - 2)^{-1}$ og bruk kjerneregelen. Det er ofte raskere enn brøkregelen.
+
+  Når telleren er et tall, kan du flytte nevneren opp som en potens med negativ eksponent. Da trenger du bare potensregelen og kjerneregelen. Med brøkregelen må du holde styr på fire ledd og en minus.
+
+  Slik gjør du det: skriv om til potens, deriver med potensregelen, gang med den indre deriverte, og skriv tilbake som brøk.
+
+  $$\left(3(x - 2)^{-1}\right)' = 3 \cdot (-1)(x - 2)^{-2} \cdot 1 = -\frac{3}{(x - 2)^2}$$
+
+  Eksempel: $\frac{4}{(2x + 1)^2} = 4(2x + 1)^{-2}$ gir
+
+  $$4 \cdot (-2)(2x + 1)^{-3} \cdot 2 = -\frac{16}{(2x + 1)^3}$$
+
+  Vanlig feil: å glemme minustegnet som kommer ned fra eksponenten, eller den indre deriverte $2$.
 - $\left(e^{kx}\right)' = k e^{kx}$. Glem ikke den indre deriverte.
+
+  Kjernen er $u = kx$, og den indre deriverte er $u' = k$. Den ytre funksjonen $e^u$ deriveres til seg selv. Derfor kommer $k$ ned som en faktor foran, mens eksponenten står urørt. Det samme gjelder for andre kjerner: $\left(e^{x^2}\right)' = 2x e^{x^2}$.
+
+  Dette dukker opp i nesten alle vekstmodeller, der $k$ er vekstraten.
+
+  Eksempel: $f(x) = 200e^{0{,}03x}$ gir
+
+  $$f'(x) = 200 \cdot 0{,}03 e^{0{,}03x} = 6e^{0{,}03x}$$
+
+  Og $\left(e^{-3x}\right)' = -3e^{-3x}$. Den negative $k$ gir en negativ derivert, slik den skal for en synkende funksjon.
+
+  Vanlig feil: å bruke potensregelen og skrive $kx \cdot e^{kx - 1}$, eller å glemme $k$.
 - Faktoriser svaret når du skal bruke det videre, for eksempel i en fortegnslinje.
+
+  For å finne nullpunktene og fortegnet til $f'(x)$ trenger du den deriverte som et produkt av faktorer. Da er $f'(x) = 0$ når én av faktorene er 0. Fortegnet finner du ved å se på hver faktor for seg.
+
+  Slik gjør du det: se etter felles faktorer i alle leddene, som en potens av $x$ eller $e^{kx}$. Sett dem utenfor en parentes.
+
+  Eksempel: $f(x) = x^2 e^{-x}$ gir
+
+  $$f'(x) = 2x e^{-x} - x^2 e^{-x} = x e^{-x}(2 - x)$$
+
+  $e^{-x}$ er alltid positiv. Derfor er $f'(x) = 0$ for $x = 0$ og $x = 2$. Fortegnslinjene for $x$ og $2 - x$ gir: $f'$ er negativ for $x < 0$, positiv mellom 0 og 2 og negativ for $x > 2$.
+
+  Vanlig feil: å gange ut parentesene. Da blir nullpunktene vanskelige å se.
 
 ## Eksamensoppgaver
 ### eksamen-1: Produkt med logaritme

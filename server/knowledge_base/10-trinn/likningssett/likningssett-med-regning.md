@@ -6,15 +6,129 @@ Et likningssett er to likninger med to ukjente som skal gjelde samtidig. Vi løs
 
 ## Regler
 - **Likningssett med to ukjente**: $$\begin{cases} a_1 x + b_1 y = c_1 \\ a_2 x + b_2 y = c_2 \end{cases}$$
+
+  Et likningssett er to likninger med de samme to ukjente, $x$ og $y$. Tallene $a_1$, $b_1$, $a_2$ og $b_2$ står foran de ukjente og kalles koeffisienter. $c_1$ og $c_2$ er tallene på høyre side. Begge likningene skal gjelde samtidig.
+
+  Én likning alene har mange løsninger. $x + y = 10$ passer for eksempel med $(1, 9)$, $(2, 8)$ og $(7, 3)$. Den andre likningen plukker ut det ene paret som passer i begge.
+
+  Eksempel:
+
+  $$\begin{cases} x + y = 10 \\ x - y = 4 \end{cases}$$
+
+  Løsningen er $x = 7$ og $y = 3$. Sjekk: $7 + 3 = 10$ og $7 - 3 = 4$.
+
+  Du kan løse et likningssett ved innsetting, ved addisjon eller grafisk.
+
+  Vanlig feil: å finne et par som passer i den ene likningen, men ikke i den andre.
 - **Innsettingsmetoden** (løs den ene likningen for $y$ og sett inn i den andre): $$x + y = c_1 \;\Rightarrow\; y = c_1 - x$$
+
+  I innsettingsmetoden løser du den ene likningen for én av de ukjente. Så setter du uttrykket inn i den andre likningen. Da har den andre likningen bare én ukjent, og den kan du løse som vanlig.
+
+  Metoden passer best når en av de ukjente står alene, uten tall foran.
+
+  Slik gjør du det:
+
+  1. Løs en av likningene for $y$, for eksempel $y = 9 - x$.
+  2. Sett uttrykket inn for $y$ i den andre likningen. Bruk parentes.
+  3. Løs likningen for $x$.
+  4. Sett $x$ inn i uttrykket for $y$.
+
+  Eksempel: $x + y = 9$ og $2x + 3y = 22$. Fra den første er $y = 9 - x$.
+
+  $$2x + 3(9 - x) = 22 \quad\Rightarrow\quad 2x + 27 - 3x = 22 \quad\Rightarrow\quad x = 5$$
+
+  Da er $y = 9 - 5 = 4$. Sjekk: $2 \cdot 5 + 3 \cdot 4 = 22$.
+
+  Vanlig feil: å glemme parentesen rundt $9 - x$. Da ganges bare $9$ med $3$.
 - **Addisjonsmetoden** (samme koeffisient foran $y$ i begge likningene): $$(a_1 - a_2)x = c_1 - c_2$$
+
+  I addisjonsmetoden fjerner du en ukjent ved å trekke den ene likningen fra den andre. Står det like mye $y$ i begge likningene, forsvinner $y$ når du trekker fra. Da står du igjen med en likning med bare $x$.
+
+  Har $y$ motsatt fortegn i de to likningene, legger du dem sammen i stedet.
+
+  Eksempel: $3x + 2y = 16$ og $x + 2y = 8$. Trekk den andre fra den første:
+
+  $$(3x + 2y) - (x + 2y) = 16 - 8 \quad\Rightarrow\quad 2x = 8 \quad\Rightarrow\quad x = 4$$
+
+  Sett inn: $4 + 2y = 8$, så $y = 2$. Sjekk: $3 \cdot 4 + 2 \cdot 2 = 16$.
+
+  Er tallene foran $y$ ulike, ganger du først en av likningene. I $2x + y = 7$ og $x + 3y = 11$ ganger du den første med $3$ og får $6x + 3y = 21$. Trekk fra den andre: $5x = 10$, så $x = 2$ og $y = 3$.
+
+  Vanlig feil: å trekke fra på bare én side, eller å gjøre fortegnsfeil når du trekker fra et negativt ledd.
 
 ## Nøkkelpunkter
 - Definer de ukjente med ord, for eksempel «$x$ er prisen for én toast i kroner».
+
+  Før du lager likningene, skriver du hva $x$ og $y$ står for. Skriv det med ord og enhet. Da blandes ikke størrelsene sammen, og likningene blir lettere å sette opp. Svaret blir også tydeligere til slutt.
+
+  Slik gjør du det:
+
+  1. Finn de to størrelsene oppgaven spør etter.
+  2. Skriv for eksempel: «La $x$ være prisen for én brus i kroner, og $y$ prisen for én bolle i kroner.»
+  3. Bruk de samme bokstavene og den samme betydningen hele veien.
+
+  Eksempel: oppgaven sier at $2$ brus og $3$ boller koster $105$ kr. Med definisjonen over blir likningen $2x + 3y = 105$.
+
+  Vanlig feil: å skrive «$x$ = brus». Det er uklart om $x$ er antall brus eller prisen for én brus. Det gir ofte feil likninger.
 - Når to handlekurver bare skiller seg i én vare, gir differansen i pris prisen på den varen. Det er addisjonsmetoden i praksis.
+
+  Når to handlekurver har like mye av alle varer unntatt én, skyldes prisforskjellen bare den ene varen. Da finner du prisen på varen ved å trekke den ene summen fra den andre. Det er akkurat det addisjonsmetoden gjør.
+
+  Slik gjør du det:
+
+  1. Finn varen som det er ulikt antall av.
+  2. Trekk den billigste kurven fra den dyreste. Forskjellen i pris skyldes den ekstra mengden av varen.
+  3. Del på forskjellen i antall for å finne prisen per stykk.
+  4. Sett prisen inn i en av kurvene for å finne prisen på den andre varen.
+
+  Eksempel: $2$ boller og $3$ brus koster $105$ kr. $2$ boller og $4$ brus koster $130$ kr. Forskjellen er én brus, som koster $130 - 105 = 25$ kr. Da koster $2$ boller $105 - 3 \cdot 25 = 30$ kr, og én bolle koster $15$ kr.
+
+  Sjekk: $2 \cdot 15 + 4 \cdot 25 = 130$.
+
+  Dette er raskt å regne i hodet, og det passer godt på del 1.
 - Antall og pris: én likning for antallet varer og én for beløpet.
+
+  Mange oppgaver handler om antall varer og hva de kostet til sammen. Da lager du to likninger av ulike typer. Den ene teller antall. Den andre regner ut beløpet. Her står $x$ og $y$ for antall, ikke for pris.
+
+  Slik gjør du det:
+
+  1. La $x$ og $y$ være antall av hver vare.
+  2. Antall: $x + y = \text{totalt antall}$.
+  3. Beløp: $\text{pris} \cdot x + \text{pris} \cdot y = \text{totalt beløp}$.
+
+  Eksempel: det ble solgt $200$ konsertbilletter for til sammen $24\,400$ kr. Voksenbilletten kostet $150$ kr og barnebilletten $80$ kr. La $x$ være antall voksenbilletter og $y$ antall barnebilletter.
+
+  $$\begin{cases} x + y = 200 \\ 150x + 80y = 24\,400 \end{cases}$$
+
+  Innsetting med $y = 200 - x$ gir $70x + 16\,000 = 24\,400$, altså $x = 120$ og $y = 80$.
+
+  Vanlig feil: å blande antall og kroner i samme likning, for eksempel $x + y = 24\,400$.
 - Sett prøve i begge de opprinnelige likningene.
+
+  En løsning av et likningssett må passe i begge likningene. Et feil svar kan godt passe i den ene ved et tilfelle. Derfor setter du prøve i begge, og du bruker likningene slik de var før du begynte å regne.
+
+  Slik gjør du det:
+
+  1. Sett $x$ og $y$ inn i den første opprinnelige likningen. Sjekk at sidene er like.
+  2. Gjør det samme i den andre.
+
+  Eksempel: $x + y = 9$ og $2x + 3y = 22$. Svaret $x = 6$ og $y = 3$ passer i den første, fordi $6 + 3 = 9$. Men i den andre får du $12 + 9 = 21$, ikke $22$. Svaret er feil. Det riktige svaret $x = 5$ og $y = 4$ gir $9$ og $22$.
+
+  Vanlig feil: å sette prøve bare i likningen du brukte sist. Den stemmer nesten alltid, fordi du regnet ut svaret fra den.
 - På del 2 kan du løse likningssettet med CAS i GeoGebra, men du må vise hvilke likninger du har laget.
+
+  På del 2 kan du la CAS i GeoGebra løse likningssettet. Men sensor må se at du har forstått oppgaven. Derfor må du vise hvilke likninger du har laget, og hva $x$ og $y$ står for.
+
+  Slik gjør du det:
+
+  1. Definer $x$ og $y$ med ord.
+  2. Skriv opp de to likningene.
+  3. Skriv i CAS: `Løs({x + y = 200, 150x + 80y = 24400}, {x, y})`.
+  4. Skriv svaret med ord.
+
+  Eksempel: kommandoen over gir $x = 120$ og $y = 80$. Svar: det ble solgt $120$ voksenbilletter og $80$ barnebilletter.
+
+  Vanlig feil: å bare vise CAS-linjen med svaret uten å forklare hvor likningene kommer fra. Da mangler framgangsmåten, og det kan koste poeng selv om svaret er riktig.
 
 ## Eksamensoppgaver
 ### eksamen-1: Finn prisen fra to dagers salg

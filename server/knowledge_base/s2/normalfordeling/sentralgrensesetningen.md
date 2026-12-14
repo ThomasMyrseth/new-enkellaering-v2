@@ -6,15 +6,120 @@ Sentralgrensesetningen sier at summen og gjennomsnittet av mange uavhengige vari
 
 ## Regler
 - **Summen** $S = X_1 + \dots + X_n$: $$E(S) = n\,\mu \qquad \mathrm{SD}(S) = \sqrt{n}\,\sigma$$
+
+  $S$ er summen av $n$ uavhengige variabler, og hver av dem har forventning $\mu$ og standardavvik $\sigma$. Forventningen til summen er $n$ ganger forventningen til én variabel. Standardavviket vokser bare med $\sqrt{n}$.
+
+  Hvorfor: forventninger kan alltid legges sammen. For uavhengige variabler kan også variansene legges sammen. Da er $\mathrm{Var}(S) = n\sigma^2$, og standardavviket blir $\sqrt{n\sigma^2} = \sqrt{n}\,\sigma$. Tilfeldige avvik i hver sin retning nuller hverandre delvis ut.
+
+  Bruk formlene når oppgaven spør om en total: samlet vekt, samlet salg eller summen av poeng.
+
+  Eksempel: hver kunde i en kafé handler for $\mu = 60$ kr med $\sigma = 20$ kr. For 100 kunder er
+
+  $$E(S) = 100 \cdot 60 = 6000 \qquad \mathrm{SD}(S) = \sqrt{100} \cdot 20 = 200$$
+
+  Vanlig feil: å regne $\mathrm{SD}(S) = n\sigma = 2000$. Det ville bare stemt om alle kundene handlet nøyaktig likt, og da er de ikke uavhengige.
 - **Gjennomsnittet** $\bar X = \frac{S}{n}$: $$E\left(\bar X\right) = \mu \qquad \mathrm{SD}\left(\bar X\right) = \frac{\sigma}{\sqrt{n}}$$
+
+  Gjennomsnittet $\bar X$ har samme forventning som én måling. Men det sprer seg mindre: standardavviket er delt på $\sqrt{n}$.
+
+  Hvorfor: $\bar X = \frac{S}{n}$. Når du deler en variabel på $n$, deles både forventningen og standardavviket på $n$:
+
+  $$E\left(\bar X\right) = \frac{n\mu}{n} = \mu \qquad \mathrm{SD}\left(\bar X\right) = \frac{\sqrt{n}\,\sigma}{n} = \frac{\sigma}{\sqrt{n}}$$
+
+  Bruk formlene når oppgaven spør om gjennomsnittet av flere målinger.
+
+  Eksempel: i kafeen er $\mu = 60$ kr og $\sigma = 20$ kr. Gjennomsnittet for 100 kunder har forventning $60$ kr og standardavvik $\frac{20}{\sqrt{100}} = 2$ kr.
+
+  Merk at du må firedoble $n$ for å halvere standardavviket. Det er derfor store utvalg er dyre å få presise.
+
+  Vanlig feil: å bruke $\sigma$ som standardavvik for gjennomsnittet. Da overser du at gjennomsnittet er mye mer stabilt enn én måling.
 - **Sentralgrensesetningen** (stor $n$): $$S \text{ og } \bar X \text{ er tilnærmet normalfordelt}$$
+
+  Setningen sier at summen og gjennomsnittet av mange uavhengige variabler med samme fordeling blir tilnærmet normalfordelt. Det gjelder uansett hvilken fordeling hver enkelt variabel har. Den kan være flat, skjev eller bare ha to verdier.
+
+  Hvorfor: store tilfeldige avvik i samme retning er sjeldne. De fleste summer havner nær midten, og fordelingen blir klokkeformet. Hvor stor $n$ må være, avhenger av hvor skjev fordelingen er. $n \geq 30$ er en vanlig tommelfingerregel.
+
+  Bruk setningen når du skal finne sannsynligheter for en sum eller et gjennomsnitt, og fordelingen til hver variabel ikke er normal.
+
+  Eksempel: i kafeen er beløpet per kunde skjevt fordelt, men summen for 100 kunder er tilnærmet normalfordelt med forventning $6000$ og standardavvik $200$. Da er
+
+  $$P(S > 6400) \approx 1 - G\left(\frac{6400 - 6000}{200}\right) = 1 - G(2) = 0{,}0228$$
+
+  Vanlig feil: å tro at hver enkelt $X_i$ blir normalfordelt. Det er bare summen og gjennomsnittet som blir det.
 - **Normaltilnærming til binomisk fordeling** (tommelfingerregel: $np$ og $n(1 - p)$ større enn 5): $$\mu = np \qquad \sigma = \sqrt{np(1 - p)}$$
+
+  En binomisk fordeling med stor $n$ kan erstattes med en normalfordeling med samme forventning og standardavvik. Da kan du bruke tabellen for $G$ i stedet for å summere mange binomiske sannsynligheter.
+
+  Hvorfor: binomisk fordelt $X$ er en sum av $n$ uavhengige forsøk. Sentralgrensesetningen gir da at $X$ er tilnærmet normalfordelt. Tommelfingerregelen sikrer at fordelingen ikke er for skjev.
+
+  Eksempel: 30 % av kundene kjøper dessert. Av 400 kunder er antallet $X$ binomisk med $np = 120$ og $n(1 - p) = 280$. Begge er større enn 5, og
+
+  $$\mu = 120 \qquad \sigma = \sqrt{400 \cdot 0{,}3 \cdot 0{,}7} \approx 9{,}17$$
+
+  Da er $P(X > 140) \approx 1 - G\left(\frac{140 - 120}{9{,}17}\right) = 1 - G(2{,}18) \approx 0{,}015$. Den binomiske fordelingen gir om lag $0{,}014$, nesten det samme.
+
+  Vanlig feil: å glemme kvadratroten og bruke $\sigma = np(1 - p) = 84$. Det er variansen.
 
 ## Nøkkelpunkter
 - Argument for setningen: simuler summen av mange terningkast og lag histogram. Fordelingen til ett kast er flat, men histogrammet for summen blir klokkeformet.
+
+  Du kan se sentralgrensesetningen virke ved å simulere. Ett terningkast er jevnt fordelt: alle tallene $1$ til $6$ har sannsynlighet $\frac{1}{6}$, så histogrammet er flatt. Summen av to kast er trekantformet, med 7 som vanligste sum. Summen av ti kast er tydelig klokkeformet.
+
+  Slik gjør du det:
+
+  1. Simuler for eksempel 10 terningkast og regn ut summen.
+  2. Gjenta mange ganger, for eksempel 10 000.
+  3. Lag et histogram av summene.
+
+  I Python kan det se slik ut:
+
+  ```python
+  import random
+  summer = [sum(random.randint(1, 6) for _ in range(10)) for _ in range(10000)]
+  ```
+
+  Eksempel: ett kast har $\mu = 3{,}5$ og $\sigma \approx 1{,}71$. Summen av 10 kast har $E(S) = 35$ og $\mathrm{SD}(S) = \sqrt{10} \cdot 1{,}71 \approx 5{,}4$. Histogrammet blir en klokke med toppen ved 35, og de fleste summene ligger mellom om lag 24 og 46.
+
+  Vanlig feil: å simulere for få summer. Med bare 20 gjentakelser blir histogrammet ujevnt, og formen er vanskelig å se.
 - Er hver $X_i$ normalfordelt fra før, er $S$ og $\bar X$ normalfordelt for alle $n$.
+
+  Summen av uavhengige normalfordelte variabler er alltid nøyaktig normalfordelt. Da trenger du ikke sentralgrensesetningen, og $n$ trenger ikke være stor. Formlene for forventning og standardavvik gjelder som før.
+
+  Bruk dette når oppgaven sier at hver måling er normalfordelt, og spør om summen eller gjennomsnittet av noen få målinger.
+
+  Eksempel: bremselengden er normalfordelt med $\mu = 45$ m og $\sigma = 2{,}5$ m. Gjennomsnittet av bare 4 målinger er normalfordelt med standardavvik $\frac{2{,}5}{\sqrt{4}} = 1{,}25$ m. Da er
+
+  $$P\left(\bar X > 47\right) = 1 - G\left(\frac{47 - 45}{1{,}25}\right) = 1 - G(1{,}6) \approx 0{,}055$$
+
+  Svaret er eksakt, ikke en tilnærming.
+
+  Vanlig feil: å si at normalfordeling ikke kan brukes fordi $n$ er liten. Det gjelder bare når enkeltmålingene ikke er normalfordelt.
 - Bruk $\frac{\sigma}{\sqrt{n}}$ for gjennomsnitt og $\sqrt{n}\,\sigma$ for sum. Å blande dem er den vanligste feilen.
+
+  Summen og gjennomsnittet har svært ulik spredning. Summen sprer seg mer jo flere ledd den har. Gjennomsnittet sprer seg mindre. Velger du feil formel, blir $z$-verdien og sannsynligheten helt feil.
+
+  Slik gjør du det: les spørsmålet og avgjør om det gjelder en total eller et gjennomsnitt. Skriv så opp forventning og standardavvik for akkurat den størrelsen før du standardiserer.
+
+  Eksempel: en heis er godkjent for 800 kg. Personer veier $\mu = 80$ kg med $\sigma = 12$ kg. For 9 personer har summen forventning $720$ kg og standardavvik $\sqrt{9} \cdot 12 = 36$ kg:
+
+  $$P(S > 800) = 1 - G\left(\frac{800 - 720}{36}\right) = 1 - G(2{,}22) \approx 0{,}013$$
+
+  Gjennomsnittet har standardavvik $\frac{12}{\sqrt{9}} = 4$ kg. Det gir samme svar: $P\left(\bar X > \frac{800}{9}\right)$ er den samme hendelsen.
+
+  Vanlig feil: å bruke $4$ kg som standardavvik for summen. Da blir $z = 20$, og sannsynligheten blir feilaktig null.
 - Binomisk fordeling er en sum av $n$ variabler som er 0 eller 1. Derfor kan den tilnærmes med en normalfordeling når $n$ er stor.
+
+  Tenk på hvert forsøk som en variabel $X_i$ som er $1$ ved suksess og $0$ ellers. Da er antall suksesser $X = X_1 + X_2 + \dots + X_n$. En binomisk variabel er altså en sum.
+
+  Hver $X_i$ har forventning $p$ og varians $p(1 - p)$. Formlene for en sum gir da
+
+  $$E(X) = np \qquad \mathrm{SD}(X) = \sqrt{n \cdot p(1 - p)}$$
+
+  Det er akkurat formlene for binomisk fordeling. Siden $X$ er en sum av mange uavhengige ledd, sier sentralgrensesetningen at $X$ er tilnærmet normalfordelt når $n$ er stor.
+
+  Eksempel: du kaster en mynt 100 ganger. Antall kron har $\mu = 50$ og $\sigma = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = 5$. Med tommelfingerregelen for $\pm 2\sigma$ får du mellom 40 og 60 kron i om lag $95\,\%$ av seriene.
+
+  Vanlig feil: å bruke tilnærmingen når $np$ er liten. Med $n = 50$ og $p = 0{,}02$ er $np = 1$, og fordelingen er for skjev.
 
 ## Eksamensoppgaver
 ### eksamen-3: Hvor mange spinn trengs?

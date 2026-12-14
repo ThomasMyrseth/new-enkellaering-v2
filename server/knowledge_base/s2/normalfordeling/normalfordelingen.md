@@ -6,17 +6,147 @@ En normalfordelt variabel $X$ har en klokkeformet tetthetsfunksjon med toppunkt 
 
 ## Regler
 - **Standardisering**: $$Z = \frac{X - \mu}{\sigma}$$
+
+  $Z$ sier hvor mange standardavvik verdien $X$ ligger over eller under forventningen $\mu$. En positiv $z$ ligger over $\mu$, og en negativ $z$ ligger under.
+
+  Hvorfor: når du trekker fra $\mu$, flyttes sentrum til $0$. Når du deler på $\sigma$, blir standardavviket $1$. Da er $Z$ standard normalfordelt, med $\mu = 0$ og $\sigma = 1$. Alle normalfordelinger kan dermed bruke den samme tabellen.
+
+  Bruk standardisering før du slår opp i tabellen, og når du vil sammenligne verdier fra ulike fordelinger.
+
+  Eksempel: høyden til voksne menn er normalfordelt med $\mu = 180$ cm og $\sigma = 6$ cm. En mann på 189 cm har
+
+  $$z = \frac{189 - 180}{6} = 1{,}5$$
+
+  Han er altså $1{,}5$ standardavvik høyere enn gjennomsnittet.
+
+  Vanlig feil: å dele på variansen $\sigma^2$ i stedet for standardavviket $\sigma$.
 - **Sannsynlighet** ($G$ er den kumulative fordelingen til $Z$): $$P(X \leq a) = G\left(\frac{a - \mu}{\sigma}\right)$$
+
+  Sannsynligheten for at $X$ er høyst $a$, er arealet under normalfordelingskurven til venstre for $a$. Du finner den ved å standardisere $a$ og slå opp $G(z)$ i tabellen. $G(z)$ er arealet til venstre for $z$ under standardkurven.
+
+  For en kontinuerlig fordeling er $P(X = a) = 0$. Derfor er $P(X < a)$ og $P(X \leq a)$ det samme.
+
+  Eksempel: med $\mu = 180$ cm og $\sigma = 6$ cm er
+
+  $$P(X \leq 189) = G\left(\frac{189 - 180}{6}\right) = G(1{,}5) = 0{,}9332$$
+
+  Om lag $93\,\%$ av mennene er 189 cm eller lavere.
+
+  På del 2 kan du også bruke sannsynlighetskalkulatoren med $\mu$ og $\sigma$ direkte.
+
+  Vanlig feil: å slå opp $G(189)$ uten å standardisere. Tabellen gjelder bare for $Z$.
 - **Komplement og symmetri**: $$P(X > a) = 1 - P(X \leq a) \qquad G(-z) = 1 - G(z)$$
+
+  Hele arealet under kurven er $1$. Derfor er arealet til høyre for $a$ lik $1$ minus arealet til venstre. Kurven til $Z$ er også symmetrisk om $0$. Arealet til venstre for $-z$ er derfor like stort som arealet til høyre for $z$.
+
+  Bruk komplementet når oppgaven sier «mer enn» eller «minst». Bruk symmetrien når tabellen bare har positive $z$, eller for å kontrollere et svar.
+
+  Eksempel: med $\mu = 180$ og $\sigma = 6$ er
+
+  $$P(X > 189) = 1 - G(1{,}5) = 1 - 0{,}9332 = 0{,}0668$$
+
+  Symmetrien gir $P(X < 171) = G(-1{,}5) = 1 - G(1{,}5) = 0{,}0668$. Da er $P(171 < X < 189) = 0{,}9332 - 0{,}0668 = 0{,}8664$.
+
+  Vanlig feil: å skrive $G(-z) = -G(z)$. En sannsynlighet kan aldri være negativ.
 - **Tommelfingerregler**: $$P(\mu - \sigma < X < \mu + \sigma) \approx 68\,\% \qquad P(\mu - 2\sigma < X < \mu + 2\sigma) \approx 95\,\%$$
+
+  I enhver normalfordeling ligger om lag $68\,\%$ av verdiene innenfor ett standardavvik fra $\mu$. Om lag $95\,\%$ ligger innenfor to standardavvik. Nesten alle, om lag $99{,}7\,\%$, ligger innenfor tre standardavvik.
+
+  Hvorfor: tallene kommer fra tabellen. $G(1) - G(-1) \approx 0{,}68$ og $G(2) - G(-2) \approx 0{,}95$.
+
+  Bruk reglene til raske overslag på del 1 og til å sjekke svar.
+
+  Eksempel: høyden er normalfordelt med $\mu = 180$ cm og $\sigma = 6$ cm. Om lag $68\,\%$ er mellom 174 og 186 cm. Om lag $95\,\%$ er mellom 168 og 192 cm. Da er om lag $2{,}5\,\%$ høyere enn 192 cm, fordi de resterende $5\,\%$ fordeler seg likt på hver side.
+
+  Vanlig feil: å tro at $95\,\%$ ligger over $\mu - 2\sigma$. Over $\mu - 2\sigma$ ligger om lag $97{,}5\,\%$. Regelen gjelder intervallet på begge sider av $\mu$.
 
 ## Nøkkelpunkter
 - Tegn alltid en skisse av kurven og marker området du skal finne. Da ser du om svaret skal være over eller under $0{,}5$.
+
+  En skisse tar noen sekunder og avslører de fleste fortegnsfeil. Du ser med en gang om området er større eller mindre enn halve arealet.
+
+  Slik gjør du det:
+
+  1. Tegn en klokkeformet kurve og merk $\mu$ på midten.
+  2. Merk verdien eller verdiene fra oppgaven på riktig side av $\mu$.
+  3. Skraver området oppgaven spør etter.
+  4. Inneholder området $\mu$, skal svaret være over $0{,}5$. Ellers skal det være under.
+
+  Eksempel: lyspærer varer $\mu = 800$ timer med $\sigma = 40$. Hva er $P(X > 760)$? Skissen viser at området til høyre for 760 inneholder 800. Svaret må være over $0{,}5$:
+
+  $$P(X > 760) = 1 - G(-1) = 1 - 0{,}1587 = 0{,}8413$$
+
+  Vanlig feil: å svare $0{,}1587$. Skissen viser at det er arealet på feil side.
 - Tabellen i vedlegget gir $P(Z \leq z)$. For «mer enn» må du ta $1 - G(z)$.
+
+  Tabellen gir alltid arealet til venstre for $z$. Spør oppgaven etter noe annet, må du regne om.
+
+  Slik regner du om:
+
+  - «Mindre enn $a$»: $G(z)$ direkte.
+  - «Mer enn $a$»: $1 - G(z)$.
+  - «Mellom $a$ og $b$»: $G(z_b) - G(z_a)$.
+
+  Eksempel: fyllmengden i flasker er normalfordelt med $\mu = 500$ ml og $\sigma = 5$ ml. Da er
+
+  $$P(X > 510) = 1 - G(2) = 1 - 0{,}9772 = 0{,}0228$$
+
+  $$P(495 < X < 510) = G(2) - G(-1) = 0{,}9772 - 0{,}1587 = 0{,}8185$$
+
+  Vanlig feil: å bruke $G(z)$ når oppgaven sier «mer enn» eller «minst». Les ordene nøye, og se på skissen.
 - Baklengs: kjenner du en sannsynlighet, finn $z$ i tabellen og løs $\frac{k - \mu}{\sigma} = z$ for $k$.
+
+  Noen ganger kjenner du sannsynligheten og skal finne grensen $k$. Da bruker du tabellen motsatt vei: du leter etter sannsynligheten inne i tabellen og leser av $z$.
+
+  Slik gjør du det:
+
+  1. Skriv sannsynligheten som $P(X \leq k)$. Er den gitt som «mer enn», tar du $1$ minus.
+  2. Finn $z$ med $G(z)$ nærmest denne verdien.
+  3. Løs $\frac{k - \mu}{\sigma} = z$, som gir $k = \mu + z \cdot \sigma$.
+
+  Eksempel: fødselsvekt er normalfordelt med $\mu = 3500$ g og $\sigma = 500$ g. Hvor går grensen for de $10\,\%$ letteste? Tabellen gir $G(-1{,}28) \approx 0{,}10$, så
+
+  $$k = 3500 - 1{,}28 \cdot 500 = 2860$$
+
+  De $10\,\%$ letteste veier under om lag 2860 g.
+
+  Vanlig feil: å glemme steg 1. For de $10\,\%$ tyngste skal du finne $G(z) = 0{,}90$. Det gir $z \approx 1{,}28$ og $k = 4140$ g.
 - Grafen: høyt og smalt betyr lite $\sigma$. Arealet under kurven er alltid 1.
+
+  Arealet under kurven er den samlede sannsynligheten, og den er alltid $1$. Blir kurven smalere, må den derfor bli høyere for å beholde arealet. Toppunktet ligger ved $\mu$, og vendepunktene ligger ved $\mu - \sigma$ og $\mu + \sigma$.
+
+  Høyden på toppen er $\frac{1}{\sigma\sqrt{2\pi}}$. Halverer du $\sigma$, blir kurven dobbelt så høy.
+
+  Bruk dette når du skal koble grafer til fordelinger. Finn $\mu$ ved toppen og $\sigma$ som avstanden fra toppen til et vendepunkt.
+
+  Eksempel: med $\sigma = 8$ er toppen om lag $0{,}050$ høy. Med $\sigma = 4$ er den om lag $0{,}100$. Den smale kurven er høyest, men arealet under begge er $1$.
+
+  Vanlig feil: å tro at en høyere kurve betyr flere observasjoner eller større sannsynlighet totalt. Den betyr bare at verdiene ligger tettere rundt $\mu$.
 - Eksempler fra virkeligheten: høyde, fødselsvekt, fyllmengde i flasker og målefeil.
+
+  Normalfordelingen passer når en størrelse er summen av mange små, uavhengige påvirkninger. Høyden din påvirkes av mange gener og av miljøet. Fyllmengden i en flaske påvirkes av mange små variasjoner i maskinen. Summen av mange små bidrag blir tilnærmet normalfordelt. Det følger av sentralgrensesetningen.
+
+  Kjennetegn på en normalfordelt størrelse:
+
+  - Fordelingen er symmetrisk om gjennomsnittet.
+  - De fleste verdiene ligger nær gjennomsnittet.
+  - Svært store og svært små verdier er sjeldne.
+
+  Eksempel: høyden til 18 år gamle gutter, fødselsvekt og målefeil ved en vekt er rimelig normalfordelt. Inntekt er det ikke. Mange tjener middels, men noen få tjener svært mye. Fordelingen har derfor en lang hale mot høyre.
+
+  Vanlig feil: å bruke normalfordeling på skjeve data, som inntekt eller ventetid. Da blir sannsynlighetene feil, særlig i halene.
 - Se figuren [Normalfordelingskurven](kb:s2/normalfordeling/figur/normalfordelingskurve) for sammenhengen mellom areal og sannsynlighet.
+
+  Figuren viser normalfordelingskurven med fire glidere: forventningen $\mu$, standardavviket $\sigma$, nedre grense $a$ og øvre grense $b$. Det skraverte arealet mellom $a$ og $b$ er sannsynligheten $P(a < X < b)$. Den står under figuren. De stiplede linjene viser vendepunktene $\mu - \sigma$ og $\mu + \sigma$.
+
+  Slik bruker du den:
+
+  1. Start med $\mu = 50$, $\sigma = 8$, $a = 42$ og $b = 58$. Det er ett standardavvik på hver side, og figuren viser $0{,}683$.
+  2. Sett $a = 34$ og $b = 66$. Nå er det to standardavvik på hver side, og sannsynligheten blir om lag $0{,}954$.
+  3. Behold $a = 42$ og $b = 58$, og sett $\sigma = 4$. Kurven blir høyere og smalere, og sannsynligheten blir igjen om lag $0{,}954$.
+  4. Endre $\mu$. Kurven flytter seg sidelengs, men formen er den samme.
+
+  Vanlig feil: å lese høyden på kurven som en sannsynlighet. Det er arealet under kurven som er sannsynligheten.
 
 ## Eksamensoppgaver
 ### eksamen-1: Levetiden til lyspærer

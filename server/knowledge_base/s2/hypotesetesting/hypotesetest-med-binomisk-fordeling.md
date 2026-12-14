@@ -6,16 +6,121 @@ Når vi teller antall suksesser i $n$ forsøk, er testobservatoren binomisk ford
 
 ## Regler
 - **Hypoteser** (ensidig test oppover): $$H_0\colon p = p_0 \qquad H_1\colon p > p_0$$
+
+  En hypotesetest starter med to påstander om den ukjente sannsynligheten $p$. Nullhypotesen $H_0$ sier at $p$ har den gamle eller påståtte verdien $p_0$. Alternativ hypotese $H_1$ sier at $p$ er større enn $p_0$. Det er det vi mistenker og vil prøve å vise.
+
+  Hvorfor: for å regne ut sannsynligheter trenger vi én bestemt verdi av $p$. Den får vi fra $H_0$. $H_1$ er bare et område, $p > p_0$.
+
+  Eksempel: 10 % av de besøkende i en nettbutikk pleier å handle. Etter en ny nettside mistenker eieren at andelen har økt:
+
+  $$H_0\colon p = 0{,}1 \qquad H_1\colon p > 0{,}1$$
+
+  Mistenker du en nedgang, snur du ulikheten: $H_1\colon p < p_0$.
+
+  Vanlig feil: å skrive mistanken i $H_0$. Det du vil vise, hører alltid hjemme i $H_1$.
 - **P-verdi** (observert $k$ suksesser): $$P(X \geq k \mid p = p_0)$$
+
+  P-verdien er sannsynligheten for å få det vi observerte, eller noe enda mer ekstremt, hvis $H_0$ er sann. Ved en test oppover betyr «mer ekstremt» flere suksesser. Derfor regner vi ut $P(X \geq k)$, der $X$ er binomisk fordelt med $p = p_0$.
+
+  En liten p-verdi betyr at resultatet ville vært sjeldent hvis $H_0$ stemte. Da tviler vi på $H_0$.
+
+  Eksempel: i nettbutikken handler 10 av 50 besøkende. Under $H_0$ er $X$ binomisk med $n = 50$ og $p = 0{,}1$, og forventet antall er $5$. P-verdien er
+
+  $$P(X \geq 10) = 1 - P(X \leq 9) \approx 0{,}025$$
+
+  Bruk sannsynlighetskalkulatoren i GeoGebra eller CAS på del 2.
+
+  Vanlig feil: å regne $P(X \geq 10)$ som $1 - P(X \leq 10)$. Da trekker du fra $P(X = 10)$, som skal være med.
 - **Konklusjon** (signifikansnivå $\alpha$): $$P(X \geq k) < \alpha \quad\Rightarrow\quad \text{forkast } H_0$$
+
+  Signifikansnivået $\alpha$ er grensen for hva vi regner som for usannsynlig. Det velges før testen, ofte $5\,\%$. Er p-verdien mindre enn $\alpha$, forkaster vi $H_0$ og går over til $H_1$. Ellers beholder vi $H_0$.
+
+  Hvorfor: $\alpha$ er også risikoen vi godtar for å forkaste en $H_0$ som faktisk er sann. Er $H_0$ sann og $\alpha = 0{,}05$, forkaster vi den feilaktig i høyst 5 av 100 slike tester.
+
+  Eksempel: i nettbutikken var p-verdien $0{,}025$. Siden $0{,}025 < 0{,}05$, forkaster vi $H_0$. Hadde bare 9 av 50 handlet, ville p-verdien vært $P(X \geq 9) \approx 0{,}058$. Den er større enn $0{,}05$, og da forkaster vi ikke $H_0$.
+
+  Vanlig feil: å sammenligne $P(X = k)$ med $\alpha$. Det er p-verdien, halesannsynligheten, som skal sammenlignes.
 - **Forkastningsgrense**: den minste $k$ som gir $$P(X \geq k) < \alpha$$
+
+  Forkastningsgrensen er det minste antallet suksesser som er nok til å forkaste $H_0$. Alle verdier fra grensen og oppover gir en p-verdi under $\alpha$. Dette området kalles forkastningsområdet.
+
+  Slik gjør du det: start litt over forventningen $n \cdot p_0$. Regn ut $P(X \geq k)$ for $k$, $k + 1$, $k + 2$ og så videre. Stopp ved den første $k$ som gir svar under $\alpha$.
+
+  Eksempel: nettbutikken har $n = 50$ og $p_0 = 0{,}1$, med $\alpha = 0{,}05$:
+
+  $$P(X \geq 9) \approx 0{,}058 \qquad P(X \geq 10) \approx 0{,}025$$
+
+  Grensen er $10$. Minst 10 av 50 må handle før vi kan si at andelen har økt.
+
+  Bruk grensen når oppgaven spør «hvor mange må minst ...» før forsøket er gjort.
+
+  Vanlig feil: å velge den $k$ som gir p-verdi nærmest $0{,}05$. $P(X \geq 9) \approx 0{,}058$ er nærmere, men den er over $0{,}05$.
 
 ## Nøkkelpunkter
 - $H_0$ er alltid «ingen endring» eller «påstanden stemmer». $H_1$ er det vi vil vise.
+
+  $H_0$ er utgangspunktet: alt er som før, eller påstanden vi tester stemmer. $H_1$ er det nye vi vil vise, ofte en mistanke eller en påstand om forbedring.
+
+  Hvorfor: testen fungerer som en rettssak. Vi antar «uskyldig», altså $H_0$, til bevisene er sterke nok. Under $H_0$ har vi én kjent verdi $p_0$, så vi kan regne ut sannsynligheter.
+
+  Slik gjør du det: les etter ord som «påstår», «pleier» eller «har vært». De gir $p_0$. Les så etter mistanken. Den gir $H_1$.
+
+  Eksempel: en frøprodusent påstår at 90 % av frøene spirer. Du mistenker at andelen er lavere:
+
+  $$H_0\colon p = 0{,}9 \qquad H_1\colon p < 0{,}9$$
+
+  Vanlig feil: å skrive $H_0\colon p < 0{,}9$. $H_0$ skal alltid ha likhetstegn.
 - Sett opp hypotesene før du ser på dataene, og velg retning ut fra hva oppgaven mistenker.
+
+  Retningen på $H_1$ skal komme fra spørsmålet, ikke fra resultatet. Velger du retning etter at du har sett dataene, kan nesten alle tilfeldige utslag se signifikante ut.
+
+  Slik velger du retning:
+
+  - «økt», «flere», «bedre», «oftere» gir $H_1\colon p > p_0$.
+  - «redusert», «færre», «lavere», «sjeldnere» gir $H_1\colon p < p_0$.
+
+  Eksempel: en bedrift har hatt 30 % reklamasjoner. Etter en ny rutine håper den at andelen har gått ned. Da er $H_1\colon p < 0{,}3$. Det gjelder selv om en stikkprøve tilfeldigvis viser flere reklamasjoner enn før. Testen gir i så fall bare en stor p-verdi.
+
+  Vanlig feil: å lese andelen i utvalget og sette $H_1$ i samme retning. Utvalget skal testes mot hypotesene, ikke brukes til å lage dem.
 - Bruk $P(X \geq k)$ for mistanke om økning og $P(X \leq k)$ for mistanke om nedgang. Det er ikke nok å regne ut $P(X = k)$.
+
+  P-verdien skal ta med alle utfall som er minst like ekstreme som det vi fikk. Ved mistanke om økning er det $k$ og alt over. Ved mistanke om nedgang er det $k$ og alt under.
+
+  Hvorfor ikke $P(X = k)$: én enkelt verdi har liten sannsynlighet når $n$ er stor, selv om den er helt vanlig. Kaster du en mynt 100 ganger, er $P(X = 50) \approx 0{,}080$. Likevel er 50 kron akkurat det vi venter.
+
+  Eksempel: 41 av 50 frø spirer, og produsenten påstår $p = 0{,}9$. Vi mistenker nedgang, så p-verdien er
+
+  $$P(X \leq 41) \approx 0{,}058$$
+
+  Forventet antall er $45$. Med $\alpha = 0{,}05$ forkaster vi ikke $H_0$.
+
+  Vanlig feil: å bruke $P(X \geq k)$ ved mistanke om nedgang. Da blir p-verdien stor og meningsløs.
 - Å ikke forkaste $H_0$ betyr ikke at $H_0$ er bevist sann. Vi har bare ikke nok grunnlag mot den.
+
+  En hypotesetest kan bare gi grunnlag mot $H_0$, aldri bevise den. Er p-verdien stor, var resultatet ikke overraskende nok. Det kan skyldes at $H_0$ stemmer, men også at utvalget var for lite til å vise en forskjell.
+
+  Sammenlign med en rettssak: en frifinnelse betyr at bevisene ikke var sterke nok. Det betyr ikke at det er bevist at personen er uskyldig.
+
+  Eksempel: Sara smaker 12 glass og svarer riktig på 8. Med $p = 0{,}5$ er
+
+  $$P(X \geq 8) = \frac{495 + 220 + 66 + 12 + 1}{4096} \approx 0{,}19$$
+
+  Det er over $0{,}05$, så vi forkaster ikke $H_0$. Riktig konklusjon er: «Testen gir ikke grunnlag for å si at Sara kan kjenne igjen merkene.» Kanskje kan hun det, men 12 glass er for få til å vise det.
+
+  Vanlig feil: å skrive «$H_0$ er sann» eller «Sara gjetter». Det har testen ikke vist.
 - Tolk i sammenhengen: «Det er grunnlag for å si at Sara kan kjenne igjen merkene.»
+
+  «Vi forkaster $H_0$» er bare halve svaret. Konklusjonen må også sies med ord fra oppgaven, slik at den som spurte forstår den.
+
+  Slik skriver du konklusjonen:
+
+  1. Oppgi p-verdien og sammenlign den med signifikansnivået.
+  2. Si om du forkaster $H_0$ eller ikke.
+  3. Skriv hva det betyr, med ordene fra $H_1$: «Det er grunnlag for å si at ...» eller «Det er ikke grunnlag for å si at ...».
+
+  Eksempel: du kaster en mynt 20 ganger og får 15 kron. P-verdien er $P(X \geq 15) \approx 0{,}021$. Det er mindre enn $0{,}05$, så vi forkaster $H_0$. Det er grunnlag for å si at mynten gir kron oftere enn halvparten av gangene.
+
+  Vanlig feil: å stoppe etter «forkast $H_0$» uten å skrive hva det betyr i praksis. Da mangler tolkningen.
 
 ## Eksamensoppgaver
 ### eksamen-1: Smakstest av to merker

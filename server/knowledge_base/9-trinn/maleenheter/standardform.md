@@ -6,16 +6,123 @@ Med standardform skriver vi svært store og svært små tall kort, ved hjelp av 
 
 ## Regler
 - **Standardform** ($n$ er et helt tall): $$a \cdot 10^n, \quad 1 \leq a < 10$$
+
+  Et tall på standardform er et tall $a$ ganget med en tierpotens $10^n$. Tallet $a$ skal ha nøyaktig ett siffer foran kommaet, så det er minst 1 og mindre enn 10. Eksponenten $n$ forteller hvor stort tallet er.
+
+  Store tall har mange nuller, og det er lett å telle feil. På standardform ser du størrelsen med en gang. $10^9$ er en milliard, så det bor omtrent $8 \cdot 10^9$ mennesker på jorda.
+
+  Eksempel:
+
+  $$45\,000 = 4{,}5 \cdot 10^4, \qquad 0{,}0032 = 3{,}2 \cdot 10^{-3}$$
+
+  Bruk standardform når tallene er svært store, som avstander i verdensrommet, eller svært små, som størrelsen på et virus.
+
+  Vanlig feil: å skrive $45 \cdot 10^3$. Det har riktig verdi, men 45 er større enn 10, så det er ikke standardform.
 - **Negative eksponenter** gir små tall: $$10^{-n} = \frac{1}{10^n}, \quad \text{for eksempel } 10^{-3} = 0{,}001$$
+
+  En negativ eksponent betyr at du deler på tieren i stedet for å gange. $10^{-n}$ er 1 delt på $10^n$. Det gir et lite, positivt tall.
+
+  Se på mønsteret. Hver gang eksponenten blir én mindre, deler du på 10:
+
+  $$10^2 = 100, \quad 10^1 = 10, \quad 10^0 = 1, \quad 10^{-1} = 0{,}1, \quad 10^{-2} = 0{,}01$$
+
+  Eksponenten forteller hvilken plass sifferet 1 står på etter kommaet. $10^{-3} = 0{,}001$ har 1-tallet på tredje plass.
+
+  Eksempel: En nanometer er $10^{-9}$ m. Det er $0{,}000\,000\,001$ m, altså en milliarddel av en meter.
+
+  Vanlig feil: å tro at $10^{-3}$ er et negativt tall, som $-1000$. Minustegnet i eksponenten gjør tallet lite, ikke negativt.
 - **Gange på standardform**: $$\left(a \cdot 10^m\right) \cdot \left(b \cdot 10^n\right) = (a \cdot b) \cdot 10^{m+n}$$
+
+  Når du ganger to tall på standardform, ganger du tallene foran for seg. Tierpotensene ganger du ved å legge sammen eksponentene. Rekkefølgen spiller ingen rolle når du bare ganger.
+
+  Hvorfor legger du sammen eksponentene? $10^3 \cdot 10^2$ er tre tiere ganget med to tiere. Det er fem tiere, altså $10^5$.
+
+  Eksempel:
+
+  $$\left(5 \cdot 10^4\right) \cdot \left(3 \cdot 10^2\right) = 15 \cdot 10^6$$
+
+  Her er 15 større enn 10. Skriv $15 = 1{,}5 \cdot 10$, og legg til 1 i eksponenten:
+
+  $$15 \cdot 10^6 = 1{,}5 \cdot 10^7$$
+
+  Vanlig feil: å gange eksponentene, slik at $10^4 \cdot 10^2$ blir $10^8$. Riktig er $10^6$.
 - **Dele på standardform**: $$\frac{a \cdot 10^m}{b \cdot 10^n} = \frac{a}{b} \cdot 10^{m-n}$$
+
+  Når du deler to tall på standardform, deler du tallene foran for seg. Tierpotensene deler du ved å trekke eksponenten i nevneren fra eksponenten i telleren.
+
+  Hvorfor? I $\frac{10^5}{10^2}$ står det fem tiere over brøkstreken og to under. To og to tiere forkortes bort, og tre tiere blir igjen. Det er $10^3$.
+
+  Eksempel:
+
+  $$\frac{3 \cdot 10^5}{6 \cdot 10^2} = \frac{3}{6} \cdot 10^{5-2} = 0{,}5 \cdot 10^3 = 5 \cdot 10^2$$
+
+  0,5 er mindre enn 1. Skriv $0{,}5 = 5 \cdot 10^{-1}$, og trekk 1 fra eksponenten.
+
+  Vær nøye med negative eksponenter. $\frac{10^4}{10^{-2}} = 10^{4-(-2)} = 10^6$.
+
+  Vanlig feil: å dele eksponentene og få $10^{\frac{5}{2}}$. Eksponentene skal trekkes fra hverandre.
 
 ## Nøkkelpunkter
 - Noen skoler tar standardform i 8. trinn, andre i 9. trinn. Se også [Regneregler for potenser og standardform](kb:8-trinn/potenser-og-kvadratrotter/regneregler-for-potenser) i 8. trinn.
+
+  Standardform bygger på potenser. $10^n$ betyr at du ganger 10 med seg selv $n$ ganger. Kan du ikke dette sikkert, bør du repetere potenser fra 8. trinn før du går videre.
+
+  Det viktigste å huske er:
+
+  - $10^4 = 10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$. Eksponenten teller nullene.
+  - $10^0 = 1$.
+  - Når du ganger potenser med samme grunntall, legger du sammen eksponentene.
+
+  Eksempel: $10^6$ er 1 med seks nuller bak, altså $1\,000\,000$, en million. Da er $3 \cdot 10^6$ tre millioner.
 - Tell plassene du flytter kommaet: til venstre gir positiv eksponent, til høyre gir negativ eksponent.
+
+  Tierpotensen forteller hvor mange plasser kommaet må flyttes for å få tilbake det vanlige tallet. Et stort tall har kommaet langt til høyre. Du flytter det til venstre for å få ett siffer foran kommaet. Da blir eksponenten positiv. Et lite tall under 1 har nuller foran. Du flytter kommaet til høyre, og eksponenten blir negativ.
+
+  Slik gjør du det:
+
+  1. Flytt kommaet til det står ett siffer, som ikke er 0, foran kommaet.
+  2. Tell hvor mange plasser du flyttet.
+  3. Venstre gir pluss, høyre gir minus.
+
+  Eksempel: I 72 000 flytter du kommaet 4 plasser til venstre. I 0,0061 flytter du det 3 plasser til høyre.
+
+  $$72\,000 = 7{,}2 \cdot 10^4, \qquad 0{,}0061 = 6{,}1 \cdot 10^{-3}$$
+
+  Tips: Er tallet større enn 10, er eksponenten positiv. Er tallet mindre enn 1, er den negativ.
 - Sjekk alltid at tallet foran tierpotensen er minst $1$ og mindre enn $10$. $15 \cdot 10^{10}$ er riktig verdi, men ikke standardform: $1{,}5 \cdot 10^{11}$.
+
+  Et tall kan skrives på mange måter med tierpotenser, men bare én av dem er standardform. Tallet foran skal ha nøyaktig ett siffer før kommaet. Etter at du har ganget eller delt, må du ofte justere.
+
+  Slik gjør du det:
+
+  1. Er tallet foran 10 eller større, flytter du kommaet én plass til venstre. Legg til 1 i eksponenten.
+  2. Er tallet foran mindre enn 1, flytter du kommaet én plass til høyre. Trekk fra 1 i eksponenten.
+
+  Eksempel: $15 \cdot 10^{10}$: Skriv 15 som $1{,}5 \cdot 10$. Da blir det $1{,}5 \cdot 10^{11}$.
+
+  Eksempel: $32 \cdot 10^{-6} = 3{,}2 \cdot 10^{-5}$. Eksponenten går fra $-6$ til $-5$, fordi du legger til 1.
+
+  Vanlig feil: å flytte kommaet uten å endre eksponenten. Da endrer du verdien til tallet.
 - Kalkulatorer og regneark viser ofte standardform som `1.5E11`. Det betyr $1{,}5 \cdot 10^{11}$.
+
+  Kalkulatorer og regneark har ikke plass til å skrive tierpotenser. De bruker bokstaven E i stedet. E betyr «ganger 10 opphøyd i». Tallet bak E er eksponenten. Kalkulatoren bruker punktum som desimaltegn, der vi bruker komma.
+
+  Eksempel: `1.5E11` betyr $1{,}5 \cdot 10^{11}$, og `2.4E-7` betyr $2{,}4 \cdot 10^{-7}$.
+
+  Bruk dette når kalkulatoren gir deg et svar med E. Skriv det om med komma og tierpotens før du fører det inn i svaret.
+
+  Vanlig feil: å skrive E-en rett inn i svaret, eller å lese `1.5E11` som $1{,}5^{11}$. Det er tieren som opphøyes, ikke 1,5.
 - Ta med enhetene hele veien, og gjør om til samme enhet før du regner (for eksempel minutter til sekunder).
+
+  Standardform endrer ikke reglene for enheter. Skal du gange fart med tid, må tidsenheten i farten og i tiden være den samme. Er farten i meter per sekund, må tiden være i sekunder. Skriv enhetene med i hver linje, så ser du om de passer.
+
+  Eksempel: Lyd går omtrent $3{,}4 \cdot 10^2$ m/s. Hvor langt går lyden på 2 minutter? Gjør først om tiden: 2 min er 120 s, altså $1{,}2 \cdot 10^2$ s.
+
+  $$s = \left(3{,}4 \cdot 10^2 \ \frac{\text{m}}{\text{s}}\right) \cdot \left(1{,}2 \cdot 10^2 \text{ s}\right) = 4{,}08 \cdot 10^4 \text{ m}$$
+
+  Lyden går omtrent 40 800 m, eller 40,8 km.
+
+  Vanlig feil: å gange farten med 2 og få $6{,}8 \cdot 10^2$ m. Da har du blandet sekunder og minutter.
 
 ## Eksamensoppgaver
 

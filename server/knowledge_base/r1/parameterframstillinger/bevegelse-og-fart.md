@@ -6,15 +6,91 @@ Når parameteren er tiden, beskriver parameterframstillingen hvor et objekt er v
 
 ## Regler
 - **Posisjonsvektor**: $$\vec{r}(t) = [x(t),\; y(t)]$$
+
+  $\vec{r}(t)$ er vektoren fra origo til objektet ved tidspunktet $t$. Koordinatene $x(t)$ og $y(t)$ er funksjoner av tiden, og de trenger ikke være lineære. Alle punktene $(x(t), y(t))$ til sammen danner banen, altså kurven objektet følger.
+
+  Eksempel: En ball kastes med $\vec{r}(t) = [3t,\; 4t - 5t^2]$, med meter og sekunder som enheter. Ved $t = 0{,}5$ er ballen i $(1{,}5;\; 0{,}75)$. Den lander når $y(t) = t(4 - 5t) = 0$, altså ved $t = 0{,}8$. Da er $x = 3 \cdot 0{,}8 = 2{,}4$, så ballen lander $2{,}4$ m unna.
+
+  Vanlig feil: å tro at grafen til $y(t)$ mot $t$ er banen. Banen tegner du ved å plotte punktene $(x(t), y(t))$.
 - **Fartsvektor**: $$\vec{v}(t) = \vec{r}\,'(t) = [x'(t),\; y'(t)]$$
+
+  Fartsvektoren er endringen i posisjon per tidsenhet. Du deriverer hver koordinat for seg. Vektoren peker i den retningen objektet beveger seg, og den ligger langs tangenten til banen. Hver koordinat er farten i den retningen.
+
+  Eksempel: $\vec{r}(t) = [3t,\; 4t - 5t^2]$ gir
+
+  $$\vec{v}(t) = [3,\; 4 - 10t]$$
+
+  Ved $t = 0$ er $\vec{v} = [3, 4]$, så ballen går skrått oppover. Ved $t = 0{,}4$ er $\vec{v} = [3, 0]$. Da går ballen vannrett og er på det høyeste.
+
+  Vanlig feil: å derivere bare den ene koordinaten, eller å derivere lengden av $\vec{r}(t)$.
 - **Banefart**: $$v(t) = \left|\vec{v}(t)\right| = \sqrt{x'(t)^2 + y'(t)^2}$$
+
+  Banefarten er hvor fort objektet beveger seg langs banen, uten retning. Den er lengden av fartsvektoren. Koordinatene $x'(t)$ og $y'(t)$ står vinkelrett på hverandre, så lengden finner du med Pytagoras. Banefarten er et tall, ikke en vektor.
+
+  Eksempel: Med $\vec{v}(t) = [3,\; 4 - 10t]$ er
+
+  $$v(0) = \sqrt{3^2 + 4^2} = 5 \qquad v(0{,}4) = \sqrt{3^2 + 0^2} = 3$$
+
+  Ballen har farten 5 m/s når den kastes, og 3 m/s på toppen.
+
+  Vanlig feil: å legge sammen koordinatene, $3 + 4 = 7$. En annen feil er å regne ut $\left|\vec{r}(t)\right|$. Det er avstanden til origo, ikke farten.
 - **Møte** (to objekter er på samme sted til samme tid): $$\vec{r}_1(t) = \vec{r}_2(t)$$
+
+  To objekter møtes når de er i samme punkt ved samme tidspunkt. Derfor bruker du den samme $t$ i begge posisjonsvektorene. Både $x$-koordinatene og $y$-koordinatene må være like.
+
+  Slik gjør du det: løs $x_1(t) = x_2(t)$ for $t$. Sjekk så om den samme $t$ gir $y_1(t) = y_2(t)$.
+
+  Eksempel: $\vec{r}_1(t) = [1 + 2t,\; 3t]$ og $\vec{r}_2(t) = [7 - t,\; 2 + 2t]$. $1 + 2t = 7 - t$ gir $t = 2$. Da er $y_1 = 6$ og $y_2 = 2 + 4 = 6$. Objektene møtes i $(5, 6)$ ved $t = 2$.
+
+  Vanlig feil: å bruke ulike parametere $t$ og $s$. Da finner du bare hvor banene krysser hverandre, ikke om objektene møtes.
 
 ## Nøkkelpunkter
 - For en rettlinjet bevegelse med konstant fart er retningsvektoren fartsvektoren når $t$ er tiden.
+
+  Bevegelsen er $\vec{r}(t) = \overrightarrow{OP_0} + t\,\vec{v}$. Deriverer du, forsvinner det konstante leddet, og $\vec{r}\,'(t) = \vec{v}$. Retningsvektoren forteller altså hvor langt objektet flytter seg per tidsenhet, og lengden er banefarten.
+
+  Eksempel: $\vec{r}(t) = [1 - 3t,\; 2 + 4t]$ med km og timer har fartsvektor $[-3, 4]$ og fart $\sqrt{9 + 16} = 5$ km per time.
+
+  Er bare retningen og farten gitt, må du skalere retningsvektoren. Retning $[1, 1]$ og fart 10 gir
+
+  $$\vec{v} = \frac{10}{\sqrt{2}}[1, 1] = \left[5\sqrt{2},\; 5\sqrt{2}\right]$$
+
+  Vanlig feil: å bruke en retningsvektor med feil lengde som fartsvektor. Da blir tidspunktene feil.
 - Banene kan krysse hverandre uten at objektene møtes. De møtes bare når de er i krysningspunktet samtidig.
+
+  Banen er alle punktene objektet er innom, uansett tid. Når to baner krysser hverandre, har hvert objekt vært i krysningspunktet, men kanskje ved ulike tidspunkter.
+
+  Slik gjør du det: finn krysningspunktet med ulike parametere $t$ og $s$. Sammenlign så tidene. Er $t = s$, møtes objektene.
+
+  Eksempel: $\vec{r}_1(t) = [t,\; t]$ og $\vec{r}_2(s) = [4 - s,\; 1 + s]$. Likningene $t = 4 - s$ og $t = 1 + s$ gir $t = 2{,}5$ og $s = 1{,}5$. Banene krysser i $(2{,}5;\; 2{,}5)$. Objekt 2 er der ved tiden $1{,}5$ og objekt 1 ved tiden $2{,}5$. De møtes ikke.
+
+  Vanlig feil: å konkludere med kollisjon bare fordi banene krysser hverandre.
 - Minste avstand mellom et objekt og et punkt: minimer $\left|\vec{r}(t) - \overrightarrow{OQ}\right|^2$, så slipper du kvadratroten.
+
+  Avstanden $d(t)$ er en kvadratrot. Kvadratroten er voksende, så $d(t)$ og $d(t)^2$ er minst for den samme $t$. Det er mye enklere å derivere $d(t)^2$, som er et polynom.
+
+  Slik gjør du det: regn ut differansevektoren $\vec{r}(t) - \overrightarrow{OQ}$, skriv opp kvadratet av lengden, deriver, og sett lik 0. Ta kvadratroten til slutt.
+
+  Eksempel: $\vec{r}(t) = [t,\; 2t]$ og $Q = (5, 0)$. Differansevektoren er $[t - 5,\; 2t]$:
+
+  $$d(t)^2 = (t - 5)^2 + 4t^2 = 5t^2 - 10t + 25$$
+
+  Den deriverte $10t - 10 = 0$ gir $t = 1$. Da er $d^2 = 20$, så den minste avstanden er $\sqrt{20} = 2\sqrt{5}$.
+
+  Vanlig feil: å glemme kvadratroten til slutt og svare 20.
 - 1 knop er 1852 meter per time. Fra km per time til knop: del på 1,852.
+
+  En knop er én nautisk mil per time, og en nautisk mil er 1852 meter. Altså er 1 knop det samme som $1{,}852$ km per time. Siden en knop er mer enn en km per time, blir tallet i knop mindre enn tallet i km per time.
+
+  Slik gjør du det: fra km per time til knop deler du på $1{,}852$. Fra knop til km per time ganger du med $1{,}852$.
+
+  Eksempel:
+
+  $$\frac{20}{1{,}852} \approx 10{,}8 \qquad 15 \cdot 1{,}852 = 27{,}78$$
+
+  20 km per time er omtrent $10{,}8$ knop, og 15 knop er $27{,}78$ km per time.
+
+  Vanlig feil: å gange når du skal dele. Sjekk at svaret i knop er mindre enn i km per time.
 
 ## Eksamensoppgaver
 ### eksamen-2: Fiskebåt, fyr og fiskestim
