@@ -12,20 +12,19 @@ from pathlib import Path
 _GOLDEN_COPY: Path | None = None
 
 
-def golden_root() -> Path:
-    """A frozen copy of only s2/_fag.md + s2/integrasjon (the hand-made golden chapter).
+_GOLDEN_KB = Path(__file__).parent / "golden_kb"
 
-    Tests that assert exact rankings or catalog shapes use this, so they don't change as the real KB grows.
+
+def golden_root() -> Path:
+    """A temp copy of golden_kb/: a frozen copy of s2/_fag.md + s2/integrasjon (the hand-made golden chapter).
+
+    Ranking and catalog-shape tests use this, so edits to the real KB don't change them.
     The real KB is still checked by test_knowledge_base_content.py.
     """
     global _GOLDEN_COPY
     if _GOLDEN_COPY is None:
-        from pensum.container import KB_ROOT
-
         dst = Path(tempfile.mkdtemp(prefix="pensum-golden-"))
-        (dst / "s2").mkdir()
-        shutil.copy(KB_ROOT / "s2" / "_fag.md", dst / "s2" / "_fag.md")
-        shutil.copytree(KB_ROOT / "s2" / "integrasjon", dst / "s2" / "integrasjon")
+        shutil.copytree(_GOLDEN_KB / "s2", dst / "s2")
         _GOLDEN_COPY = dst
     return _GOLDEN_COPY
 
