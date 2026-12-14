@@ -46,9 +46,15 @@ export function Markdown({ children, className }: { children: string; className?
                     code: ({ children }) => (
                         <code className="rounded bg-stone-100 dark:bg-stone-800 px-1 py-0.5 text-[0.9em]">{children}</code>
                     ),
+                    // Fenced code: one scrollable box; drop the inline-code padding so lines don't show as separate pills.
+                    pre: ({ children }) => (
+                        <pre className="overflow-x-auto rounded-md border border-stone-200 bg-stone-100 p-3 text-sm leading-snug dark:border-stone-700 dark:bg-stone-800 [&>code]:p-0">
+                            {children}
+                        </pre>
+                    ),
                     table: ({ children }) => (
                         <div className="overflow-x-auto">
-                            <table className="text-sm border-collapse [&_td]:border [&_th]:border [&_td]:px-2 [&_th]:px-2 [&_td]:border-stone-200 [&_th]:border-stone-200">
+                            <table className="text-sm border-collapse [&_td]:border [&_th]:border [&_td]:px-2 [&_th]:px-2 [&_td]:border-stone-200 [&_th]:border-stone-200 dark:[&_td]:border-stone-700 dark:[&_th]:border-stone-700">
                                 {children}
                             </table>
                         </div>

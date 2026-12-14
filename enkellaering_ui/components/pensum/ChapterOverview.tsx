@@ -1,30 +1,57 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Link2 } from "lucide-react";
+import { ArrowRight, ChevronDown, Link2 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Markdown } from "@/components/pensum/Markdown";
 import { TaskCard, copyLink } from "@/components/pensum/TaskBits";
 import { BASE_URL } from "@/lib/CONSTS";
+import { cn } from "@/lib/utils";
 import { kbHref } from "@/lib/pensum";
 import type { ChapterResponse, Figure, TaskSummary, Topic } from "@/types/pensum";
 
-function KeyPoints({ md }: { md: string }) {
-    const items = md
-        .split("\n")
-        .filter((l) => l.trim().startsWith("- "))
-        .map((l) => l.trim().slice(2));
+/** Top-level "- " bullets, each with the explanation indented two spaces under it in the KB. */
+function bulletItems(md: string) {
+    const items: { head: string; body: string[] }[] = [];
+    for (const line of md.split("\n")) {
+        if (line.startsWith("- ")) items.push({ head: line.slice(2), body: [] });
+        else items.at(-1)?.body.push(line.replace(/^ {2}/, ""));
+    }
+    return items;
+}
+
+function BulletList({ md, className }: { md: string; className?: string }) {
+    const items = bulletItems(md);
     if (!items.length) return <Markdown>{md}</Markdown>;
     return (
-        <ul className="flex flex-col divide-y divide-stone-100 rounded-lg border border-stone-200 dark:divide-stone-800 dark:border-stone-800">
-            {items.map((item, i) => (
-                <li key={i} className="flex min-w-0 items-start gap-3 p-3">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-yellow-500" />
-                    <Markdown className="min-w-0">{item}</Markdown>
-                </li>
-            ))}
+        <ul className={cn("flex flex-col divide-y divide-stone-100 rounded-lg border border-stone-200 dark:divide-stone-800 dark:border-stone-800", className)}>
+            {items.map((item, i) => {
+                const body = item.body.join("\n").trim();
+                return (
+                    <li key={i} className="flex min-w-0 items-start gap-3 p-3">
+                        <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-yellow-500" />
+                        <Collapsible className="flex min-w-0 flex-1 flex-col gap-1">
+                            <Markdown className="font-medium">{item.head}</Markdown>
+                            {body && (
+                                <>
+                                    <CollapsibleTrigger className="group -ml-1 inline-flex min-h-8 w-fit max-lg:min-h-10 items-center gap-1 rounded px-1 text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
+                                        <ChevronDown aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-180" />
+                                        <span className="group-data-[state=open]:hidden">Vis forklaring</span>
+                                        <span className="hidden group-data-[state=open]:inline">Skjul forklaring</span>
+                                    </CollapsibleTrigger>
+                                    {/* forceMount keeps the text in the HTML for search engines; Radix doesn't hide it, the class does */}
+                                    <CollapsibleContent forceMount className="pt-1 data-[state=closed]:hidden">
+                                        <Markdown className="text-stone-600 dark:text-stone-400">{body}</Markdown>
+                                    </CollapsibleContent>
+                                </>
+                            )}
+                        </Collapsible>
+                    </li>
+                );
+            })}
         </ul>
     );
 }
@@ -37,13 +64,11 @@ export function TopicSection({ topic, onSendToChat, headingAs: H = "h4" }: { top
             {topic.intro_md && <Markdown className="text-stone-700 dark:text-stone-300">{topic.intro_md}</Markdown>}
             <section className="flex flex-col gap-3">
                 <H className="text-base font-semibold">Regler eleven må kunne</H>
-                <div className="rounded-lg bg-stone-50 p-4 dark:bg-stone-900">
-                    <Markdown>{topic.rules_md}</Markdown>
-                </div>
+                <BulletList md={topic.rules_md} className="bg-stone-50 dark:bg-stone-900" />
             </section>
             <section className="flex flex-col gap-3">
                 <H className="text-base font-semibold">Nøkkelpunkter å gå gjennom</H>
-                <KeyPoints md={topic.key_points_md} />
+                <BulletList md={topic.key_points_md} />
             </section>
             {exam.length > 0 && (
                 <section className="flex flex-col gap-3">
@@ -153,7 +178,7 @@ export function ChapterOverview({ data, onSendToChat, titleAs: Title = "h2" }: {
                         <AccordionContent forceMount className="flex flex-col gap-4 pb-6">
                             <Link
                                 href={`${chapterPath}/${topic.id}`}
-                                className="inline-flex w-fit items-center gap-1 text-sm font-medium text-amber-800 underline-offset-2 hover:underline dark:text-amber-300 max-lg:min-h-10"
+                                className="inline-flex w-fit items-center gap-1 text-sm font-medium text-amber-800 underline-offset-2 hover:underline dark:text-amber-300 min-h-6 max-lg:min-h-10"
                             >
                                 Åpne temasiden <ArrowRight className="size-4" />
                             </Link>
