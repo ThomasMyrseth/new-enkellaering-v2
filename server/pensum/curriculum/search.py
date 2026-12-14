@@ -82,8 +82,12 @@ class SearchIndex:
             for qt in q:
                 score += 3.0 * sum(1 for t in d.title_tokens if _matches(qt, t))
                 score += 2.0 * sum(1 for t in d.context_tokens if _matches(qt, t))
-                # cap body matches per query token so one repeated word can't dominate
-                score += min(3, sum(n for t, n in d.body_counts.items() if _matches(qt, t)))
+                # cap body matches per query token so one repeated word can't dominate. Exact words count fully;
+                # words that only share the 5-letter prefix ("grensene" for "grensekostnad") add at most 0.5,
+                # less than one exact word, so they can't tie with it.
+                exact = d.body_counts.get(qt, 0)
+                prefix = sum(n for t, n in d.body_counts.items() if t != qt and _matches(qt, t))
+                score += min(3, exact) + min(0.5, 0.25 * prefix)
             if score > 0:
                 hits.append(SearchHit(d.ref, d.title, self._snippet(d, q), score))
         hits.sort(key=lambda h: (-h.score, h.ref))

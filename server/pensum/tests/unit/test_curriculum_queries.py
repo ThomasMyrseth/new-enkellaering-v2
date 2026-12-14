@@ -7,7 +7,7 @@ import pytest
 from pensum.curriculum.model import KbRef
 from pensum.curriculum.queries import MAX_LESSON_RULES, CurriculumQueries, InvalidRulePick
 from pensum.infrastructure.file_knowledge_base import FileKnowledgeBase
-from pensum.tests.kb_builder import golden_root, FIGURE, valid_files, write
+from pensum.tests.kb_builder import golden_root, FIGURE, fag, valid_files, write
 
 
 @pytest.fixture(scope="module")
@@ -207,6 +207,40 @@ def test_search_respects_subject_filter_and_limit(golden, mixed):
 @pytest.mark.parametrize("query", ["", "   ", "og i er", "?!"])
 def test_search_without_meaningful_tokens_is_empty(golden, query):
     assert golden.search(query) == []
+
+
+def _plain_topic(title: str, intro: str) -> str:
+    return (
+        f"---\ntittel: {title}\nrekkefølge: 1\n---\n{intro}\n\n"
+        "## Regler\n- **Regel**: $$x$$\n\n## Nøkkelpunkter\n- Husk.\n\n## Eksamensoppgaver\n\n## Øvingsoppgaver\n"
+    )
+
+
+@pytest.fixture
+def scoring(tmp_path):
+    """Titles and chapter share no 5-letter prefix with the queries, so only body words score."""
+    c = "fag/okonomi"
+    prefix_only = "Grensene, grenseverdien, grenseverdier, grensen, grensetilfeller, grenser."
+    return CurriculumQueries(FileKnowledgeBase(write(tmp_path, {
+        "fag/_fag.md": fag("Matematikk T", 1, "ja"),
+        f"{c}/_kapittel.md": "---\ntittel: Økonomi\nrekkefølge: 1\n---\nKapittel.\n\n## Kompetansemål\n- regne\n",
+        f"{c}/kostnad.md": _plain_topic("Kostnader", "Grensekostnad er hvor mye én enhet til koster."),
+        # six words that only share the prefix "grens"; "grenser" sorts before "kostnad", so a tie loses
+        f"{c}/grenser.md": _plain_topic("Kontinuitet", prefix_only),
+        f"{c}/areal.md": _plain_topic("Areal", "Integrasjon gir arealet under en graf."),
+    })))
+
+
+def test_search_exact_body_word_outranks_many_prefix_only_words(scoring):
+    hits = [(h.ref, h.score) for h in scoring.search("grensekostnad")]
+    assert [r for r, _ in hits] == ["fag/okonomi/kostnad", "fag/okonomi/grenser"], hits
+    assert hits[0][1] > hits[1][1], hits
+
+
+def test_search_prefix_only_body_word_still_finds_the_topic(scoring):
+    hits = scoring.search("integral")
+    assert [h.ref for h in hits] == ["fag/okonomi/areal"]
+    assert hits[0].score > 0 and "Integrasjon" in hits[0].snippet
 
 
 # --- figure_html ---------------------------------------------------------------------------------
