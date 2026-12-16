@@ -4,7 +4,7 @@ Colours come from server/knowledge_base/r2/trigonometri/figurer/enhetssirkelen.h
 Import this module first in a scene file: it sets Manim's defaults on import.
 """
 
-from manim import DecimalNumber, MathTex, Tex, Text, config
+from manim import DecimalNumber, MarkupText, MathTex, Tex, Text, config
 
 BG = "#ffffff"
 FG = "#0c0a09"
@@ -20,6 +20,7 @@ FONT = "Arial"
 
 config.background_color = BG
 Text.set_default(font=FONT, color=FG)
+MarkupText.set_default(font=FONT, color=FG)  # otherwise white serif text
 Tex.set_default(color=FG)
 MathTex.set_default(color=FG)
 DecimalNumber.set_default(color=FG)  # axis numbers; Manim draws them white by default

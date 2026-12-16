@@ -14,7 +14,7 @@ from manim import config, logger
 
 
 def stamp(seconds: float) -> str:
-    s = int(seconds)
+    s = int(round(seconds, 3))  # renderer time sums frame steps: 136.99999999999937 is 2:17, not 2:16
     return f"{s // 60}:{s % 60:02d}"
 
 

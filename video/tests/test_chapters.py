@@ -3,7 +3,7 @@ import pytest
 from enkel.chapters import Chapters, stamp, youtube_problems
 
 
-@pytest.mark.parametrize("seconds, shown", [(0, "0:00"), (9.99, "0:09"), (65.9, "1:05"), (600, "10:00")])
+@pytest.mark.parametrize("seconds, shown", [(0, "0:00"), (9.99, "0:09"), (65.9, "1:05"), (136.99999999999937, "2:17"), (600, "10:00")])
 def test_stamp(seconds, shown):
     assert stamp(seconds) == shown
 

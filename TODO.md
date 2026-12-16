@@ -40,9 +40,12 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 
 ## Pensum videos (`video/`)
 
-- [ ] Before publishing any video: upgrade ElevenLabs to a plan that allows commercial use, delete `video/voice_cache/`, and render again (the pilot audio was made on the free tier).
+- [ ] Before publishing any video: confirm the ElevenLabs plan allows commercial use. All video audio was made after the upgrade on 2026-12-15; only the voice samples used the free tier.
 - [ ] Upload to YouTube through the YouTube Data API instead of by hand, once more than a few videos exist.
-- [ ] When video 2 is made, move the pilot's reusable pieces (title card, equation steps, mistake card, exam header, outro) from `video/scenes/1t/andregradslikninger/abc_formelen.py` into `video/enkel/`.
+- [ ] Six scenes now copy the same helpers (`mark`, `fit`, `clear`, `section`/`heading`, the intro with agenda, the outro). Move them into `video/enkel/`, plus the scene-local `tri()`/`Tri` triangle helpers from the cosinus and sinus scenes.
+- [ ] Parallel renders share `video/media/Tex/`, and one render's LaTeX cleanup can delete another's temp file (a dvisvgm error; a rerun passes). Give each scene its own `tex_dir`.
+- [ ] `server/knowledge_base/1t/vekstfart-og-derivasjon/den-deriverte.md` cites 1T V24 del 2 oppgave 6 for the topic, but that task reads f′ off a graph and never uses the power rule. Oppgave 1d (O′(235)) fits better; the potensregel video uses it.
+- [ ] The theme has one accent colour, so the sinussetning video colours its three side–angle pairs gold, black and grey. Add two pair colours to `enkel/theme.py` for triangle videos.
 - [ ] Many rules share a topic whose KB exam task doesn't use them. Before a video for such a rule, find a real exam task that uses it (the video shows the real one; the KB keeps a rewritten version).
 - [ ] Add an ElevenLabs pronunciation dictionary if the voice keeps misreading math words.
 - [ ] The AI assistant doesn't know about rule videos (it reads `body_md`, not the frontmatter). Tell it, so it can point students to a video.
