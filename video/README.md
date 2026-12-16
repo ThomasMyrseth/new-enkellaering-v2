@@ -35,7 +35,15 @@ Videos end up in `media/videos/…`. **Render twice:** the agenda in the intro s
 
 Each voice clip is sent with the line before it (`previous_text`), so the voice flows between clips. Editing one line therefore also buys the next line again.
 
-Paid ElevenLabs audio is cached in `voice_cache/`: an unchanged sentence is never paid for twice. Don't delete `voice_cache/` unless you mean to regenerate the voice. For example, after upgrading to a commercial plan before publishing, the audio must be regenerated.
+Paid ElevenLabs audio is cached in `voice_cache/<SceneClass>/`, one folder per video so several videos can render at once: an unchanged sentence is never paid for twice. Don't delete `voice_cache/` unless you mean to regenerate the voice. For example, after upgrading to a commercial plan before publishing, the audio must be regenerated.
+
+## Which videos exist
+
+`VIDEOS.md` lists every KB rule with its video status (missing, scene, preview, final, published). It is generated; after adding a scene, rendering or publishing, run from the repo root:
+
+```sh
+server/venv/bin/python video/catalog.py
+```
 
 ## Writing the next video
 

@@ -82,11 +82,22 @@ def test_keys_come_from_dot_env_in_the_video_dir(video_dir):
 
 def test_speech_service_is_silent_only_with_draft_1(monkeypatch, video_dir):
     monkeypatch.setenv("DRAFT", "1")
-    assert isinstance(speech_service(), SilentDraft)
+    assert isinstance(speech_service("S"), SilentDraft)
     for value in ("0", "true"):
         monkeypatch.setenv("DRAFT", value)
         with pytest.raises(RuntimeError, match="ELEVEN_API_KEY"):  # no key: fails, never a silent video
-            speech_service()
+            speech_service("S")
+
+
+def test_each_scene_gets_its_own_cache_folder(monkeypatch, video_dir):
+    # parallel renders must not share cache.json
+    monkeypatch.setenv("ELEVEN_API_KEY", "k")
+    monkeypatch.setenv("ELEVEN_VOICE_ID", "v")
+    a, b = speech_service("SceneA"), speech_service("SceneB")
+    assert Path(a.cache_dir) == video_dir / "voice_cache" / "SceneA"
+    assert Path(b.cache_dir) == video_dir / "voice_cache" / "SceneB"
+    monkeypatch.setenv("DRAFT", "1")
+    assert Path(speech_service("SceneA").cache_dir) == video_dir / "media" / "draft_voice" / "SceneA"
 
 
 # --- ElevenLabsTimestamps: request and cache (fake httpx.post) ---

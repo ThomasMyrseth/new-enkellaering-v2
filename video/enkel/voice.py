@@ -52,10 +52,16 @@ def word_boundaries(chars: list[str], starts: list[float], ends: list[float]) ->
     return out
 
 
-def speech_service() -> SpeechService:
-    """DRAFT=1 gives silent audio for checking layout and timing without spending ElevenLabs credits."""
+def speech_service(scene: str) -> SpeechService:
+    """DRAFT=1 gives silent audio for checking layout and timing without spending ElevenLabs credits.
+
+    Each scene keeps its audio in its own folder, so several scenes can render at once without
+    overwriting each other's cache index (manim-voiceover rewrites cache.json on every clip).
+    """
     load_dotenv(VIDEO_DIR / ".env")
-    return SilentDraft() if os.environ.get("DRAFT") == "1" else ElevenLabsTimestamps()
+    if os.environ.get("DRAFT") == "1":
+        return SilentDraft(cache_dir=VIDEO_DIR / "media" / "draft_voice" / scene)
+    return ElevenLabsTimestamps(cache_dir=CACHE_DIR / scene)
 
 
 class SilentDraft(SpeechService):

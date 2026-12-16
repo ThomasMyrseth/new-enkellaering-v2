@@ -60,7 +60,7 @@ def parabola(axes: Axes, c: float = 3) -> Mobject:
 
 class AbcFormelen(VoiceoverScene):
     def construct(self):
-        self.set_speech_service(speech_service())
+        self.set_speech_service(speech_service(type(self).__name__))
         self.chapters = Chapters(type(self).__name__, VIDEO_DIR)
         self.chapters.start("Intro", 0.0)
         self.intro()
