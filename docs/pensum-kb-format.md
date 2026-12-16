@@ -53,10 +53,15 @@ The body is a short intro, then a `## Kompetansemål` section with a bullet list
 
 ### `<tema>.md`
 
-| Key | Example |
-|---|---|
-| `tittel` | `Bestemt integral og areal` |
-| `rekkefølge` | `2` |
+| Key | Example | Notes |
+|---|---|---|
+| `tittel` | `Bestemt integral og areal` | |
+| `rekkefølge` | `2` | |
+| `video-<regel-id>` | `video-abc-formelen: https://www.youtube.com/watch?v=AbCdEfGhIjK` | Optional, one per rule. Shows a «Se video» button next to the rule. `<regel-id>` is the rule's slug (the bold name, lowercased, æøå as ae/o/a, other characters as `-`). The URL must be `https://www.youtube.com/watch?v=<id>` or `https://youtu.be/<id>`, without `?si=…` or `&t=…`. |
+
+Any other key is an error, so a typo can't hide a video.
+
+**Never rename a topic file or a rule that has a video.** The video's outro shows the topic's URL, and the key uses the rule id. A renamed rule fails the build; a renamed file silently breaks the link in the video.
 
 ## Topic file sections
 

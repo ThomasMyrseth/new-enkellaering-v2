@@ -183,6 +183,62 @@ def test_bad_rules_raise_naming_the_file(tmp_path, md, message):
     assert message in str(e.value) and e.value.path == tmp_path / "t.md"
 
 
+# --- rule videos: `video-<regel-id>: <YouTube URL>` in a topic's frontmatter -------------------
+
+VIDEO = "https://www.youtube.com/watch?v=AbC_-fGhIjK"
+
+
+def _topic_meta(key: str, url: str):
+    return _replace(TOPIC, "rekkefølge: 1\n", f"rekkefølge: 1\n{key}: {url}\n")
+
+
+@pytest.mark.parametrize("url", [VIDEO, "https://youtu.be/AbC_-fGhIjK"])
+def test_video_key_lands_on_its_rule_only(tmp_path, url):
+    files = valid_files()
+    _topic_meta("video-regel", url)(files)
+    files[TOPIC] = _sub(files[TOPIC], "F(a)$$\n\n## Nøkkelpunkter", "F(a)$$\n- **Annen regel**: uten video\n\n## Nøkkelpunkter")
+    (s,) = FileKnowledgeBase(write(tmp_path, files)).subjects()
+    assert s.chapters[0].topic("bestemt-integral").rules == (
+        RuleItem("regel", "Regel", video_url=url),
+        RuleItem("annen-regel", "Annen regel", video_url=None),
+    )
+    assert all(r.video_url is None for r in s.chapters[0].topic("areal").rules)  # a key is per topic
+
+
+def test_parse_rules_matches_videos_by_rule_id(tmp_path):
+    videos = {"x-pa-begge-sider": VIDEO}
+    rules = parse_rules(tmp_path / "t.md", RULES_MD, videos)
+    assert [(r.id, r.video_url) for r in rules] == [
+        ("delbrokoppspalting", None),
+        ("x-pa-begge-sider", VIDEO),
+        ("bare-en-lengde-ganges-med-k", None),
+        ("aerlig-apen-ost", None),
+    ]
+    assert videos == {"x-pa-begge-sider": VIDEO}  # the caller's dict is not consumed
+
+
+BAD_VIDEO_URLS = [
+    ("si-suffix", "https://youtu.be/AbC_-fGhIjK?si=Xy12abCDef"),
+    ("t-suffix", "https://www.youtube.com/watch?v=AbC_-fGhIjK&t=42s"),
+    ("http", "http://www.youtube.com/watch?v=AbC_-fGhIjK"),
+    ("id-10-chars", "https://www.youtube.com/watch?v=AbC_-fGhIj"),
+    ("id-12-chars", "https://youtu.be/AbC_-fGhIjKL"),
+    ("id-bad-char", "https://youtu.be/AbC_-fGh.jK"),
+    ("javascript", "javascript:alert(1)//https://youtu.be/AbC_-fGhIjK"),
+    ("no-www", "https://youtube.com/watch?v=AbC_-fGhIjK"),
+    ("m-subdomain", "https://m.youtube.com/watch?v=AbC_-fGhIjK"),
+    ("shorts", "https://www.youtube.com/shorts/AbC_-fGhIjK"),
+    ("embed", "https://www.youtube.com/embed/AbC_-fGhIjK"),
+    ("other-host", "https://evil.example/watch?v=AbC_-fGhIjK"),
+    ("prefix-host", "https://www.youtube.com.evil.example/watch?v=AbC_-fGhIjK"),
+    # self-checks for the regex's escapes: an unescaped `.` or `?` would let these through
+    ("dot-not-escaped", "https://wwwXyoutube.com/watch?v=AbC_-fGhIjK"),
+    ("dot-not-escaped-short", "https://youtuXbe/AbC_-fGhIjK"),
+    ("question-not-escaped", "https://www.youtube.com/watchXv=AbC_-fGhIjK"),
+    ("empty", ""),
+]
+
+
 # --- malformed KB: every case raises KnowledgeBaseError naming the file ---------------------
 
 
@@ -237,6 +293,14 @@ MALFORMED = [
     ("frontmatter-line-without-colon", _replace(TOPIC, "rekkefølge: 1", "rekkefølge 1"), TOPIC, "bad frontmatter line"),
     ("topic-missing-tittel", _replace(TOPIC, "tittel: Bestemt integral\n", ""), TOPIC, "missing 'tittel'"),
     ("topic-order-not-int", _replace(TOPIC, "rekkefølge: 1", "rekkefølge: først"), TOPIC, "'rekkefølge' must be a whole number"),
+    # rule videos
+    ("video-unknown-rule-id", _topic_meta("video-regle", VIDEO), TOPIC, "video for unknown rule id(s) ['regle']; rule ids: ['regel']"),
+    ("video-key-typo", _topic_meta("vidoe-regel", VIDEO), TOPIC, "unknown frontmatter key 'vidoe-regel'"),
+    ("topic-unknown-key", _topic_meta("Tittel", "Store bokstaver"), TOPIC, "unknown frontmatter key 'Tittel'"),
+    *[
+        (f"video-bad-url-{name}", _topic_meta("video-regel", url), TOPIC, f"video-regel: must be https://www.youtube.com/watch?v=<id> or https://youtu.be/<id> (remove ?si=… and &t=…), got {url!r}")
+        for name, url in BAD_VIDEO_URLS
+    ],
     ("chapter-missing-tittel", _replace(KAP, "tittel: Integrasjon\n", ""), KAP, "missing 'tittel'"),
     ("fag-missing-navn", _replace(FAG, "navn: Matematikk T\n", ""), FAG, "missing 'navn'"),
     ("fag-missing-laereplan", _replace(FAG, "læreplan: MAT04-02\n", ""), FAG, "missing 'læreplan'"),

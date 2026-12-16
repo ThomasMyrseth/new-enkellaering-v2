@@ -26,6 +26,9 @@ EXAM_KEYS = ("eksamen", "dato", "del", "oppgave", "pdf", "side", "løsningsforsl
 RESERVED_SLUGS = ("figur", "figurer", "oppgave", "delt", "kb")
 _TITLE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _RULE_LABEL = re.compile(r"^- \*\*(.+?)\*\*")
+TOPIC_KEYS = ("tittel", "rekkefølge")
+VIDEO_PREFIX = "video-"  # `video-<regel-id>: <YouTube URL>` in a topic's frontmatter
+_YOUTUBE = re.compile(r"https://(www\.youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}")
 
 
 class KnowledgeBaseError(ValueError):
@@ -147,8 +150,12 @@ def parse_task(path: Path, heading: str, body: str, kind: str) -> Task:
     return Task(id=task_id, title=title.strip(), kind=kind, level=level, source=source, parts=tuple(parts))
 
 
-def parse_rules(path: Path, rules_md: str) -> tuple[RuleItem, ...]:
-    """Each top-level `- **Name**: …` bullet is one rule; the bold name is what teachers tick for a lesson."""
+def parse_rules(path: Path, rules_md: str, videos: dict[str, str] | None = None) -> tuple[RuleItem, ...]:
+    """Each top-level `- **Name**: …` bullet is one rule; the bold name is what teachers tick for a lesson.
+
+    `videos` maps rule id -> YouTube URL (from the topic's `video-<regel-id>` frontmatter keys).
+    """
+    videos = dict(videos or {})
     rules = []
     for line in rules_md.splitlines():
         if not line.startswith("- "):
@@ -162,10 +169,30 @@ def parse_rules(path: Path, rules_md: str) -> tuple[RuleItem, ...]:
             raise KnowledgeBaseError(path, f"rule name {label!r} gives an empty id")
         if any(r.id == rule_id for r in rules):
             raise KnowledgeBaseError(path, f"two rules share the id {rule_id!r}; give them different names")
-        rules.append(RuleItem(id=rule_id, label_md=label))
+        rules.append(RuleItem(id=rule_id, label_md=label, video_url=videos.pop(rule_id, None)))
     if not rules:
         raise KnowledgeBaseError(path, "'## Regler' needs at least one '- **Navn**: …' bullet")
+    if videos:
+        raise KnowledgeBaseError(path, f"video for unknown rule id(s) {sorted(videos)}; rule ids: {[r.id for r in rules]}")
     return tuple(rules)
+
+
+def parse_videos(path: Path, meta: dict[str, str]) -> dict[str, str]:
+    """Collect `video-<regel-id>: <url>` keys. Any other unknown key is an error, so a typo can't hide a video."""
+    videos = {}
+    for key, value in meta.items():
+        if key in TOPIC_KEYS:
+            continue
+        if not key.startswith(VIDEO_PREFIX):
+            raise KnowledgeBaseError(path, f"unknown frontmatter key {key!r}; allowed: {list(TOPIC_KEYS)} and 'video-<regel-id>'")
+        if not _YOUTUBE.fullmatch(value):
+            raise KnowledgeBaseError(
+                path,
+                f"{key}: must be https://www.youtube.com/watch?v=<id> or https://youtu.be/<id> "
+                f"(remove ?si=… and &t=…), got {value!r}",
+            )
+        videos[key.removeprefix(VIDEO_PREFIX)] = value
+    return videos
 
 
 def parse_topic(path: Path) -> Topic:
@@ -190,7 +217,7 @@ def parse_topic(path: Path) -> Topic:
         key_points_md=by_name["Nøkkelpunkter"],
         tasks=tuple(tasks),
         body_md=body.strip(),
-        rules=parse_rules(path, by_name["Regler"]),
+        rules=parse_rules(path, by_name["Regler"], parse_videos(path, meta)),
     )
 
 

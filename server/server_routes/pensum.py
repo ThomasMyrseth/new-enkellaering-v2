@@ -82,7 +82,7 @@ def _topic(s: Subject, c: Chapter, t: Topic) -> dict:
         "intro_md": t.intro_md,
         "rules_md": t.rules_md,
         "key_points_md": t.key_points_md,
-        "rules": [{"id": r.id, "label": r.label_md} for r in t.rules],
+        "rules": [{"id": r.id, "label": r.label_md, "video_url": r.video_url} for r in t.rules],
         "tasks": [_task_summary(s, c, t, k) for k in t.tasks],
     }
 

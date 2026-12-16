@@ -96,6 +96,20 @@ def test_topic(client):
     assert [k["id"] for k in body["topic"]["tasks"]] == ["eksamen-1", "oving-1", "oving-2"]
 
 
+def test_topic_rules_carry_video_url(fixture_client, tmp_path):
+    url = "https://youtu.be/AbC_-fGhIjK"
+    path = tmp_path / "synlig/integrasjon/bestemt-integral.md"  # fixture_client's KB, parsed on the first request
+    path.write_text(path.read_text().replace("rekkefølge: 1\n", f"rekkefølge: 1\nvideo-regel: {url}\n", 1))
+
+    topic = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon/bestemt-integral"))["topic"]
+    assert topic["rules"] == [{"id": "regel", "label": "Regel", "video_url": url}]
+    other = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon/areal"))["topic"]
+    assert other["rules"] == [{"id": "regel", "label": "Regel", "video_url": None}]  # sent as null, not left out
+    # the chapter page (public accordion) builds its topics the same way
+    chapter = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon"))["chapter"]
+    assert {t["id"]: t["rules"][0]["video_url"] for t in chapter["topics"]} == {"bestemt-integral": url, "areal": None}
+
+
 def test_task(client):
     body = _ok(client.get("/pensum/kb/s2/integrasjon/ubestemt-integral/tasks/eksamen-1"))
     assert set(body) == {"subject", "chapter", "topic", "task"}

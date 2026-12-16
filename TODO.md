@@ -38,6 +38,16 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] Sign OpenAI's Data Processing Addendum (DPA) in the OpenAI dashboard before launch (we send students' chat messages to OpenAI).
 - [ ] In dark mode every yellow Pensumhjelp button and badge turns stone grey: the shadcn variants' `dark:bg-stone-*` classes (`components/ui/badge.tsx:12`, `components/ui/button.tsx:18`) survive twMerge, so `className="bg-yellow-400 …"` only wins in light mode (10 places in `components/pensum/`, e.g. `PensumAiButton.tsx`, `PensumAssistant.tsx`). Add a `yellow` variant (or `dark:bg-yellow-400 dark:text-yellow-950`) once, and use it everywhere.
 
+## Pensum videos (`video/`)
+
+- [ ] Before publishing any video: upgrade ElevenLabs to a plan that allows commercial use, delete `video/voice_cache/`, and render again (the pilot audio was made on the free tier).
+- [ ] Upload to YouTube through the YouTube Data API instead of by hand, once more than a few videos exist.
+- [ ] When video 2 is made, move the pilot's reusable pieces (title card, equation steps, mistake card, exam header, outro) from `video/scenes/1t/andregradslikninger/abc_formelen.py` into `video/enkel/`.
+- [ ] Many rules share a topic whose KB exam task doesn't use them. Before a video for such a rule, find a real exam task that uses it (the video shows the real one; the KB keeps a rewritten version).
+- [ ] Add an ElevenLabs pronunciation dictionary if the voice keeps misreading math words.
+- [ ] The AI assistant doesn't know about rule videos (it reads `body_md`, not the frontmatter). Tell it, so it can point students to a video.
+- [ ] Track ElevenLabs spend per video (characters per render).
+
 ## UI (older pages)
 
 - [ ] The carousel arrows on Min side (`components/ui/apple-cards-carousel.tsx:138-152`) are `z-40`, above the mobile menubar (`z-20`), so they float over it when the page scrolls on phones.

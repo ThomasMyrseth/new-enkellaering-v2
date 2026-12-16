@@ -49,6 +49,7 @@ class RuleItem:
 
     id: str  # slug of the label, unique within the topic
     label_md: str  # "Delvis integrasjon"; may hold inline math ($n$)
+    video_url: str | None = None  # YouTube explainer, from the topic's `video-<id>` frontmatter key
 
 
 @dataclass(frozen=True)
