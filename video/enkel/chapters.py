@@ -10,8 +10,6 @@ import json
 import os
 from pathlib import Path
 
-from manim import config, logger
-
 
 def stamp(seconds: float) -> str:
     s = int(round(seconds, 3))  # renderer time sums frame steps: 136.99999999999937 is 2:17, not 2:16
@@ -33,6 +31,8 @@ def youtube_problems(chapters: list[tuple[str, float]]) -> list[str]:
 
 class Chapters:
     def __init__(self, scene_name: str, root: Path):
+        from manim import config  # imported here so upload.py can use stamp() without loading manim
+
         # Timing depends on the frame rate and on draft vs real voice, so each keeps its own file.
         draft = "-draft" if os.environ.get("DRAFT") == "1" else ""
         self.path = root / "media" / "chapters" / f"{scene_name}-{config.frame_rate:g}fps{draft}.json"
@@ -48,15 +48,22 @@ class Chapters:
         self.recorded.append((title, seconds))
 
     def save(self) -> str:
+        from manim import logger
+
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(dict(self.recorded), ensure_ascii=False, indent=2))
         stale = [t for t, s in self.recorded if self.shown(t) is not None and self.shown(t) != stamp(s)]
         missing = [t for t, _ in self.recorded if self.shown(t) is None]
+        # upload.py only uploads a video whose last render showed final times
+        final = self.path.with_suffix(".final")
         if stale or missing:
+            final.unlink(missing_ok=True)
             logger.warning(
                 "The agenda times are not final (%s). Render again: the audio is cached, so it is free.",
                 ", ".join(stale + missing),
             )
+        else:
+            final.touch()
         for problem in youtube_problems(self.recorded):
             logger.warning("YouTube chapters: %s", problem)
         listing = "\n".join(f"{stamp(s)} {t}" for t, s in self.recorded)

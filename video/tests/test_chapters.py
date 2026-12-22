@@ -39,3 +39,19 @@ def test_draft_times_are_kept_apart(tmp_path, monkeypatch):
     draft.save()
     monkeypatch.delenv("DRAFT")
     assert Chapters("Scene", tmp_path).shown("A") is None
+
+
+def test_final_marker_only_after_a_render_with_final_times(tmp_path, monkeypatch):
+    monkeypatch.delenv("DRAFT", raising=False)
+
+    def render(times):
+        c = Chapters("Scene", tmp_path)
+        for title, t in times:
+            c.start(title, t)
+        c.save()
+        return c.path.with_suffix(".final")
+
+    final = render([("Intro", 0.0), ("A", 12.0)])
+    assert not final.exists()  # first render: the agenda had no times
+    assert render([("Intro", 0.0), ("A", 12.0)]).exists()
+    assert not render([("Intro", 0.0), ("A", 14.0)]).exists()  # a change moved A: the shown 0:12 was stale
