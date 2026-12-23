@@ -78,9 +78,13 @@ def _client_ip() -> str:
 
 
 def _recipient_hash(email: str) -> str:
-    """One inbox, one hash: lowercase, and `name+tag@` counts as `name@`."""
+    """One inbox, one hash: lowercase, `name+tag@` counts as `name@`, and Gmail ignores dots and googlemail.com.
+    Only for counting; the email still goes to the address as typed."""
     local, _, domain = email.strip().lower().rpartition("@")
-    return hmac.new(config.SECRET_KEY.encode(), f"{local.split('+', 1)[0]}@{domain}".encode(), hashlib.sha256).hexdigest()
+    local = local.split("+", 1)[0]
+    if domain in ("gmail.com", "googlemail.com"):
+        local, domain = local.replace(".", ""), "gmail.com"
+    return hmac.new(config.SECRET_KEY.encode(), f"{local}@{domain}".encode(), hashlib.sha256).hexdigest()
 
 
 def _ip_hash() -> str:

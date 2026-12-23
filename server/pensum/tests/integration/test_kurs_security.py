@@ -361,3 +361,9 @@ def test_parallel_signups_respect_the_ip_cap(env, monkeypatch):
     for t in threads:
         t.join()
     assert sorted(codes) == [201, 201, 429, 429, 429, 429], codes
+
+
+def test_recipient_hash_folds_gmail_variants():
+    same = ["kari.nordmann@gmail.com", "KariNordmann+kurs@gmail.com", "k.a.r.i.nordmann@googlemail.com"]
+    assert len({kurs._recipient_hash(e) for e in same}) == 1
+    assert kurs._recipient_hash("kari.nordmann@example.no") != kurs._recipient_hash("karinordmann@example.no")
