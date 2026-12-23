@@ -10,24 +10,30 @@ from google.cloud import firestore
 SECRET_KEY = os.getenv('SECRET_KEY', 'fallback_super_secret_key')
 firestore_client = firestore.Client(project='enkel-laering')
 
-def generate_token(user_id):
+# Self-signup course accounts. Their tokens carry kind="learner" and only work on @learner_required routes.
+LEARNER_KIND = 'learner'
+
+
+def generate_token(user_id, kind=None):
     payload = {
         'user_id': user_id,
         'exp': datetime.now(timezone.utc) + timedelta(hours=1),  # Token expiration
         'iat': datetime.now(timezone.utc)
     }
+    if kind:
+        payload['kind'] = kind
     token = jwt.encode(payload, SECRET_KEY, algorithm='HS256')
-    logging.info(f"Generated token for user_id {user_id}: {token}")
+    logging.info(f"Generated token for user_id {user_id}")
     if isinstance(token, bytes):
         token = token.decode('utf-8')
     return token
 
 
-def decode_token(token):
+def _decode_payload(token):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
-        logging.info(f"Decoded token payload: {payload}")
-        return payload['user_id']
+        logging.info(f"Decoded token for user_id {payload.get('user_id')}")
+        return payload
     except jwt.ExpiredSignatureError:
         logging.warning("Token has expired.")
         return None
@@ -36,28 +42,84 @@ def decode_token(token):
         return None
 
 
-def token_required(f):
+def decode_token(token):
+    payload = _decode_payload(token)
+    return payload.get('user_id') if payload else None
+
+
+def _request_token_payload():
+    """Returns (payload, None) for a valid bearer token, else (None, error response)."""
+    token = None
+    # JWT is expected in the Authorization header
+    if 'Authorization' in request.headers:
+        auth_header = request.headers['Authorization']
+        parts = auth_header.split()
+        if len(parts) == 2 and parts[0].lower() == 'bearer':
+            token = parts[1]
+
+    if not token:
+        logging.warning("Token is missing in the request.")
+        return None, (jsonify({'error': 'Token is missing!'}), 401)
+
+    payload = _decode_payload(token)
+    if not payload or not payload.get('user_id'):
+        logging.warning("Token is invalid or expired.")
+        return None, (jsonify({'error': 'Token is invalid or expired!'}), 401)
+    return payload, None
+
+
+def optional_user_id():
+    """The user_id of a valid parent/teacher/admin bearer token, else None. For public routes that show admins more."""
+    payload, error = _request_token_payload()
+    if error or payload.get('kind') == LEARNER_KIND:
+        return None
+    return payload['user_id']
+
+
+def admin_or_scheduler(f):
+    """Scheduled jobs (email sends, clean-ups): an admin's token, or the Cloud Tasks/Scheduler OIDC token."""
+    via_oidc = verify_cloud_tasks_oidc(f)
+
     @wraps(f)
     def decorated(*args, **kwargs):
-        token = None
-        # JWT is expected in the Authorization header
-        if 'Authorization' in request.headers:
-            auth_header = request.headers['Authorization']
-            parts = auth_header.split()
-            if len(parts) == 2 and parts[0].lower() == 'bearer':
-                token = parts[1]
+        from db.gets import is_admin  # local import: config is imported before the db layer
+        user_id = optional_user_id()
+        if user_id:
+            if not is_admin(user_id):
+                return jsonify({'error': 'Forbidden'}), 403
+            return f(*args, **kwargs)
+        return via_oidc(*args, **kwargs)
 
-        if not token:
-            logging.warning("Token is missing in the request.")
-            return jsonify({'error': 'Token is missing!'}), 401
+    return decorated
 
-        user_id = decode_token(token)
-        if not user_id:
-            logging.warning("Token is invalid or expired.")
-            return jsonify({'error': 'Token is invalid or expired!'}), 401
+
+def token_required(f):
+    """Parent, teacher and admin routes. Rejects learner tokens."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        payload, error = _request_token_payload()
+        if error:
+            return error
+        if payload.get('kind') == LEARNER_KIND:
+            logging.warning("Learner token used on a token_required route.")
+            return jsonify({'error': 'Forbidden'}), 403
 
         # Pass the user_id to the route function
-        return f(user_id, *args, **kwargs)
+        return f(payload['user_id'], *args, **kwargs)
+
+    return decorated
+
+
+def learner_required(f):
+    """Course (/kurs) routes. Accepts only learner tokens."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        payload, error = _request_token_payload()
+        if error:
+            return error
+        if payload.get('kind') != LEARNER_KIND:
+            return jsonify({'error': 'Forbidden'}), 403
+        return f(payload['user_id'], *args, **kwargs)
 
     return decorated
 

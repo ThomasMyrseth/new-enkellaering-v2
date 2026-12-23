@@ -22,11 +22,10 @@ Final:                 ./render.sh scenes/1p/prosentpoeng-og-promille/endring_i_
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, BG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, BG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TITLE = "Hva er prosentpoeng? | 1P matematikk"  # the default «Hva er endring i prosentpoeng?» reads clumsily
 RULE = r"p_{\text{ny}} - p_{\text{gammel}}"
@@ -96,6 +95,7 @@ class EndringIProsentpoeng(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -139,7 +139,7 @@ class EndringIProsentpoeng(VoiceoverScene):
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45)
         fit(right, 5.8).move_to(RIGHT * 3.9 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(ground, old, new, tags, names, right, brand)
 
@@ -185,7 +185,7 @@ class EndringIProsentpoeng(VoiceoverScene):
             f"feilene, {mark('r5')}løser en ekte eksamensoppgave {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(ground, old, new, tags, names, level, top, brace, right_label, brand)),
+                FadeOut(Group(ground, old, new, tags, names, level, top, brace, right_label, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

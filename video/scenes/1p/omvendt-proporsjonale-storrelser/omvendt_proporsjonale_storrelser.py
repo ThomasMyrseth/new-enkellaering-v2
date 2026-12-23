@@ -23,11 +23,10 @@ Final:                 ./render.sh scenes/1p/omvendt-proporsjonale-storrelser/om
 
 import numpy as np
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = r"x \cdot y = k"
 TITLE = "Hva er omvendt proporsjonalitet? | 1P matematikk"  # the default «Hva er omvendt proporsjonale størrelser?» reads stiff
@@ -142,6 +141,7 @@ class OmvendtProporsjonale(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -185,7 +185,7 @@ class OmvendtProporsjonale(VoiceoverScene):
         card = SurroundingRectangle(formula, color=ACCENT, buff=0.3, corner_radius=0.12,
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(head, bar, parts[1], captions[1], right, brand)
 
@@ -226,7 +226,7 @@ class OmvendtProporsjonale(VoiceoverScene):
             f"vanligste feilene, {mark('r6')}løser en ekte eksamensoppgave {mark('r7')}og oppsummerer."
         ):
             self.play(
-                FadeOut(VGroup(head, bar, parts[8], captions[8], products, half, brand)),
+                FadeOut(Group(head, bar, parts[8], captions[8], products, half, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(agenda_head, shift=LEFT * 0.2),
             )

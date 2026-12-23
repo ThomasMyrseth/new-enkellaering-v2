@@ -18,11 +18,10 @@ Both passes:           ./render.sh scenes/1t/drofting-med-derivasjon/voksende_og
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TITLE = "Når vokser og når avtar en funksjon? | 1T matematikk"
 RULE = (r"f'(x) > 0 \;\Rightarrow\; f \text{ vokser}", r"f'(x) < 0 \;\Rightarrow\; f \text{ avtar}")
@@ -153,6 +152,7 @@ class VoksendeOgAvtagende(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -204,7 +204,7 @@ class VoksendeOgAvtagende(VoiceoverScene):
         sub = fit(Text("Matematikk 1T · Vekstfart og derivasjon", font_size=26, color=MUTED), 5.8)
         card = self.rule_card()
         right = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to([RIGHT_X, 0.2, 0])
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, graph, line, dot, label, readout, row[0], right, brand)
 
@@ -254,7 +254,7 @@ class VoksendeOgAvtagende(VoiceoverScene):
             f"{mark('r5')}løser en ekte eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, graph, line, dot, label, readout, row, nums, words, lines, brand)),
+                FadeOut(Group(axes, graph, line, dot, label, readout, row, nums, words, lines, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

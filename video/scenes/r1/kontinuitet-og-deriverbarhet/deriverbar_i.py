@@ -28,11 +28,10 @@ Final:                 ./render.sh $S DeriverbarI final
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 # The rule as the KB writes it: the condition in its label, then the formula.
 RULE = [r"f \text{ er kontinuerlig i } a \text{, og}", r"\lim_{x \to a^-} f'(x) = \lim_{x \to a^+} f'(x)"]
@@ -121,6 +120,7 @@ class DeriverbarI(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ class DeriverbarI(VoiceoverScene):
         sub = Text("Matematikk R1 · Grenseverdier og kontinuitet", font_size=24, color=MUTED)
         card = self.rule_card(40, 5.8)
         right_col = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.5 + UP * 0.3)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, para, right, joint, cases, right_col, brand)
 
@@ -217,7 +217,7 @@ class DeriverbarI(VoiceoverScene):
             f"{mark('r4')}løser en ekte eksamensoppgave {mark('r5')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, para, right, joint, cases, brand)),
+                FadeOut(Group(axes, para, right, joint, cases, brand)),
                 right_col.animate.move_to(LEFT * 3.5),
                 FadeIn(head, shift=LEFT * 0.2),
             )

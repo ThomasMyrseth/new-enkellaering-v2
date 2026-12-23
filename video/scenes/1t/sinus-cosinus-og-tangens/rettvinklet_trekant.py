@@ -24,11 +24,10 @@ Final:                 ./render.sh scenes/1t/sinus-cosinus-og-tangens/rettvinkle
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, FONT, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, FONT, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TITLE = "Hva er sinus, cosinus og tangens? | 1T matematikk"  # the default «Hva er Rettvinklet trekant?» reads wrong
 RULES = [
@@ -166,6 +165,7 @@ class RettvinkletTrekant(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -211,7 +211,7 @@ class RettvinkletTrekant(VoiceoverScene):
         card = SurroundingRectangle(formula, color=ACCENT, buff=0.3, corner_radius=0.12,
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.4 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(t, right, brand)
 
@@ -245,7 +245,7 @@ class RettvinkletTrekant(VoiceoverScene):
             f"feilene, {mark('r5')}løser en ekte eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(t, brand)),
+                FadeOut(Group(t, brand)),
                 right.animate.move_to(LEFT * 3.5),
                 FadeIn(head, shift=LEFT * 0.2),
             )

@@ -25,11 +25,10 @@ Final:                 ./render.sh $S GrenseverdiEksponential final
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 # The rule as the KB writes it.
 RULES = [r"\lim_{x \to \infty} e^{-x} = 0", r"\lim_{x \to -\infty} e^{x} = 0"]
@@ -111,6 +110,7 @@ class GrenseverdiEksponential(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -152,7 +152,7 @@ class GrenseverdiEksponential(VoiceoverScene):
         sub = fit(Text("Matematikk R1 · Grenseverdier og asymptoter", font_size=26, color=MUTED), 5.9)
         card = rule_card()
         right = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to([RIGHT_X, 0.2, 0])
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, curve, curve_label, right, brand)
 
@@ -188,7 +188,7 @@ class GrenseverdiEksponential(VoiceoverScene):
             f"eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, curve, curve_label, asym, asym_label, dot, brand)),
+                FadeOut(Group(axes, curve, curve_label, asym, asym_label, dot, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

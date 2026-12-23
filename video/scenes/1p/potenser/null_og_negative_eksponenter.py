@@ -21,11 +21,10 @@ Final:                 uv run manim -qh scenes/1p/potenser/null_og_negative_eksp
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = r"a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}"
 TITLE = "Hva betyr null og negative eksponenter? | 1P matematikk"
@@ -89,6 +88,7 @@ class NullOgNegativeEksponenter(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -130,7 +130,7 @@ class NullOgNegativeEksponenter(VoiceoverScene):
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.4 + UP * 0.2)
         fit(right, 6.4)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(questions, right, brand)
 
@@ -170,7 +170,7 @@ class NullOgNegativeEksponenter(VoiceoverScene):
             f"{mark('r5')}løser en ekte eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(q0[:2], q1[:2], one, half, brand)),
+                FadeOut(Group(q0[:2], q1[:2], one, half, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

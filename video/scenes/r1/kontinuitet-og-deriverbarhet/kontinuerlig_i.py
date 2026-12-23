@@ -24,11 +24,10 @@ Final:                 ./render.sh $S KontinuerligI final
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 # The rule as the KB writes it.
 RULE = r"\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = f(a)"
@@ -112,6 +111,7 @@ class KontinuerligI(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -164,7 +164,7 @@ class KontinuerligI(VoiceoverScene):
         sub = Text("Matematikk R1 · Grenseverdier og kontinuitet", font_size=24, color=MUTED)
         card = self.rule_card(40, 5.8)
         right_col = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.5 + UP * 0.3)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, left, right, cases, k_label, right_col, brand)
 
@@ -205,7 +205,7 @@ class KontinuerligI(VoiceoverScene):
             f"feilene, {mark('r4')}løser en ekte eksamensoppgave {mark('r5')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, left, right, cases, k_label, brand)),
+                FadeOut(Group(axes, left, right, cases, k_label, brand)),
                 right_col.animate.move_to(LEFT * 3.5),
                 FadeIn(head, shift=LEFT * 0.2),
             )

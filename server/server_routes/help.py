@@ -99,6 +99,12 @@ def get_position(queue_id):
 
 # ========== TEACHER ENDPOINTS ==========
 
+def _owns_queue_entry(user_id, queue_id):
+    """True if the queue entry is assigned to one of this teacher's sessions."""
+    entry = get_queue_position(queue_id)
+    return bool(entry and (entry.get("help_sessions") or {}).get("teacher_user_id") == user_id)
+
+
 @help_bp.route('/teacher/help-config', methods=['GET'])
 @token_required
 def get_teacher_config(user_id):
@@ -242,6 +248,8 @@ def get_teacher_queue(user_id):
 def admit_student(user_id, queue_id):
     """Teacher: Admit student from queue"""
     try:
+        if not _owns_queue_entry(user_id, queue_id):
+            return jsonify({"error": "Forbidden"}), 403
         update_queue_status(queue_id, 'admitted')
         return jsonify({"message": "Student sluppet inn"}), 200
     except Exception as e:
@@ -264,6 +272,8 @@ def student_leaves_queue(queue_id):
 def complete_student(user_id, queue_id):
     """Teacher: Mark student as completed"""
     try:
+        if not _owns_queue_entry(user_id, queue_id):
+            return jsonify({"error": "Forbidden"}), 403
         update_queue_status(queue_id, 'completed')
 
         # Enqueue completion email via Cloud Tasks
@@ -336,6 +346,8 @@ def complete_student(user_id, queue_id):
 def mark_no_show(user_id, queue_id):
     """Teacher: Mark student as no-show"""
     try:
+        if not _owns_queue_entry(user_id, queue_id):
+            return jsonify({"error": "Forbidden"}), 403
         update_queue_status(queue_id, 'no_show')
 
         # Enqueue no-show email via Cloud Tasks

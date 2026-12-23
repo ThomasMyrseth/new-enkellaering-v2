@@ -16,6 +16,17 @@ RULES = {
     "pensum/curriculum": ("pensum.infrastructure", *FRAMEWORKS, "supabase"),
     "pensum/tutoring/domain": ("pensum.tutoring.application", "pensum.infrastructure", *FRAMEWORKS),
     "pensum/tutoring/application": ("pensum.infrastructure", *FRAMEWORKS),
+    # The answer checker reads untrusted student input: no sympy (parse_expr RCE) and no subprocess.
+    "pensum/practice/domain": (
+        "pensum.practice.application",
+        "pensum.tutoring",
+        "pensum.infrastructure",
+        *FRAMEWORKS,
+        "supabase",
+        "sympy",
+        "subprocess",
+    ),
+    "pensum/practice/application": ("pensum.tutoring", "pensum.infrastructure", *FRAMEWORKS, "supabase"),
 }
 
 
@@ -64,6 +75,8 @@ EXPECTED_FILES = {
     "pensum/curriculum": {"model.py", "ports.py", "search.py", "queries.py"},
     "pensum/tutoring/domain": {"chat.py", "policies.py", "repository.py"},
     "pensum/tutoring/application": {"ports.py", "use_cases.py", "knowledge_tools.py", "prompts.py"},
+    "pensum/practice/domain": {"answer_check.py", "grading.py"},
+    "pensum/practice/application": {"ports.py", "use_cases.py"},
 }
 
 

@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { ApiError } from "@/lib/api";
+import { landingFor, postLogin, storeLogin } from "@/lib/kurs";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -17,7 +19,6 @@ export default function LoginForm() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:5000";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,29 +32,19 @@ export default function LoginForm() {
       // Get the Firebase ID token
       const idToken = await userCredential.user.getIdToken();
 
-      // Send the token to the backend for further validation
-      const response = await fetch(`${BASE_URL}/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ "id_token": idToken }),
-      });
-
-      if (response.ok) {
-        response.json().then( (data) => {
-          
-          localStorage.setItem('token', data.token)
-          localStorage.setItem('isAuthenticated', 'true');
-          localStorage.setItem('isTeacher', 'false')
-
-          router.push(`/min-side`);
-        }).catch(err => {
-            console.error("Failed to parse response JSON:", err);
-        });
-      } else {
-        const errorData = await response.json();
-        setErrorMessage(`Login failed: ${errorData.error}`);
+      // Send the token to the backend. /login returns the account kinds; parents land on /min-side as before, learners on /kurs.
+      try {
+        const data = await postLogin(idToken);
+        const target = landingFor(data.kinds);
+        if (!target) {
+          setErrorMessage("Dette er en lærerkonto. Lærere logger inn på /login-laerer.");
+          return;
+        }
+        storeLogin(data);
+        router.push(target);
+      } catch (err) {
+        if (!(err instanceof ApiError)) throw err;
+        setErrorMessage(`Login failed: ${err.message}`);
       }
     } catch (error: unknown) {
       setLoading(false);

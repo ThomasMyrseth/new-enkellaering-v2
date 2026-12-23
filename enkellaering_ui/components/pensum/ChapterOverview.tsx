@@ -14,7 +14,7 @@ import { kbHref } from "@/lib/pensum";
 import type { ChapterResponse, Figure, TaskSummary, Topic } from "@/types/pensum";
 
 /** Top-level "- " bullets, each with the explanation indented two spaces under it in the KB. */
-function bulletItems(md: string) {
+export function bulletItems(md: string) {
     const items: { head: string; body: string[] }[] = [];
     for (const line of md.split("\n")) {
         if (line.startsWith("- ")) items.push({ head: line.slice(2), body: [] });

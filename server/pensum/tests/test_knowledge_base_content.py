@@ -344,3 +344,78 @@ def test_explanation_check_catches_missing_and_short():
     ])
     assert _unexplained_bullets(md) == ["- **B**: y", "- **C**: z", "- **D**: kode uten innrykk", "- **E**: bare kode"]
     assert _unexplained_bullets("Tekst før første punkt\n\n" + md)[0] == "Tekst før første punkt"
+
+
+# --- answers (##### Svar) and multiple choice (## Flervalg) ---------------------------------------
+# Read from the raw text, not the parser, so these guard the parser too.
+
+_NUMBER = r"-?\d+(?:,\d+)?"  # decimal comma, as the learner types it
+_SVAR_LINE = re.compile(
+    rf"^(?:(?:\[[^\[\]\s][^\[\]]{{0,39}}\] )?(?:tall: {_NUMBER}(?: ± \d+(?:,\d+)?)?|uttrykk: \S.*|løsninger: [^;]*[^;\s][^;]*(?:;[^;]*[^;\s][^;]*)*)"
+    r"|form: faktorisert|tekst)$"
+)
+
+
+def _svar_lines(body: str) -> list[str]:
+    """Every non-blank line inside a '##### Svar' block (up to the next heading)."""
+    lines, inside = [], False
+    for line in body.splitlines():
+        if line.startswith("#"):
+            inside = line.strip() == "##### Svar"
+        elif inside and line.strip():
+            lines.append(line)
+    return lines
+
+
+def _svar_problems(body: str) -> list[str]:
+    problems = []
+    for line in _svar_lines(body):
+        if not _SVAR_LINE.match(line):
+            problems.append(f"Svar line {line!r} is not 'tall: 2,5 [± 0,01]', 'uttrykk: …', 'form: faktorisert', 'løsninger: a; b' or 'tekst'")
+        elif "$" in line or "\\" in line:
+            problems.append(f"Svar line {line!r}: write plain text (2x(x-3), sqrt(3), 1/2), not LaTeX")
+    return problems
+
+
+@pytest.mark.parametrize("path", TOPICS, ids=_rel)
+def test_knowledge_base_svar_lines_are_valid(path):
+    _, body = split_frontmatter(path, path.read_text(encoding="utf-8"))
+    problems = _svar_problems(body)
+    assert not problems, "\n".join(f"{_rel(path)}: {p}" for p in problems)
+
+
+def test_svar_check_catches_bad_lines():
+    good = ["[x] tall: -2", "[B (spiss)] tall: 55,0 ± 0,1", "tall: 2,5 ± 0,01", "tall: -3", "uttrykk: 2x(x-3)", "form: faktorisert", "løsninger: -2; 4", "løsninger: 1/2", "tekst"]
+    bad = ["tall: 2.5", "tall: 2,5 ±", "tall: x", "form: utvidet", "løsninger: -2; ", "tekst: se over", "svar: 2", "uttrykk: $2x$", "uttrykk: \\frac{1}{2}", "[x] tekst", "[] tall: 2", "[x] form: faktorisert"]
+    body = "##### Svar\n" + "\n".join(good + bad) + "\n\n#### b)\ntall: 2.5 utenfor Svar\n"
+    problems = _svar_problems(body)
+    assert len(problems) == len(bad) and all(repr(b) in p for b, p in zip(bad, problems)), problems
+
+
+_MC_OPTION_LINE = re.compile(r"^- \[([ x])\]")
+
+
+@pytest.mark.parametrize("path", TOPICS, ids=_rel)
+def test_knowledge_base_flervalg_has_four_options_one_correct(path):
+    _, body = split_frontmatter(path, path.read_text(encoding="utf-8"))
+    flervalg = dict(split_by_heading(body, 2)[1]).get("Flervalg")
+    if flervalg is None:
+        return
+    problems = []
+    for heading, question in split_by_heading(flervalg, 3)[1]:
+        marks = [m[1] for m in map(_MC_OPTION_LINE.match, question.splitlines()) if m]
+        if len(marks) != 4 or marks.count("x") != 1:
+            problems.append(f"{heading}: {len(marks)} options and {marks.count('x')} marked [x]; needs 4 and exactly 1")
+    assert not problems, "\n".join(f"{_rel(path)} ## Flervalg {p}" for p in problems)
+
+
+def test_every_regel_exists_in_its_topic(subjects):
+    # the parser rejects unknown ids; this keeps the rule explicit if parsing ever gets lenient
+    problems = []
+    for s in subjects:
+        for c in s.chapters:
+            for t in c.topics:
+                known = {r.id for r in t.rules}
+                for item_id, ids in [(k.id, k.rule_ids) for k in t.tasks] + [(q.id, q.rule_ids) for q in t.mc_questions]:
+                    problems += [f"{s.id}/{c.id}/{t.id} {item_id}: unknown regel {i!r}" for i in ids if i not in known]
+    assert not problems, "\n".join(problems)

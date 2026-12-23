@@ -13,6 +13,8 @@ import { useTeachersForStudent } from "@/hooks/use-teachers-for-student";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PensumAiButton } from "@/components/pensum/PensumAiButton";
 import { StudentPensumProgress } from "./pensumProgress";
+import { KursCard } from "./kursCard";
+import { readKinds } from "@/lib/kurs";
 
 const BASEURL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:8080/server";
 
@@ -25,8 +27,12 @@ export default function MinSideStudentPage() {
     const [teachers, teachersLoading] = useTeachersForStudent()
 
     useEffect(() => {
+        // `kinds` is stored by /login; sessions from before it have none and keep today's behaviour.
+        const kinds = readKinds()
         if (!token || isTeacher === "true") {
             router.push('/login')
+        } else if (kinds && !kinds.includes("student_parent")) {
+            router.push(kinds.includes("learner") ? '/kurs/min-side' : '/login')
         }
     }, [])
 
@@ -120,6 +126,7 @@ export default function MinSideStudentPage() {
                 <MyTeachers teachers={teachers} />
                 <PensumAiButton />
                 <StudentPensumProgress />
+                <KursCard />
                 <PreviousClasses student={student} />
                 <LeaveReview baseUrl={BASEURL} token={token} teachers={teachers} student={student} />
             </div>

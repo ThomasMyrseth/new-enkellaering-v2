@@ -120,6 +120,7 @@ Med regresjon finner et digitalt verktøy den funksjonen av en valgt type som pa
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: eksponentiell-modell
 
 #### a)
 Tabellen viser antall brukere av en ny app $x$ måneder etter lansering.
@@ -137,6 +138,9 @@ Regn ut $B(x)$ for hver $x$ i tabellen, eller tegn punktene og grafen til $B$ i 
 $$B(1) = 120, \quad B(3) \approx 173, \quad B(6) \approx 299, \quad B(9) \approx 516, \quad B(12) \approx 892$$
 Modellverdiene ligger svært nær tallene i tabellen, så $B$ er en god modell for perioden.
 
+##### Svar
+tekst
+
 #### b)
 Bestem stigningstallet til linjen gjennom $(3, B(3))$ og $(12, B(12))$. Gi en praktisk tolkning.
 
@@ -146,6 +150,9 @@ Dette er den gjennomsnittlige vekstfarten fra måned 3 til måned 12.
 ##### Løsning
 $$\frac{B(12) - B(3)}{12 - 3} \approx \frac{891{,}6 - 172{,}8}{9} \approx 79{,}9$$
 Fra måned 3 til måned 12 økte antallet brukere i gjennomsnitt med omtrent 80 per måned.
+
+##### Svar
+tall: 79,9 ± 0,5
 
 #### c)
 Hvor mange brukere har appen 18 måneder etter lansering ifølge modellen?
@@ -157,9 +164,13 @@ Regn ut $B(18)$.
 $$B(18) = 100 \cdot 1{,}2^{18} \approx 2662$$
 Ifølge modellen har appen omtrent 2700 brukere. Det forutsetter at veksten på 20 % per måned fortsetter, noe som er usikkert.
 
+##### Svar
+tall: 2662 ± 40
+
 ## Øvingsoppgaver
 ### oving-1: Tolk en eksponentiell modell
 - nivå: lett
+- regel: eksponentiell-modell
 
 #### a)
 Antall elever ved en skole $t$ år etter 2020 er gitt ved $N(t) = 500 \cdot 1{,}04^t$. Hva betyr tallene 500 og 1,04? Hvor mange elever er det i 2030 ifølge modellen?
@@ -171,8 +182,12 @@ Hva er $N(0)$? Hvilken prosent svarer vekstfaktoren 1,04 til?
 500 er antall elever i 2020, og vekstfaktoren 1,04 betyr at elevtallet øker med 4 % per år.
 $$N(10) = 500 \cdot 1{,}04^{10} \approx 740$$
 
+##### Svar
+tall: 740 ± 1
+
 ### oving-2: Lineær eller eksponentiell?
 - nivå: middels
+- regel: lineaer-modell, eksponentiell-modell
 
 #### a)
 En størrelse har verdiene 50, 60, 72, 86,4 og 103,68 for $x = 0, 1, 2, 3, 4$. Avgjør om en lineær eller en eksponentiell modell passer best, og finn modellen.
@@ -184,3 +199,91 @@ Se på differansene og på forholdene mellom verdiene som følger etter hverandr
 Differansene er 10, 12, 14,4 og 17,28, så veksten er ikke lineær. Forholdene er
 $$\frac{60}{50} = \frac{72}{60} = \frac{86{,}4}{72} = \frac{103{,}68}{86{,}4} = 1{,}2$$
 Veksten er eksponentiell, og modellen er $f(x) = 50 \cdot 1{,}2^x$.
+
+##### Svar
+uttrykk: 50 * 1,2^x
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-modell
+
+En taxitur på $x$ km koster $f(x) = 12x + 50$ kr. Hva betyr tallet 12?
+
+- [x] Prisen øker med 12 kr for hver kilometer.
+  Riktig. 12 er stigningstallet: $f(x + 1) - f(x) = 12$. Enheten er kr per km.
+- [ ] Prisen øker med 12 % for hver kilometer.
+  I en lineær modell legges det samme tallet til i hvert steg. $a = 12$ er 12 kr, ikke 12 %.
+- [ ] Startprisen er 12 kr.
+  Startprisen er $f(0) = 50$ kr. Det er konstantleddet $b$, ikke $a$.
+- [ ] Turen koster 12 kr i alt.
+  12 er prisen per kilometer. En tur på for eksempel 5 km koster $f(5) = 110$ kr.
+
+### flervalg-2
+- regel: eksponentiell-modell
+
+Regresjon gir modellen $f(x) = 400 \cdot 0{,}92^x$ for verdien av en maskin etter $x$ år. Hva betyr tallet $0{,}92$?
+
+- [x] Verdien synker med 8 % per år.
+  Riktig. $0{,}92 = 1 - 0{,}08$, så 92 % av verdien er igjen hvert år.
+- [ ] Verdien synker med 92 % per år.
+  92 % er det som er igjen, ikke det som forsvinner. Nedgangen er $100 - 92 = 8$ %.
+- [ ] Verdien øker med 8 % per år.
+  Vekstfaktoren er mindre enn 1, så verdien synker.
+- [ ] Verdien synker med $0{,}92$ per år.
+  Det er en lineær tolkning. I $a \cdot b^x$ ganges verdien med $b$ hvert år, så endringen er en fast prosent.
+
+### flervalg-3
+- regel: lineaer-modell, eksponentiell-modell
+
+En størrelse har verdiene $80$, $96$, $115{,}2$ og $138{,}24$ for $x = 0, 1, 2, 3$. Hvilken modell passer?
+
+- [x] $f(x) = 80 \cdot 1{,}2^x$
+  Riktig. Forholdene er like: $\frac{96}{80} = \frac{115{,}2}{96} = \frac{138{,}24}{115{,}2} = 1{,}2$. Startverdien er $f(0) = 80$.
+- [ ] $f(x) = 16x + 80$
+  Du har brukt bare den første differansen. Differansene er $16$, $19{,}2$ og $23{,}04$, så veksten er ikke lineær.
+- [ ] $f(x) = 80 \cdot 0{,}2^x$
+  En økning på 20 % gir vekstfaktoren $1 + 0{,}2 = 1{,}2$. Med $0{,}2$ synker verdien.
+- [ ] $f(x) = 96 \cdot 1{,}2^x$
+  Startverdien er verdien for $x = 0$, altså $80$. $96$ er verdien for $x = 1$.
+
+### flervalg-4
+- regel: potensmodell
+
+Et datasett har punktene $(1, 2)$, $(2, 16)$ og $(4, 128)$. Hvilken modell passer nøyaktig?
+
+- [x] $f(x) = 2x^3$
+  Riktig. Hver gang $x$ dobles, ganges $y$ med $8 = 2^3$. Det kjennetegner en potensmodell med $b = 3$. Sjekk: $2 \cdot 4^3 = 128$.
+- [ ] $f(x) = 2 \cdot 3^x$
+  Her står $x$ i eksponenten. Den gir $f(1) = 6$, ikke 2.
+- [ ] $f(x) = 14x - 12$
+  Linjen går gjennom de to første punktene, men gir $f(4) = 44$, ikke 128.
+- [ ] $f(x) = 2 \cdot 8^{x - 1}$
+  Den eksponentielle modellen gjennom de to første punktene gir $f(4) = 2 \cdot 8^3 = 1024$. I en eksponentiell modell gir like steg i $x$ samme faktor. Her er det dobling av $x$ som gir samme faktor.
+
+### flervalg-5
+- regel: andregradsmodell
+
+Overskuddet ved å selge $x$ enheter er $O(x) = -0{,}05x^2 + 30x - 2000$. Hva slags ekstremalpunkt har grafen, og hvor ligger det?
+
+- [x] Et toppunkt i $x = 300$
+  Riktig. $a = -0{,}05 < 0$ gir toppunkt, og $x = -\frac{30}{2 \cdot (-0{,}05)} = \frac{30}{0{,}1} = 300$.
+- [ ] Et toppunkt i $x = -300$
+  Du har mistet et minustegn. $-\frac{30}{-0{,}1} = 300$.
+- [ ] Et toppunkt i $x = 600$
+  Du har delt på $a$ i stedet for $2a$: $\frac{30}{0{,}05} = 600$. Nevneren skal være $2 \cdot 0{,}05 = 0{,}1$.
+- [ ] Et bunnpunkt i $x = 300$
+  $a < 0$ betyr at parabelen vender den hule siden ned. Da har den et toppunkt.
+
+### flervalg-6
+- regel: eksponentiell-modell
+
+Antall elbiler i en kommune er målt i 2015, 2018 og 2022. Du lager en eksponentiell modell der $x$ er antall år etter 2015. Hvilken $x$ setter du inn for å spå antallet i 2030?
+
+- [x] $x = 15$
+  Riktig. $2030 - 2015 = 15$.
+- [ ] $x = 2030$
+  Modellen bruker år etter 2015, ikke årstall. Med årstall direkte blir $a$ verdien i år 0, og det gir ingen mening.
+- [ ] $x = 12$
+  Det er år etter 2018. Startåret er 2015, så $x = 2030 - 2015 = 15$.
+- [ ] $x = 8$
+  Det er år etter den siste målingen i 2022. $x$ måles fra startåret 2015.

@@ -5,7 +5,7 @@ from .config import token_required
 from db.buckets.uploads import upload_or_replace_image_in_bucket
 from db.inserts import upsert_about_me_text
 from db.buckets.downloads import download_all_teacher_images
-from db.gets import get_all_about_me_texts
+from db.gets import get_all_about_me_texts, get_teacher_by_user_id
 
 teacher_images_bp = Blueprint('teacher_images', __name__)
 import mimetypes
@@ -13,6 +13,8 @@ import mimetypes
 @teacher_images_bp.route("/upload-teacher-image", methods=["POST"])
 @token_required
 def upload_file(user_id):
+    if not get_teacher_by_user_id(user_id):  # teachers only: the image and text go on the public teacher page
+        return jsonify({"error": "Forbidden"}), 403
     if "file" not in request.files:
         logging.error("No file found in teacher image upload")
         return jsonify({"error": "No file part"}), 400

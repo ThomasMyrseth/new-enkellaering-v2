@@ -100,6 +100,7 @@ Noen problemer er vanskelige å løse eksakt, men lette å løse tilnærmet med 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V23_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/1T_2023_v%C3%A5r_LK20_L%C3%98SNING
+- regel: areal-med-rektangler
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = 4 - \frac{x^2}{4}$. Vi vil finne arealet av området mellom $y$-aksen, $x$-aksen og grafen til $f$ for $0 \leq x \leq 4$. Bestem summen av arealene av fire rektangler med bredde 1, der høyden til hvert rektangel er funksjonsverdien i venstre endepunkt.
@@ -110,6 +111,9 @@ Høydene er $f(0)$, $f(1)$, $f(2)$ og $f(3)$.
 ##### Løsning
 $$f(0) + f(1) + f(2) + f(3) = 4 + 3{,}75 + 3 + 1{,}75 = 12{,}5$$
 Summen av rektanglene er 12,5. Den er større enn det virkelige arealet fordi grafen synker.
+
+##### Svar
+tall: 12,5
 
 #### b)
 Lag et program som regner ut summen av arealene når du bruker $n$ rektangler.
@@ -130,6 +134,9 @@ for i in range(n):
 print(A)
 ```
 
+##### Svar
+tekst
+
 #### c)
 Bruk programmet til å bestemme arealet med 4000 rektangler.
 
@@ -139,9 +146,13 @@ Kjør programmet med `n = 4000`.
 ##### Løsning
 Programmet gir omtrent 10,669. Arealet er omtrent 10,67.
 
+##### Svar
+tall: 10,67 ± 0,01
+
 ## Øvingsoppgaver
 ### oving-3: Halveringsmetoden
 - nivå: vanskelig
+- regel: halveringsmetoden
 
 #### a)
 Likningen $x^3 + x - 5 = 0$ har én løsning mellom 1 og 2. Lag et program som bruker halveringsmetoden til å finne løsningen med tre desimaler.
@@ -165,3 +176,91 @@ while b - a > 0.0001:
 print(a, b)
 ```
 $f(1) = -3$ og $f(2) = 5$, så det finnes en løsning mellom. Programmet gir $x \approx 1{,}516$.
+
+##### Svar
+tall: 1,516 ± 0,0005
+
+## Flervalg
+### flervalg-1
+- regel: halveringsmetoden
+
+Du bruker halveringsmetoden på $f(x) = x^2 - 3$ med startintervall fra 1 til 2. Her er $f(1) = -2$ og $f(2) = 1$. Hvilket intervall har du etter to runder?
+
+- [x] Fra 1,5 til 1,75
+  Riktig. Runde 1: $f(1{,}5) = -0{,}75 < 0$, så fortegnet skifter mellom 1,5 og 2. Runde 2: $f(1{,}75) = 0{,}0625 > 0$, så fortegnet skifter mellom 1,5 og 1,75.
+- [ ] Fra 1,75 til 2
+  Du har beholdt feil halvdel i runde 2. $f(1{,}75) > 0$ og $f(2) > 0$ har samme fortegn, så nullpunktet ligger ikke der.
+- [ ] Fra 1,25 til 1,5
+  Du har beholdt feil halvdel i runde 1. $f(1) < 0$ og $f(1{,}5) < 0$ har samme fortegn, så nullpunktet ligger mellom 1,5 og 2.
+- [ ] Fra 1,5 til 2
+  Det er intervallet etter bare én runde. I runde 2 halverer du igjen med midtpunktet $1{,}75$.
+
+### flervalg-2
+- regel: halveringsmetoden
+
+Startintervallet har lengde 1. Hvor mange runder med halveringsmetoden trenger du før intervallet er kortere enn 0,001?
+
+- [x] 10
+  Riktig. Etter $k$ runder er lengden $\frac{1}{2^k}$. $2^9 = 512$ gir $\frac{1}{512} \approx 0{,}002$, og $2^{10} = 1024$ gir $\frac{1}{1024} \approx 0{,}00098 < 0{,}001$.
+- [ ] 9
+  Etter 9 runder er lengden $\frac{1}{512} \approx 0{,}00195$, som er lengre enn 0,001.
+- [ ] 3
+  Én runde gir ikke én ny desimal. Hver runde halverer lengden, og du trenger $2^k > 1000$.
+- [ ] 1000
+  Lengden halveres i hver runde, den minker ikke med 0,001. $2^{10} = 1024 > 1000$, så 10 runder holder.
+
+### flervalg-3
+- regel: halveringsmetoden
+
+Et halveringsprogram skal finne nullpunktet med en feil mindre enn 0,001. Hvilken linje skal styre løkka?
+
+- [x] `while b - a > 0.001:`
+  Riktig. Nullpunktet ligger alltid i intervallet, så lengden $b - a$ er en øvre grense for feilen. Løkka stopper når lengden er høyst 0,001.
+- [ ] `while f(m) > 0.001:`
+  Feilen er ikke $f(m)$. Det er lengden av intervallet som sier hvor nær du er nullpunktet. $f(m)$ kan dessuten være negativ, og da stopper løkka for tidlig.
+- [ ] `while b - a < 0.001:`
+  Ulikheten går feil vei. Intervallet starter lengre enn 0,001, så løkka kjøres aldri.
+- [ ] `while a < b:`
+  $a$ er alltid mindre enn $b$, så løkka har ingen fornuftig stoppbetingelse. Stopp når $b - a$ er lite nok.
+
+### flervalg-4
+- regel: areal-med-rektangler
+
+Du bruker 6 rektangler med venstre endepunkt for å finne arealet under $f(x) = x^2$ fra $x = 0$ til $x = 3$. Hva blir summen av rektanglene?
+
+- [x] $6{,}875$
+  Riktig. $\Delta x = \frac{3 - 0}{6} = 0{,}5$. Venstre endepunkter er $0, 0{,}5, 1, 1{,}5, 2, 2{,}5$, så $A \approx (0 + 0{,}25 + 1 + 2{,}25 + 4 + 6{,}25) \cdot 0{,}5 = 6{,}875$.
+- [ ] $11{,}375$
+  Du har brukt høyre endepunkt, med $i$ fra 1 til $n$. Venstre endepunkt starter i $x = 0$ og slutter i $x = 2{,}5$.
+- [ ] $13{,}75$
+  Du har lagt sammen høydene, men glemt å gange med bredden $\Delta x = 0{,}5$.
+- [ ] $9$
+  Det er det eksakte arealet. Rektanglene med venstre endepunkt ligger under grafen, fordi den stiger, så summen blir mindre.
+
+### flervalg-5
+- regel: areal-med-rektangler
+
+Du regner ut arealet under $f(x) = x^2 + 1$ fra $x = 0$ til $x = 2$ med 4 rektangler og venstre endepunkt. Summen blir $3{,}75$. Hvordan er den i forhold til det virkelige arealet?
+
+- [x] For liten, fordi grafen stiger.
+  Riktig. Når grafen stiger, er venstre endepunkt det laveste punktet i hver strimmel. Rektanglene ligger under grafen. Det virkelige arealet er $\frac{14}{3} \approx 4{,}67$.
+- [ ] For stor, fordi grafen stiger.
+  Med venstre endepunkt blir summen for stor bare når grafen synker. Her stiger den, så rektanglene ligger under grafen.
+- [ ] Nøyaktig, fordi rektanglene er like brede.
+  Like brede rektangler gir ikke eksakt areal. Biten mellom rektangelet og grafen mangler i hver strimmel.
+- [ ] Det kan ikke avgjøres uten å regne ut det virkelige arealet.
+  Det holder å vite om grafen stiger eller synker. $x^2 + 1$ stiger for $x > 0$, så summen er for liten.
+
+### flervalg-6
+- regel: areal-med-rektangler
+
+Du deler intervallet fra $x = 1$ til $x = 5$ i $n = 8$ rektangler. Hvor starter rektangel nummer $i$, der $i = 0, 1, \ldots, 7$?
+
+- [x] $x = 1 + 0{,}5i$
+  Riktig. $\Delta x = \frac{5 - 1}{8} = 0{,}5$, og rektangel nummer $i$ starter i $a + i \cdot \Delta x = 1 + 0{,}5i$.
+- [ ] $x = 0{,}5i$
+  Du har glemt startpunktet $a = 1$. Med $i = 0$ skal første rektangel starte i $x = 1$, ikke i $x = 0$.
+- [ ] $x = 1 + 0{,}625i$
+  Du har regnet $\Delta x = \frac{5}{8}$. Bredden er $\frac{b - a}{n} = \frac{5 - 1}{8} = 0{,}5$.
+- [ ] $x = 1 + 2i$
+  Du har regnet $\frac{n}{b - a} = \frac{8}{4} = 2$. Bredden er $\frac{b - a}{n} = \frac{4}{8} = 0{,}5$.

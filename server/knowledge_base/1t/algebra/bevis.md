@@ -147,8 +147,12 @@ Prøv et tall mellom 0 og 1.
 ##### Løsning
 Velg $x = \frac{1}{2}$. Da er $x^2 = \frac{1}{4}$, som er mindre enn $\frac{1}{2}$. Ett moteksempel er nok, så påstanden er usann.
 
+##### Svar
+tekst
+
 ### oving-6: Differansen mellom to kvadrater
 - nivå: middels
+- regel: delelighet, direkte-bevis
 
 #### a)
 Vis at $(n + 1)^2 - (n - 1)^2$ er delelig med 4 for alle hele tall $n$.
@@ -160,8 +164,12 @@ Multipliser ut begge kvadratene og trekk fra.
 $$(n + 1)^2 - (n - 1)^2 = (n^2 + 2n + 1) - (n^2 - 2n + 1) = 4n$$
 $4n$ er 4 ganger et helt tall. Altså er uttrykket alltid delelig med 4.
 
+##### Svar
+tekst
+
 ### oving-7: Kvadratet av et oddetall
 - nivå: vanskelig
+- regel: partall-og-oddetall, pafolgende-hele-tall, delelighet
 
 #### a)
 Vis at kvadratet av et oddetall alltid er 1 mer enn et tall som er delelig med 8.
@@ -174,3 +182,91 @@ $$(2n + 1)^2 = 4n^2 + 4n + 1 = 4n(n + 1) + 1$$
 Av to påfølgende hele tall $n$ og $n + 1$ er ett et partall, så $n(n + 1) = 2k$ for et helt tall $k$. Da er
 $$(2n + 1)^2 = 4 \cdot 2k + 1 = 8k + 1$$
 Altså er kvadratet av et oddetall alltid 1 mer enn et tall som er delelig med 8.
+
+##### Svar
+tekst
+
+## Flervalg
+### flervalg-1
+- regel: partall-og-oddetall
+
+Lise skal vise at summen av to oddetall alltid er et partall. Hvilket oppsett gir et bevis?
+
+- [x] $(2n + 1) + (2m + 1) = 2(n + m + 1)$, der $n$ og $m$ er hele tall
+  Riktig. Med to ulike bokstaver dekker du alle par av oddetall. $2n + 2m + 2 = 2(n + m + 1)$, og $n + m + 1$ er et helt tall.
+- [ ] $(2n + 1) + (2n + 1) = 2(2n + 1)$
+  Med samme bokstav i begge har du bare vist påstanden for to like oddetall, som $3 + 3$. Bruk ulike bokstaver for tall som kan være ulike.
+- [ ] $(2n + 1) + (2n + 3) = 4(n + 1)$
+  $2n + 1$ og $2n + 3$ er to påfølgende oddetall. Det dekker ikke for eksempel $1 + 7$. Bruk $2n + 1$ og $2m + 1$.
+- [ ] $1 + 3 = 4$, $5 + 7 = 12$ og $9 + 11 = 20$
+  Eksempler er ikke bevis. De viser bare at påstanden stemmer for tallene du har prøvd.
+
+### flervalg-2
+- regel: pafolgende-hele-tall
+
+Hvilket uttrykk er et partall for alle hele tall $n$?
+
+- [x] $n(n + 1)$
+  Riktig. $n$ og $n + 1$ er to påfølgende hele tall, og ett av dem er et partall. Da er produktet også et partall.
+- [ ] $n + (n + 1)$
+  Summen er $2n + 1$, som er et oddetall for alle $n$. For eksempel er $3 + 4 = 7$.
+- [ ] $n^2 + 1$
+  Det stemmer for $n = 1$, men $n = 2$ gir $5$. Ett moteksempel er nok.
+- [ ] $3n$
+  $n = 1$ gir $3$, som er et oddetall. $3n$ er et partall bare når $n$ er et partall.
+
+### flervalg-3
+- regel: pafolgende-hele-tall, delelighet
+
+Hva kan du si om summen av fire påfølgende hele tall?
+
+- [x] Den er alltid et partall, men aldri delelig med 4.
+  Riktig. $n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 = 2(2n + 3)$, så summen er et partall. $4n + 6 = 4(n + 1) + 2$, så divisjonen med 4 gir alltid rest 2.
+- [ ] Den er alltid delelig med 4.
+  Fire ledd betyr ikke at summen er delelig med 4. $1 + 2 + 3 + 4 = 10$, som ikke er delelig med 4.
+- [ ] Den er alltid et oddetall.
+  $4n + 6 = 2(2n + 3)$ er 2 ganger et helt tall, altså et partall. Sjekk: $1 + 2 + 3 + 4 = 10$.
+- [ ] Den er delelig med 4 når $n$ er et partall.
+  $4n + 6 = 4(n + 1) + 2$ gir rest 2 for alle $n$. Med $n = 2$ er summen $2 + 3 + 4 + 5 = 14$, som ikke er delelig med 4.
+
+### flervalg-4
+- regel: delelighet
+
+Hvilket av uttrykkene er delelig med 3 for alle hele tall $n$?
+
+- [x] $9n + 12$
+  Riktig. $9n + 12 = 3(3n + 4)$, og $3n + 4$ er et helt tall når $n$ er et helt tall.
+- [ ] $3n + 1$
+  Du kan skrive $3n + 1 = 3\left(n + \frac{1}{3}\right)$, men $n + \frac{1}{3}$ er ikke et helt tall. Med $n = 1$ er $3n + 1 = 4$.
+- [ ] $6n + 4$
+  $6n + 4 = 3\left(2n + \frac{4}{3}\right)$, og $2n + \frac{4}{3}$ er ikke et helt tall. Med $n = 1$ får du $10$.
+- [ ] $n^2 + 3$
+  Det er sant for $n = 3$, men $n = 1$ gir $4$. Bare $3$ i det ene leddet er ikke nok.
+
+### flervalg-5
+- regel: direkte-bevis
+
+Hvilket av disse er et bevis for at produktet av to partall er delelig med 4?
+
+- [x] La tallene være $2n$ og $2m$. Da er $2n \cdot 2m = 4nm$, og $nm$ er et helt tall. Altså er produktet delelig med 4.
+  Riktig. Beviset starter med antakelsen, bruker algebra og ender med konklusjonen i en setning.
+- [ ] Anta at $2n \cdot 2m = 4k$. Del på 4: $nm = k$. Det er et helt tall, så påstanden stemmer.
+  Du har startet med konklusjonen og regnet deg frem til noe sant. Det beviser ingenting, fordi du har gått feil vei.
+- [ ] $2 \cdot 4 = 8$, $4 \cdot 6 = 24$ og $6 \cdot 8 = 48$ er delelige med 4.
+  Eksempler er ikke bevis. Et bevis må gjelde for alle partall, og det klarer du med variabler.
+- [ ] La tallene være $2n$ og $2n$. Da er $2n \cdot 2n = 4n^2$, som er delelig med 4.
+  Med samme bokstav har du bare vist det for to like partall. Bruk $2n$ og $2m$.
+
+### flervalg-6
+- regel: partall-og-oddetall, direkte-bevis
+
+Hva viser omskrivingen av produktet av to oddetall $(2n + 1)(2m + 1)$?
+
+- [x] Produktet er $2(2nm + n + m) + 1$, altså alltid et oddetall.
+  Riktig. $(2n + 1)(2m + 1) = 4nm + 2n + 2m + 1 = 2(2nm + n + m) + 1$. Det er 2 ganger et helt tall pluss 1.
+- [ ] Produktet er $4nm + 1$, altså alltid 1 mer enn et tall som er delelig med 4.
+  Du har glemt leddene $2n$ og $2m$ når du multipliserte ut. Moteksempel: $1 \cdot 3 = 3$, og $3 - 1 = 2$ er ikke delelig med 4.
+- [ ] Produktet er $2(2nm + n + m + 1)$, altså alltid et partall.
+  Det siste leddet er $1$, ikke $2$. Sjekk: $3 \cdot 5 = 15$ er et oddetall.
+- [ ] Produktet kan være både partall og oddetall.
+  Begge faktorene er oddetall. $4nm + 2n + 2m + 1 = 2(2nm + n + m) + 1$ er et oddetall for alle hele tall $n$ og $m$.

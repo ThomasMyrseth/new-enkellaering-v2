@@ -1,8 +1,9 @@
 from flask import Blueprint, request, jsonify
 import logging
 
-from .config import token_required
+from .config import token_required, optional_user_id, admin_or_scheduler
 from db.gets import (
+    is_admin,
     get_available_subjects,
     get_teacher_by_user_id,
     get_teacher_for_student,
@@ -49,15 +50,24 @@ from db.gets import get_all_teachers_inc_resigned
 @teacher_bp.route('/get-all-teachers', methods=["GET"])
 def get_all_teachers_route():
     try:
-        resigned = request.args.get('resigned', 'false').lower() == 'true'
-        teachers = get_all_teachers_inc_resigned() if resigned else get_all_teachers()
+        user_id = optional_user_id()
+        if user_id and is_admin(user_id):
+            resigned = request.args.get('resigned', 'false').lower() == 'true'
+            teachers = get_all_teachers_inc_resigned() if resigned else get_all_teachers()
+            return jsonify({"teachers": teachers}), 200
+        # Public (the teacher cards): no contact details, pay, address or admin notes.
+        public = ("user_id", "firstname", "lastname", "location", "digital_tutouring", "physical_tutouring", "status")
+        teachers = [{k: t.get(k) for k in public} for t in get_all_teachers()]
         return jsonify({"teachers": teachers}), 200
     except Exception as e:
         logging.exception("Failed to fetch all teachers")
         return jsonify({"message": str(e)}), 500
 
 @teacher_bp.route('/get-all-teachers-join-students', methods=["GET"])
-def get_all_teachers_join_students_route():
+@token_required
+def get_all_teachers_join_students_route(user_id):
+    if not is_admin(user_id):
+        return jsonify({"message": "Forbidden"}), 403
     try:
         data = get_all_teachers_join_students()
         return jsonify({"teachersJoinStudents": data}), 200
@@ -131,6 +141,7 @@ def upload_notes_about_teacher_route(user_id):
 from db.gets import get_teachers_without_about_me
 from server_routes.email import sendEmailsToAddAboutMeText
 @teacher_bp.route('/send-email-to-teachers-without-about-me', methods=["GET"])
+@admin_or_scheduler
 def send_email_to_teachers_without_about_me_route():
     try:
         teachers = get_teachers_without_about_me()
@@ -149,6 +160,7 @@ def send_email_to_teachers_without_about_me_route():
 from db.gets import get_teachers_without_quizes
 from server_routes.email import sendEmailsToTeacherAboutTakingQuiz
 @teacher_bp.route('/send-email-to-teachers-without-quizes', methods=["GET"])
+@admin_or_scheduler
 def send_email_to_teachers_without_quizes_route():
     try:
         teachers = get_teachers_without_quizes()

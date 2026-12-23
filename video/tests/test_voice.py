@@ -75,7 +75,7 @@ def test_keys_come_from_dot_env_in_the_video_dir(video_dir):
     assert (svc.api_key, svc.voice_id, svc.model_id, svc.language_code) == (
         "from-file",
         "voice-from-file",
-        "eleven_v4",
+        "eleven_v4_turbo",
         "no",
     )
 
@@ -87,6 +87,16 @@ def test_speech_service_is_silent_only_with_draft_1(monkeypatch, video_dir):
         monkeypatch.setenv("DRAFT", value)
         with pytest.raises(RuntimeError, match="ELEVEN_API_KEY"):  # no key: fails, never a silent video
             speech_service("S")
+
+
+def test_new_scene_gets_turbo_and_cached_scene_keeps_its_model(monkeypatch, video_dir):
+    monkeypatch.setenv("ELEVEN_API_KEY", "k")
+    monkeypatch.setenv("ELEVEN_VOICE_ID", "v")
+    assert speech_service("NewScene").model_id == "eleven_v4_turbo"
+    old = video_dir / "voice_cache" / "OldScene"
+    old.mkdir(parents=True)
+    (old / "cache.json").write_text('[{"input_data": {"input_text": "Hei.", "model_id": "eleven_v4"}}]')
+    assert speech_service("OldScene").model_id == "eleven_v4"  # a re-render must hit its v4 cache
 
 
 def test_each_scene_gets_its_own_cache_folder(monkeypatch, video_dir):

@@ -139,6 +139,7 @@ En algoritme er en oppskrift i presise steg. En `for`-løkke gjentar steg et kje
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: summere-med-lokke, summen-av-de-n-forste-partallene
 
 #### a)
 La $T_1 = 2$, $T_2 = 2 + 4$, $T_3 = 2 + 4 + 6$ og så videre. Lag et program som regner ut og skriver ut $T_1, T_2, \ldots, T_{15}$.
@@ -155,6 +156,9 @@ for n in range(1, 16):
 ```
 Programmet skriver ut 2, 6, 12, 20, 30, 42, … og til slutt 240.
 
+##### Svar
+tekst
+
 #### b)
 Beskriv sammenhengen du ser mellom $n$ og $T_n$, og argumenter for at den alltid gjelder.
 
@@ -168,6 +172,9 @@ Argument: et rektangel med $n \cdot (n + 1)$ prikker utvides til $(n + 1)(n + 2)
 $$(n + 1)(n + 2) - n(n + 1) = 2(n + 1)$$
 prikker, som er nettopp det neste partallet. Siden $T_1 = 2 = 1 \cdot 2$, og hvert nytt ledd passer med neste rektangel, er $T_n = n(n + 1)$ for alle $n$.
 
+##### Svar
+tekst
+
 ### eksamen-2: Fakultet og nuller på slutten
 - eksamen: 1T høst 2024
 - dato: 2024-11-20
@@ -177,6 +184,7 @@ prikker, som er nettopp det neste partallet. Siden $T_1 = 2 = 1 \cdot 2$, og hve
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: fakultet, multiplisere-med-lokke
 
 #### a)
 Lag et program som regner ut $n!$ for et naturlig tall $n$. Bruk programmet til å regne ut $6!$, $12!$ og $20!$.
@@ -196,6 +204,11 @@ print(fakultet(6), fakultet(12), fakultet(20))
 ```
 $$6! = 720, \qquad 12! = 479\,001\,600, \qquad 20! = 2\,432\,902\,008\,176\,640\,000$$
 
+##### Svar
+[6!] tall: 720
+[12!] tall: 479001600
+[20!] tall: 2432902008176640000
+
 #### b)
 Forklar hvorfor tallet $50!$ slutter på nøyaktig 12 nuller.
 
@@ -205,9 +218,13 @@ Hver null på slutten kommer fra en faktor $10 = 2 \cdot 5$. Det er mange flere 
 ##### Løsning
 Antall nuller er antall faktorer 5 i $50!$. Tallene 5, 10, 15, …, 50 gir én faktor 5 hver, altså 10 faktorer. Tallene 25 og 50 inneholder $5^2$ og gir én faktor 5 ekstra hver. Til sammen $10 + 2 = 12$ faktorer 5, og det er nok faktorer 2 til å lage 12 tiere.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-1: Følg programmet
 - nivå: lett
+- regel: summere-med-lokke
 
 #### a)
 Hva skriver programmet ut?
@@ -225,3 +242,135 @@ print(s)
 Programmet summerer kvadrattallene:
 $$1 + 4 + 9 + 16 + 25 = 55$$
 Det skriver ut 55.
+
+##### Svar
+tall: 55
+
+## Flervalg
+### flervalg-1
+- regel: summere-med-lokke
+
+Hva skriver programmet ut?
+
+```python
+for i in range(1, 5):
+    s = 0
+    s = s + 2*i
+print(s)
+```
+
+- [x] 8
+  Riktig. `s = 0` står inne i løkka, så summen nullstilles i hver runde. Etter siste runde er $s = 0 + 2 \cdot 4 = 8$.
+- [ ] 20
+  Det er $2 + 4 + 6 + 8$. Men `s = 0` står inne i løkka, så bare det siste leddet blir igjen. Startverdien skal stå før løkka.
+- [ ] 6
+  `range(1, 5)` gir $i = 1, 2, 3, 4$. Den siste runden har $i = 4$, ikke $3$.
+- [ ] 10
+  `range(1, 5)` stopper før 5. Den siste runden har $i = 4$, så $s = 2 \cdot 4 = 8$.
+
+### flervalg-2
+- regel: summere-med-lokke
+
+Programmet skal regne ut $1^2 + 2^2 + 3^2 + 4^2 + 5^2$:
+
+```python
+s = 0
+for i in ...:
+    s = s + i**2
+print(s)
+```
+
+Hva skal stå i stedet for `...`?
+
+- [x] `range(1, 6)`
+  Riktig. `range(1, 6)` gir $1, 2, 3, 4, 5$, og programmet skriver ut $1 + 4 + 9 + 16 + 25 = 55$.
+- [ ] `range(1, 5)`
+  Sluttverdien er ikke med. `range(1, 5)` gir bare $1, 2, 3, 4$, så summen blir $30$, fordi $25$ mangler.
+- [ ] `range(5)`
+  `range(5)` gir $0, 1, 2, 3, 4$. Summen blir $30$, fordi $5^2 = 25$ mangler.
+- [ ] `range(1, 7)`
+  `range(1, 7)` gir $1, 2, \ldots, 6$. Da kommer $6^2 = 36$ med, og summen blir $91$.
+
+### flervalg-3
+- regel: multiplisere-med-lokke
+
+Hva skriver programmet ut?
+
+```python
+p = 0
+for i in range(1, 5):
+    p = p * i
+print(p)
+```
+
+- [x] 0
+  Riktig. Startverdien er 0, og $0 \cdot i = 0$ i hver runde. Et produkt må starte på 1.
+- [ ] 24
+  Det er $1 \cdot 2 \cdot 3 \cdot 4$, som du får med `p = 1`. Med `p = 0` blir produktet 0 uansett.
+- [ ] 10
+  Det er summen $1 + 2 + 3 + 4$. Programmet ganger, og starter dessuten på 0.
+- [ ] 6
+  `range(1, 5)` gir $i = 1, 2, 3, 4$. Uansett blir svaret 0, fordi startverdien er 0.
+
+### flervalg-4
+- regel: multiplisere-med-lokke
+
+Et beløp på 1000 kr øker med 5 % hvert år. Hva skriver programmet ut, avrundet til to desimaler?
+
+```python
+p = 1000
+for i in range(3):
+    p = p * 1.05
+print(p)
+```
+
+- [x] 1157,63
+  Riktig. `range(3)` gir tre runder, så $p = 1000 \cdot 1{,}05^3 \approx 1157{,}63$.
+- [ ] 1150,00
+  Du har lagt til 5 % av 1000 kr hvert år, altså $3 \cdot 50$ kr. Programmet ganger med 1,05, så renten regnes av det nye beløpet.
+- [ ] 1050,00
+  Det er bare én runde. `range(3)` gir $i = 0, 1, 2$, altså tre runder.
+- [ ] 1215,51
+  Det er $1000 \cdot 1{,}05^4$, med fire runder. `range(3)` gir tre runder, fordi den starter på 0.
+
+### flervalg-5
+- regel: fakultet
+
+Hva er $6!$?
+
+- [x] $720$
+  Riktig. $6! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 \cdot 6 = 720$.
+- [ ] $120$
+  Det er $5!$. Du har stoppet på 5, slik `range(1, 6)` gjør. $6! = 120 \cdot 6 = 720$.
+- [ ] $21$
+  Det er summen $1 + 2 + \cdots + 6$. Fakultet er et produkt.
+- [ ] $5040$
+  Det er $7!$. Du har ganget med ett tall for mye.
+
+### flervalg-6
+- regel: fakultet
+
+På hvor mange måter kan 4 personer stille seg i kø?
+
+- [x] $24$
+  Riktig. Første plass kan fylles på 4 måter, neste på 3, så 2 og 1: $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$.
+- [ ] $10$
+  Du har lagt sammen $1 + 2 + 3 + 4$. Antall rekkefølger er et produkt.
+- [ ] $256$
+  Det er $4^4$. Da kan samme person stå på flere plasser. Når én person har fått en plass, er det én mindre å velge mellom.
+- [ ] $16$
+  Det er $4 \cdot 4$. Antall rekkefølger er $4 \cdot 3 \cdot 2 \cdot 1 = 24$.
+
+### flervalg-7
+- regel: summen-av-de-n-forste-partallene
+
+Hva er $2 + 4 + 6 + \cdots + 20$?
+
+- [x] $110$
+  Riktig. Det er de 10 første partallene, så $n = 10$ og summen er $10 \cdot 11 = 110$.
+- [ ] $420$
+  Du har brukt det siste partallet som $n$. Summen går til $20 = 2 \cdot 10$, så $n = 10$, ikke $20$.
+- [ ] $100$
+  $n^2$ er summen av de $n$ første oddetallene. For partallene er summen $n(n + 1)$.
+- [ ] $55$
+  Det er $1 + 2 + \cdots + 10$. Hvert partall er 2 ganger et slikt tall, så summen er $2 \cdot 55 = 110$.

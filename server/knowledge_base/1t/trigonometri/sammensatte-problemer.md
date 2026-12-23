@@ -108,6 +108,7 @@ Mange problemer løses ved å dele en figur i trekanter og bruke den setningen s
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: regulaer-n-kant-innskrevet-i-en-sirkel-med-radius-r, sidekanten-i-en-regulaer-n-kant
 
 #### a)
 En regulær åttekant er innskrevet i en sirkel. Den er satt sammen av åtte like likebeinte trekanter med toppvinkel $45^\circ$ i sentrum. Arealet av åttekanten er $50\sqrt{2}$. Bestem diameteren i sirkelen eksakt.
@@ -120,6 +121,9 @@ $$8 \cdot \frac{1}{2} \cdot r^2 \cdot \sin 45^\circ = 4r^2 \cdot \frac{\sqrt{2}}
 $$r^2 = 25 \quad\Rightarrow\quad r = 5$$
 Diameteren er $10$.
 
+##### Svar
+tall: 10
+
 #### b)
 Bestem omkretsen av åttekanten eksakt.
 
@@ -130,6 +134,9 @@ Bruk cosinussetningen i én av trekantene for å finne sidekanten.
 $$s^2 = 5^2 + 5^2 - 2 \cdot 5 \cdot 5 \cdot \cos 45^\circ = 50 - 25\sqrt{2}$$
 $$s = \sqrt{50 - 25\sqrt{2}} = 5\sqrt{2 - \sqrt{2}}$$
 Omkretsen er $8s = 40\sqrt{2 - \sqrt{2}} \approx 30{,}6$.
+
+##### Svar
+uttrykk: 40sqrt(2 - sqrt(2))
 
 ### eksamen-8: Areal av en firkant med diagonal
 - eksamen: 1T høst 2024
@@ -155,9 +162,13 @@ $$\cos D = \frac{5^2 + 6^2 - 10^2}{2 \cdot 5 \cdot 6} = -0{,}65 \quad\Rightarrow
 $$T_{ACD} = \frac{1}{2} \cdot 5 \cdot 6 \cdot \sin D \approx 11{,}40$$
 Arealet av firkanten er omtrent $30{,}59 + 11{,}40 \approx 42{,}0$.
 
+##### Svar
+tall: 42,0 ± 0,1
+
 ## Øvingsoppgaver
 ### oving-4: To mulige trekanter
 - nivå: vanskelig
+- regel: to-mulige-vinkler-med-sinussetningen
 
 #### a)
 I trekant $ABC$ er $a = 7$, $b = 10$ og $\angle A = 35^\circ$. Finn de mulige verdiene for $\angle B$.
@@ -169,6 +180,10 @@ Bruk sinussetningen for $\sin B$. Både $v$ og $180^\circ - v$ har samme sinusve
 $$\sin B = \frac{10 \cdot \sin 35^\circ}{7} \approx 0{,}819$$
 $$B \approx 55{,}0^\circ \quad\text{eller}\quad B \approx 180^\circ - 55{,}0^\circ = 125{,}0^\circ$$
 Begge gir en vinkelsum under $180^\circ$ ($35^\circ + 125^\circ = 160^\circ$), så det finnes to trekanter.
+
+##### Svar
+[B (spiss)] tall: 55,0 ± 0,1
+[B (stump)] tall: 125,0 ± 0,1
 
 ### oving-5: Høyden av et tårn
 - nivå: vanskelig
@@ -183,3 +198,91 @@ La $x$ være avstanden fra $P$ til foten av tårnet. Da er $h = x \cdot \tan 45^
 $\tan 45^\circ = 1$ gir $h = x$. Med $\tan 30^\circ = \frac{1}{\sqrt{3}}$:
 $$x = \frac{x + 50}{\sqrt{3}} \quad\Rightarrow\quad x(\sqrt{3} - 1) = 50 \quad\Rightarrow\quad x = \frac{50}{\sqrt{3} - 1} = 25(\sqrt{3} + 1)$$
 Tårnet er $h = 25(\sqrt{3} + 1) \approx 68{,}3$ m høyt.
+
+##### Svar
+tall: 68,3 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: regulaer-n-kant-innskrevet-i-en-sirkel-med-radius-r
+
+En regulær tolvkant er innskrevet i en sirkel med radius 2. Hva er arealet av tolvkanten?
+
+- [x] $12$
+  Riktig. Vinkelen i sentrum er $\frac{360^\circ}{12} = 30^\circ$, så $T = 12 \cdot \frac{1}{2} \cdot 2^2 \cdot \sin 30^\circ = 24 \cdot \frac{1}{2} = 12$.
+- [ ] $1$
+  Det er arealet av én av de tolv trekantene. Gang med $n = 12$ til slutt.
+- [ ] $12\sqrt{3}$
+  Du har brukt $\cos 30^\circ = \frac{\sqrt{3}}{2}$. Arealsetningen bruker sinus, og $\sin 30^\circ = \frac{1}{2}$.
+- [ ] $24$
+  Du har glemt faktoren $\frac{1}{2}$ i arealsetningen. Hver trekant har arealet $\frac{1}{2} \cdot 2 \cdot 2 \cdot \sin 30^\circ = 1$.
+
+### flervalg-2
+- regel: regulaer-n-kant-innskrevet-i-en-sirkel-med-radius-r
+
+En regulær åttekant er innskrevet i en sirkel med diameter 6. Hva er arealet av åttekanten?
+
+- [x] $18\sqrt{2}$
+  Riktig. Radien er 3, og vinkelen i sentrum er $45^\circ$: $T = 8 \cdot \frac{1}{2} \cdot 3^2 \cdot \sin 45^\circ = 36 \cdot \frac{\sqrt{2}}{2} = 18\sqrt{2}$.
+- [ ] $72\sqrt{2}$
+  Du har brukt diameteren 6 som radius. Sidene som møtes i sentrum, er radier, og $r = 3$.
+- [ ] $36\sqrt{2}$
+  Du har glemt faktoren $\frac{1}{2}$ i arealsetningen. $8 \cdot \frac{1}{2} \cdot 9 \cdot \frac{\sqrt{2}}{2} = 18\sqrt{2}$.
+- [ ] $\frac{9\sqrt{2}}{4}$
+  Det er arealet av én trekant. Åttekanten består av 8 slike, så gang med 8.
+
+### flervalg-3
+- regel: sidekanten-i-en-regulaer-n-kant
+
+Et kvadrat er innskrevet i en sirkel med radius 5. Hva er omkretsen av kvadratet?
+
+- [x] $20\sqrt{2}$
+  Riktig. Vinkelen i sentrum er $90^\circ$, så $s^2 = 2 \cdot 25 - 2 \cdot 25 \cdot \cos 90^\circ = 50$ og $s = 5\sqrt{2}$. Omkretsen er $4s = 20\sqrt{2}$.
+- [ ] $5\sqrt{2}$
+  Det er sidekanten $s$. Omkretsen er $4 \cdot s = 20\sqrt{2}$.
+- [ ] $200$
+  Du har glemt å ta kvadratroten. $s^2 = 50$ gir $s = \sqrt{50} = 5\sqrt{2}$, og omkretsen er $4 \cdot 5\sqrt{2}$.
+- [ ] $20$
+  Du har brukt radien som sidekant. Sidekanten er grunnlinjen i trekanten med to sider $r$: $s = 5\sqrt{2}$.
+
+### flervalg-4
+- regel: sidekanten-i-en-regulaer-n-kant
+
+En likesidet trekant er innskrevet i en sirkel med radius 2. Hvor lang er sidekanten?
+
+- [x] $s = 2\sqrt{3}$
+  Riktig. Vinkelen i sentrum er $\frac{360^\circ}{3} = 120^\circ$, så $s^2 = 8 - 8 \cdot \cos 120^\circ = 8 + 4 = 12$ og $s = \sqrt{12} = 2\sqrt{3}$.
+- [ ] $s = 2$
+  Du har brukt $\cos 120^\circ = \frac{1}{2}$. Cosinus er negativ for stumpe vinkler: $\cos 120^\circ = -\frac{1}{2}$, så leddet blir $+4$.
+- [ ] $s = 12$
+  $12$ er $s^2$. Ta kvadratroten til slutt: $s = \sqrt{12} = 2\sqrt{3}$.
+- [ ] $s = 2\sqrt{2}$
+  Du har droppet leddet $-2r^2 \cos 120^\circ$, som om vinkelen var $90^\circ$. Med $120^\circ$ blir $s^2 = 8 + 4 = 12$.
+
+### flervalg-5
+- regel: to-mulige-vinkler-med-sinussetningen
+
+I trekant $ABC$ er $\angle A = 30^\circ$, $a = 6$ og $b = 8$. Hva er de mulige verdiene for $\angle B$?
+
+- [x] $B \approx 41{,}8^\circ$ eller $B \approx 138{,}2^\circ$
+  Riktig. $\sin B = \frac{8 \cdot \sin 30^\circ}{6} = \frac{2}{3}$ gir $v \approx 41{,}8^\circ$. Den andre kandidaten er $180^\circ - 41{,}8^\circ = 138{,}2^\circ$, og $30^\circ + 138{,}2^\circ < 180^\circ$, så begge er mulige.
+- [ ] Bare $B \approx 41{,}8^\circ$
+  Kalkulatoren gir bare den spisse vinkelen. $180^\circ - 41{,}8^\circ = 138{,}2^\circ$ har samme sinus, og vinkelsummen $30^\circ + 138{,}2^\circ$ er under $180^\circ$.
+- [ ] $B \approx 41{,}8^\circ$ eller $B \approx 48{,}2^\circ$
+  Du har regnet $90^\circ - v$. Vinkelen med samme sinus er $180^\circ - v = 138{,}2^\circ$.
+- [ ] Bare $B \approx 22{,}0^\circ$
+  Du har snudd brøken: $\sin B = \frac{6 \cdot \sin 30^\circ}{8}$. Sinussetningen gir $\sin B = \frac{b \cdot \sin A}{a} = \frac{8 \cdot \sin 30^\circ}{6}$.
+
+### flervalg-6
+- regel: to-mulige-vinkler-med-sinussetningen
+
+I trekant $ABC$ er $\angle A = 70^\circ$, $a = 10$ og $b = 7$. Hva er de mulige verdiene for $\angle B$?
+
+- [x] Bare $B \approx 41{,}1^\circ$
+  Riktig. $\sin B = \frac{7 \cdot \sin 70^\circ}{10} \approx 0{,}658$ gir $v \approx 41{,}1^\circ$. Den andre kandidaten, $138{,}9^\circ$, gir $70^\circ + 138{,}9^\circ > 180^\circ$, så den er umulig.
+- [ ] $B \approx 41{,}1^\circ$ eller $B \approx 138{,}9^\circ$
+  Du har ikke sjekket vinkelsummen. $70^\circ + 138{,}9^\circ > 180^\circ$, så bare den spisse vinkelen passer. Det stemmer med at $b < a$ gir $B < A$.
+- [ ] Det finnes ingen slik trekant.
+  Du har snudd brøken: $\frac{10 \cdot \sin 70^\circ}{7} \approx 1{,}34 > 1$. Sinussetningen gir $\sin B = \frac{b \cdot \sin A}{a} \approx 0{,}658$.
+- [ ] Bare $B \approx 48{,}9^\circ$
+  Du har brukt $\cos^{-1}$ i stedet for $\sin^{-1}$. Det er $\sin B$ som er $0{,}658$, så $B = \sin^{-1}(0{,}658) \approx 41{,}1^\circ$.

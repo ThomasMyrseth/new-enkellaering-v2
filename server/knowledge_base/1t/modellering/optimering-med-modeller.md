@@ -125,6 +125,7 @@ Mange praktiske spørsmål handler om størst eller minst mulig: areal, overflat
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V23_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1T_2023_v%C3%A5r_LK20_L%C3%98SNING
+- regel: fra-to-variabler-til-en, ekstremalpunkt-med-derivasjon
 
 #### a)
 En bonde har 120 m gjerde og vil gjerde inn et rektangulært område langs en lang mur. Det skal ikke være gjerde langs muren. Lengden $L$ går langs muren, og bredden $b$ står vinkelrett på den. Hvor stort blir arealet dersom lengden er 80 m?
@@ -134,6 +135,9 @@ Gjerdet går langs én lengde og to bredder: $L + 2b = 120$.
 
 ##### Løsning
 $80 + 2b = 120$ gir $b = 20$. Arealet er $80 \cdot 20 = 1600$ m².
+
+##### Svar
+tall: 1600
 
 #### b)
 Ida påstår at arealet blir størst når lengden er dobbelt så stor som bredden. Lag en oversikt over arealet for ulike bredder, og bruk den til å argumentere for at påstanden kan stemme.
@@ -149,6 +153,9 @@ Velg for eksempel $b = 10, 20, 25, 30, 35, 40, 50$ og regn ut $L = 120 - 2b$ og 
 
 Det største arealet i tabellen er 1800 m², for $b = 30$ og $L = 60$. Da er lengden dobbelt så stor som bredden.
 
+##### Svar
+tekst
+
 #### c)
 Sett opp et funksjonsuttrykk for arealet $A(b)$, og vis at Ida har rett.
 
@@ -160,6 +167,9 @@ $$A(b) = b(120 - 2b) = 120b - 2b^2, \qquad 0 < b < 60$$
 $$A'(b) = 120 - 4b = 0 \quad\Rightarrow\quad b = 30$$
 $A'$ skifter fra positiv til negativ, så $b = 30$ gir toppunkt. Da er $L = 60 = 2b$, og arealet er 1800 m². Ida har rett.
 
+##### Svar
+tekst
+
 ### eksamen-3: Boks med minst mulig overflate
 - eksamen: 1T vår 2025
 - dato: 2025-05-21
@@ -169,6 +179,7 @@ $A'$ skifter fra positiv til negativ, så $b = 30$ gir toppunkt. Da er $L = 60 =
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: volum-og-overflate-av-en-sylinder-uten-lokk, fra-to-variabler-til-en, ekstremalpunkt-med-derivasjon
 
 #### a)
 En designer lager sylinderformede bokser uten lokk. Hver boks skal romme 750 cm³. Overflaten er $O = \pi r^2 + 2\pi r h$. Lag en tabell som viser høyde og overflate for radiene 2, 4, 6 og 8 cm.
@@ -182,6 +193,9 @@ Finn høyden fra $V = \pi r^2 h = 750$, altså $h = \frac{750}{\pi r^2}$.
 | $h$ (cm) | 59,7 | 14,9 | 6,6 | 3,7 |
 | $O$ (cm²) | 762,6 | 425,3 | 363,1 | 388,6 |
 
+##### Svar
+tekst
+
 #### b)
 Sett opp et funksjonsuttrykk $O(r)$ for overflaten, og tegn grafen.
 
@@ -191,6 +205,9 @@ Sett inn $h = \frac{750}{\pi r^2}$ i formelen for $O$, og forkort.
 ##### Løsning
 $$O(r) = \pi r^2 + 2\pi r \cdot \frac{750}{\pi r^2} = \pi r^2 + \frac{1500}{r}, \qquad r > 0$$
 Grafen synker bratt for små $r$, har et bunnpunkt og stiger så igjen.
+
+##### Svar
+tekst
 
 #### c)
 Hvor stor må radien være for at overflaten skal bli minst mulig, og hvor stor er overflaten da?
@@ -203,6 +220,10 @@ $$O'(r) = 2\pi r - \frac{1500}{r^2} = 0 \quad\Rightarrow\quad r^3 = \frac{750}{\
 $$O(6{,}20) \approx 362{,}7$$
 Radien bør være omtrent 6,2 cm. Da er overflaten omtrent 363 cm², og høyden er også omtrent 6,2 cm.
 
+##### Svar
+[radius] tall: 6,2 ± 0,05
+[overflate] tall: 363 ± 1
+
 ### eksamen-4: Utslipp og fart
 - eksamen: 1T vår 2026
 - dato: 2026-05-19
@@ -212,6 +233,7 @@ Radien bør være omtrent 6,2 cm. Da er overflaten omtrent 363 cm², og høyden 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1T_2026_v%C3%A5r_LK20_L%C3%98SNING
+- regel: ekstremalpunkt-med-derivasjon
 
 #### a)
 En varebil som kjører med farten $x$ km/h, slipper ut $U(x)$ gram CO₂ per kilometer, der
@@ -225,6 +247,9 @@ Regn ut $U(60)$.
 $$U(60) = 80 + 21{,}6 + 60 = 161{,}6$$
 Bilen slipper ut omtrent 162 gram CO₂ per kilometer.
 
+##### Svar
+tall: 161,6 ± 0,5
+
 #### b)
 Hvilken fart gir minst utslipp per kilometer, og hvor stort er utslippet da?
 
@@ -235,6 +260,10 @@ Finn bunnpunktet på grafen til $U$, eller løs $U'(x) = 0$.
 $$U'(x) = -\frac{4800}{x^2} + 0{,}012x = 0 \quad\Rightarrow\quad x^3 = 400\,000 \quad\Rightarrow\quad x \approx 73{,}7$$
 $$U(73{,}7) \approx 157{,}7$$
 Farten omtrent 74 km/h gir minst utslipp, omtrent 158 gram per kilometer.
+
+##### Svar
+[fart] tall: 73,7 ± 0,5
+[utslipp] tall: 157,7 ± 0,5
 
 #### c)
 Bilen kjører i 80 km/h i 30 minutter. Hvor mye CO₂ slipper den ut?
@@ -247,9 +276,13 @@ Bilen kjører 40 km. $U(80) = 60 + 38{,}4 + 60 = 158{,}4$ gram per km.
 $$40 \cdot 158{,}4 = 6336$$
 Bilen slipper ut omtrent 6,3 kg CO₂.
 
+##### Svar
+tall: 6,3 ± 0,05
+
 ## Øvingsoppgaver
 ### oving-3: Eske uten lokk
 - nivå: middels
+- regel: ekstremalpunkt-med-derivasjon
 
 #### a)
 Fra en kvadratisk papp med side 30 cm klipper vi bort et kvadrat med side $x$ i hvert hjørne og bretter opp kantene til en eske uten lokk. Finn $x$ slik at volumet blir størst mulig.
@@ -261,3 +294,91 @@ Bunnen blir et kvadrat med side $30 - 2x$, og høyden er $x$.
 $$V(x) = x(30 - 2x)^2, \qquad 0 < x < 15$$
 $$V'(x) = (30 - 2x)^2 - 4x(30 - 2x) = (30 - 2x)(30 - 6x) = 0 \quad\Rightarrow\quad x = 5$$
 $V(5) = 5 \cdot 20^2 = 2000$. Det største volumet er 2000 cm³, når $x = 5$ cm.
+
+##### Svar
+tall: 5
+
+## Flervalg
+### flervalg-1
+- regel: fra-to-variabler-til-en
+
+En bonde har 80 m gjerde og gjerder inn et rektangel langs en mur. Det er ikke gjerde langs muren, så gjerdet består av én lengde $L$ og to bredder $b$. Hvilket uttrykk gir arealet som funksjon av $b$?
+
+- [x] $A(b) = b(80 - 2b)$
+  Riktig. $L + 2b = 80$ gir $L = 80 - 2b$, og $A = L \cdot b = b(80 - 2b)$.
+- [ ] $A(b) = b(80 - b)$
+  Du har tatt med bare én bredde. Gjerdet går langs to bredder, så $L = 80 - 2b$.
+- [ ] $A(b) = b(40 - b)$
+  Det er arealet når gjerdet går rundt hele rektangelet, $2L + 2b = 80$. Langs muren trengs ikke gjerde.
+- [ ] $A = L \cdot b$
+  Dette uttrykket har to variabler. Bruk betingelsen $L = 80 - 2b$ for å få en funksjon av $b$ alene.
+
+### flervalg-2
+- regel: ekstremalpunkt-med-derivasjon
+
+Arealet av en innhegning er $A(b) = 80b - 2b^2$ m². Hva er det største mulige arealet?
+
+- [x] 800 m²
+  Riktig. $A'(b) = 80 - 4b = 0$ gir $b = 20$, og $A'$ skifter fra positiv til negativ der. $A(20) = 1600 - 800 = 800$.
+- [ ] 20 m²
+  $b = 20$ er bredden som gir størst areal. Det største arealet er $A(20) = 800$.
+- [ ] 0 m²
+  Du har derivert $-2b^2$ til $-2b$. Da får du $b = 40$, og $A(40) = 0$. Riktig er $A'(b) = 80 - 4b$.
+- [ ] 1600 m²
+  Du har glemt leddet $-2b^2$ i $A(20)$. $A(20) = 80 \cdot 20 - 2 \cdot 20^2 = 1600 - 800 = 800$.
+
+### flervalg-3
+- regel: ekstremalpunkt-med-derivasjon
+
+For en funksjon $f$ er $f'(2) = 0$, $f'(1) = -3$ og $f'(3) = 5$. Hva slags punkt har grafen til $f$ i $x = 2$?
+
+- [x] Et bunnpunkt
+  Riktig. $f'$ skifter fra negativ til positiv i $x = 2$. Grafen synker og så stiger, og da er det et bunnpunkt.
+- [ ] Et toppunkt
+  Du har snudd regelen. Et toppunkt krever at $f'$ skifter fra positiv til negativ.
+- [ ] Et terrassepunkt
+  I et terrassepunkt har $f'$ samme fortegn på begge sider. Her skifter fortegnet.
+- [ ] Et nullpunkt for $f$
+  $f'(2) = 0$ betyr at tangenten er vannrett, ikke at $f(2) = 0$.
+
+### flervalg-4
+- regel: volum-og-overflate-av-en-sylinder-uten-lokk
+
+En sylinder uten lokk har radius 3 cm og høyde 10 cm. Hvor stor er overflaten?
+
+- [x] $69\pi \approx 216{,}8$ cm²
+  Riktig. $O = \pi r^2 + 2\pi r h = 9\pi + 60\pi = 69\pi$.
+- [ ] $78\pi \approx 245{,}0$ cm²
+  Du har tatt med lokket. Uten lokk er det bare én sirkel: $\pi r^2 = 9\pi$.
+- [ ] $156\pi \approx 490{,}1$ cm²
+  Du har brukt diameteren $6$ i stedet for radien $3$: $36\pi + 120\pi$.
+- [ ] $90\pi \approx 282{,}7$ cm²
+  Det er volumet $\pi r^2 h = 90\pi$ cm³, ikke overflaten.
+
+### flervalg-5
+- regel: volum-og-overflate-av-en-sylinder-uten-lokk, fra-to-variabler-til-en
+
+En boks formet som en sylinder uten lokk skal romme 400 cm³. Hvilket uttrykk gir overflaten som funksjon av radien $r$?
+
+- [x] $O(r) = \pi r^2 + \frac{800}{r}$
+  Riktig. $\pi r^2 h = 400$ gir $h = \frac{400}{\pi r^2}$, og $2\pi r \cdot \frac{400}{\pi r^2} = \frac{800}{r}$.
+- [ ] $O(r) = \pi r^2 + \frac{400}{r}$
+  Du har mistet faktoren 2 i sideflaten $2\pi r h$.
+- [ ] $O(r) = 2\pi r^2 + \frac{800}{r}$
+  Du har tatt med lokket. Boksen har bare bunn, så det er én sirkel: $\pi r^2$.
+- [ ] $O(r) = \pi r^2 + \frac{800}{r^2}$
+  Du har forkortet feil. $\frac{2\pi r \cdot 400}{\pi r^2} = \frac{800}{r}$, fordi én $r$ forkortes bort.
+
+### flervalg-6
+- regel: ekstremalpunkt-med-derivasjon
+
+Fra en kvadratisk papp med side 24 cm klipper vi bort et kvadrat med side $x$ i hvert hjørne og bretter opp en eske uten lokk. Volumet er $V(x) = x(24 - 2x)^2$, og $V'(x) = 0$ gir $x = 4$ og $x = 12$. Hvilken $x$ gir størst volum?
+
+- [x] $x = 4$
+  Riktig. $V(4) = 4 \cdot 16^2 = 1024$ cm³. Gyldighetsområdet er $0 < x < 12$, og $V'$ skifter fra positiv til negativ i $x = 4$.
+- [ ] $x = 12$
+  Da blir bunnen $24 - 2 \cdot 12 = 0$ cm, og det er ingen eske. $x = 12$ ligger utenfor gyldighetsområdet.
+- [ ] Både $x = 4$ og $x = 12$
+  $V'(x) = 0$ gir bare kandidater. $V(12) = 0$, så bare $x = 4$ gir størst volum.
+- [ ] $x = 8$
+  Det gir en kube, der høyden er lik siden i bunnen. Men $V(8) = 8 \cdot 8^2 = 512$, som er mindre enn $V(4) = 1024$.

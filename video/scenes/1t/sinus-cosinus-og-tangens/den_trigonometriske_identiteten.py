@@ -22,11 +22,10 @@ Final:                 ./render.sh scenes/1t/sinus-cosinus-og-tangens/den_trigon
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = r"(\sin v)^2 + (\cos v)^2 = 1"
 V345 = np.degrees(np.arctan2(3, 4))  # the angle of the 3-4-5 triangle: sin 3/5, cos 4/5
@@ -146,6 +145,7 @@ class TrigonometriskIdentitet(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -200,7 +200,7 @@ class TrigonometriskIdentitet(VoiceoverScene):
         card = SurroundingRectangle(formula, color=ACCENT, buff=0.3, corner_radius=0.12,
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.7 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(t, right, brand)
 
@@ -244,7 +244,7 @@ class TrigonometriskIdentitet(VoiceoverScene):
             f"{mark('r4')}løser en ekte eksamensoppgave, {mark('r5')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(t, calc1, calc2, one_box, brand)),
+                FadeOut(Group(t, calc1, calc2, one_box, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

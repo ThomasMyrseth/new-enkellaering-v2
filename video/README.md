@@ -16,8 +16,10 @@ Create `video/.env` (git ignores it):
 ```
 ELEVEN_API_KEY=...
 ELEVEN_VOICE_ID=...        # the chosen voice; the render fails without it, it never falls back
-ELEVEN_MODEL_ID=eleven_v4  # optional
+ELEVEN_MODEL_ID=...        # optional override
 ```
+
+New scenes are voiced with `eleven_v4_turbo` (half the credits of `eleven_v4`; chosen 2026-12-23 after a listening test). A scene that already has cached audio keeps the model it was made with, so a video never mixes two models and re-renders of the first 40 scenes (`eleven_v4`) still hit their cache.
 
 ## Render
 
@@ -87,14 +89,18 @@ server/venv/bin/python video/catalog.py
 
 ## Writing the next video
 
-1. **Pick one rule** from a topic file in `server/knowledge_base/`. Take the content from the rule's explanation: what it is, «Hvorfor», «Eksempel», «Vanlig feil».
+1. **Pick the video's rules** from a topic file in `server/knowledge_base/`. Take the content from each rule's explanation: what it is, «Hvorfor», «Eksempel», «Vanlig feil». Two kinds of video (decided 2026-12-23, see `reports/Explainer video format and TTS costs.md`):
+   - **Own video** for a rule students search for by name (abc-formelen, sinussetningen, kjerneregelen, a named method). This is the format of the first 46 scenes.
+   - **Topic-family video** for small related rules (the power rules, the kvadratsetninger, unit conversion, area formulas): one chapter per rule, in one video, with one hook, agenda, exam task and summary.
 2. **Find a real exam task** that uses the rule. The KB's exam tasks are rewritten with new numbers (`docs/pensum-kb-format.md`, "Rewrite, never copy"), so open the PDF at the `pdf:`/`side:` the task cites and copy the original text. Credit it on screen as «Eksamen <fag> <vår/høst> <år> · Del <n> · Oppgave <n>» and «Kilde: Utdanningsdirektoratet». Write the solution yourself. Never use matematikk.net's solution text.
 3. **Copy the pilot's structure:** `scenes/<fag>/<tema>/<regel>.py`. The video covers what the rule is, what it is used for, the rule, a worked example, common mistakes and a real exam task, but that list is a guideline, not an order:
    - **Show an example early.** Students need to see the rule work before details make sense.
    - **Skip the derivation** («Hvorfor») unless it helps students use the rule.
    - **Clean numbers:** pick examples whose answers are whole numbers (abc: x² − 4x + 3 = 0 gives 1 and 3), and reuse them in the mistakes.
    - **The first frame is never blank:** add the opening picture with `self.add(...)` before the first animation, then animate on top of it.
-   - **Agenda with times** right after the hook, from `AGENDA` (see Render).
+   - **Short hook** (about 20–30 s): one picture and one question, then straight to the agenda.
+   - **Agenda with times** right after the hook, from `AGENDA` (see Render). Keep it narrated, with each item highlighted as it is read: it tells the student what is coming.
+   - **Short summary** (about 20–30 s): the rule card and one line per point, not a replay of the video.
 4. **Narration** is Norwegian bokmål, with the math spoken out ("x i andre", "kvadratroten av", "delt på to a", "pluss minus"). Write it the way a teacher talks: address the student as «du», vary sentence length, and don't read out every symbol of a long line the student can see. Prefer a few longer voiceover blocks with bookmarks over many short ones: each block break is a pause. Write «a-b-c» for letters that must be read one by one. Use `<bookmark mark='…'/>` + `self.wait_until_bookmark(…)` to time each step.
 5. **Check the math:** every equation step against the previous one with sympy, and every number on screen.
 6. **Draft first** (`DRAFT=1`), check layout, then render with voice and have a teacher review it.
@@ -126,5 +132,15 @@ server/venv/bin/python video/catalog.py
 - Graphs mostly below the x-axis: `x_axis_config={"label_direction": UP}` puts the numbers where the curve isn't. Drop one number on one screen with `axes.x_axis.numbers.remove(axes.x_axis.numbers[i])`.
 - sympy: `Float(4.0) == 4` is False (use `Rational`), `is_strictly_increasing` on a closed interval fails when f′ = 0 at an end (check the open interval), and it can't simplify atan(3/4) + atan(4/3) − π/2 (check sums like that numerically). Never name a scratch file after a stdlib module (`copy.py`): sympy then fails with a misleading mpmath ImportError.
 - Budget about 5 800 narration characters: at about 0,07 s per character that is a 7:00 draft.
+- 2026-12-23: In a multi-part `MathTex("2^3", "=", "2^{3+2}")`, the glyphs of part k are `m[k][i]`. `m[k][0][1:]` is an empty group, so a colour set on it silently does nothing (single-string `MathTex`: `m[0][i]`).
+- 2026-12-23: TeX puts no space between «=» and a bare `?` (a closing symbol): write `"{?}"`.
+- 2026-12-23: When a block ends on the answer, add `self.wait(1.5)` before `clear()`, or the answer box finishes drawing just as the screen fades.
+- 2026-12-23: Narrated agenda with highlight: copy it from the topic-family pilot `scenes/1p/potenser/potensreglene.py` (all rows at once, dimmed; a FILL `RoundedRectangle(...).set_z_index(-1)` moves to each row at its bookmark).
+- 2026-12-23: Topic-family pilot, measured: a rule chapter (card, example, factor-by-factor «why», one application) is 750–900 narration characters and 52–65 s of draft. Four rules plus hook, agenda, mistakes, exam and summary came to 6 000 characters and a 7:23 draft.
+
+**Shared by every scene (2026-12-23):**
+- Import `VoiceoverScene` from `enkel.voice`, not from `manim_voiceover`: it adds a 1 s pause after every voiceover block (`BLOCK_PAUSE`), so the video breathes between steps. Put a new concept in a new block to give it that pause.
+- The hook screen shows the logo bottom-right (`brand = logo(1.1).to_corner(DR, buff=0.3)`, from `enkel.theme`). It is an `ImageMobject`: fade it out in a `Group`, never a `VGroup`.
+- End `construct()` with `end_card(self)` before `self.chapters.save()`: a 3 s logo card after the last chapter.
 
 **Never rename a KB topic file or a rule that has a video.** The outro shows the topic URL, and the frontmatter key uses the rule id.

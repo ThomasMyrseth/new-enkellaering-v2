@@ -2,7 +2,8 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime
 import logging
 
-from .config import generate_token
+from .config import LEARNER_KIND, generate_token
+from .kurs import account_kinds
 from db.gets import (
     get_student_by_email,
     get_new_student_by_phone,
@@ -161,13 +162,34 @@ def login():
         if not email:
             return jsonify({"error": "Invalid token"}), 401
 
+        uid = decoded.get('uid')
         users = get_student_by_email(email)
-        if not users:
-            return jsonify({"error": "User not found"}), 401
+        # kinds is in routing priority: teacher > parent > learner. The UI routes on it.
+        kinds = account_kinds(email, uid, bool(users))
 
-        user = users[0]
-        token = generate_token(user['user_id'])
-        return jsonify({"message": "Login successful", "user_id": user['user_id'], "token": token}), 200
+        # A parent or teacher who also has a course account opens /kurs with as="learner" (the «Kurs» link).
+        if data.get('as') == LEARNER_KIND:
+            if LEARNER_KIND not in kinds:
+                return jsonify({"error": "User not found"}), 401
+            token = generate_token(uid, kind=LEARNER_KIND)
+            return jsonify({"message": "Login successful", "user_id": uid, "token": token, "kinds": kinds}), 200
+
+        # Token: a parent gets exactly today's token (first students row by email), else a teacher a normal token,
+        # else a learner a kind="learner" token. A learner token is issued only when the uid is nothing else.
+        # A uid that is a learner AND a parent or teacher also gets the learner token as kurs_token.
+        kurs_token = {"kurs_token": generate_token(uid, kind=LEARNER_KIND)} if LEARNER_KIND in kinds else {}
+        if users:
+            user = users[0]
+            token = generate_token(user['user_id'])
+            return jsonify({"message": "Login successful", "user_id": user['user_id'], "token": token, "kinds": kinds, **kurs_token}), 200
+        if "teacher" in kinds:
+            teacher = get_teacher_by_email(email)[0]
+            token = generate_token(teacher['user_id'])
+            return jsonify({"message": "Login successful", "user_id": teacher['user_id'], "token": token, "kinds": kinds, **kurs_token}), 200
+        if LEARNER_KIND in kinds:
+            token = generate_token(uid, kind=LEARNER_KIND)
+            return jsonify({"message": "Login successful", "user_id": uid, "token": token, "kinds": kinds}), 200
+        return jsonify({"error": "User not found"}), 401
 
     except auth.InvalidIdTokenError:
         return jsonify({"error": "Invalid ID token"}), 401

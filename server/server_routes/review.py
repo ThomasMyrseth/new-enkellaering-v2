@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from .config import token_required
 from db.inserts import insert_review
 from db.deletes import delete_review
-from db.gets import get_all_reviews
+from db.gets import get_all_reviews, get_teacher_for_student
 
 review_bp = Blueprint('review', __name__)
 
@@ -20,6 +20,13 @@ def upload_review_route(user_id):
 
     if not (teacher_user_id and rating is not None and comment):
         return jsonify({"message": "Missing required fields"}), 400
+
+    # Only a family with an accepted, non-hidden teacher_student link may review that teacher.
+    try:
+        if teacher_user_id not in {t["user_id"] for t in get_teacher_for_student(user_id)}:
+            return jsonify({"message": "Forbidden"}), 403
+    except Exception as e:
+        return jsonify({"message": f"Error checking teacher link: {e}"}), 500
 
     try:
         delete_review(student_user_id=user_id, teacher_user_id=teacher_user_id)

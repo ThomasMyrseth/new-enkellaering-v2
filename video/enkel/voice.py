@@ -5,12 +5,15 @@ falls back to another voice when the voice id is unknown, and needs Whisper for 
 """
 
 import base64
+import json
 import os
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
+from manim_voiceover import VoiceoverScene as PluginVoiceoverScene
 from manim_voiceover.helper import remove_bookmarks
 from manim_voiceover.services.base import SpeechService, initialize_speech_service
 from manim_voiceover.tracker import AUDIO_OFFSET_RESOLUTION
@@ -19,6 +22,8 @@ VIDEO_DIR = Path(__file__).resolve().parent.parent
 CACHE_DIR = VIDEO_DIR / "voice_cache"  # paid audio: kept apart from media/, which holds throwaway renders
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
 CONNECT_ATTEMPTS = 3
+BLOCK_PAUSE = 1.0  # seconds of silence after each spoken block: room to take in a step (user feedback 2026-12-23)
+DEFAULT_MODEL = "eleven_v4_turbo"  # half the credits of eleven_v4; the user heard no difference (2026-12-23)
 
 
 def word_boundaries(chars: list[str], starts: list[float], ends: list[float]) -> list[dict]:
@@ -52,6 +57,17 @@ def word_boundaries(chars: list[str], starts: list[float], ends: list[float]) ->
     return out
 
 
+class VoiceoverScene(PluginVoiceoverScene):
+    """The plugin's scene plus a pause after every voiceover block, so the video breathes between steps.
+    The name stays VoiceoverScene: upload.py finds a scene by that base class."""
+
+    @contextmanager
+    def voiceover(self, *args, **kwargs):
+        with super().voiceover(*args, **kwargs) as tracker:
+            yield tracker
+        self.wait(BLOCK_PAUSE)
+
+
 def speech_service(scene: str) -> SpeechService:
     """DRAFT=1 gives silent audio for checking layout and timing without spending ElevenLabs credits.
 
@@ -61,7 +77,19 @@ def speech_service(scene: str) -> SpeechService:
     load_dotenv(VIDEO_DIR / ".env")
     if os.environ.get("DRAFT") == "1":
         return SilentDraft(cache_dir=VIDEO_DIR / "media" / "draft_voice" / scene)
-    return ElevenLabsTimestamps(cache_dir=CACHE_DIR / scene)
+    return ElevenLabsTimestamps(cache_dir=CACHE_DIR / scene, model_id=cached_model(CACHE_DIR / scene))
+
+
+def cached_model(cache_dir: Path) -> str | None:
+    """The model a scene's paid audio was made with, so a video never mixes two models
+    and a re-render of an older scene still hits its cache."""
+    index = cache_dir / "cache.json"
+    if not index.exists():
+        return None
+    for entry in json.loads(index.read_text()):
+        if model := entry.get("input_data", {}).get("model_id"):
+            return model
+    return None
 
 
 class SilentDraft(SpeechService):
@@ -99,7 +127,7 @@ class ElevenLabsTimestamps(SpeechService):
         if not self.api_key:
             raise RuntimeError("ELEVEN_API_KEY is missing: put it in video/.env")
         voice_id = voice_id or os.environ.get("ELEVEN_VOICE_ID", "")
-        model_id = model_id or os.environ.get("ELEVEN_MODEL_ID", "eleven_v4")
+        model_id = model_id or os.environ.get("ELEVEN_MODEL_ID", DEFAULT_MODEL)
         if not voice_id:
             raise ValueError("ELEVEN_VOICE_ID is missing: we never fall back to another voice")
         self.voice_id, self.model_id, self.language_code = voice_id, model_id, language_code

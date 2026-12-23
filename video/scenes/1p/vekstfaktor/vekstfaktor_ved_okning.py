@@ -18,11 +18,10 @@ Final:                 uv run manim -qh scenes/1p/vekstfaktor/vekstfaktor_ved_ok
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, BG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, BG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = r"V = 1 + \frac{p}{100}"
 TOPIC_URL = "enkellaering.no/pensum/1p/prosent/vekstfaktor"
@@ -81,6 +80,7 @@ class VekstfaktorVedOkning(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -120,7 +120,7 @@ class VekstfaktorVedOkning(VoiceoverScene):
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
         fit(right, 6.4)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(ground, bar, tag, right, brand)
 
@@ -168,7 +168,7 @@ class VekstfaktorVedOkning(VoiceoverScene):
             f"{mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(ground, bar, piece, tag, pct, short_way, factor_box, brand)),
+                FadeOut(Group(ground, bar, piece, tag, pct, short_way, factor_box, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

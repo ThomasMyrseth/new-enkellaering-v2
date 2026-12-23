@@ -21,11 +21,10 @@ Final:                 uv run manim -qh scenes/1t/andregradslikninger/diskrimina
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 ABC = r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
 INSIDE = slice(7, 13)  # glyphs of b² − 4ac under the root in MathTex(ABC)[0]
@@ -115,6 +114,7 @@ class Diskriminanten(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -154,7 +154,7 @@ class Diskriminanten(VoiceoverScene):
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.8)
         spot = right.get_bottom() + DOWN * 0.9
         live = always_redraw(lambda: readout(c.get_value()).move_to(spot))
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, graph, dots, right, live, brand)
 
@@ -193,7 +193,7 @@ class Diskriminanten(VoiceoverScene):
             "oppsummerer."
         ):
             self.play(
-                FadeOut(VGroup(axes, graph, dots, live, brand)),
+                FadeOut(Group(axes, graph, dots, live, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

@@ -20,11 +20,10 @@ Final:                 ./render.sh scenes/1p/lineaere-funksjoner/lineaer_funksjo
 
 import numpy as np
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, BG, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = "f(x) = ax + b"
 TITLE = "Hva er en lineær funksjon? | 1P matematikk"  # the default title would drop «en»
@@ -126,6 +125,7 @@ class LineaerFunksjon(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ class LineaerFunksjon(VoiceoverScene):
         card = SurroundingRectangle(formula, color=ACCENT, buff=0.3, corner_radius=0.12,
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(grid, axes, caps, right, brand)
 
@@ -221,7 +221,7 @@ class LineaerFunksjon(VoiceoverScene):
             f"{mark('r5')}løser en ekte eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(grid, axes, caps, line, dots, start, three, label, info, calc, brand)),
+                FadeOut(Group(grid, axes, caps, line, dots, start, three, label, info, calc, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

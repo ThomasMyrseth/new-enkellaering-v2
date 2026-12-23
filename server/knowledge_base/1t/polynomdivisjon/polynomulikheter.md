@@ -128,6 +128,7 @@ Når et polynom er faktorisert, gir en fortegnslinje svaret på ulikheten. Rasjo
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: fortegnslinje
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = x^3 - 2x^2 - 5x + 6$. Løs ulikheten $f(x) < 0$, og illustrer løsningen med en skisse av grafen.
@@ -143,9 +144,13 @@ Fortegnslinjen gir at $f(x) < 0$ når
 $$x < -2 \quad\text{eller}\quad 1 < x < 3$$
 Skissen: grafen kommer nedenfra, skjærer $x$-aksen i $-2$, går gjennom $(0, 6)$, skjærer i $1$, går under aksen og skjærer igjen i $3$. Den ligger under $x$-aksen akkurat på intervallene over.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-4: Rasjonal ulikhet
 - nivå: vanskelig
+- regel: rasjonal-ulikhet, fortegnslinje
 
 #### a)
 Løs ulikheten $$\frac{x^2 - 4}{x - 1} \leq 0$$
@@ -158,8 +163,12 @@ $$\frac{(x + 2)(x - 2)}{x - 1} \leq 0$$
 Fortegnslinjen gir negativ brøk for $x < -2$ og for $1 < x < 2$. Brøken er 0 for $x = -2$ og $x = 2$, mens $x = 1$ ikke er definert.
 $$x \leq -2 \quad\text{eller}\quad 1 < x \leq 2$$
 
+##### Svar
+tekst
+
 ### oving-5: Bestem en parameter
 - nivå: vanskelig
+- regel: parameter-fra-faktorsetningen
 
 #### a)
 Bestem $k$ slik at $x - 2$ er en faktor i $P(x) = x^3 + kx^2 - 4x + 12$.
@@ -170,6 +179,9 @@ Bruk faktorsetningen: $P(2) = 0$.
 ##### Løsning
 $$P(2) = 8 + 4k - 8 + 12 = 4k + 12 = 0 \quad\Rightarrow\quad k = -3$$
 
+##### Svar
+tall: -3
+
 #### b)
 Løs likningen $P(x) = 0$ med denne verdien av $k$.
 
@@ -179,3 +191,91 @@ Del $P(x)$ på $x - 2$.
 ##### Løsning
 $$(x^3 - 3x^2 - 4x + 12) : (x - 2) = x^2 - x - 6 = (x - 3)(x + 2)$$
 Løsningene er $x = -2$, $x = 2$ og $x = 3$.
+
+##### Svar
+løsninger: -2; 2; 3
+
+## Flervalg
+### flervalg-1
+- regel: fortegnslinje
+
+Løs ulikheten $(x + 1)(x - 2)(x - 4) > 0$.
+
+- [x] $-1 < x < 2$ eller $x > 4$
+  Riktig. Antall negative faktorer er 3, 2, 1 og 0 i de fire intervallene. Produktet er positivt der antallet er partall: $-1 < x < 2$ og $x > 4$.
+- [ ] $x < -1$ eller $2 < x < 4$
+  Det er der produktet er negativt. Til venstre for $-1$ er alle tre faktorene negative, og da er produktet negativt.
+- [ ] $x > 4$
+  Du har bare tatt med intervallet der alle faktorene er positive. Også med to negative faktorer er produktet positivt.
+- [ ] $-1 < x < 4$
+  Du har glemt at fortegnet skifter i $x = 2$. For $x = 3$ er produktet $4 \cdot 1 \cdot (-1) = -4 < 0$.
+
+### flervalg-2
+- regel: fortegnslinje
+
+Løs ulikheten $(x - 1)^2(x + 3) < 0$.
+
+- [x] $x < -3$
+  Riktig. $(x - 1)^2 \geq 0$ og skifter ikke fortegn. Produktet er negativt der $x + 3 < 0$, og det er 0 for $x = 1$.
+- [ ] $x < -3$ eller $x > 1$
+  Du har antatt at fortegnet skifter i $x = 1$. En faktor i andre potens skifter ikke fortegn. For $x = 2$ er uttrykket $1 \cdot 5 = 5 > 0$.
+- [ ] $-3 < x < 1$
+  Der er $x + 3 > 0$ og $(x - 1)^2 > 0$, så produktet er positivt.
+- [ ] $x < 1$
+  Du har behandlet $(x - 1)^2$ som negativ til venstre for 1. Et kvadrat er aldri negativt. For $x = 0$ er uttrykket $1 \cdot 3 = 3 > 0$.
+
+### flervalg-3
+- regel: fortegnslinje
+
+Løs ulikheten $x(x - 3) \leq 0$.
+
+- [x] $0 \leq x \leq 3$
+  Riktig. Produktet er negativt mellom nullpunktene og 0 i $x = 0$ og $x = 3$. Med $\leq$ er nullpunktene med.
+- [ ] $0 < x < 3$
+  Med $\leq$ er også nullpunktene med, for der er produktet 0.
+- [ ] $x \leq 0$ eller $x \geq 3$
+  Der er produktet positivt eller 0. For $x = -1$ er $x(x - 3) = 4 > 0$.
+- [ ] $x \leq 3$
+  Du har delt på $x$. Det er ikke lov i en ulikhet, for $x$ kan være negativ. For $x = -1$ er $x(x - 3) = 4$, som ikke er $\leq 0$.
+
+### flervalg-4
+- regel: rasjonal-ulikhet
+
+Løs ulikheten $\frac{x - 4}{x + 1} \geq 0$.
+
+- [x] $x < -1$ eller $x \geq 4$
+  Riktig. Brøken er positiv utenfor nullpunktene og 0 for $x = 4$. For $x = -1$ er nevneren 0, så den verdien er aldri med.
+- [ ] $x \leq -1$ eller $x \geq 4$
+  For $x = -1$ er nevneren 0, og brøken er ikke definert. Nevnerens nullpunkt er aldri med.
+- [ ] $-1 < x \leq 4$
+  Der er brøken negativ eller 0. For $x = 0$ er brøken $\frac{-4}{1} = -4 < 0$.
+- [ ] $x \geq 4$
+  Du har glemt intervallet til venstre. For $x = -2$ er brøken $\frac{-6}{-1} = 6 > 0$.
+
+### flervalg-5
+- regel: rasjonal-ulikhet
+
+Løs ulikheten $\frac{2}{x - 3} > 1$.
+
+- [x] $3 < x < 5$
+  Riktig. $\frac{2}{x - 3} - 1 = \frac{2 - (x - 3)}{x - 3} = \frac{5 - x}{x - 3} > 0$. Fortegnslinjen gir positiv brøk mellom 3 og 5.
+- [ ] $x < 5$
+  Du har ganget opp med nevneren. Den er negativ for $x < 3$, og da skulle tegnet snus. For $x = 0$ er $\frac{2}{-3} < 1$.
+- [ ] $x < 3$ eller $x > 5$
+  Der er $\frac{5 - x}{x - 3}$ negativ. For $x = 6$ er $\frac{2}{3} < 1$.
+- [ ] $3 \leq x \leq 5$
+  For $x = 3$ er brøken ikke definert, og for $x = 5$ er $\frac{2}{2} = 1$, som ikke er større enn 1.
+
+### flervalg-6
+- regel: parameter-fra-faktorsetningen
+
+Bestem $k$ slik at $x - 3$ er en faktor i $P(x) = x^3 - 2x^2 + kx - 6$.
+
+- [x] $k = -1$
+  Riktig. $P(3) = 27 - 18 + 3k - 6 = 3 + 3k = 0$, så $k = -1$.
+- [ ] $k = -17$
+  Du har satt inn $x = -3$. Faktoren $x - 3$ er null for $x = 3$.
+- [ ] $k = 1$
+  Fortegnsfeil. $3 + 3k = 0$ gir $3k = -3$, altså $k = -1$.
+- [ ] $k = -5$
+  Du har mistet minustegnet foran 6: $27 - 18 + 3k + 6 = 0$. Riktig er $3 + 3k = 0$.

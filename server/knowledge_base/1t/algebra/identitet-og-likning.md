@@ -132,6 +132,7 @@ Et algebraisk uttrykk har ingen likhetstegn. En likning er sann bare for noen ve
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2026_v%C3%A5r_LK20_L%C3%98SNING
+- regel: like-polynomer
 
 #### a)
 Bestem $a$, $b$ og $c$ slik at $$a(x - b)^2 = 3x^2 - 12x + c$$ blir en identitet.
@@ -144,6 +145,11 @@ $$a(x - b)^2 = ax^2 - 2abx + ab^2$$
 Sammenligning med $3x^2 - 12x + c$ gir
 $$a = 3, \qquad -2ab = -12 \;\Rightarrow\; b = 2, \qquad c = ab^2 = 3 \cdot 4 = 12$$
 
+##### Svar
+[a] tall: 3
+[b] tall: 2
+[c] tall: 12
+
 ### eksamen-4: Faktoriser et tredjegradspolynom som identitet
 - eksamen: 1T vår 2023
 - dato: 2023-05-26
@@ -152,6 +158,7 @@ $$a = 3, \qquad -2ab = -12 \;\Rightarrow\; b = 2, \qquad c = ab^2 = 3 \cdot 4 = 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V23_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2023_v%C3%A5r_LK20_L%C3%98SNING
+- regel: identitet, like-polynomer
 
 #### a)
 Gitt likningen $$x^3 + 2x^2 - 5x - 6 = (x + 1)(x + a)(x - b)$$ Bestem $a$ og $b$ slik at likningen blir en identitet.
@@ -164,6 +171,10 @@ $$(x^3 + 2x^2 - 5x - 6) : (x + 1) = x^2 + x - 6$$
 $$x^2 + x - 6 = (x + 3)(x - 2)$$
 Altså er $x^3 + 2x^2 - 5x - 6 = (x + 1)(x + 3)(x - 2)$, så $a = 3$ og $b = 2$.
 
+##### Svar
+[a] tall: 3
+[b] tall: 2
+
 ### eksamen-5: Forklar hva en identitet er
 - eksamen: 1T vår 2025
 - dato: 2025-05-21
@@ -173,6 +184,7 @@ Altså er $x^3 + 2x^2 - 5x - 6 = (x + 1)(x + 3)(x - 2)$, så $a = 3$ og $b = 2$.
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: identitet
 
 #### a)
 Mia skriver $(x - 3)^2 = x^2 - 6x + 9$ inn i et CAS-verktøy og ber det løse likningen. Svaret blir $x = x$. Ta utgangspunkt i dette og forklar Mia hva en identitet er.
@@ -183,9 +195,13 @@ Hvilke verdier av $x$ gjør at $x = x$ er sant?
 ##### Løsning
 $x = x$ er sant for alle $x$. CAS sier altså at alle tall er løsninger. En identitet er en likhet mellom to uttrykk som er sann for alle verdier av variabelen. Her er høyre side bare venstre side multiplisert ut med andre kvadratsetning. Til sammenligning har likningen $(x - 3)^2 = 0$ bare løsningen $x = 3$.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-3: Identitet eller likning?
 - nivå: middels
+- regel: likning, identitet
 
 #### a)
 Avgjør om $(x + 1)^2 = x^2 + 1$ er en identitet eller en likning. Løs den hvis det er en likning.
@@ -195,6 +211,9 @@ Multipliser ut venstre side og sammenlign.
 
 ##### Løsning
 $(x + 1)^2 = x^2 + 2x + 1$. Likheten blir $x^2 + 2x + 1 = x^2 + 1$, altså $2x = 0$. Den er bare sann for $x = 0$, så det er en likning med løsningen $x = 0$.
+
+##### Svar
+løsninger: 0
 
 #### b)
 Avgjør om $(x + 2)^2 - (x - 2)^2 = 8x$ er en identitet eller en likning.
@@ -206,8 +225,12 @@ Multipliser ut begge kvadratene.
 $$(x + 2)^2 - (x - 2)^2 = (x^2 + 4x + 4) - (x^2 - 4x + 4) = 8x$$
 Venstre side er lik høyre side for alle $x$, så det er en identitet.
 
+##### Svar
+tekst
+
 ### oving-4: Fullstendig kvadrat og minste verdi
 - nivå: vanskelig
+- regel: like-polynomer
 
 #### a)
 Bestem $a$, $b$ og $c$ slik at $$2x^2 + 12x + 7 = a(x + b)^2 + c$$ er en identitet.
@@ -220,6 +243,11 @@ $$a(x + b)^2 + c = ax^2 + 2abx + ab^2 + c$$
 $$a = 2, \qquad 2ab = 12 \;\Rightarrow\; b = 3, \qquad ab^2 + c = 7 \;\Rightarrow\; 18 + c = 7 \;\Rightarrow\; c = -11$$
 $$2x^2 + 12x + 7 = 2(x + 3)^2 - 11$$
 
+##### Svar
+[a] tall: 2
+[b] tall: 3
+[c] tall: -11
+
 #### b)
 Bruk svaret i a) til å finne den minste verdien uttrykket $2x^2 + 12x + 7$ kan ha.
 
@@ -228,3 +256,105 @@ Hva er den minste verdien $(x + 3)^2$ kan ha?
 
 ##### Løsning
 $(x + 3)^2 \geq 0$, med likhet når $x = -3$. Den minste verdien er derfor $2 \cdot 0 - 11 = -11$, når $x = -3$.
+
+##### Svar
+tall: -11
+
+## Flervalg
+### flervalg-1
+- regel: algebraisk-uttrykk
+
+Hvilket av disse er et algebraisk uttrykk, og ikke en likning, en identitet eller en funksjon?
+
+- [x] $x^2 - 9$
+  Riktig. Det har ikke noe likhetstegn. Du kan forenkle eller faktorisere det, men ikke løse det.
+- [ ] $x^2 - 9 = 0$
+  Dette er en likning. Den er sann bare for $x = 3$ og $x = -3$.
+- [ ] $x^2 - 9 = (x + 3)(x - 3)$
+  Dette er en identitet. Den er sann for alle $x$, fordi høyre side er konjugatsetningen.
+- [ ] $f(x) = x^2 - 9$
+  Dette er en funksjon. Den gir én verdi for hver $x$, for eksempel $f(4) = 7$.
+
+### flervalg-2
+- regel: likning
+
+Løs likningen $x^2 = 3x$.
+
+- [x] $x = 0$ eller $x = 3$
+  Riktig. $x^2 - 3x = 0$ gir $x(x - 3) = 0$, så $x = 0$ eller $x = 3$.
+- [ ] $x = 3$
+  Du har delt på $x$ og mistet løsningen $x = 0$. Sjekk: $0^2 = 3 \cdot 0$ stemmer.
+- [ ] $x = -\sqrt{3}$ eller $x = \sqrt{3}$
+  Det er løsningene av $x^2 = 3$. Her står det $3x$ på høyre side, ikke $3$.
+- [ ] $x = 0$ eller $x = -3$
+  Fortegnsfeil. $x - 3 = 0$ gir $x = 3$. Sjekk: $(-3)^2 = 9$, mens $3 \cdot (-3) = -9$.
+
+### flervalg-3
+- regel: identitet
+
+Hvilken av likhetene er en identitet?
+
+- [x] $(x + 3)^2 = x^2 + 6x + 9$
+  Riktig. Første kvadratsetning gir $(x + 3)^2 = x^2 + 2 \cdot 3 \cdot x + 3^2 = x^2 + 6x + 9$ for alle $x$.
+- [ ] $(x + 3)^2 = x^2 + 9$
+  Du har glemt det doble produktet $6x$. Likheten gir $6x = 0$, så den er en likning som bare stemmer for $x = 0$.
+- [ ] $(x - 3)^2 = x^2 - 6x - 9$
+  Det siste leddet er $(-3)^2 = +9$. Likheten gir $9 = -9$, som aldri stemmer.
+- [ ] $(x + 3)(x - 3) = x^2 + 9$
+  Konjugatsetningen gir $x^2 - 9$. Likheten gir $-9 = 9$, som aldri stemmer.
+
+### flervalg-4
+- regel: identitet
+
+Mia ber et CAS-verktøy løse $(x - 3)^2 = x^2 - 6x + 9$. Svaret blir $x = x$. Hva betyr det?
+
+- [x] Alle tall er løsninger, fordi likheten er en identitet.
+  Riktig. Høyre side er venstre side multiplisert ut. $x = x$ er sant for alle $x$.
+- [ ] CAS fant ingen løsning.
+  Ingen løsning ville gitt «false» eller en tom løsningsmengde. $x = x$ betyr tvert imot at alle $x$ er løsninger.
+- [ ] Likningen har bare løsningen $x = 3$.
+  Det er løsningen av $(x - 3)^2 = 0$. Her er høyre side $x^2 - 6x + 9$, som er det samme uttrykket.
+- [ ] Likningen har bare løsningen $x = 0$.
+  Det er svaret CAS gir for $(x - 3)^2 = x^2 + 9$. Her er høyre side $x^2 - 6x + 9$, og da stemmer alle $x$. Sjekk med $x = 1$: $(1 - 3)^2 = 4$ og $1 - 6 + 9 = 4$.
+
+### flervalg-5
+- regel: funksjon
+
+Funksjonen $f$ er gitt ved $f(x) = 2x^2 - 3x + 1$. Hva er $f(-1)$?
+
+- [x] $6$
+  Riktig. $f(-1) = 2 \cdot (-1)^2 - 3 \cdot (-1) + 1 = 2 + 3 + 1 = 6$.
+- [ ] $2$
+  Du har regnet $-1^2 = -1$. Med parentes er $(-1)^2 = 1$, så det første leddet er $2$, ikke $-2$.
+- [ ] $0$
+  Du har mistet fortegnet i det midterste leddet. $-3 \cdot (-1) = +3$, ikke $-3$.
+- [ ] $8$
+  Du har regnet $(2 \cdot (-1))^2 = 4$. Kvadratet gjelder bare $x$: $2 \cdot (-1)^2 = 2 \cdot 1 = 2$.
+
+### flervalg-6
+- regel: like-polynomer
+
+Bestem $a$ og $b$ slik at $(x + a)^2 = x^2 + 10x + b$ blir en identitet.
+
+- [x] $a = 5$ og $b = 25$
+  Riktig. $(x + a)^2 = x^2 + 2ax + a^2$. Sammenligning gir $2a = 10$, så $a = 5$, og $b = a^2 = 25$.
+- [ ] $a = 10$ og $b = 100$
+  Du har glemt 2-tallet i det doble produktet. Leddet med $x$ er $2ax$, så $2a = 10$.
+- [ ] $a = 5$ og $b = 5$
+  Konstantleddet på venstre side er $a^2$, ikke $a$. Da er $b = 5^2 = 25$.
+- [ ] $a = -5$ og $b = 25$
+  Fortegnsfeil. $(x - 5)^2 = x^2 - 10x + 25$ har $-10x$, men høyre side har $+10x$.
+
+### flervalg-7
+- regel: like-polynomer
+
+Bestem $a$, $b$ og $c$ slik at $2(x + b)^2 + c = ax^2 + 12x + 11$ blir en identitet.
+
+- [x] $a = 2$, $b = 3$ og $c = -7$
+  Riktig. Venstre side er $2x^2 + 4bx + 2b^2 + c$. Det gir $a = 2$, $4b = 12$ så $b = 3$, og $2 \cdot 9 + c = 11$ så $c = -7$.
+- [ ] $a = 2$, $b = 3$ og $c = 2$
+  Du har glemt å gange $b^2$ med 2. Konstantleddet er $2b^2 + c = 18 + c$, ikke $9 + c$.
+- [ ] $a = 2$, $b = 3$ og $c = 11$
+  Du har glemt konstantleddet $2b^2$ som kommer fra kvadratet. Det er $2b^2 + c$ som skal være lik $11$.
+- [ ] $a = 2$, $b = 6$ og $c = -61$
+  Leddet med $x$ er $2 \cdot 2bx = 4bx$, ikke $2bx$. Da er $4b = 12$ og $b = 3$.

@@ -134,6 +134,7 @@ En andregradslikning kan skrives $ax^2 + bx + c = 0$ med $a \neq 0$. Løsningene
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V23_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2023_v%C3%A5r_LK20_L%C3%98SNING
+- regel: produktregelen-for-null, faktorisering-med-nullpunktene
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = x^2 + 2x - 15$. I hvilke punkter skjærer grafen til $f$ $x$-aksen?
@@ -145,9 +146,13 @@ Løs $f(x) = 0$. Finn to tall med produkt $-15$ og sum $2$, eller bruk abc-forme
 $$x^2 + 2x - 15 = (x + 5)(x - 3) = 0 \quad\Rightarrow\quad x = -5 \text{ eller } x = 3$$
 Grafen skjærer $x$-aksen i punktene $(-5, 0)$ og $(3, 0)$.
 
+##### Svar
+løsninger: -5; 3
+
 ## Øvingsoppgaver
 ### oving-1: Løs ved faktorisering
 - nivå: lett
+- regel: produktregelen-for-null, faktorisering-med-nullpunktene
 
 #### a)
 Løs likningen $x^2 - 5x + 6 = 0$.
@@ -158,8 +163,12 @@ Finn to tall med produkt $6$ og sum $-5$.
 ##### Løsning
 $$x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \quad\Rightarrow\quad x = 2 \text{ eller } x = 3$$
 
+##### Svar
+løsninger: 2; 3
+
 ### oving-2: abc-formelen og diskriminanten
 - nivå: middels
+- regel: abc-formelen, diskriminanten
 
 #### a)
 Løs likningen $2x^2 + 3x - 2 = 0$.
@@ -171,6 +180,9 @@ Bruk abc-formelen med $a = 2$, $b = 3$ og $c = -2$.
 $$x = \frac{-3 \pm \sqrt{9 + 16}}{4} = \frac{-3 \pm 5}{4}$$
 $$x = \frac{1}{2} \quad\text{eller}\quad x = -2$$
 
+##### Svar
+løsninger: 1/2; -2
+
 #### b)
 Hvor mange løsninger har likningen $x^2 - 4x + 7 = 0$?
 
@@ -180,3 +192,91 @@ Regn ut diskriminanten.
 ##### Løsning
 $$D = (-4)^2 - 4 \cdot 1 \cdot 7 = 16 - 28 = -12 < 0$$
 Likningen har ingen reelle løsninger. Grafen til $x^2 - 4x + 7$ ligger helt over $x$-aksen.
+
+##### Svar
+tall: 0
+
+## Flervalg
+### flervalg-1
+- regel: abc-formelen
+
+Løs likningen $x^2 - 6x + 7 = 0$.
+
+- [x] $x = 3 \pm \sqrt{2}$
+  Riktig. $a = 1$, $b = -6$ og $c = 7$ gir $x = \frac{6 \pm \sqrt{36 - 28}}{2} = \frac{6 \pm 2\sqrt{2}}{2} = 3 \pm \sqrt{2}$.
+- [ ] $x = 6 \pm \sqrt{2}$
+  Du har delt bare rota på $2a$. Hele telleren skal deles: $\frac{6 \pm 2\sqrt{2}}{2} = 3 \pm \sqrt{2}$.
+- [ ] $x = -3 \pm \sqrt{2}$
+  Telleren starter med $-b$. Med $b = -6$ er $-b = 6$, ikke $-6$.
+- [ ] Likningen har ingen reelle løsninger.
+  Du har regnet $b^2 = -36$. Men $(-6)^2 = 36$, så tallet under rota er $36 - 28 = 8 > 0$.
+
+### flervalg-2
+- regel: diskriminanten
+
+Hva er diskriminanten til $2x^2 + 5x - 3 = 0$?
+
+- [x] $D = 49$
+  Riktig. $D = 5^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49$.
+- [ ] $D = 1$
+  Du har mistet fortegnet til $c$. Med $c = -3$ blir $-4ac = +24$, så $D = 25 + 24$.
+- [ ] $D = 29$
+  Du har brukt $b$ i stedet for $b^2$. Det første leddet er $5^2 = 25$.
+- [ ] $D = 37$
+  Du har glemt $a$ i $4ac$. Det skal være $4 \cdot 2 \cdot (-3) = -24$, ikke $4 \cdot (-3) = -12$.
+
+### flervalg-3
+- regel: diskriminanten
+
+For hvilke verdier av $k$ har $x^2 + kx + 9 = 0$ nøyaktig én løsning?
+
+- [x] $k = -6$ eller $k = 6$
+  Riktig. Én løsning betyr $D = 0$: $k^2 - 4 \cdot 1 \cdot 9 = k^2 - 36 = 0$, så $k = \pm 6$.
+- [ ] Bare $k = 6$
+  $k^2 = 36$ har to løsninger. Også $k = -6$ gir $D = 0$, for $(-6)^2 = 36$.
+- [ ] $k = -3$ eller $k = 3$
+  Du har glemt $4a$ i diskriminanten. Den er $k^2 - 4 \cdot 1 \cdot 9 = k^2 - 36$, ikke $k^2 - 9$.
+- [ ] $k = 36$
+  Du har funnet $k^2 = 36$, men ikke tatt kvadratroten. Da er $D = 36^2 - 36 > 0$, og likningen har to løsninger.
+
+### flervalg-4
+- regel: produktregelen-for-null
+
+Løs likningen $(x - 2)(x - 5) = 4$.
+
+- [x] $x = 1$ eller $x = 6$
+  Riktig. Multipliser ut og flytt 4 over: $x^2 - 7x + 6 = 0$, altså $(x - 1)(x - 6) = 0$.
+- [ ] $x = 6$ eller $x = 9$
+  Du har satt hver faktor lik 4. Produktregelen gjelder bare når høyre side er 0. Sjekk: $(9 - 2)(9 - 5) = 28$, ikke 4.
+- [ ] $x = 2$ eller $x = 5$
+  Det er løsningene av $(x - 2)(x - 5) = 0$. Her er høyre side 4, så du må flytte den over først.
+- [ ] $x = -1$ eller $x = -6$
+  Fortegnsfeil i faktoriseringen. $x^2 - 7x + 6 = (x - 1)(x - 6)$, som er null for $x = 1$ og $x = 6$.
+
+### flervalg-5
+- regel: produktregelen-for-null
+
+Løs likningen $3x^2 = 12x$.
+
+- [x] $x = 0$ eller $x = 4$
+  Riktig. $3x^2 - 12x = 0$ gir $3x(x - 4) = 0$, så $x = 0$ eller $x = 4$.
+- [ ] $x = 4$
+  Du har delt på $x$ og mistet løsningen $x = 0$. Sjekk: $3 \cdot 0^2 = 12 \cdot 0$ stemmer.
+- [ ] $x = -2$ eller $x = 2$
+  Det er løsningene av $x^2 = 4$. Likningen har $12x$ på høyre side, ikke 12. Flytt alt over og sett $3x$ utenfor parentes.
+- [ ] $x = 0$ eller $x = -4$
+  Fortegnsfeil. $3x(x - 4) = 0$ gir $x - 4 = 0$, altså $x = 4$. Sjekk: $3 \cdot (-4)^2 = 48$, mens $12 \cdot (-4) = -48$.
+
+### flervalg-6
+- regel: faktorisering-med-nullpunktene
+
+Faktoriser $2x^2 - 2x - 12$. Nullpunktene til uttrykket er $x = 3$ og $x = -2$.
+
+- [x] $2(x - 3)(x + 2)$
+  Riktig. $a(x - x_1)(x - x_2)$ med $a = 2$, $x_1 = 3$ og $x_2 = -2$.
+- [ ] $(x - 3)(x + 2)$
+  Du har glemt faktoren $a = 2$. $(x - 3)(x + 2) = x^2 - x - 6$, som bare er halvparten av uttrykket.
+- [ ] $2(x + 3)(x - 2)$
+  Fortegnene er byttet. Nullpunktet $x = 3$ gir faktoren $(x - 3)$, ikke $(x + 3)$.
+- [ ] $(2x - 3)(x + 2)$
+  Faktoren 2 hører til hele uttrykket, ikke bare $x$. Multipliser ut: $(2x - 3)(x + 2) = 2x^2 + x - 6$.

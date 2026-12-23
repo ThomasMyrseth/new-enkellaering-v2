@@ -21,11 +21,10 @@ Final:                 ./render.sh scenes/1p/sammensatte-maleenheter/massetetthe
 
 import numpy as np
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = r"\rho = \frac{m}{V}"
 TOPIC_URL = "enkellaering.no/pensum/1p/maleenheter/sammensatte-maleenheter"
@@ -116,6 +115,7 @@ class Massetetthet(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -157,7 +157,7 @@ class Massetetthet(VoiceoverScene):
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
         fit(right, 6.4)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(scales, cubes, names, sizes, right, brand)
 
@@ -198,7 +198,7 @@ class Massetetthet(VoiceoverScene):
             f"{mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(scales, cubes, names, sizes, brand)),
+                FadeOut(Group(scales, cubes, names, sizes, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

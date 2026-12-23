@@ -6,7 +6,7 @@ import os
 
 from db.gets import get_student_by_user_id, get_teacher_by_user_id
 
-from .config import token_required
+from .config import token_required, admin_or_scheduler
 from .tasks_client import enqueue_email_task
 from db.gets import (
     get_classes_for_student,
@@ -241,6 +241,7 @@ def delete_class_route(user_id):
 from db.gets import get_students_with_few_classes
 from server_routes.email import sendEmailsToTeacherAndStudentAboutFewClasses
 @classes_bp.route('/send-email-to-teachers-and-students-with-few-classes', methods=["GET"])
+@admin_or_scheduler
 def send_email_to_teachers_and_students_with_few_classes_route():
     try:
         teacherStudents = get_students_with_few_classes(days=14)

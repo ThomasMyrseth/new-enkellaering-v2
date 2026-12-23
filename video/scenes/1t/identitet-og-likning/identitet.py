@@ -22,11 +22,10 @@ Final:                 ./render.sh scenes/1t/identitet-og-likning/identitet.py I
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TITLE = "Hva er en identitet? | 1T matematikk"  # the default title would drop «en»
 IDENT = ["(x + 1)^2", "=", "x^2 + 2x + 1"]  # true for every x
@@ -96,6 +95,7 @@ class Identitet(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -134,7 +134,7 @@ class Identitet(VoiceoverScene):
         sub = Text("Matematikk 1T · Identitet og likning", font_size=26, color=MUTED)
         card = rule_card()
         right = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(eq1, eq2, right, brand)
 
@@ -179,7 +179,7 @@ class Identitet(VoiceoverScene):
             f"eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(eq1, eq2, v1, v2, ok, tag1, tag2, x2, brand)),
+                FadeOut(Group(eq1, eq2, v1, v2, ok, tag1, tag2, x2, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

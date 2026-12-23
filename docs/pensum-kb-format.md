@@ -17,6 +17,7 @@ server/knowledge_base/
 ```
 
 - **Folder and file names** are lowercase slugs: `a-z`, `0-9` and `-`. Write æ as `ae`, ø as `o` and å as `a` (e.g. `sannsynlighet`, `okonomi`).
+- **Reserved names:** `figur`, `figurer`, `oppgave`, `delt`, `kb` and `eksamen` can't be used as a subject, chapter, topic, figure, task or question id (they are URL path words).
 - **The folders are the catalog.** A chapter exists when its folder has a `_kapittel.md`, and a topic exists when its `.md` file does.
 
 ## Frontmatter
@@ -57,7 +58,7 @@ The body is a short intro, then a `## Kompetansemål` section with a bullet list
 |---|---|---|
 | `tittel` | `Bestemt integral og areal` | |
 | `rekkefølge` | `2` | |
-| `video-<regel-id>` | `video-abc-formelen: https://www.youtube.com/watch?v=AbCdEfGhIjK` | Optional, one per rule. Shows a «Se video» button next to the rule. `<regel-id>` is the rule's slug (the bold name, lowercased, æøå as ae/o/a, other characters as `-`). The URL must be `https://www.youtube.com/watch?v=<id>` or `https://youtu.be/<id>`, without `?si=…` or `&t=…`. |
+| `video-<regel-id>` | `video-abc-formelen: https://www.youtube.com/watch?v=AbCdEfGhIjK` | Optional, one per rule. Shows a «Se video» button next to the rule. `<regel-id>` is the rule's slug (the bold name, lowercased, æøå as ae/o/a, other characters as `-`). The URL must be `https://www.youtube.com/watch?v=<id>` or `https://youtu.be/<id>`, without `?si=…`. For a rule that is a chapter of a longer video, add the start second: `&t=<n>s` (or `&t=<n>`) after `watch?v=<id>`, `?t=<n>` after `youtu.be/<id>`. The course starts the video there. |
 
 Any other key is an error, so a typo can't hide a video.
 
@@ -65,7 +66,7 @@ Any other key is an error, so a typo can't hide a video.
 
 ## Topic file sections
 
-After the frontmatter come a one-to-three-sentence intro and then these `##` sections, in this order. Every section is required; leave `## Eksamensoppgaver` empty when no real exam task fits.
+After the frontmatter come a one-to-three-sentence intro and then these `##` sections, in this order. Sections 1–4 are required; leave `## Eksamensoppgaver` empty when no real exam task fits. Section 5, `## Flervalg`, is optional.
 
 1. `## Regler`: a bullet list. Each bullet is `**Name**` (with conditions in parentheses), then a display formula `$$…$$`.
 2. `## Nøkkelpunkter`: a bullet list of what a teacher should go through: common mistakes, how to check answers, what exams ask for.
@@ -91,6 +92,7 @@ Every bullet in these two sections has an explanation under it, shown on the sit
 ```
 3. `## Eksamensoppgaver`: tasks built on real LK20 exam tasks (below).
 4. `## Øvingsoppgaver`: original practice tasks (below).
+5. `## Flervalg` (optional): multiple-choice questions for the course (below). Never shown on the public Pensumhjelp pages.
 
 ## Tasks
 
@@ -99,6 +101,8 @@ A task starts with `### <id>: <tittel>`.
 - Right under the heading comes a bullet list of metadata.
 - Then one or more parts, `#### a)`, `#### b)` … Even a single-part task has `#### a)`; the UI hides the label when there is only one part.
 - Each part has the task text, then `##### Hint`, then `##### Løsning`. Both are required.
+- A part may end with an optional `##### Svar` block, only after `##### Løsning` (below).
+- A task may have a `- regel: <regel-id>[, <regel-id>]` line in its metadata: the rules from `## Regler` it practises (below).
 
 ### Exam-task metadata
 
@@ -126,6 +130,37 @@ Rules for exam tasks:
 
 Every chapter has **at least 3 practice tasks**, and at least one each of `lett`, `middels` and `vanskelig` across its topics.
 
+### Rule key (`regel`, optional, both task kinds)
+
+`- regel: abc-formelen, diskriminanten` names the rules a task practises, so the course can track mastery and show the rule's video. Each id is a rule id from the same topic's `## Regler` (the bold name as a slug, the same id `video-<regel-id>` uses). An unknown id fails the build.
+
+### Checkable answers (`##### Svar`, optional)
+
+`##### Svar` comes after `##### Løsning` in a part and lists the expected final answer, one line per answer. The course checks a learner's answer against it. The public Pensumhjelp pages, the AI's `read_doc` and the search never see it.
+
+| Line | Meaning |
+|---|---|
+| `tall: 2,5` or `tall: 2,5 ± 0,01` | A number with a decimal comma. The tolerance is optional. |
+| `uttrykk: 2x(x-3)` | An expression, checked for equality with the learner's. |
+| `form: faktorisert` | Only right after an `uttrykk:` line: the learner's answer must also be in factorised form. |
+| `løsninger: -2; 4` | The full solution set of an equation, separated by `;`, in any order. |
+| `tekst` | No machine-checkable answer: the learner compares with the solution and rates themself. Must be the only line. |
+
+- **Labels for several answers:** a `tall:`, `uttrykk:` or `løsninger:` line may start with a label in square brackets, 1–40 characters: `[x] tall: -2`, `[y] tall: -9`, `[B (spiss)] tall: 55,0 ± 0,1`. The course shows one labelled box per line. If any line in a part has a label, the learner's answers are compared line by line in order. Without labels, two or more lines of the same kind are accepted in any order (two legs of a triangle); use labels whenever the order matters (a point's x and y, VA then HA).
+- **Exact answers:** write an irrational answer as `uttrykk: 5sqrt(3)`. The course also accepts a decimal within 0,5 % of it, unless the prompt contains «eksakt»; then a decimal gets «Riktig, men oppgaven ber om eksakt svar» and counts as wrong.
+- **Plain text, not LaTeX:** `1/2`, `sqrt(3)`, `x^2 + 2x`. No `$` and no `\`. (The slash ban applies inside `$…$` only.)
+- The parser stores the lines as raw strings and never evaluates them. Check every `Svar` value with sympy, like the solution.
+- Leave `Svar` out when the part has no single final answer (a proof, a drawing, «forklar»). Every existing task is valid without it.
+
+```markdown
+##### Løsning
+$$x = \frac{-3 \pm 5}{4}$$
+$$x = \frac{1}{2} \quad\text{eller}\quad x = -2$$
+
+##### Svar
+løsninger: 1/2; -2
+```
+
 ### Checking solutions
 
 Check every final answer with sympy before you commit it, for example:
@@ -135,6 +170,36 @@ import sympy as sp
 x = sp.symbols("x")
 assert sp.integrate(2*x - x**2, (x, 0, 2)) == sp.Rational(4, 3)
 ```
+
+## Multiple choice (`## Flervalg`, optional)
+
+The last section of a topic file. Each question is a `###` heading with its id (a slug unique within the topic, e.g. `flervalg-1`) and nothing else, then:
+
+1. `- regel: <regel-id>[, <regel-id>]` as the first line, with ids from the topic's `## Regler`.
+2. The question text (markdown and KaTeX, may span several lines).
+3. Exactly 4 options. Each is a `- [ ] …` line, and exactly one is `- [x] …` (the correct one).
+4. Under every option, a short explanation indented exactly two spaces. For a wrong option, say which mistake gives it and what is right; for the correct option, show the short calculation.
+
+Build the wrong options from the topic's «Vanlig feil»: each one should be the answer a learner gets by making that mistake. Check every option with sympy: the correct one is right, and every wrong one is wrong.
+
+```markdown
+## Flervalg
+### flervalg-1
+- regel: diskriminanten
+
+Hva er diskriminanten til $2x^2 + 5x - 3 = 0$?
+
+- [x] $D = 49$
+  Riktig. $D = 5^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49$.
+- [ ] $D = 1$
+  Du har mistet fortegnet til $c$. Med $c = -3$ blir $-4ac = +24$.
+- [ ] $D = 29$
+  Du har brukt $b$ i stedet for $b^2$.
+- [ ] $D = 37$
+  Du har glemt $a$ i $4ac$.
+```
+
+The pilot is `server/knowledge_base/1t/likninger-og-ulikheter/andregradslikninger.md`.
 
 ## Math
 
@@ -168,5 +233,5 @@ Link to other KB items with `kb:` links. The UI turns them into cards, and the c
 - [ ] Every topic has all four sections, and every task part has a Hint and a Løsning.
 - [ ] Every exam task cites a real LK20 task that you checked against the PDF.
 - [ ] Every chapter has at least 3 practice tasks (lett, middels and vanskelig).
-- [ ] Every answer has been checked with sympy.
+- [ ] Every answer has been checked with sympy, including every `##### Svar` line and every `## Flervalg` option.
 - [ ] `server/venv/bin/python -m pytest server/pensum/tests -k knowledge_base` passes.

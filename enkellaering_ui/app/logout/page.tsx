@@ -3,13 +3,13 @@ import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import React from "react"
 
+import { logOut } from "@/lib/kurs"
+
 export default function LogoutPage() {
     const router = useRouter()
     useEffect(() => {
-        localStorage.removeItem('token')
-        router.push('/')
+        logOut().then(() => router.push('/'))
     }, [router])
 
-    router.push('/')
     return(<p>Logger ut...</p>)
 }

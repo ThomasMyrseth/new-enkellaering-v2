@@ -9,7 +9,7 @@ from dataclasses import asdict
 from flask import Blueprint, Response, jsonify, request
 
 from pensum import container
-from pensum.curriculum.model import STAGES, Chapter, Subject, Task, Topic
+from pensum.curriculum.model import STAGES, Chapter, Subject, Task, TaskPart, Topic
 from pensum.tutoring.domain.chat import (
     AssistantUnavailable,
     Chat,
@@ -72,6 +72,11 @@ def _task_summary(s: Subject, c: Chapter, t: Topic, k: Task) -> dict:
         "preview_md": k.parts[0].prompt_md,
         "part_count": len(k.parts),
     }
+
+
+def _part(p: TaskPart) -> dict:
+    # explicit fields, not asdict: `answers` (and anything added to TaskPart later) must not go public
+    return {"label": p.label, "prompt_md": p.prompt_md, "hint_md": p.hint_md, "solution_md": p.solution_md}
 
 
 def _topic(s: Subject, c: Chapter, t: Topic) -> dict:
@@ -196,7 +201,7 @@ def task(subject_id: str, chapter_id: str, topic_id: str, task_id: str):
             "topic": {"id": t.id, "title": t.title},
             "task": {
                 **_task_summary(s, c, t, k),
-                "parts": [asdict(p) for p in k.parts],
+                "parts": [_part(p) for p in k.parts],
                 "siblings": [_task_summary(s, c, t2, k2) for t2 in c.topics for k2 in t2.tasks if k2.id != k.id],
             },
         }

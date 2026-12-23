@@ -1,6 +1,6 @@
 // auth/firebase.ts
 import { initializeApp, FirebaseApp } from "firebase/app";
-import { getAuth, Auth } from "firebase/auth";
+import { getAuth, Auth, connectAuthEmulator } from "firebase/auth";
 import { getAnalytics, Analytics, isSupported } from "firebase/analytics";
 
 // Your Firebase configuration
@@ -19,6 +19,10 @@ const app: FirebaseApp = initializeApp(firebaseConfig);
 
 // Initialize Firebase Authentication
 const auth: Auth = getAuth(app);
+
+// Local dev only: point login at the Firebase Auth emulator (docs/local-dev.md), so no production users are touched.
+const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST;
+if (emulatorHost) connectAuthEmulator(auth, `http://${emulatorHost}`, { disableWarnings: true });
 
 // Initialize Analytics (conditionally for browser support)
 let analytics: Analytics | undefined;

@@ -20,11 +20,10 @@ Both passes:           ./render.sh scenes/1t/likningssystemer/innsettingsmetoden
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TOPIC_URL = "enkellaering.no/pensum/1t/likninger-og-ulikheter/likningssystemer"
 AGENDA = [
@@ -86,6 +85,7 @@ class Innsettingsmetoden(VoiceoverScene):
         self.exam_task()
         self.mistakes()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -120,7 +120,7 @@ class Innsettingsmetoden(VoiceoverScene):
         pair = system(top, bottom, top[1], bottom[2][0])
         card = SurroundingRectangle(pair, color=ACCENT, buff=0.3, corner_radius=0.12, fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, pair)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, first, second, labels, right, brand)
 
@@ -158,7 +158,7 @@ class Innsettingsmetoden(VoiceoverScene):
             f"{mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, first, second, labels, dot, unknown, brand)),
+                FadeOut(Group(axes, first, second, labels, dot, unknown, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

@@ -116,6 +116,7 @@ En tredjegradslikning løser vi uten hjelpemidler ved å gjette én løsning, de
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V26_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/1T_2026_v%C3%A5r_LK20_L%C3%98SNING
+- regel: faktorisering-etter-en-losning
 
 #### a)
 Løs likningen $$2x^3 - 3x^2 - 11x + 6 = 0$$
@@ -129,6 +130,9 @@ $$(2x^3 - 3x^2 - 11x + 6) : (x - 3) = 2x^2 + 3x - 2$$
 $$2x^2 + 3x - 2 = 0 \quad\Rightarrow\quad x = \frac{-3 \pm 5}{4}$$
 Løsningene er $x = 3$, $x = \frac{1}{2}$ og $x = -2$.
 
+##### Svar
+løsninger: 3; 1/2; -2
+
 ### eksamen-3: Løs likningen og beskriv grafen
 - eksamen: 1T vår 2025
 - dato: 2025-05-21
@@ -138,6 +142,7 @@ Løsningene er $x = 3$, $x = \frac{1}{2}$ og $x = -2$.
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: heltallige-losninger, faktorisering-etter-en-losning
 
 #### a)
 Løs likningen $$x^3 - 4x^2 - 11x + 30 = 0$$
@@ -149,6 +154,9 @@ Løsningene er heltall som går opp i 30. Prøv $x = 2$.
 $P(2) = 8 - 16 - 22 + 30 = 0$.
 $$(x^3 - 4x^2 - 11x + 30) : (x - 2) = x^2 - 2x - 15 = (x - 5)(x + 3)$$
 Løsningene er $x = -3$, $x = 2$ og $x = 5$.
+
+##### Svar
+løsninger: -3; 2; 5
 
 #### b)
 Funksjonen $f$ er gitt ved $f(x) = x^3 - 4x^2 - 11x + 30$. Hvilke kjennetegn må grafen til $f$ ha? Begrunn svaret.
@@ -163,9 +171,13 @@ Bruk nullpunktene fra a), konstantleddet og fortegnet foran $x^3$.
 
 En graf som mangler ett av disse kjennetegnene, kan ikke være grafen til $f$.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-3: Tre heltallige løsninger
 - nivå: middels
+- regel: heltallige-losninger, faktorisering-etter-en-losning
 
 #### a)
 Løs likningen $x^3 - 6x^2 + 11x - 6 = 0$.
@@ -177,3 +189,91 @@ Summen av koeffisientene er 0. Hva betyr det for $P(1)$?
 $P(1) = 1 - 6 + 11 - 6 = 0$, så $x - 1$ er en faktor.
 $$(x^3 - 6x^2 + 11x - 6) : (x - 1) = x^2 - 5x + 6 = (x - 2)(x - 3)$$
 Løsningene er $x = 1$, $x = 2$ og $x = 3$.
+
+##### Svar
+løsninger: 1; 2; 3
+
+## Flervalg
+### flervalg-1
+- regel: heltallige-losninger
+
+Hvilken liste inneholder alle mulige heltallige løsninger av $x^3 - 4x^2 + x + 6 = 0$?
+
+- [x] $\pm 1$, $\pm 2$, $\pm 3$ og $\pm 6$
+  Riktig. En heltallig løsning går opp i konstantleddet $d = 6$, og den kan være negativ. (Løsningene er $-1$, $2$ og $3$.)
+- [ ] $1$, $2$, $3$ og $6$
+  Du har glemt de negative kandidatene. Her er $x = -1$ en løsning: $-1 - 4 - 1 + 6 = 0$.
+- [ ] $\pm 1$, $\pm 2$ og $\pm 4$
+  Du har brukt tallene som går opp i $4$, koeffisienten foran $x^2$. Kandidatene går opp i konstantleddet $6$.
+- [ ] $\pm 1$ og $\pm 6$
+  Du har glemt $\pm 2$ og $\pm 3$. Alle hele tall som går opp i 6, er kandidater.
+
+### flervalg-2
+- regel: faktorisering-etter-en-losning
+
+$x = -1$ er en løsning av $x^3 - x^2 - 10x - 8 = 0$. Hva er alle løsningene?
+
+- [x] $x = -2$, $x = -1$ og $x = 4$
+  Riktig. $(x^3 - x^2 - 10x - 8) : (x + 1) = x^2 - 2x - 8 = (x - 4)(x + 2)$.
+- [ ] $x = -2$ og $x = 4$
+  Du har glemt den første løsningen $x = -1$. Den hører med i svaret.
+- [ ] $x = -4$, $x = -1$ og $x = 2$
+  Fortegnsfeil i faktoriseringen. $x^2 - 2x - 8 = (x - 4)(x + 2)$, som er null for $x = 4$ og $x = -2$.
+- [ ] $x = -2$, $x = 1$ og $x = 4$
+  Faktoren for løsningen $x = -1$ er $x + 1$, men løsningen er fortsatt $x = -1$. Sjekk: $P(1) = 1 - 1 - 10 - 8 = -18$.
+
+### flervalg-3
+- regel: fullstendig-faktorisering
+
+Nullpunktene til $3x^3 - 3x^2 - 12x + 12$ er $x = -2$, $x = 1$ og $x = 2$. Hva er den fullstendige faktoriseringen?
+
+- [x] $3(x + 2)(x - 1)(x - 2)$
+  Riktig. $a(x - x_1)(x - x_2)(x - x_3)$ med $a = 3$.
+- [ ] $(x + 2)(x - 1)(x - 2)$
+  Du har glemt $a = 3$. Dette produktet er $x^3 - x^2 - 4x + 4$, en tredjedel av polynomet.
+- [ ] $3(x - 2)(x + 1)(x + 2)$
+  Fortegnene er feil. Nullpunktet $x = 1$ gir faktoren $(x - 1)$, ikke $(x + 1)$.
+- [ ] $(3x + 2)(x - 1)(x - 2)$
+  Faktoren 3 hører til hele produktet, ikke bare $x$ i første parentes. $(3x + 2)$ er null for $x = -\frac{2}{3}$, ikke for $x = -2$.
+
+### flervalg-4
+- regel: faktorisering-etter-en-losning
+
+$x = 1$ er en løsning av $2x^3 - 5x^2 + x + 2 = 0$. Hva er alle løsningene?
+
+- [x] $x = -\frac{1}{2}$, $x = 1$ og $x = 2$
+  Riktig. $(2x^3 - 5x^2 + x + 2) : (x - 1) = 2x^2 - 3x - 2 = (2x + 1)(x - 2)$.
+- [ ] $x = 1$ og $x = 2$
+  Du har bare lett etter heltall. Når koeffisienten foran $x^3$ er 2, kan en løsning være en brøk. $2x + 1 = 0$ gir $x = -\frac{1}{2}$.
+- [ ] $x = -2$, $x = \frac{1}{2}$ og $x = 1$
+  Fortegnsfeil i faktoriseringen. $(2x - 1)(x + 2) = 2x^2 + 3x - 2$, ikke $2x^2 - 3x - 2$.
+- [ ] $x = -2$, $x = -1$ og $x = \frac{1}{2}$
+  Du har byttet fortegn på alle løsningene. Sjekk: $P(-1) = -2 - 5 - 1 + 2 = -6 \neq 0$.
+
+### flervalg-5
+- regel: heltallige-losninger, faktorisering-etter-en-losning
+
+Løs likningen $x^3 + 3x^2 - 4 = 0$.
+
+- [x] $x = -2$ og $x = 1$
+  Riktig. $P(1) = 1 + 3 - 4 = 0$, og $(x^3 + 3x^2 - 4) : (x - 1) = x^2 + 4x + 4 = (x + 2)^2$. Løsningen $x = -2$ er dobbel.
+- [ ] $x = 1$
+  Du har glemt løsningene av andregradslikningen. $x^2 + 4x + 4 = 0$ gir $x = -2$.
+- [ ] $x = -2$, $x = 1$ og $x = 2$
+  $x^2 + 4x + 4 = (x + 2)^2$ har bare løsningen $x = -2$. Sjekk: $P(2) = 8 + 12 - 4 = 16$.
+- [ ] $x = -1$ og $x = 2$
+  Du har byttet fortegn på løsningene. Sjekk: $P(-1) = -1 + 3 - 4 = -2 \neq 0$.
+
+### flervalg-6
+- regel: heltallige-losninger
+
+Ingen hele tall er løsninger av $x^3 + x - 5 = 0$. Hva kan du si om likningen?
+
+- [x] Den har minst én løsning, og den ligger mellom 1 og 2.
+  Riktig. $P(1) = -3 < 0$ og $P(2) = 5 > 0$. En tredjegradsfunksjon er sammenhengende, så grafen krysser $x$-aksen mellom 1 og 2.
+- [ ] Den har ingen løsning.
+  En tredjegradslikning har alltid minst én reell løsning. Den trenger ikke å være et helt tall.
+- [ ] Den har nøyaktig tre løsninger.
+  En tredjegradslikning har høyst tre løsninger, men kan ha færre. Her er $P(x)$ voksende, så den har bare én.
+- [ ] Den har en løsning mellom 0 og 1.
+  $P(0) = -5$ og $P(1) = -3$ er begge negative, så grafen trenger ikke å krysse aksen der. Fortegnsskiftet er mellom 1 og 2.

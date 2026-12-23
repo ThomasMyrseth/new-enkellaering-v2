@@ -99,6 +99,7 @@ Den gjennomsnittlige vekstfarten til $f$ fra $x = a$ til $x = b$ er endringen i 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: gjennomsnittlig-vekstfart
 
 #### a)
 Emil har skrevet programmet nedenfor. Hvilken verdi skrives ut, og hva forteller verdien?
@@ -121,9 +122,13 @@ $$f(4) = 16 - 16 + 1 = 1, \qquad f(1) = 1 - 4 + 1 = -2$$
 $$v = \frac{1 - (-2)}{4 - 1} = 1$$
 Programmet skriver ut 1.0. Det er den gjennomsnittlige vekstfarten til $f(x) = x^2 - 4x + 1$ fra $x = 1$ til $x = 4$, altså stigningstallet til linjen gjennom $(1, -2)$ og $(4, 1)$.
 
+##### Svar
+tall: 1
+
 ## Øvingsoppgaver
 ### oving-1: Gjennomsnittlig vekstfart
 - nivå: lett
+- regel: gjennomsnittlig-vekstfart
 
 #### a)
 Finn den gjennomsnittlige vekstfarten til $f(x) = x^2 + 2x$ i intervallet $[1, 3]$.
@@ -134,3 +139,100 @@ Regn ut $f(1)$ og $f(3)$ først.
 ##### Løsning
 $$f(3) = 9 + 6 = 15, \qquad f(1) = 1 + 2 = 3$$
 $$\frac{f(3) - f(1)}{3 - 1} = \frac{12}{2} = 6$$
+
+##### Svar
+tall: 6
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnittlig-vekstfart
+
+Hva er den gjennomsnittlige vekstfarten til $f(x) = x^2 - 3x$ fra $x = 1$ til $x = 4$?
+
+- [x] $2$
+  Riktig. $f(4) = 16 - 12 = 4$ og $f(1) = 1 - 3 = -2$, så $\frac{4 - (-2)}{4 - 1} = \frac{6}{3} = 2$.
+- [ ] $-2$
+  Du har byttet rekkefølge bare i telleren: $\frac{f(1) - f(4)}{4 - 1}$. Bruk samme rekkefølge oppe og nede.
+- [ ] $6$
+  $6$ er bare endringen $\Delta y$. Del på $\Delta x = 4 - 1 = 3$.
+- [ ] $\frac{2}{3}$
+  Du har mistet minustegnet i $f(1) = -2$. Med parentes blir telleren $4 - (-2) = 6$.
+
+### flervalg-2
+- regel: gjennomsnittlig-vekstfart
+
+En tank inneholder $V(t)$ liter vann $t$ minutter etter at tappingen startet. $V(2) = 150$ og $V(6) = 50$. Hvilken tolkning er riktig?
+
+- [x] Fra 2 til 6 minutter minket vannmengden i gjennomsnitt med 25 liter per minutt.
+  Riktig. $\frac{50 - 150}{6 - 2} = \frac{-100}{4} = -25$. Et negativt svar betyr nedgang, så du skriver «minket med 25».
+- [ ] Fra 2 til 6 minutter minket vannmengden i gjennomsnitt med $-25$ liter per minutt.
+  Dobbelt negativt: «minket med $-25$» betyr at vannmengden økte. Bruk «minket» og tallet uten minus.
+- [ ] Fra 2 til 6 minutter økte vannmengden i gjennomsnitt med 25 liter per minutt.
+  Du har fått feil fortegn. Vannmengden går fra 150 til 50 liter, så den minker.
+- [ ] Fra 2 til 6 minutter minket vannmengden i gjennomsnitt med 100 liter per minutt.
+  100 liter er hele endringen. Del på de 4 minuttene: $\frac{-100}{4} = -25$.
+
+### flervalg-3
+- regel: gjennomsnittlig-vekstfart
+
+Hva skriver programmet ut?
+
+```python
+def f(x):
+    return 2*x**2
+
+a = 1
+b = 3
+print((f(b) - f(a)) / (b - a))
+```
+
+- [x] 8.0
+  Riktig. Programmet regner ut den gjennomsnittlige vekstfarten til $f(x) = 2x^2$ fra 1 til 3: $\frac{18 - 2}{3 - 1} = \frac{16}{2} = 8$.
+- [ ] 4.0
+  Du har lest `x**2` som $2x$, altså $f(x) = 4x$. `**` betyr potens, så $f(x) = 2x^2$.
+- [ ] 16.0
+  $16$ er bare telleren $f(3) - f(1)$. Programmet deler på $b - a = 2$.
+- [ ] -8.0
+  Du har regnet $f(a) - f(b)$. Programmet regner $f(b) - f(a)$, og $f(3) = 18$ er større enn $f(1) = 2$.
+
+### flervalg-4
+- regel: gjennomsnittlig-vekstfart
+
+Hva er den gjennomsnittlige vekstfarten til $f(x) = x^3$ fra $x = -1$ til $x = 2$?
+
+- [x] $3$
+  Riktig. $f(2) = 8$ og $f(-1) = -1$, så $\frac{8 - (-1)}{2 - (-1)} = \frac{9}{3} = 3$.
+- [ ] $\frac{7}{3}$
+  Du har mistet minustegnet i $f(-1) = -1$. Telleren er $8 - (-1) = 9$.
+- [ ] $9$
+  Du har regnet $\Delta x = 2 - 1 = 1$. Med parentes er $2 - (-1) = 3$.
+- [ ] $7$
+  Du har mistet minustegnet både i telleren og i nevneren. Riktig er $\frac{8 - (-1)}{2 - (-1)} = \frac{9}{3}$.
+
+### flervalg-5
+- regel: stigningstall-gjennom-to-punkter
+
+Hva er stigningstallet til linjen gjennom $(-2, 3)$ og $(4, -9)$?
+
+- [x] $-2$
+  Riktig. $a = \frac{-9 - 3}{4 - (-2)} = \frac{-12}{6} = -2$.
+- [ ] $-6$
+  Du har mistet minustegnet i nevneren: $4 - (-2) = 6$, ikke $2$.
+- [ ] $2$
+  Du har byttet rekkefølge bare i telleren. Med $y_1 - y_2$ oppe må du ha $x_1 - x_2$ nede.
+- [ ] $-\frac{1}{2}$
+  Du har delt $\Delta x$ på $\Delta y$. Stigningstallet er endringen i $y$ delt på endringen i $x$.
+
+### flervalg-6
+- regel: stigningstall-gjennom-to-punkter
+
+Hva er likningen for linjen gjennom $(1, 2)$ og $(3, 8)$?
+
+- [x] $y = 3x - 1$
+  Riktig. $a = \frac{8 - 2}{3 - 1} = 3$. Punktet $(1, 2)$ gir $2 = 3 \cdot 1 + b$, så $b = -1$.
+- [ ] $y = 3x + 2$
+  Du har brukt $y$-koordinaten til $(1, 2)$ som konstantledd. Konstantleddet er $y$-verdien der $x = 0$: $b = 2 - 3 = -1$.
+- [ ] $y = \frac{1}{3}x + \frac{5}{3}$
+  Du har delt $\Delta x$ på $\Delta y$. Stigningstallet er $\frac{\Delta y}{\Delta x} = \frac{6}{2} = 3$.
+- [ ] $y = 3x + 5$
+  Fortegnsfeil når du løser for $b$. $2 = 3 + b$ gir $b = 2 - 3 = -1$.

@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 
 from .config import token_required
 from db.gets import (
+    is_admin,
     get_student_for_teacher,
     get_student_by_user_id,
     get_all_students,
@@ -125,6 +126,8 @@ def upload_notes_about_student_route(user_id):
 @token_required
 def get_student_without_teacher_route(user_id):
     try:
+        if not is_admin(user_id):  # full family rows: admin page only
+            return jsonify({"message": "Forbidden"}), 403
         students = get_students_without_teacher()
         return jsonify({"students": students}), 200
     except Exception as e:

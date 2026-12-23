@@ -23,11 +23,10 @@ Final:                 ./render.sh scenes/r1/derivasjon-av-omvendt-funksjon/den_
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 TITLE = "Hvordan deriverer du en omvendt funksjon? | R1 matematikk"
 # The rule as the KB writes it.
@@ -109,6 +108,7 @@ class DenDeriverteTilDenOmvendte(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -149,7 +149,7 @@ class DenDeriverteTilDenOmvendte(VoiceoverScene):
         sub = Text("Matematikk R1 · Omvendte funksjoner", font_size=26, color=MUTED)
         card = self.rule_card(46)
         right = VGroup(title, sub, card).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, fg, labels[0], right, brand)
 
@@ -192,7 +192,7 @@ class DenDeriverteTilDenOmvendte(VoiceoverScene):
             f"flest poeng, {mark('r5')}løser en ekte eksamensoppgave, {mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, fg, labels, line, f_tan, f_m, g_m, g_copy, tan_copy, brand)),
+                FadeOut(Group(axes, fg, labels, line, f_tan, f_m, g_m, g_copy, tan_copy, brand)),
                 right.animate.move_to(LEFT * 3.5),
                 FadeIn(head, shift=LEFT * 0.2),
             )

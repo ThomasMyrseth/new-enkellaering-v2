@@ -12,7 +12,7 @@ from datetime import datetime, time
 from babel.dates import format_datetime
 
 from db.gets import get_students_with_few_classes, get_all_admins
-from .config import verify_cloud_tasks_oidc
+from .config import verify_cloud_tasks_oidc, admin_or_scheduler
 
 resend.api_key = os.getenv('RESEND_API_KEY')
 FROM_EMAIL = os.getenv("MAIL_USERNAME") or "Enkel Laering <kontakt@enkellaering.no>"
@@ -20,8 +20,22 @@ FROM_EMAIL = os.getenv("MAIL_USERNAME") or "Enkel Laering <kontakt@enkellaering.
 
 mail_bp = Blueprint('mail', __name__)
 
+
+def send_kurs_email(to: str, subject: str, html_body: str, link: str) -> None:
+    """Course (/kurs) email with a one-time link. Without RESEND_API_KEY (local dev) the link is logged instead."""
+    api_key = os.getenv('RESEND_API_KEY')
+    if not api_key:
+        if os.getenv('K_SERVICE'):  # set on Cloud Run: a live one-time link must never reach the logs
+            logging.error("RESEND_API_KEY is not set; kurs email not sent")
+        else:
+            logging.info(f"[dev, not sent] kurs email to {to}: {subject} -> {link}")
+        return
+    resend.api_key = api_key
+    resend.Emails.send({"from": FROM_EMAIL, "to": [to], "subject": subject, "html": html_body})
+
 # This route builds and sends the email dynamically on request
 @mail_bp.route('/send-hello-email', methods=['GET'])
+@admin_or_scheduler
 def send_hello_email_route():
     try:
         resend.api_key = os.environ.get('RESEND_API_KEY')
@@ -553,6 +567,7 @@ def format_last_class_date(date_str, language="no"):
 
 
 @mail_bp.route('/send-email-about-inactive-students-to-admin', methods=['GET'])
+@admin_or_scheduler
 def sendInactiveStudentsMailToAdmin ():
 
     #get all the students that have not had any classes in the last two weeks

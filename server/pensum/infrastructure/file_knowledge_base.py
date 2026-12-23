@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 import re
 from pathlib import Path
 
 from pensum.curriculum.model import (
+    ANSWER_FORMS,
     LEVELS,
     SLUG_RE,
     STAGES,
+    Answer,
     Chapter,
     ExamSource,
     Figure,
+    McOption,
+    McQuestion,
     RuleItem,
     Subject,
     Task,
@@ -22,13 +27,24 @@ from pensum.curriculum.model import (
 )
 
 TOPIC_SECTIONS = ("Regler", "Nøkkelpunkter", "Eksamensoppgaver", "Øvingsoppgaver")
+MC_SECTION = "Flervalg"  # optional, after Øvingsoppgaver
 EXAM_KEYS = ("eksamen", "dato", "del", "oppgave", "pdf", "side", "løsningsforslag")
-RESERVED_SLUGS = ("figur", "figurer", "oppgave", "delt", "kb")
+RESERVED_SLUGS = ("figur", "figurer", "oppgave", "delt", "kb", "eksamen")
+PART_SECTIONS = ("Hint", "Løsning")
+ANSWER_SECTION = "Svar"  # optional, after Løsning
+MC_OPTIONS = 4
+_MC_OPTION = re.compile(r"^- \[([ x])\](.*)$")
+_SVAR_HELP = (
+    "'[etikett] ' (optional) then 'tall: <tall>[ ± <toleranse>]', 'uttrykk: <uttrykk>' (optionally then "
+    "'form: faktorisert') or 'løsninger: <a>; <b>'; or 'tekst' alone"
+)
+_SVAR_LABEL = re.compile(r"^\[([^\[\]]*)\]\s*(.*)\Z")  # `[x] tall: -2`: names the answer box, keeps order
 _TITLE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _RULE_LABEL = re.compile(r"^- \*\*(.+?)\*\*")
 TOPIC_KEYS = ("tittel", "rekkefølge")
 VIDEO_PREFIX = "video-"  # `video-<regel-id>: <YouTube URL>` in a topic's frontmatter
-_YOUTUBE = re.compile(r"https://(www\.youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}")
+# optional start second: `&t=42s` after watch?v=<id>, `?t=42` after youtu.be/<id>
+_YOUTUBE = re.compile(r"https://(?:www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}(?:&t=\d{1,5}s?)?|youtu\.be/[A-Za-z0-9_-]{11}(?:\?t=\d{1,5}s?)?)")
 
 
 class KnowledgeBaseError(ValueError):
@@ -99,7 +115,59 @@ def _slug(path: Path, value: str, what: str) -> str:
 # --- parsing -------------------------------------------------------------------------
 
 
-def parse_task(path: Path, heading: str, body: str, kind: str) -> Task:
+def parse_answers(path: Path, where: str, text: str) -> tuple[Answer, ...]:
+    """The lines of a `##### Svar` block. Values stay raw strings; checking them is the practice checker's job."""
+    answers: list[Answer] = []
+    for line in (l.strip() for l in text.splitlines()):
+        if not line:
+            continue
+        if line == "tekst":
+            answers.append(Answer("tekst", ""))
+            continue
+        label, rest = None, line
+        if m := _SVAR_LABEL.match(line):
+            label, rest = m[1].strip(), m[2]
+            if not label or len(label) > 40:
+                raise KnowledgeBaseError(path, f"{where}: empty or too long label in Svar line {line!r}")
+        kind, sep, value = (x.strip() for x in rest.partition(":"))
+        if label is not None and (rest == "tekst" or kind == "form"):
+            raise KnowledgeBaseError(path, f"{where}: a [label] goes only before a tall:, uttrykk: or løsninger: line")
+        if kind == "form" and sep:
+            if not answers or answers[-1].kind != "uttrykk" or answers[-1].form:
+                raise KnowledgeBaseError(path, f"{where}: 'form:' must come right after an 'uttrykk:' line")
+            if value not in ANSWER_FORMS:
+                raise KnowledgeBaseError(path, f"{where}: 'form' must be one of {ANSWER_FORMS}, got {value!r}")
+            answers[-1] = dataclasses.replace(answers[-1], form=value)
+            continue
+        if not sep or kind not in ("tall", "uttrykk", "løsninger") or not value:
+            raise KnowledgeBaseError(path, f"{where}: bad Svar line {line!r}; write {_SVAR_HELP}")
+        tolerance = None
+        if kind == "tall":
+            value, pm, tolerance = (x.strip() for x in value.partition("±"))
+            if not value or (pm and not tolerance):
+                raise KnowledgeBaseError(path, f"{where}: bad Svar line {line!r}; write {_SVAR_HELP}")
+            tolerance = tolerance or None
+        if kind == "løsninger" and not all(x.strip() for x in value.split(";")):
+            raise KnowledgeBaseError(path, f"{where}: empty solution in {line!r}; separate solutions with ';'")
+        answers.append(Answer(kind, value, tolerance, label=label))
+    if not answers:
+        raise KnowledgeBaseError(path, f"{where}: '##### Svar' is empty; write {_SVAR_HELP}")
+    if len(answers) > 1 and any(a.kind == "tekst" for a in answers):
+        raise KnowledgeBaseError(path, f"{where}: 'tekst' must be the only line in '##### Svar'")
+    return tuple(answers)
+
+
+def parse_rule_ids(path: Path, where: str, value: str, rules: tuple[RuleItem, ...]) -> tuple[str, ...]:
+    """`- regel: <id>[, <id>]`: every id must be one of the topic's rules."""
+    ids = tuple(x.strip() for x in value.split(","))
+    known = [r.id for r in rules]
+    unknown = [i for i in ids if i not in known]
+    if unknown:
+        raise KnowledgeBaseError(path, f"{where}: unknown regel id(s) {unknown}; rule ids: {known}")
+    return ids
+
+
+def parse_task(path: Path, heading: str, body: str, kind: str, rules: tuple[RuleItem, ...] = ()) -> Task:
     task_id, sep, title = heading.partition(":")
     if not sep or not title.strip():
         raise KnowledgeBaseError(path, f"task heading must be '### <id>: <tittel>', got {heading!r}")
@@ -119,11 +187,16 @@ def parse_task(path: Path, heading: str, body: str, kind: str) -> Task:
     for label, part_body in part_sections:
         prompt, subs = split_by_heading(part_body, 5)
         found = dict(subs)
-        if set(found) != {"Hint", "Løsning"} or [h for h, _ in subs] != ["Hint", "Løsning"]:
-            raise KnowledgeBaseError(path, f"{task_id} {label}: needs '##### Hint' then '##### Løsning'")
+        if [h for h, _ in subs] not in (list(PART_SECTIONS), [*PART_SECTIONS, ANSWER_SECTION]):
+            raise KnowledgeBaseError(
+                path, f"{task_id} {label}: needs '##### Hint' then '##### Løsning' (then optionally '##### Svar')"
+            )
         if not prompt or not found["Hint"] or not found["Løsning"]:
             raise KnowledgeBaseError(path, f"{task_id} {label}: task text, hint and solution must not be empty")
-        parts.append(TaskPart(label=label, prompt_md=prompt, hint_md=found["Hint"], solution_md=found["Løsning"]))
+        answers = parse_answers(path, f"{task_id} {label}", found[ANSWER_SECTION]) if ANSWER_SECTION in found else ()
+        parts.append(
+            TaskPart(label=label, prompt_md=prompt, hint_md=found["Hint"], solution_md=found["Løsning"], answers=answers)
+        )
 
     source = None
     level = None
@@ -147,7 +220,66 @@ def parse_task(path: Path, heading: str, body: str, kind: str) -> Task:
         level = _required(path, meta, "nivå")
         if level not in LEVELS:
             raise KnowledgeBaseError(path, f"{task_id}: 'nivå' must be one of {LEVELS}")
-    return Task(id=task_id, title=title.strip(), kind=kind, level=level, source=source, parts=tuple(parts))
+    rule_ids = parse_rule_ids(path, task_id, meta["regel"], rules) if "regel" in meta else ()
+    return Task(
+        id=task_id, title=title.strip(), kind=kind, level=level, source=source, parts=tuple(parts), rule_ids=rule_ids
+    )
+
+
+def parse_mc_question(path: Path, heading: str, body: str, rules: tuple[RuleItem, ...]) -> McQuestion:
+    """`### <id>`, then `- regel: <id>`, the question text, and 4 options `- [ ] …` / `- [x] …`, each with an
+    explanation indented two spaces under it."""
+    qid = _slug(path, heading.strip(), "flervalg id")
+    lines = body.splitlines()
+    m = re.match(r"^- regel:(.*)$", lines[0]) if lines else None
+    if not m:
+        raise KnowledgeBaseError(path, f"{qid}: the first line must be '- regel: <id>'")
+    rule_ids = parse_rule_ids(path, qid, m[1], rules)
+    stem: list[str] = []
+    options: list[tuple[bool, str, list[str]]] = []
+    for line in lines[1:]:
+        o = _MC_OPTION.match(line)
+        if o:
+            options.append((o[1] == "x", o[2].strip(), []))
+        elif options:
+            if line.strip() and not line.startswith("  "):
+                raise KnowledgeBaseError(path, f"{qid}: text under an option must be its explanation, indented two spaces: {line[:60]!r}")
+            options[-1][2].append(line[2:])
+        else:
+            stem.append(line)
+    stem_md = "\n".join(stem).strip()
+    if not stem_md:
+        raise KnowledgeBaseError(path, f"{qid}: needs a question text between '- regel:' and the options")
+    if len(options) != MC_OPTIONS:
+        raise KnowledgeBaseError(path, f"{qid}: needs exactly {MC_OPTIONS} options ('- [ ] …' or '- [x] …'), got {len(options)}")
+    correct = sum(c for c, _, _ in options)
+    if correct != 1:
+        raise KnowledgeBaseError(path, f"{qid}: exactly one option must be marked '- [x]', got {correct}")
+    built = tuple(McOption(text_md=t, correct=c, explanation_md="\n".join(e).strip()) for c, t, e in options)
+    if not all(o.text_md and o.explanation_md for o in built):
+        raise KnowledgeBaseError(path, f"{qid}: every option needs text and an explanation indented two spaces under it")
+    return McQuestion(id=qid, rule_ids=rule_ids, stem_md=stem_md, options=built)
+
+
+def strip_private(body: str) -> str:
+    """The topic body without `##### Svar` blocks and the `## Flervalg` section, so answers and multiple-choice
+    keys never reach read_doc or the search index."""
+    out: list[str] = []
+    skip_to = 0  # while > 0, drop lines until a heading of this level or higher
+    in_fence = False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        # A `# comment` inside a code block is not a heading; ending the skip there would leak the answers after it.
+        level = 0 if in_fence else _heading_level(line)
+        if skip_to and level and level <= skip_to:
+            skip_to = 0
+        title = line[level + 1 :].strip() if level else ""
+        if (level, title) in ((5, ANSWER_SECTION), (2, MC_SECTION)):
+            skip_to = level
+        if not skip_to:
+            out.append(line)
+    return "\n".join(out).strip()
 
 
 def parse_rules(path: Path, rules_md: str, videos: dict[str, str] | None = None) -> tuple[RuleItem, ...]:
@@ -189,7 +321,7 @@ def parse_videos(path: Path, meta: dict[str, str]) -> dict[str, str]:
             raise KnowledgeBaseError(
                 path,
                 f"{key}: must be https://www.youtube.com/watch?v=<id> or https://youtu.be/<id> "
-                f"(remove ?si=… and &t=…), got {value!r}",
+                f"(optionally &t=<n>s or ?t=<n>; remove ?si=…), got {value!r}",
             )
         videos[key.removeprefix(VIDEO_PREFIX)] = value
     return videos
@@ -199,15 +331,27 @@ def parse_topic(path: Path) -> Topic:
     meta, body = split_frontmatter(path, path.read_text(encoding="utf-8"))
     intro, sections = split_by_heading(body, 2)
     names = [h for h, _ in sections]
-    if names != list(TOPIC_SECTIONS):
-        raise KnowledgeBaseError(path, f"sections must be exactly {list(TOPIC_SECTIONS)} in that order, got {names}")
+    if names not in (list(TOPIC_SECTIONS), [*TOPIC_SECTIONS, MC_SECTION]):
+        raise KnowledgeBaseError(
+            path, f"sections must be exactly {list(TOPIC_SECTIONS)} in that order (then optionally '{MC_SECTION}'), got {names}"
+        )
     by_name = dict(sections)
+    rules = parse_rules(path, by_name["Regler"], parse_videos(path, meta))
     tasks: list[Task] = []
     for section, kind in (("Eksamensoppgaver", "eksamen"), ("Øvingsoppgaver", "oving")):
         stray, task_sections = split_by_heading(by_name[section], 3)
         if stray:
             raise KnowledgeBaseError(path, f"'## {section}' may only contain '### <id>: <tittel>' tasks")
-        tasks += [parse_task(path, h, b, kind) for h, b in task_sections]
+        tasks += [parse_task(path, h, b, kind, rules) for h, b in task_sections]
+    mc: list[McQuestion] = []
+    if MC_SECTION in by_name:
+        stray, mc_sections = split_by_heading(by_name[MC_SECTION], 3)
+        if stray or not mc_sections:
+            raise KnowledgeBaseError(path, f"'## {MC_SECTION}' may only contain '### <id>' questions, at least one")
+        mc = [parse_mc_question(path, h, b, rules) for h, b in mc_sections]
+        ids = [q.id for q in mc]
+        if len(set(ids)) != len(ids):
+            raise KnowledgeBaseError(path, f"flervalg ids must be unique within the topic: {sorted({i for i in ids if ids.count(i) > 1})}")
     return Topic(
         id=_slug(path, path.stem, "topic"),
         title=_required(path, meta, "tittel"),
@@ -216,8 +360,9 @@ def parse_topic(path: Path) -> Topic:
         rules_md=by_name["Regler"],
         key_points_md=by_name["Nøkkelpunkter"],
         tasks=tuple(tasks),
-        body_md=body.strip(),
-        rules=parse_rules(path, by_name["Regler"], parse_videos(path, meta)),
+        body_md=strip_private(body),
+        rules=rules,
+        mc_questions=tuple(mc),
     )
 
 

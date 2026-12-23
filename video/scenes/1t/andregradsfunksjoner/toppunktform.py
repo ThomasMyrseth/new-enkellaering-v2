@@ -21,11 +21,10 @@ Final:                 uv run manim -qh scenes/1t/andregradsfunksjoner/toppunktf
 """
 
 from manim import *  # noqa: F403  (Manim scenes use the star import by convention)
-from manim_voiceover import VoiceoverScene
 
 from enkel.chapters import Chapters
-from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED
-from enkel.voice import VIDEO_DIR, speech_service
+from enkel.theme import ACCENT, AXIS, FG, FILL, GREEN, LINE, MUTED, RED, end_card, logo
+from enkel.voice import VIDEO_DIR, VoiceoverScene, speech_service
 
 RULE = ["f(x) = ", "a", "(x - ", "p", ")^2 + ", "q"]
 A_, P_, Q_ = 1, 3, 5  # indices of a, p and q in MathTex(*RULE)
@@ -98,6 +97,7 @@ class Toppunktform(VoiceoverScene):
         self.mistakes()
         self.exam_task()
         self.summary()
+        end_card(self)
         self.chapters.save()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -142,7 +142,7 @@ class Toppunktform(VoiceoverScene):
         card = SurroundingRectangle(formula, color=ACCENT, buff=0.3, corner_radius=0.12,
                                     fill_color=FILL, fill_opacity=0.35)
         right = VGroup(title, sub, VGroup(card, formula)).arrange(DOWN, buff=0.45).move_to(RIGHT * 3.6 + UP * 0.2)
-        brand = Text("Enkel Læring", font_size=24, color=ACCENT).to_corner(DR, buff=0.4)
+        brand = logo(1.1).to_corner(DR, buff=0.3)
         # On screen from the very first frame, so the video never opens on a blank page.
         self.add(axes, graph, label, right, brand)
 
@@ -181,7 +181,7 @@ class Toppunktform(VoiceoverScene):
             f"{mark('r6')}og oppsummerer til slutt."
         ):
             self.play(
-                FadeOut(VGroup(axes, graph, rewritten, dot, dot_label, brand)),
+                FadeOut(Group(axes, graph, rewritten, dot, dot_label, brand)),
                 right.animate.move_to(LEFT * 3.4),
                 FadeIn(head, shift=LEFT * 0.2),
             )

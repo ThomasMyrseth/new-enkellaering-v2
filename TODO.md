@@ -6,20 +6,25 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 
 - [ ] Rotate the Firebase service account key. Then remove `server/firebase_service_account.json` and `server/flask_session/*` from git (and from history if needed), and keep them out of the Docker image (`server/.dockerignore`).
 
-- [ ] Two unauthenticated GET routes send emails in production: `/send-hello-email` (`server/server_routes/email.py:22`) and `/send-email-about-inactive-students-to-admin` (`email.py:505`). Protect them (Cloud Tasks OIDC or admin token) or remove them.
-- [ ] Login tokens are written to the logs: `generate_token`/`decode_token` log the full JWT (`server/server_routes/config.py:20,29`). Log the user id only.
 - [ ] The `enkellaering-resumes` bucket is public. Anyone with the URL can download a job applicant's CV, and the URLs are the name plus 8 hex characters (`server/db/inserts.py:354`). Make the bucket private and serve signed URLs.
 - [ ] `server/server_routes/config.py` creates a Firestore client for the production project (`enkel-laering`) at import, also in local dev. Check whether anything still uses Firestore; remove it or make it configurable.
 - [ ] `/upload-new-class` never checks that the teacher is linked to the students (`teacher_student`). Any logged-in teacher can register billed lessons, emails and pensum for any `student_user_id` (`server/server_routes/classes.py`, `insert_classes` only checks that the teacher exists in `server/db/inserts.py`). Reject student ids the teacher has no accepted link to.
 - [ ] `/get-classes-for-student` sends the whole teacher row to parents, including `hourly_pay` and `address` (`server/db/gets.py` `get_classes_for_student`, `teacher.as_dict()`). Send only the name.
 - [ ] The new-lesson emails put the teacher's `comment` into the HTML unescaped (`sendNewClassToStudentMail` / `sendNewClassToTeacherMail` in `server/server_routes/email.py`), so a teacher can inject HTML into a parent's email. Wrap it in `html.escape`, as the pensum block already is.
 
+- [ ] **Live data leak:** `/get-student-without-teacher` (`server/server_routes/student.py:124`) has only `token_required`, so any logged-in parent or teacher gets every unassigned family's name, email, phone, address and notes (`get_students_without_teacher`, `Student.as_dict()`). Only the admin page uses it (`enkellaering_ui/app/admin/studentsWithoutTeacher.tsx`). Fixed in code 2026-12-23 (`is_admin` check, 403 otherwise); still live until the backend is deployed. Must be deployed before course signup goes live, since anyone could then get a token. (Found 2026-12-23 by critic-engineer.)
+- [ ] `/teacher-accepts` (`server/server_routes/order.py`) always writes `teacher_accepted_student = True`, also when the teacher clicks «Jeg ønsker ikke denne eleven». So a rejected order becomes an accepted link, which counts for `/upload-review` and for the planned tutor visibility. It also emails `mail_student` as sent by the client instead of the order's family. Decide whether a rejection should set `False` (or hide the row), and take the email from the row.
+- [ ] `/request-new-teacher` lets a parent request any teacher id, including retired or frozen ones, and every request emails the teacher and the admin. Decide whether to allow only active teachers.
+- [ ] `/upload-review` now needs an accepted, non-hidden link (`get_teacher_for_student`). A family whose link was hidden can no longer review that teacher. Confirm that this is intended.
+
+- [ ] `/login` and `/login-teacher` (`server/server_routes/authentication.py`) pick the parent or teacher account by the Firebase token's email and never check `email_verified`. Anyone who creates a Firebase user with an address before its owner does gets that family's or teacher's token. Not enforced now, because today's tutoring parents likely never verified. Consider a verification step (for example, verify on first login, then require it). `/kurs/signup` already requires a verified email before it auto-links to a family.
+- [ ] Teacher qualification quiz (`/quiz`) is graded in the browser: `/get-quiz` needs no login and sends the correct options, and `/submit-quiz` stores whatever score the client reports. Grade on the server and require a teacher login. (Found 2026-12-23 in the quiz research inventory.)
+
 ## Tooling
 
 - [ ] Upgrade the Supabase CLI (installed v2.75, current v3.x). Then set `[api] auto_expose_new_tables = false` in `supabase/config.toml` so the local stack matches production's grant behaviour.
 
 - [ ] `npm run lint` is broken: `next lint` was removed in Next 16 (`enkellaering_ui/package.json`). Switch the script to `eslint .`, and bump `eslint-config-next` to match Next 16.
-- [ ] `npm run build` logs `ReferenceError: location is not defined` while prerendering `/logout`: `enkellaering_ui/app/logout/page.tsx` calls `router.push('/')` during render as well as in `useEffect`. Drop the render-time call.
 
 ## Pensumhjelp (AI curriculum assistant)
 
@@ -28,6 +33,7 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] Competitors can read the public KB pages. This was accepted for SEO; revisit if it becomes a problem.
 - [ ] Chat quota is check-then-act (`SendMessage` in `server/pensum/tutoring/application/use_cases.py`): the count runs before the seconds-long model call and the usage row is written after it, so parallel sends from one user can all pass the hourly cap (bounded by in-flight requests: 16 per Cloud Run instance). Accepted in the design to keep DB transactions out of the model call. Fix: reserve a 0-token usage row first under `pg_advisory_xact_lock(hashtext(user_id))` (count + insert in one short transaction), update it with real tokens after, and allow one request in flight per user.
 - [ ] No cap on creating or copying chats (`start_chat`, `copy_shared` in `server/pensum/tutoring/application/use_cases.py`). Only logged-in active users can, so the risk is low; add a per-user cap if it is abused.
+- [ ] From spring 2027 Udir removes the computer from Del 2 in VGS math (hand calculation with a simple scientific calculator; no graphing or equation-solving calculators, https://www.udir.no/eksamen-og-prover/eksamen/slik-endrer-vi-eksamen/). About 35 KB task parts name GeoGebra, CAS, regneark or another digital tool, and `PartBadge` labels Del 2 «med hjelpemidler». Review those tasks and the Del 2 label for the 2027 format. (Found 2026-12-23 in the quiz research.)
 - [ ] Long display equations in some KB solutions (e.g. R2) scroll sideways inside their box on phones. Consider breaking long chains with `aligned` when editing those topics.
 - [ ] 1P KB GeoGebra rules may mislead. According to the GeoGebra manual, `Nullpunkt(f, start, slutt)` (Root) gives only one root in the interval, but the bullet in `1p/funksjoner/funksjoner-med-digitale-verktoy.md` is titled «Nullpunkter». `RegEksp` (FitExp) gives the form a·e^(bx), not a·b^x; FitGrowth gives a·b^x, but its Norwegian name was not checked. This affects `1p/modellering/lineaere-og-eksponentielle-modeller.md` (Regresjon rule, eksamen-1 solution). The bullet lines are checklist ids, so change them only on purpose.
 - [ ] Facts in KB bullet lines to check, found while writing the explanations. The bullet lines are checklist ids saved on lessons, so change them only on purpose:
@@ -35,11 +41,42 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
   - `2p/personlig-okonomi/lan.md`: «Boliglån krever minst 15 % egenkapital». The requirement is 10 % from 1 January 2025 (utlånsforskriften, regjeringen.no press release 4 December 2024). The explanation under it already says so; the bullet line still says 15 %.
   - `2p/sentralmal-og-spredningsmal/klassedelt-datamateriale.md` and the eksamen-4 table in `2p-y/statistikk/frekvens-og-gruppert-materiale.md` write intervals as `[a, b)`; the explanations and the rest of the KB use the Norwegian `[a, b\rangle`.
   - `1p/okonomi/lonn-og-skatt.md` and `1p-y/personlig-okonomi/lonn-og-trekk.md`: the Feriepenger bullet says «vanlig sats 12 %», while `2p/indekser-og-lonn/brutto-og-nettoinntekt.md` says 10,2 %. The ferielov rate is 10,2 %; 12 % applies with five weeks' holiday through a tariff agreement. The explanations under all three already say so.
+- [ ] Course content: `##### Svar`, `- regel:` and `## Flervalg` are filled for all 24 1T topics. The other 12 subjects still need them (spec `docs/superpowers/specs/2026-12-23-kurs-design.md` §2: 5–8 Flervalg per topic, sympy-checked, teacher spot-check per batch).
+- [ ] `##### Svar` has no kind for points. Tasks that ask «I hvilke punkter …» (e.g. the pilot's eksamen-1, answer $(-5, 0)$ and $(3, 0)$) use `løsninger: -5; 3`, so the checker would accept bare x-values although the key point says to answer with points. Svar lines can now carry labels (`[x] tall: -5` / `[y] tall: 0`, compared in order), so a point can be asked as labelled x and y boxes; convert such tasks, or add a `punkter:` kind.
 - [ ] Sign OpenAI's Data Processing Addendum (DPA) in the OpenAI dashboard before launch (we send students' chat messages to OpenAI).
+- [ ] Course answer checker: `uttrykk` only checks equivalence, so a task that asks for a specific form (e.g. `Q(x) + R/(x-a)` in 1t polynomdivisjon oving-2) accepts the original fraction typed back in, and «multipliser ut» (1t kvadratsetningene oving-1) accepts `(3x-2)^2` typed back. Only `form: faktorisert` exists; add forms (e.g. `utmultiplisert`) if needed. Also `tall` Svar lines take only decimals (exact fractions/roots go in `uttrykk`), and answers in another unit than the Svar line (e.g. grams vs kg in 1t optimering eksamen-4 c) are marked wrong. (Found 2026-12-23 by the 1T content agents.)
+- [ ] Course answer checker (`server/pensum/practice/domain/answer_check.py`): `grading.normalize` now lowercases `tall`/`uttrykk` input and strips one trailing `kr`, `%`, `cm`, `m` or `°` from `tall`; other units (`250,-`, `m²`, `km/h`, `kr 250`) still come back «unchecked». A per-line `enhet:` in the Svar format would make this exact. Also: implicit multiplication after `/` (`1/2x`) and a function without parentheses before a product (`ln 2x`) are unchecked on purpose; KB `Svar` lines must use `(1/2)x` and `ln(2x)`. A sentence-ending full stop (`x = 4.`, `2,5.`) also comes back «unchecked»; decide whether to strip one trailing `.` (`test_trailing_full_stop_is_unchecked_never_wrong` pins today's behaviour). Numbers below 1e-9 all compare equal (`_close` has an absolute floor of `NUMBER_REL_TOL`), fine for school math but not for tiny constants.
 - [ ] In dark mode every yellow Pensumhjelp button and badge turns stone grey: the shadcn variants' `dark:bg-stone-*` classes (`components/ui/badge.tsx:12`, `components/ui/button.tsx:18`) survive twMerge, so `className="bg-yellow-400 …"` only wins in light mode (10 places in `components/pensum/`, e.g. `PensumAiButton.tsx`, `PensumAssistant.tsx`). Add a `yellow` variant (or `dark:bg-yellow-400 dark:text-yellow-950`) once, and use it everywhere.
+
+## Enkel Læring Kurs: practice (`server/pensum/practice/`, `server/server_routes/kurs_practice.py`)
+
+- [ ] `digital_tool` on lesson parts is guessed from the prompt text (GeoGebra, CAS, regneark, Python, «digitalt verktøy»; `_DIGITAL` in `pensum/practice/application/use_cases.py`). Add an explicit KB marker (e.g. `- verktøy: ja` on the task or part) if Del 2 sets pick wrong parts.
+- [ ] The rate limit (20 rows per learner per minute) is count-then-insert, so parallel requests can pass it by a few. Take a `pg_advisory_xact_lock(hashtext(learner_id))` if abused.
+- [ ] `SqlAttemptRepository.history` loads every attempt of the learner for each catalog/course/progress call. Aggregate in SQL once learners reach thousands of rows.
+- [ ] A `løsninger` line's `count` in the lesson JSON tells the learner how many solutions there are (needed for one box per solution; an empty set is sent as 1 box). Decide whether that hint is acceptable for «how many solutions» tasks.
+
+## Enkel Læring Kurs: accounts (`server/server_routes/kurs.py`)
+
+- [ ] `DELETE /kurs/me` returns 200 `{"message": …}`; `docs/kurs-api-contract.md:109` says 204 with no body. The frontend (`apiFetch`) handles both, so pick one and align the doc or the route (`server/server_routes/kurs.py` `delete_me`).
+
+Launch gates (spec `docs/superpowers/specs/2026-12-23-kurs-design.md`, build order G):
+- [ ] **Deploy order:** run migration `d1e2f3a4b5c6` (`learners`, `kurs_attempts`, `kurs_tokens`) on production before deploying the backend. The new `/login` queries `learners`, so without the table every parent login fails with 500.
+- [ ] **Before deploy:** six job routes now need an admin token or the Cloud Tasks OIDC token (`admin_or_scheduler` in `server/server_routes/config.py`): `/hide-old-orders`, `/send-hello-email`, `/send-email-about-inactive-students-to-admin`, `/send-email-to-teachers-without-about-me`, `/send-email-to-teachers-without-quizes`, `/send-email-to-teachers-and-students-with-few-classes`. Check Cloud Scheduler: any job that calls them must send an OIDC token for `TASKS_INVOKER_SA` with audience `SERVICE_URL`, or it gets 401.
+- [ ] **Deploy order:** deploy the frontend together with the backend. The new `/login` returns 200 for a teacher-only account (was 401); the old login page would store that teacher token as a parent and send them to `/min-side`.
+- [ ] Privacy page (`enkellaering_ui/app/privacy`): a course section on what is stored, why, how long, the parent's consent, and deletion.
+- [ ] Check the self-consent age (13, or 15 if the 2025 proposal passed) on Lovdata. Today `birth_year <= year - 14` is active; younger is `pending_parent`.
+
+Follow-ups:
+- [ ] Schedule `POST /kurs/admin/cleanup-pending` (deletes `pending_parent` accounts older than 14 days). It takes an admin token today; a scheduler needs OIDC (`verify_cloud_tasks_oidc`) instead.
+- [ ] Signup email caps count `kurs_tokens`, which cascade away when the account is deleted, so sign up, delete, repeat dodges them (Firebase's own signup limit still applies). Add a separate append-only log if abused.
+- [ ] `_client_ip` trusts the last `X-Forwarded-For` hop. Check on Cloud Run that this is the client's IP and can't be spoofed.
+- [ ] No way to resend a consent or link email. If it fails or is lost, the learner waits 14 days and is deleted.
+- [ ] The info email has only «ikke meg / slett». The spec also asks for the parent's own marketing opt-in; that needs a column and a decision.
 
 ## Pensum videos (`video/`)
 
+- [ ] Topic-family videos (one video, one chapter per rule): the KB parser already accepts `&t=<n>s` / `?t=<n>` on `video-<regel-id>` links, and the course starts the video there. Let `video/upload.py`, `video/catalog.py` and `youtube.json` map one scene to several rules (e.g. a `RULES` list in the scene, each rule linked at its chapter start from `media/chapters/*.json`). Make one pilot family video (e.g. «Potensreglene», 1P) to check chapter lengths before more.
+- [ ] KB error: in `server/knowledge_base/1t/algoritmisk-tenkning/algoritmer-og-lokker.md`, «eksamen-1: Summen av partall» credits 1T V24 del 2 oppg 4, but that task sums odd numbers S₁..S₂₀ (answer n²), not even numbers T₁..T₁₅. Fix the credit or rewrite the task to match.
 - [ ] Add `sympy` to the `video/` dev dependencies (every scene docstring says its numbers were checked with sympy; agents now run it with `uv run --with sympy`). Run `uv sync` only when no render is running.
 
 - [ ] Before publishing any video: confirm the ElevenLabs plan allows commercial use. All video audio was made after the upgrade on 2026-12-15; only the voice samples used the free tier.
@@ -57,6 +94,12 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] Add an ElevenLabs pronunciation dictionary if the voice keeps misreading math words.
 - [ ] The AI assistant doesn't know about rule videos (it reads `body_md`, not the frontmatter). Tell it, so it can point students to a video.
 - [ ] Track ElevenLabs spend per video (characters per render).
+
+## Kurs UI (`enkellaering_ui/app/kurs/`)
+
+- [ ] The lesson Video tab has no chapter list: the prototype showed chapter chips («0:38 Hvorfor den virker»). Needs chapter starts (from `video/media/chapters/*.json`) in the lesson data; then render them as buttons that restart the embed at that second.
+- [ ] Practice state is per page visit: after a reload, Flervalg starts at question 1, tries reset and the tab counts show 0. If that annoys learners, add the learner's latest result per question/part to `GET /kurs/<fag>/<kap>/<tema>` and seed the panels from it.
+- [ ] Self-rating values differ: the API contract (`docs/kurs-api-contract.md`) uses `ok|partly|no`, `server/db/models/learner.py` stores `fikk-det-til|delvis|ikke`. Map them in the route, or switch the frontend to the DB values in one change.
 
 ## UI (older pages)
 
