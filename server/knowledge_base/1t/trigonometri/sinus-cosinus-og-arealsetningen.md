@@ -1,6 +1,8 @@
 ---
 tittel: Sinus-, cosinus- og arealsetningen
 rekkefølge: 2
+video-sinussetningen: https://www.youtube.com/watch?v=2eHAqCeJX1g
+video-cosinussetningen: https://www.youtube.com/watch?v=9iXow24ax2U
 ---
 I en vilkårlig trekant $ABC$ står siden $a$ motsatt vinkel $A$, $b$ motsatt $B$ og $c$ motsatt $C$. Tre setninger lar oss regne ut sider, vinkler og areal uten rett vinkel.
 

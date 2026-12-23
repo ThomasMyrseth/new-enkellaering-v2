@@ -1,6 +1,7 @@
 ---
 tittel: Potenser
 rekkefølge: 1
+video-null-og-negative-eksponenter: https://www.youtube.com/watch?v=iLwMEcL1bgo
 ---
 En potens $a^n$ er grunntallet $a$ ganget med seg selv $n$ ganger. Potensreglene lar deg regne med potenser uten å skrive ut alle faktorene.
 

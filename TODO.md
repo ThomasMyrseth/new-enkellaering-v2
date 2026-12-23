@@ -54,6 +54,8 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] `SqlAttemptRepository.history` loads every attempt of the learner for each catalog/course/progress call. Aggregate in SQL once learners reach thousands of rows.
 - [ ] A `løsninger` line's `count` in the lesson JSON tells the learner how many solutions there are (needed for one box per solution; an empty set is sent as 1 box). Decide whether that hint is acceptable for «how many solutions» tasks.
 
+- [ ] Signup pre-hijack: `/signup` and `/signup-teacher` accept an unverified Firebase email. Someone can sign up first with another person's address; that person then can't create a Firebase login with it, and a course link email to that address would, if confirmed, link a child to the impostor's row. Fix: send a Firebase verification email on the signup pages and require `email_verified` in both signups (existing rows are fine: all have their own Firebase uid). (Security review 2026-12-23.)
+
 ## Enkel Læring Kurs: accounts (`server/server_routes/kurs.py`)
 
 - [ ] `DELETE /kurs/me` returns 200 `{"message": …}`; `docs/kurs-api-contract.md:109` says 204 with no body. The frontend (`apiFetch`) handles both, so pick one and align the doc or the route (`server/server_routes/kurs.py` `delete_me`).

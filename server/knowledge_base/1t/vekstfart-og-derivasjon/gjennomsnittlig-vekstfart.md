@@ -1,6 +1,7 @@
 ---
 tittel: Gjennomsnittlig vekstfart
 rekkefølge: 1
+video-gjennomsnittlig-vekstfart: https://www.youtube.com/watch?v=RVWVJjevzaQ
 ---
 Den gjennomsnittlige vekstfarten til $f$ fra $x = a$ til $x = b$ er endringen i funksjonsverdi delt på endringen i $x$. Grafisk er den stigningstallet til linjen gjennom $(a, f(a))$ og $(b, f(b))$.
 

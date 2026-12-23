@@ -1,6 +1,7 @@
 ---
 tittel: Andregradsfunksjoner
 rekkefølge: 1
+video-toppunktform: https://www.youtube.com/watch?v=7_0MoEYDsMs
 ---
 Grafen til en andregradsfunksjon er en parabel. Den er symmetrisk om en loddrett linje gjennom topp- eller bunnpunktet, midt mellom nullpunktene.
 

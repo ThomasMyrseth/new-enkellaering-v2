@@ -1,6 +1,8 @@
 ---
 tittel: Andregradslikninger
 rekkefølge: 1
+video-abc-formelen: https://www.youtube.com/watch?v=kdEDtamOt5g
+video-diskriminanten: https://www.youtube.com/watch?v=59yK07xz_mQ
 ---
 En andregradslikning kan skrives $ax^2 + bx + c = 0$ med $a \neq 0$. Løsningene er nullpunktene til andregradsfunksjonen $f(x) = ax^2 + bx + c$.
 

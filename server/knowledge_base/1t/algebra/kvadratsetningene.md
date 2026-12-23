@@ -1,6 +1,8 @@
 ---
 tittel: Kvadratsetningene og faktorisering
 rekkefølge: 1
+video-konjugatsetningen-tredje-kvadratsetning: https://www.youtube.com/watch?v=S_B--T1bd7E
+video-fullstendig-kvadrat: https://www.youtube.com/watch?v=BbsOzrotLdQ
 ---
 Kvadratsetningene gjør om et kvadrat av en sum eller differanse til et polynom, og omvendt. Brukt baklengs er de det viktigste verktøyet for å faktorisere andregradsuttrykk.
 

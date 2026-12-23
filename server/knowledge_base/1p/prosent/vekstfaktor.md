@@ -1,6 +1,8 @@
 ---
 tittel: Vekstfaktor og gjentatte endringer
 rekkefølge: 3
+video-vekstfaktor-ved-okning: https://www.youtube.com/watch?v=yWLaOygiCLk
+video-vekstfaktor-ved-nedgang: https://www.youtube.com/watch?v=Z1_zsGegtQM
 ---
 Vekstfaktoren er tallet du ganger med når en størrelse endres med en fast prosent. Med vekstfaktor kan du regne ut flere endringer etter hverandre i én operasjon.
 

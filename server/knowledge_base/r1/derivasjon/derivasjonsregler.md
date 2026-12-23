@@ -1,6 +1,7 @@
 ---
 tittel: Derivasjonsregler
 rekkefølge: 2
+video-kjerneregelen: https://www.youtube.com/watch?v=1m64Ble9l7k
 ---
 Med noen få grunnregler og reglene for produkt, brøk og kjerne kan vi derivere alle funksjonene i R1 uten å gå veien om definisjonen.
 

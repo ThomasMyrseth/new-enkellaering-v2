@@ -1,6 +1,8 @@
 ---
 tittel: Den deriverte og tangenter
 rekkefølge: 2
+video-potensregelen: https://www.youtube.com/watch?v=Kul1RHwK6pE
+video-tangenten-i-a-f-a: https://www.youtube.com/watch?v=3CSe9_cRIt8
 ---
 Den deriverte $f'(a)$ er den momentane vekstfarten i $x = a$. Vi finner den som grenseverdien av gjennomsnittlig vekstfart når intervallet krymper mot null, og den er stigningstallet til tangenten.
 

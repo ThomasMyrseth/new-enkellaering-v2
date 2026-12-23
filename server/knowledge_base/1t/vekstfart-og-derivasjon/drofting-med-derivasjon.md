@@ -1,6 +1,7 @@
 ---
 tittel: Topp- og bunnpunkter med derivasjon
 rekkefølge: 3
+video-voksende-og-avtagende: https://www.youtube.com/watch?v=G5G3m7GlGy4
 ---
 Fortegnet til $f'$ forteller om $f$ vokser eller avtar. Der $f'$ skifter fortegn, har grafen et topp- eller bunnpunkt.
 

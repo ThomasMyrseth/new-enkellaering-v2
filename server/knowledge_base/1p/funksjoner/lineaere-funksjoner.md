@@ -1,6 +1,7 @@
 ---
 tittel: Lineære funksjoner
 rekkefølge: 1
+video-lineaer-funksjon: https://www.youtube.com/watch?v=KBEURyPlYCQ
 ---
 En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller hvor mye funksjonsverdien endrer seg når $x$ øker med 1, og konstantleddet er verdien når $x = 0$.
 
