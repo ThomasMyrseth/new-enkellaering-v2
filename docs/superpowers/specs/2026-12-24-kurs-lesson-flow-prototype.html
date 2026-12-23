@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs leksjonsflyt</title>
+<meta name="claude:search" content="Klikkbar prototype av en leksjonsside i et gratis mattekurs: en løype der eleven går regel for regel gjennom se video, les regelen og øv. Videoen markeres som sett når den er ferdig, og neste steg foreslås automatisk med nedtelling. Viser 1T kvadratsetningene og faktorisering.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e2e8f0,#0f172a);--card:light-dark(#fff,#0c0a09);--ink:light-dark(#1c1917,#fafaf9);--mute:light-dark(#57534e,#a8a29e);--line:light-dark(#e7e5e4,#292524);--soft:light-dark(#f5f5f4,#1c1917);--y:#facc15;--yink:#422006;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171);--side:light-dark(#f8fafc,#020617)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.site{background:var(--side);border-right:1px solid var(--line);padding:24px 20px;font-size:15px;color:var(--mute)}
+.site b{display:block;color:var(--ink);font-size:18px;margin-bottom:20px}.site div{padding:8px 0}.site .on{color:var(--ink);font-weight:700}
+.page{padding:24px clamp(16px,4vw,64px) 120px;max-width:1500px}
+.crumbs{font-size:14px;color:var(--mute)}.crumbs a{color:inherit}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:10px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+/* the trail */
+.trail{position:sticky;top:16px;padding:18px 16px}
+.trail h2{font-size:15px;margin:0 2px 4px}.trail .meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 2px 14px}.trail .meter i{display:block;height:100%;background:var(--y);transition:width .4s}
+.trail .count{font-size:13px;color:var(--mute);margin:0 2px}
+.st{position:relative;padding:10px 6px 10px 42px;border-radius:10px}
+.st::before{content:"";position:absolute;left:19px;top:34px;bottom:-12px;width:2px;background:var(--line)}
+.st:last-child::before{display:none}
+.st .dot{position:absolute;left:8px;top:11px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700}
+.st.done .dot{background:var(--y);border-color:var(--y);color:var(--yink)}
+.st.cur{background:var(--soft)}.st.cur .dot{border-color:var(--ink)}
+.st .name{font-weight:700;font-size:15px;line-height:1.3;display:block;margin-bottom:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.step.done{background:var(--y);border-color:var(--y);color:var(--yink);font-weight:700}
+.step.now{border-color:var(--ink);font-weight:700}
+.step svg{width:14px;height:14px}
+/* main */
+.main{padding:clamp(18px,3vw,36px)}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 4px}
+.main h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 18px}
+.pwrap{position:relative}.player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.frame{position:absolute;inset:0;display:grid;place-items:center;background:#fafaf9;color:#1c1917}
+.frame .t{font-size:clamp(22px,3.4vw,40px);font-weight:700;text-align:center;padding:0 12%}
+.frame .play{width:76px;height:76px;border-radius:50%;border:0;background:var(--y);color:var(--yink);display:grid;place-items:center;margin:18px auto 0}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:#e7e5e4}.bar i{display:block;height:100%;background:#dc2626;width:0}
+.end{position:absolute;inset:0;background:#0c0a09;color:#fafaf9;display:none;place-items:center;text-align:center;padding:20px}
+.end.on{display:grid}.end h3{font-size:clamp(20px,2.6vw,28px);margin:0 0 6px}.end p{margin:0 0 16px;color:#d6d3d1}
+.ring{font-weight:700;color:var(--y)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}
+.btn.d{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.note{font-size:14px;color:var(--mute)}
+.rule{font-size:17px}.rule .katex-display{overflow-x:auto;overflow-y:hidden;font-size:1.15em;padding:4px 0}
+.rule p{margin:8px 0}
+.q{font-size:17px}.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;min-height:52px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.opt.r{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.opt.w{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,360px)}
+.dots{display:flex;gap:6px;margin:0 0 16px}.dots i{width:28px;height:6px;border-radius:6px;background:var(--line)}.dots i.r{background:var(--ok)}.dots i.w{background:var(--bad)}.dots i.c{background:var(--ink)}
+details{margin-top:10px}summary{cursor:pointer;min-height:36px;font-weight:700}
+.next{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px clamp(16px,4vw,64px);display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.ruleact{margin:28px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.ruleact .note{margin:0}
+.next[hidden]{display:none}
+.next .what{font-size:14px;color:var(--mute)}.next .what b{display:block;color:var(--ink);font-size:16px}
+.mtrail{display:none}
+.tag{margin:0 0 10px;font-size:15px}.tag a{color:inherit;text-underline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.step.skip{border-style:dashed;color:var(--mute)}
+.linkbtn{background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 8px;color:var(--mute);font-size:14px}
+.acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn[disabled]{opacity:.5;cursor:not-allowed}.btn.ghost{background:transparent;color:#fafaf9;border-color:#57534e}
+.q .katex-display,.fb .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.dots i.s{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 7px)}
+.seen{color:var(--ok)}h2:focus{outline:none}
+.mcount{margin:0 0 6px;font-size:13px;font-weight:700}.bars{display:flex;gap:4px}
+.mtrail .skip i{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 7px)}
+@media(max-width:600px){.end{position:static;border-radius:12px;margin-top:10px}.end.on{display:block}.end h3{font-size:19px}}
+.proto{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:1100px){.site{display:none}.app{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.trail{display:none}
+ .mtrail{display:block;margin:0 0 14px}.mtrail button{flex:1;min-height:44px;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:12px;color:var(--mute)}
+ .mtrail i{display:block;height:6px;border-radius:6px;background:var(--line)}.mtrail .done i{background:var(--y)}.mtrail .cur i{background:var(--ink)}.mtrail .cur{color:var(--ink);font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <nav class="site" aria-label="Meny"><b>Enkel Læring</b><div>Bestill</div><div>Gratis hjelp</div><div>Om oss</div><div class="on">Kurs</div><div>Pensumhjelp</div><div style="margin-top:16px">Min side for elev</div></nav>
+ <div class="page">
+  <div class="crumbs"><a href="#">Kurs</a> / <a href="#">1T</a> / <a href="#">Algebra, identiteter og bevis</a></div>
+  <h1 id="title">Kvadratsetningene og faktorisering</h1>
+  <p class="sub">Fire regler. For hver regel: se videoen hvis det finnes en, les regelen, og øv. Til slutt en blandet runde.</p>
+  <div class="grid">
+   <aside class="card trail" aria-label="Løypa"><h2>Løypa</h2><div class="meter"><i id="meter"></i></div><p class="count" id="count"></p><div id="stations"></div></aside>
+   <section class="card main"><div class="mtrail" id="mtrail"></div><div id="view"></div></section>
+  </div>
+  <p class="proto">Prototype. Videoen er simulert, og svarboksen sjekker bare skrivemåten (for eksempel <code>x^2 - 25</code>); den ekte siden spiller YouTube-videoen og sjekker svaret matematisk. Fremgangen lagres i denne nettleseren.</p>
+ </div>
+</div>
+<div class="next" id="next"><div class="what" id="nextwhat"></div><div class="acts"><button class="linkbtn" id="skipbtn" hidden></button><button class="btn y" id="nextbtn">Fortsett</button></div></div>
+<script type="application/json" id="data">{"title": "Kvadratsetningene og faktorisering", "intro": "Kvadratsetningene gjør om et kvadrat av en sum eller differanse til et polynom, og omvendt. Brukt baklengs er de det viktigste verktøyet for å faktorisere andregradsuttrykk.", "rules_md": "- **Første kvadratsetning**: $$(a + b)^2 = a^2 + 2ab + b^2$$\n\n  Kvadratet av en sum er ikke bare summen av kvadratene. Du får også et dobbelt produkt $2ab$ i midten. Det ser du når du multipliserer ut:\n\n  $$(a + b)^2 = (a + b)(a + b) = a^2 + ab + ba + b^2 = a^2 + 2ab + b^2$$\n\n  Med areal: et kvadrat med side $a + b$ består av kvadratene $a^2$ og $b^2$ og to rektangler $ab$.\n\n  Bruk setningen begge veier. Forlengs multipliserer du ut. Baklengs faktoriserer du et uttrykk der to ledd er kvadrater og det tredje er det doble produktet.\n\n  Eksempel: $(2x + 3)^2 = (2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2 = 4x^2 + 12x + 9$. Baklengs:\n\n  $$x^2 + 10x + 25 = x^2 + 2 \\cdot 5 \\cdot x + 5^2 = (x + 5)^2$$\n\n  Vanlig feil: å glemme å kvadrere koeffisienten. $(2x)^2$ er $4x^2$, ikke $2x^2$.\n- **Andre kvadratsetning**: $$(a - b)^2 = a^2 - 2ab + b^2$$\n\n  Andre kvadratsetning er den første med $-b$ i stedet for $b$. Kvadratene blir positive, men det doble produktet får minus:\n\n  $$(a - b)^2 = (a - b)(a - b) = a^2 - ab - ba + b^2 = a^2 - 2ab + b^2$$\n\n  Det siste leddet er $+b^2$, fordi $(-b)^2 = b^2$.\n\n  Bruk den til å multiplisere ut. Baklengs faktoriserer du uttrykk der midtleddet er negativt og de to andre leddene er kvadrater.\n\n  Eksempel: $(x - 4)^2 = x^2 - 8x + 16$. Baklengs:\n\n  $$9x^2 - 12x + 4 = (3x)^2 - 2 \\cdot 3x \\cdot 2 + 2^2 = (3x - 2)^2$$\n\n  Vanlig feil: å skrive $(a - b)^2 = a^2 - b^2$ eller $a^2 - 2ab - b^2$. Det siste leddet er alltid positivt.\n- **Konjugatsetningen (tredje kvadratsetning)**: $$(a + b)(a - b) = a^2 - b^2$$\n\n  Produktet av en sum og en differanse av de samme to leddene er differansen av kvadratene. De to midtleddene opphever hverandre:\n\n  $$(a + b)(a - b) = a^2 - ab + ab - b^2 = a^2 - b^2$$\n\n  Baklengs er dette den raskeste måten å faktorisere en differanse av to kvadrater. Se etter to ledd med minus mellom, der begge leddene er kvadrater.\n\n  Eksempel: $4x^2 - 25 = (2x)^2 - 5^2 = (2x + 5)(2x - 5)$. Setningen hjelper også i hoderegning:\n\n  $$21 \\cdot 19 = (20 + 1)(20 - 1) = 400 - 1 = 399$$\n\n  Vanlig feil: å faktorisere en sum av kvadrater, som $x^2 + 9$, med konjugatsetningen. En sum av kvadrater kan ikke faktoriseres slik, og $x^2 + 9$ har ingen reelle nullpunkter.\n- **Fullstendig kvadrat**: $$x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$$\n\n  Du gjør om $x^2 + bx$ til et kvadrat ved å bruke halvparten av koeffisienten foran $x$. Første kvadratsetning gir\n\n  $$\\left(x + \\frac{b}{2}\\right)^2 = x^2 + bx + \\left(\\frac{b}{2}\\right)^2$$\n\n  Det er ett ledd for mye i forhold til $x^2 + bx$. Derfor trekker du fra $\\left(\\frac{b}{2}\\right)^2$ igjen.\n\n  Bruk metoden til å finne toppunkt eller bunnpunkt uten derivasjon, til å løse andregradslikninger og til å faktorisere.\n\n  Eksempel: $x^2 + 6x + 2$. Halvparten av 6 er 3:\n\n  $$x^2 + 6x + 2 = (x + 3)^2 - 9 + 2 = (x + 3)^2 - 7$$\n\n  Siden $(x + 3)^2 \\geq 0$, er den minste verdien $-7$. Den nås når $x = -3$.\n\n  Vanlig feil: å legge til $\\left(\\frac{b}{2}\\right)^2$ uten å trekke det fra igjen. Da har du endret uttrykket. Står det et tall foran $x^2$, må du faktorisere det ut først.", "key_points": "- Den vanligste feilen er $(a + b)^2 = a^2 + b^2$. Vis med et kvadrat med side $a + b$ at de to rektanglene $ab$ mangler.\n\n  Mange tror at kvadrering virker ledd for ledd, slik som ganging med et tall. Det gjør den ikke. $(a + b)^2$ betyr $(a + b)(a + b)$, og da må hvert ledd ganges med hvert ledd.\n\n  Slik viser du det med en figur: Tegn et kvadrat med side $a + b$. Del hver side i en bit $a$ og en bit $b$. Da får du fire deler: kvadratene $a^2$ og $b^2$ og to rektangler med areal $ab$. Skriver du bare $a^2 + b^2$, mangler de to rektanglene, altså $2ab$.\n\n  Eksempel: $(3 + 4)^2 = 7^2 = 49$, men $3^2 + 4^2 = 9 + 16 = 25$. Forskjellen er\n\n  $$49 - 25 = 24 = 2 \\cdot 3 \\cdot 4$$\n\n  Det er nettopp de to rektanglene.\n\n  Tips: Er du usikker på en omforming, test den med enkle tall.\n- Faktoriser alltid ut felles faktor først: $2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)$.\n\n  Et uttrykk som $2x^2 - 18$ ligner ikke på noen kvadratsetning, fordi $2x^2$ og $18$ ikke er kvadrater. Faktoriserer du ut 2, får du $x^2 - 9$. Det er en differanse av kvadrater. En felles faktor skjuler ofte mønsteret.\n\n  Fremgangsmåte:\n\n  1. Finn den største faktoren som går opp i alle leddene, også en eventuell $x$.\n  2. Sett den utenfor en parentes.\n  3. Se etter en kvadratsetning i parentesen.\n\n  Eksempel:\n\n  $$3x^3 - 12x^2 + 12x = 3x(x^2 - 4x + 4) = 3x(x - 2)^2$$\n\n  Vanlig feil: å stoppe etter første steg. $2(x^2 - 9)$ er ikke ferdig faktorisert, for parentesen kan skrives som $(x + 3)(x - 3)$.\n- Sjekk en faktorisering ved å multiplisere ut igjen.\n\n  Faktorisering og utmultiplisering er motsatte operasjoner. Multipliserer du svaret ut og får det opprinnelige uttrykket tilbake, er faktoriseringen riktig. Kontrollen tar kort tid og fanger fortegnsfeil.\n\n  Fremgangsmåte: Multipliser ut faktorene, samle leddene og sammenlign med uttrykket i oppgaven ledd for ledd.\n\n  Eksempel: Du har faktorisert $x^2 - x - 12 = (x - 4)(x + 3)$. Sjekk:\n\n  $$(x - 4)(x + 3) = x^2 + 3x - 4x - 12 = x^2 - x - 12$$\n\n  Det stemmer. Hadde du skrevet $(x + 4)(x - 3)$, ville midtleddet blitt $+x$, og du ville sett feilen.\n\n  Tips: Du kan også sette inn et tall på begge sider, for eksempel $x = 1$. Venstre side gir $1 - 1 - 12 = -12$, og høyre side gir $(-3) \\cdot 4 = -12$. Er verdiene ulike, er faktoriseringen feil.\n- Eksamen ber ofte om en identitet ut fra en arealfigur: regn ut det samme arealet på to måter og sett dem lik hverandre.\n\n  En figur kan deles opp på flere måter, men arealet er det samme uansett. Regner du ut arealet på to måter, får du to uttrykk som alltid er like. Det er en identitet. Den gjelder for alle mål, fordi figuren kan tegnes med alle mål.\n\n  Fremgangsmåte:\n\n  1. Finn arealet av hele figuren, ofte et kvadrat eller et rektangel.\n  2. Finn arealet som summen av delene, eller som hele figuren minus det som er klippet bort.\n  3. Sett de to uttrykkene lik hverandre.\n  4. Si gjerne hvilken kvadratsetning identiteten er.\n\n  Eksempel: Et kvadrat med side $x + 1$ består av et kvadrat $x^2$, to rektangler med areal $x \\cdot 1$ og et kvadrat med areal $1$. Det gir\n\n  $$(x + 1)^2 = x^2 + 2x + 1$$\n\n  Dette er første kvadratsetning med $a = x$ og $b = 1$.\n\n  Vanlig feil: å regne ut bare ett av arealene. En identitet har to sider med likhetstegn mellom.\n- Når du forkorter en brøk, må du bare stryke faktorer, aldri ledd.\n\n  Å forkorte betyr å dele teller og nevner på det samme. Det går bare når det du deler på er en faktor i hele telleren og i hele nevneren. Et ledd er bare en del av en sum. Stryker du et ledd, deler du bare en del av telleren, og brøken endrer verdi.\n\n  Fremgangsmåte:\n\n  1. Faktoriser teller og nevner fullstendig.\n  2. Stryk faktorer som er like oppe og nede.\n  3. Skriv hvilke $x$ som ikke er tillatt, altså der den opprinnelige nevneren er null.\n\n  Eksempel:\n\n  $$\\frac{x^2 - 4}{x^2 - 2x} = \\frac{(x + 2)(x - 2)}{x(x - 2)} = \\frac{x + 2}{x}$$\n\n  Svaret gjelder for $x \\neq 0$ og $x \\neq 2$.\n\n  Vanlig feil: å stryke $x^2$ oppe og nede og få $\\frac{-4}{-2x}$. Sjekk med $x = 1$: den opprinnelige brøken er $\\frac{-3}{-1} = 3$, men $\\frac{-4}{-2} = 2$. Svaret er altså feil.", "rules": [{"id": "forste-kvadratsetning", "label": "Første kvadratsetning", "video": null}, {"id": "andre-kvadratsetning", "label": "Andre kvadratsetning", "video": null}, {"id": "konjugatsetningen-tredje-kvadratsetning", "label": "Konjugatsetningen (tredje kvadratsetning)", "video": "https://www.youtube.com/watch?v=S_B--T1bd7E"}, {"id": "fullstendig-kvadrat", "label": "Fullstendig kvadrat", "video": "https://www.youtube.com/watch?v=BbsOzrotLdQ"}], "mc": [{"id": "flervalg-1", "rules": ["forste-kvadratsetning"], "stem": "Multipliser ut $(2x + 3)^2$.", "options": [{"t": "$4x^2 + 12x + 9$", "c": true, "why": "Riktig. $(2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2 = 4x^2 + 12x + 9$."}, {"t": "$4x^2 + 9$", "c": false, "why": "Du har kvadrert ledd for ledd og glemt det doble produktet $2 \\cdot 2x \\cdot 3 = 12x$."}, {"t": "$2x^2 + 12x + 9$", "c": false, "why": "Du har glemt å kvadrere koeffisienten. $(2x)^2 = 4x^2$, ikke $2x^2$."}, {"t": "$4x^2 + 6x + 9$", "c": false, "why": "Du har glemt 2-tallet i det doble produktet. Midtleddet er $2 \\cdot 2x \\cdot 3 = 12x$."}]}, {"id": "flervalg-2", "rules": ["andre-kvadratsetning"], "stem": "Multipliser ut $(x - 4)^2$.", "options": [{"t": "$x^2 - 8x + 16$", "c": true, "why": "Riktig. $x^2 - 2 \\cdot x \\cdot 4 + 4^2 = x^2 - 8x + 16$."}, {"t": "$x^2 - 16$", "c": false, "why": "Du har kvadrert ledd for ledd. $(a - b)^2$ har også midtleddet $-2ab$, og det siste leddet er $+b^2$."}, {"t": "$x^2 - 8x - 16$", "c": false, "why": "Det siste leddet er alltid positivt, fordi $(-4)^2 = 16$."}, {"t": "$x^2 - 4x + 16$", "c": false, "why": "Du har glemt 2-tallet i det doble produktet. Midtleddet er $-2 \\cdot x \\cdot 4 = -8x$."}]}, {"id": "flervalg-3", "rules": ["konjugatsetningen-tredje-kvadratsetning"], "stem": "Faktoriser $4x^2 - 25$.", "options": [{"t": "$(2x + 5)(2x - 5)$", "c": true, "why": "Riktig. $4x^2 - 25 = (2x)^2 - 5^2$, og konjugatsetningen gir $(2x + 5)(2x - 5)$."}, {"t": "$(2x - 5)^2$", "c": false, "why": "Det er andre kvadratsetning. $(2x - 5)^2 = 4x^2 - 20x + 25$, som har et midtledd og $+25$."}, {"t": "$(4x + 5)(4x - 5)$", "c": false, "why": "Du har ikke tatt kvadratroten av $4x^2$. $(4x)^2 = 16x^2$, så dette blir $16x^2 - 25$."}, {"t": "$4(x + 5)(x - 5)$", "c": false, "why": "$4(x + 5)(x - 5) = 4x^2 - 100$. Faktoren 4 går ikke opp i 25, så den kan ikke settes utenfor."}]}, {"id": "flervalg-4", "rules": ["konjugatsetningen-tredje-kvadratsetning"], "stem": "Hvordan faktoriserer du $x^2 + 9$?", "options": [{"t": "Det kan ikke faktoriseres med reelle faktorer.", "c": true, "why": "Riktig. Det er en sum av kvadrater, ikke en differanse. $x^2 + 9 \\geq 9$, så uttrykket har ingen reelle nullpunkter."}, {"t": "$(x + 3)(x - 3)$", "c": false, "why": "Konjugatsetningen gjelder en differanse. $(x + 3)(x - 3) = x^2 - 9$."}, {"t": "$(x + 3)^2$", "c": false, "why": "$(x + 3)^2 = x^2 + 6x + 9$. Du mangler midtleddet $6x$."}, {"t": "$(x + 9)(x - 9)$", "c": false, "why": "Du har ikke tatt kvadratroten av 9, og fortegnet er feil. $(x + 9)(x - 9) = x^2 - 81$."}]}, {"id": "flervalg-5", "rules": ["konjugatsetningen-tredje-kvadratsetning"], "stem": "Faktoriser $2x^2 - 18$ så langt det går.", "options": [{"t": "$2(x + 3)(x - 3)$", "c": true, "why": "Riktig. Sett 2 utenfor: $2(x^2 - 9)$. Konjugatsetningen gir $x^2 - 9 = (x + 3)(x - 3)$."}, {"t": "$2(x^2 - 9)$", "c": false, "why": "Du har stoppet etter første steg. Parentesen er en differanse av kvadrater og kan faktoriseres videre."}, {"t": "$(x + 3)(x - 3)$", "c": false, "why": "Du har glemt faktoren 2. $(x + 3)(x - 3) = x^2 - 9$, som bare er halvparten av uttrykket."}, {"t": "$2(x - 3)^2$", "c": false, "why": "Det er andre kvadratsetning. $2(x - 3)^2 = 2x^2 - 12x + 18$, som har et midtledd og $+18$."}]}, {"id": "flervalg-6", "rules": ["konjugatsetningen-tredje-kvadratsetning"], "stem": "Forkort brøken $\\dfrac{x^2 - 4}{x^2 - 2x}$.", "options": [{"t": "$\\dfrac{x + 2}{x}$", "c": true, "why": "Riktig. $\\dfrac{(x + 2)(x - 2)}{x(x - 2)} = \\dfrac{x + 2}{x}$, for $x \\neq 0$ og $x \\neq 2$."}, {"t": "$\\dfrac{2}{x}$", "c": false, "why": "Du har strøket leddet $x^2$ oppe og nede. Bare faktorer kan strykes. Sjekk med $x = 1$: brøken er $\\frac{-3}{-1} = 3$, men $\\frac{2}{1} = 2$."}, {"t": "$\\dfrac{x - 2}{x}$", "c": false, "why": "Du har strøket feil faktor. Telleren er $(x + 2)(x - 2)$, og det er $x - 2$ som også står i nevneren."}, {"t": "$\\dfrac{x + 2}{x - 2}$", "c": false, "why": "Nevneren er $x(x - 2)$, ikke $(x - 2)^2$. Etter at $x - 2$ er strøket, står $x$ igjen."}]}, {"id": "flervalg-7", "rules": ["fullstendig-kvadrat"], "stem": "Skriv $x^2 - 8x + 3$ med fullstendig kvadrat.", "options": [{"t": "$(x - 4)^2 - 13$", "c": true, "why": "Riktig. Halvparten av $-8$ er $-4$. $(x - 4)^2 = x^2 - 8x + 16$, så $x^2 - 8x + 3 = (x - 4)^2 - 16 + 3 = (x - 4)^2 - 13$."}, {"t": "$(x - 4)^2 + 3$", "c": false, "why": "Du har lagt til $16$ i kvadratet uten å trekke det fra igjen. $(x - 4)^2 + 3 = x^2 - 8x + 19$."}, {"t": "$(x - 4)^2 + 19$", "c": false, "why": "Du har lagt til $16$ i stedet for å trekke det fra. Kvadratet gir allerede $+16$, så du må trekke fra $16$."}, {"t": "$(x - 8)^2 - 61$", "c": false, "why": "Du har brukt hele koeffisienten $8$, ikke halvparten. $(x - 8)^2 = x^2 - 16x + 64$."}]}, {"id": "flervalg-8", "rules": ["fullstendig-kvadrat"], "stem": "Hva er den minste verdien til $x^2 + 10x + 7$, og for hvilken $x$ nås den?", "options": [{"t": "$-18$, når $x = -5$", "c": true, "why": "Riktig. $x^2 + 10x + 7 = (x + 5)^2 - 25 + 7 = (x + 5)^2 - 18$. Kvadratet er minst $0$, når $x = -5$."}, {"t": "$-18$, når $x = 5$", "c": false, "why": "Fortegnsfeil. $(x + 5)^2 = 0$ når $x = -5$. Med $x = 5$ er verdien $25 + 50 + 7 = 82$."}, {"t": "$7$, når $x = 0$", "c": false, "why": "$7$ er bare konstantleddet. For $x = -1$ er verdien $1 - 10 + 7 = -2$, som er mindre."}, {"t": "$-25$, når $x = -5$", "c": false, "why": "Du har trukket fra $\\left(\\frac{10}{2}\\right)^2 = 25$, men glemt konstantleddet $7$. $-25 + 7 = -18$."}]}], "tasks": [{"title": "Identitet fra et areal med et utklipt kvadrat", "rules": ["konjugatsetningen-tredje-kvadratsetning"], "kind": "eksamen", "level": null, "parts": [{"label": "a)", "prompt": "Et kvadrat har side $x$, der $x > 2$. I det ene hjørnet klipper vi ut et lite kvadrat med side $2$. Resten av figuren er farget og kan deles i et rektangel med sider $x$ og $x - 2$ og et rektangel med sider $2$ og $x - 2$.\n\nSett opp en matematisk identitet med utgangspunkt i arealet av det fargede området.", "hint": "Finn arealet på to måter: som stort kvadrat minus lite kvadrat, og som summen av de to rektanglene.", "sol": "Stort kvadrat minus lite kvadrat: $x^2 - 2^2 = x^2 - 4$.\n\nSummen av rektanglene:\n$$x(x - 2) + 2(x - 2) = (x + 2)(x - 2)$$\nArealet er det samme uansett hvordan vi regner, så\n$$x^2 - 4 = (x + 2)(x - 2)$$\nDette er konjugatsetningen med $a = x$ og $b = 2$.", "ans": [{"kind": "tekst", "value": "", "label": null}]}], "src": {"exam": "1T vår 2024", "part": "1", "task": "3", "pdf": "https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf", "page": 14}}, {"title": "Identitet fra et oppdelt kvadrat", "rules": ["forste-kvadratsetning"], "kind": "eksamen", "level": null, "parts": [{"label": "a)", "prompt": "Et stort kvadrat har side $p + 2$. Det er delt i et kvadrat med side $p$, et kvadrat med side $2$ og to like rektangler med sider $p$ og $2$.\n\nSett opp en matematisk identitet med utgangspunkt i arealet av det store kvadratet.", "hint": "Arealet av det store kvadratet er $(p + 2)^2$. Legg sammen arealene av de fire delene.", "sol": "Delene har arealene $p^2$, $2^2 = 4$ og $2 \\cdot 2p = 4p$. Da er\n$$(p + 2)^2 = p^2 + 4p + 4$$\nDette er første kvadratsetning med $a = p$ og $b = 2$.", "ans": [{"kind": "tekst", "value": "", "label": null}]}], "src": {"exam": "1T høst 2024", "part": "1", "task": "5", "pdf": "https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf", "page": 14}}, {"title": "Bruk kvadratsetningene", "rules": ["andre-kvadratsetning", "konjugatsetningen-tredje-kvadratsetning"], "kind": "oving", "level": "lett", "parts": [{"label": "a)", "prompt": "Multipliser ut $(3x - 2)^2$.", "hint": "Bruk andre kvadratsetning med $a = 3x$ og $b = 2$.", "sol": "$$(3x - 2)^2 = (3x)^2 - 2 \\cdot 3x \\cdot 2 + 2^2 = 9x^2 - 12x + 4$$", "ans": [{"kind": "uttrykk", "value": "9x^2 - 12x + 4", "label": null}]}, {"label": "b)", "prompt": "Multipliser ut $(x + 5)(x - 5)$.", "hint": "Dette er konjugatsetningen.", "sol": "$$(x + 5)(x - 5) = x^2 - 25$$", "ans": [{"kind": "uttrykk", "value": "x^2 - 25", "label": null}]}], "src": null}, {"title": "Faktoriser og forkort", "rules": ["konjugatsetningen-tredje-kvadratsetning", "forste-kvadratsetning"], "kind": "oving", "level": "middels", "parts": [{"label": "a)", "prompt": "Forkort brøken $$\\frac{x^2 - 9}{x^2 + 6x + 9}$$", "hint": "Faktoriser telleren med konjugatsetningen og nevneren med første kvadratsetning.", "sol": "$$\\frac{x^2 - 9}{x^2 + 6x + 9} = \\frac{(x + 3)(x - 3)}{(x + 3)^2} = \\frac{x - 3}{x + 3}, \\quad x \\neq -3$$", "ans": [{"kind": "uttrykk", "value": "(x - 3)/(x + 3)", "label": null}]}], "src": null}], "videoLen": {"konjugatsetningen-tredje-kvadratsetning": "8 min", "fullstendig-kvadrat": "7 min"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const KEY = 'kurs-flow-proto-v10';
+const S = Object.assign({done: {}, cur: null, res: {}, pos: {}, att: {}}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => String(s || '').replace(/\$+/g, '').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1) delt på ($2)').replace(/\\cdot/g, '·').replace(/\\[a-z]+/g, '').replace(/[{}]/g, '');
+function md(src, inline) {
+  const m = []; const s = String(src || '').replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (x, a, b) => { m.push([a ?? b, a != null]); return '\u0000' + (m.length - 1) + '\u0000'; });
+  const h = inline ? marked.parseInline(s) : marked.parse(s);
+  return h.replace(/\u0000(\d+)\u0000/g, (_, n) => katex.renderToString(m[n][0], {displayMode: m[n][1], throwOnError: false}));
+}
+// Rule bodies: split the Regler markdown on top-level bullets.
+const bodies = D.rules_md.split(/^- \*\*/m).slice(1).map(b => b.replace(/^[^*]+\*\*:?\s*/, '').replace(/^  /gm, ''));
+const taskItems = t => t.parts.map((p, j) => ({type: 'task', t, p, j, self: !p.ans.some(a => a.kind !== 'tekst' && a.value)}));
+// A task with one rule sits under that rule; a task that mixes rules goes to the mixed round.
+const stations = D.rules.map((r, i) => ({r, name: r.label.replace(/\s*\(.*\)$/, ''), body: bodies[i],
+  items: D.mc.filter(q => q.rules.includes(r.id)).map(q => ({type: 'mc', q}))
+    .concat(D.tasks.filter(t => (t.rules || []).length === 1 && t.rules[0] === r.id).flatMap(taskItems))}));
+stations.push({name: 'Blandet runde', mixed: true,
+  items: D.tasks.filter(t => (t.rules || []).length > 1).flatMap(taskItems)});
+// Number long-answer tasks in the order the student meets them: 1, 2, 3a, 3b, 4.
+{ let n = 0, last = null; stations.forEach(s => s.items.forEach(it => { if (it.type !== 'task') return;
+    if (it.t !== last) { n++; last = it.t; } it.num = n + (it.t.parts.length > 1 ? 'abcdefg'[it.j] : ''); }));
+  let m = 0; stations.forEach(s => s.items.forEach(it => { if (it.type === 'mc') it.num = ++m; })); }
+stations.forEach((s, i) => { s.steps = [];
+  if (s.r && s.r.video) s.steps.push({k: 'video', label: 'Se video', short: 'Video'});
+  if (!s.mixed) s.steps.push({k: 'rule', label: 'Les regelen', short: 'Regel'});
+  s.steps.push({k: 'practice', label: 'Øv (' + s.items.length + ')', short: 'Øv'}); });
+const all = stations.flatMap((s, i) => s.steps.map(st => [i, st.k]));
+if (!S.cur) S.cur = all[0];
+const unfinished = i => (S.pos[i] || 0) < stations[i].items.length;
+const back = () => S.from ? all.find(([a, b]) => a === S.from[0] && b === 'practice') : null;
+const busy = i => unfinished(i) && ((S.cur && S.cur[0] === i && S.cur[1] === 'practice') || (S.from && S.from[0] === i));
+const st = (i, k) => { const v = S.done[i + ':' + k]; return v === 'skip' && k === 'practice' && (busy(i) || ((S.pos[i] || 0) > 0 && unfinished(i))) ? 'started' : v; };
+const nextOf = (i, k) => { if (back() && !(k === 'practice' && unfinished(i))) return back(); const at = all.findIndex(([a, b]) => a === i && b === k), open = ([a, b]) => S.done[a + ':' + b] !== 'done' && !(a === i && b === k);
+  return all.slice(at + 1).find(open) || all.slice(0, at).find(open) || null; };
+const name = ([i, k]) => { const s = stations[i]; return k === 'video' ? 'Se videoen om ' + s.name.toLowerCase() : k === 'rule' ? 'Les regelen: ' + s.name : s.mixed ? 'Blandet runde med alle reglene' : 'Øv på ' + s.name.toLowerCase(); };
+const ikey = (i, j) => i + ':' + j + ':' + (S.att[i] || 0);
+const R = (i, j) => S.res[ikey(i, j)] || (S.res[ikey(i, j)] = {});
+const answered = r => r.skipped || r.ok !== undefined;
+const label = it => (it.type === 'mc' ? 'Flervalg ' : 'Langsvaroppgave ') + it.num;
+const missing = () => all.filter(([i, k]) => st(i, k) !== 'done');
+const ICON = {video: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', rule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 6h14M5 12h14M5 18h9"/></svg>', practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>', ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>'};
+let focusId = null, timer, rendered = false;
+function trail() {
+  const done = all.filter(([i, k]) => st(i, k) === 'done').length, skipped = all.filter(([i, k]) => st(i, k) === 'skip').length;
+  const curN = all.findIndex(([a, b]) => a === S.cur[0] && b === S.cur[1]) + 1;
+  document.getElementById('meter').style.width = (100 * done / all.length) + '%';
+  document.getElementById('count').textContent = done + ' av ' + all.length + ' steg fullført' + (skipped ? ', ' + skipped + ' hoppet over' : '');
+  document.getElementById('stations').innerHTML = stations.map((s, i) => {
+    const full = s.steps.every(x => st(i, x.k) === 'done');
+    return `<div class="st${full ? ' done' : ''}${S.cur[0] === i ? ' cur' : ''}"><span class="dot">${full ? ICON.ok.replace('<svg', '<svg width="14" height="14"') : s.mixed ? '' : i + 1}</span>
+      <span class="name">${md(s.name, true)}</span><div class="steps">${s.steps.map(x => {
+        const d = st(i, x.k), now = S.cur[0] === i && S.cur[1] === x.k;
+        return `<button class="step${d === 'done' ? ' done' : d === 'skip' ? ' skip' : ''}${now ? ' now' : ''}" data-go="${i}:${x.k}" aria-current="${now ? 'step' : 'false'}" aria-label="${esc(x.label + ': ' + plain(s.name) + (d === 'done' ? ', fullført' : d === 'skip' ? ', hoppet over' : ''))}">${d === 'done' ? ICON.ok : ICON[x.k]}${esc(x.label)}${d === 'skip' ? ' · hoppet over' : x.k === 'video' ? ' · ' + esc(D.videoLen[s.r.id] || '') : x.k === 'practice' && (S.pos[i] || 0) > 0 && unfinished(i) ? ' · ' + S.pos[i] + ' av ' + s.items.length + ' gjort' : ''}</button>`; }).join('')}</div></div>`; }).join('');
+  document.getElementById('mtrail').innerHTML = `<p class="mcount" role="status">${!missing().length ? 'Alle ' + all.length + ' steg fullført' : `Steg ${curN} av ${all.length} · ${esc(stations[S.cur[0]].steps.find(x => x.k === S.cur[1]).short)} · ${all.length - missing().length} fullført${skipped ? ' · ' + skipped + ' hoppet over' : ''}`}</p><div class="bars">${all.map(([i, k]) => { const now = S.cur[0] === i && S.cur[1] === k;
+    return `<button class="${st(i, k) === 'done' ? 'done' : st(i, k) === 'skip' ? 'skip' : ''}${now ? ' cur' : ''}" data-go="${i}:${k}" aria-current="${now ? 'step' : 'false'}" aria-label="${esc(name([i, k]) + (st(i, k) === 'done' ? ', fullført' : st(i, k) === 'skip' ? ', hoppet over' : k === 'practice' && (S.pos[i] || 0) > 0 && unfinished(i) ? ', ' + S.pos[i] + ' av ' + stations[i].items.length + ' gjort' : ''))}"><i></i></button>`; }).join('')}</div>`;
+  bar();
+}
+function bar() {
+  const [i, k] = S.cur, s = stations[i], w = document.getElementById('nextwhat'), b = document.getElementById('nextbtn'), sk = document.getElementById('skipbtn');
+  const n = nextOf(i, k), p = S.pos[i] || 0, inPractice = k === 'practice' && p < s.items.length; let txt, act, skip = null, dis = false;
+  if (inPractice) { const r = R(i, p), it = s.items[p], last = p + 1 >= s.items.length;
+    txt = 'Du er her<b>' + md(name(S.cur), true) + ' · ' + (p + 1) + ' av ' + s.items.length + '</b>';
+    if (answered(r)) act = [last ? 'Se resultatet' : 'Neste oppgave', nextItem];
+    else { dis = true; skip = ['Hopp over oppgaven', skipItem]; act = [it.self ? (r.shown ? 'Velg hvordan det gikk' : 'Vis løsningsforslag for å gå videre') : 'Svar for å gå videre', null]; } }
+  else if (st(i, k) === 'done' || (k === 'practice' && st(i, k))) { const miss = missing(), later = n && all.findIndex(x => x === n) > all.findIndex(([a, b]) => a === i && b === k);
+    if (!miss.length) { txt = '<b>Leksjonen er fullført</b>'; act = ['Til 1T', () => {}]; }
+    else if (!n) { txt = 'Du mangler 1 steg<b>' + md(name(S.cur), true) + '</b>'; act = ['Øv på nytt', () => retry(i)]; }
+    else if (back() && !(k === 'practice' && unfinished(i))) { txt = backTxt(); act = ['Fortsett', () => go(back())]; }
+    else if (later) { txt = 'Neste steg<b>' + md(name(n), true) + '</b>'; act = ['Gå videre', () => go(n)]; }
+    else { txt = 'Du mangler ' + miss.length + ' steg<b>' + md(name(n), true) + '</b>'; act = ['Gå til steget', () => go(n)]; } }
+  else if (k === 'video') { txt = back() ? backTxt() : 'Du er her<b>' + md(name(S.cur), true) + '</b>'; act = ['Spill av videoen', play]; skip = [back() ? 'Tilbake uten å se videoen' : n ? 'Hopp over videoen' : 'Hopp over (leksjonen blir ikke fullført)', () => finish(i, k, 'skip')]; }
+  else if (k === 'rule') { txt = back() ? backTxt() : 'Du er her<b>' + md(name(S.cur), true) + '</b>'; act = [back() ? 'Jeg har lest regelen, tilbake' : 'Jeg har lest regelen', () => finish(i, k, 'done')]; }
+  else { txt = 'Du er her<b>' + md(name(S.cur), true) + '</b>'; act = ['Se resultatet', nextItem]; }
+  const rb = document.getElementById('ruledone'), onRule = k === 'rule' && rb;
+  document.getElementById('next').hidden = !!onRule; document.body.classList.toggle('nobar', !!onRule);
+  if (onRule) { rb.textContent = act[0]; rb.onclick = act[1]; document.getElementById('rulenext').innerHTML = txt.replace(/<b>/, ' ').replace('</b>', '').replace(/^Du er her .*/, ''); }
+  w.innerHTML = txt; b.textContent = act[0]; b.disabled = dis; b.onclick = act[1];
+  sk.hidden = !skip; if (skip) { sk.textContent = skip[0]; sk.onclick = skip[1]; }
+}
+let playT;
+function retry(i) { S.from = null; S.att[i] = (S.att[i] || 0) + 1; S.pos[i] = 0; save(); focusId = 'vh'; render(); }
+const backTxt = () => { const b = back(); return 'Tilbake til<b>' + md(name(b), true) + ' · ' + ((S.pos[b[0]] || 0) + 1) + ' av ' + stations[b[0]].items.length + '</b>'; };
+function go(to) { clearInterval(timer); clearInterval(playT); const [i, k] = to;
+  const ix = x => all.findIndex(([a, b]) => a === x[0] && b === x[1]);
+  if (k === 'practice' && st(i, k) === 'skip' && (S.pos[i] || 0) >= stations[i].items.length) { S.att[i] = (S.att[i] || 0) + 1; S.pos[i] = 0; }
+  if (k === 'practice' && unfinished(i)) S.from = null;
+  else if (S.cur && S.cur[1] === 'practice' && unfinished(S.cur[0])) S.from = ix(to) < ix(S.cur) ? [S.cur[0], 'practice'] : null;
+  else if (S.from && ix(to) > ix(S.from)) S.from = null;
+  S.cur = to; save(); focusId = 'vh'; render(); }
+function finish(i, k, how) { const again = st(i, k) === 'done'; S.done[i + ':' + k] = how; save(); const n = nextOf(i, k);
+  if (k === 'video' && how === 'done') { render(); if (!again) endCard(n); } else if (n) go(n); else render(); }
+function nextItem() { const i = S.cur[0]; S.pos[i] = (S.pos[i] || 0) + 1; save(); focusId = 'vh'; render(); }
+function skipItem() { const i = S.cur[0]; R(i, S.pos[i] || 0).skipped = true; nextItem(); }
+function play() {
+  const pl = document.getElementById('play'), b = document.getElementById('prog'); if (!pl || pl.disabled) return;
+  document.querySelector('.player').scrollIntoView({block: 'center', behavior: 'smooth'}); pl.disabled = true; let p = 0;
+  const at = S.cur[0]; clearInterval(playT);
+  playT = setInterval(() => { p += 2; b.style.width = p + '%'; if (p >= 100) { clearInterval(playT); finish(at, 'video', 'done'); } }, 60);
+}
+function endCard(n) {
+  const e = document.getElementById('end'); if (!e) return; e.classList.add('on');
+  if (!n) { e.innerHTML = '<div><h3>Leksjonen er fullført</h3><p>Du har gjort alle stegene.</p><div class="row" style="justify-content:center"><button class="btn y" id="gonow">Til 1T</button></div></div>'; document.getElementById('gonow').focus(); return; }
+  let left = 5;
+  e.innerHTML = `<div><h3>Videoen er markert som sett</h3><p>${back() ? backTxt().replace('<b>', ': <b>') : 'Neste: ' + md(name(n), true)}</p><p class="ring" id="cd">${back() ? 'Går tilbake' : 'Går videre'} om ${left} s</p><div class="row" style="justify-content:center"><button class="btn y" id="gonow">${back() ? 'Tilbake nå' : 'Gå videre nå'}</button><button class="btn ghost" id="stay">Bli her</button></div></div>`;
+  document.getElementById('gonow').focus();
+  timer = setInterval(() => { left--; const c = document.getElementById('cd'); if (c) c.textContent = (back() ? 'Går tilbake' : 'Går videre') + ' om ' + left + ' s'; if (left <= 0) go(n); }, 1000);
+  document.getElementById('gonow').onclick = () => go(n);
+  document.getElementById('stay').onclick = () => { clearInterval(timer); e.classList.remove('on'); document.getElementById('vh').focus(); };
+}
+const H = (kick, title) => `<p class="kicker">${kick}</p><h2 id="vh" tabindex="-1">${md(title, true)}</h2>`;
+function videoView(s, i) {
+  const seen = st(i, 'video') === 'done';
+  return H(`Regel ${i + 1} av 4 · Se video`, s.name) + `<div class="pwrap"><div class="player"><div class="frame"><div><div class="t">${md(s.name, true)}</div><button class="play" id="play" aria-label="${seen ? 'Se videoen igjen' : 'Spill av videoen'}"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></div><div class="bar"><i id="prog"></i></div></div><div class="end" id="end"></div></div>
+  <p class="note">${esc(D.videoLen[s.r.id])} · ${seen ? '<b class="seen">Sett ✓</b> Trykk på avspilling for å se den igjen.' : 'Videoen markeres som sett når den er spilt ferdig. ' + (back() ? 'Etterpå går du tilbake til øvingen.' : nextOf(S.cur[0], 'video') ? 'Etterpå går du videre til neste steg.' : 'Etterpå er leksjonen fullført.')}</p>`;
+}
+function ruleView(s, i) {
+  return H(`Regel ${i + 1} av 4 · Les regelen`, s.name) + `<div class="rule">${md(s.body)}</div>` +
+    `<div class="ruleact"><button class="btn y" id="ruledone"></button><p class="note" id="rulenext"></p></div>` +
+    (s.r.video ? `<p class="note">${st(i, 'video') === 'done' ? 'Vil du se videoen igjen?' : 'Vil du se videoen?'} <button class="linkbtn" data-go="${i}:video">Video · ${esc(D.videoLen[s.r.id])}</button></p>` : '');
+}
+function order(q, i) { // shuffled per question and attempt; the real page shuffles on the server
+  let h = 2166136261; for (const c of q.id + '#' + (S.att[i] || 0)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const rnd = () => { h = (h + 0x6D2B79F5) >>> 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const o = q.options.map((_, j) => j); for (let j = o.length - 1; j > 0; j--) { const r = Math.floor(rnd() * (j + 1)); [o[j], o[r]] = [o[r], o[j]]; } return o;
+}
+function practiceView(s, i) {
+  const kick = (s.mixed ? 'Til slutt' : 'Regel ' + (i + 1) + ' av 4') + ' · Øv', pos = S.pos[i] || 0;
+  const rs = s.items.map((_, j) => S.res[ikey(i, j)] || {});
+  const dots = `<div class="dots" aria-hidden="true">${s.items.map((_, j) => `<i class="${rs[j].ok === true ? 'r' : rs[j].ok === false ? 'w' : rs[j].skipped ? 's' : j === pos ? 'c' : ''}"></i>`).join('')}</div>`;
+  if (pos >= s.items.length) {
+    const right = rs.filter(r => r.ok === true).length, miss = s.items.filter((_, j) => rs[j].ok !== true);
+    const now = rs.some(r => !r.skipped) ? 'done' : 'skip';
+    if (st(i, 'practice') !== 'done' && st(i, 'practice') !== now) { S.done[i + ':practice'] = now; save(); }
+    const n = nextOf(i, 'practice');
+    return H(kick, s.mixed ? 'Blandet runde' : s.name) + dots + `<p class="q" id="fb" tabindex="-1" role="status"><b>${right} av ${s.items.length} ${s.items.length === 1 ? 'riktig' : 'riktige'}.</b></p>` +
+      (miss.length ? `<p class="note">Ikke riktig eller hoppet over: ${miss.map(it => esc(label(it))).join(', ')}. </p>` : '<p class="note">Alt riktig.</p>') +
+      `<div class="row">${n ? `<button class="btn y" data-go="${n[0]}:${n[1]}">${back() ? backTxt().replace('<b>', ': ').replace('</b>', '') : (all.indexOf(n) > all.findIndex(([a, b]) => a === i && b === 'practice') ? 'Neste' : 'Du mangler ' + missing().length + ' steg') + ': ' + md(name(n), true)}</button>` : missing().length ? '' : '<button class="btn y">Leksjonen er fullført: til 1T</button>'}<button class="btn${!n && missing().length ? ' y' : ''}" id="again">${!n && missing().length ? 'Du mangler 1 steg: ' : ''}${s.items.length > 1 ? 'Øv på nytt (alle ' + s.items.length + ')' : 'Øv på nytt'}</button></div>`;
+  }
+  const it = s.items[pos], r = R(i, pos), src = it.type === 'task' && it.t.src;
+  let b = `<p class="tag"><b>${esc(label(it))}</b>${src ? ` · <a href="${esc(src.pdf)}#page=${esc(src.page)}" target="_blank" rel="noopener noreferrer">Bygget på ${esc(src.exam)}, del ${esc(src.part)}, oppgave ${esc(src.task)}<span aria-hidden="true"> ↗</span><span class="sr"> (åpnes i ny fane)</span></a>` : ''}<span class="note"> · ${pos + 1} av ${s.items.length}</span></p>`;
+  if (it.type === 'mc') {
+    const ord = order(it.q, i);
+    b += `<div class="q">${md(it.q.stem)}</div><div class="opts">${ord.map(j => { const o = it.q.options[j];
+      return `<button class="opt${r.pick !== undefined && o.c ? ' r' : ''}${r.pick === j && !o.c ? ' w' : ''}" data-opt="${j}" aria-label="${esc(plain(o.t))}" ${r.pick !== undefined ? 'disabled' : ''}>${md(o.t, true)}</button>`; }).join('')}</div>`;
+    if (r.pick !== undefined) { const o = it.q.options[r.pick];
+      b += `<div class="fb" id="fb" tabindex="-1" role="status"><b class="${o.c ? 'ok' : 'no'}">${o.c ? 'Riktig.' : 'Ikke helt.'}</b> ${o.c ? '' : 'Riktig svar: ' + md(it.q.options.find(x => x.c).t, true) + '. '}${md(o.why.replace(/^Riktig\.\s*/, ''), true)}</div>`; }
+  } else if (it.self) {
+    b += `<div class="q">${md(it.p.prompt)}</div><p class="note">Denne oppgaven skriver du på papir. Når du er ferdig, sammenligner du med løsningsforslaget.</p><details><summary>Vis hint</summary>${md(it.p.hint)}</details>`;
+    if (!r.shown) b += `<div class="row"><button class="btn d" id="show">Vis løsningsforslag</button></div>`;
+    else b += `<div class="fb" id="fb" tabindex="-1" role="status"><b>Løsningsforslag</b>${md(it.p.sol)}</div>` + rating(r, 'Hvordan gikk det? Svaret ditt teller når du har valgt.');
+  } else {
+    const final = r.ok !== undefined;
+    b += `<div class="q">${md(it.p.prompt)}</div><div class="row"><label for="svar" class="note" style="width:100%">Svaret ditt</label><input id="svar" ${final ? 'disabled' : ''} value="${esc(r.val || '')}" autocomplete="off"><button class="btn d" id="check" ${final ? 'disabled' : ''}>Sjekk svar</button></div>
+      <details><summary>Vis hint</summary>${md(it.p.hint)}</details>`;
+    if (r.empty) b += `<div class="fb" id="fb" tabindex="-1" role="status">Skriv et svar først.</div>`;
+    else if (!final && r.tries) b += `<div class="fb" id="fb" tabindex="-1" role="status"><b class="no">Ikke riktig ennå.</b> ${r.same ? 'Endre svaret ditt, eller åpne hintet.' : 'Prøv én gang til, eller åpne hintet.'}</div>`;
+    if (r.ok === true) b += `<div class="fb" id="fb" tabindex="-1" role="status"><b class="ok">Riktig.</b> Svaret er ${md(answerLine(it), true)}. Sammenlign med løsningsforslaget:${md(it.p.sol)}</div>`;
+    if (r.ok === false) b += `<div class="fb" id="fb" tabindex="-1" role="status"><b class="no">Ikke riktig.</b> Svaret er ${md(answerLine(it), true)}. Du har prøvd to ganger. Se hvor det gikk galt:${md(it.p.sol)}</div>` + rating(r, 'Hvordan gikk det, når du ser løsningen?');
+  }
+  if (answered(r)) b += `<div class="row"><button class="btn y" id="nextq">${pos + 1 < s.items.length ? 'Neste oppgave' : 'Se resultatet'}</button></div>`;
+  return H(kick, s.mixed ? 'Blandet runde' : s.name) + dots + b;
+}
+const answerLine = it => it.p.ans.filter(a => a.kind !== 'tekst' && a.value).map(a => '$' + a.value + '$').join(', ');
+const rating = (r, q) => `<p class="note" style="margin:14px 0 0">${q}</p><div class="row" style="margin-top:6px">${['Fikk det til', 'Delvis', 'Fikk det ikke til'].map((t, j) => `<button class="btn${r.rate === j ? ' d' : ''}" data-rate="${j}" aria-pressed="${r.rate === j}">${t}</button>`).join('')}</div>`;
+const norm = v => String(v).toLowerCase().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[·×*]/g, '').replace(/,/g, '.');
+function render() {
+  const [i, k] = S.cur, s = stations[i], v = document.getElementById('view');
+  v.innerHTML = k === 'video' ? videoView(s, i) : k === 'rule' ? ruleView(s, i) : practiceView(s, i);
+  trail();
+  const pl = document.getElementById('play'); if (pl) pl.onclick = play;
+  const pos = S.pos[i] || 0, it = s.items[pos], r = it && R(i, pos);
+  v.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { r.pick = +b.dataset.opt; r.ok = !!it.q.options[r.pick].c; save(); focusId = 'fb'; render(); });
+  const sh = document.getElementById('show'); if (sh) sh.onclick = () => { r.shown = true; save(); focusId = 'fb'; render(); };
+  v.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { r.rate = +b.dataset.rate; if (it.self) r.ok = r.rate === 0; save(); focusId = 'nextq'; render(); });
+  const ck = document.getElementById('check');
+  if (ck) { const doCheck = () => { const val = document.getElementById('svar').value; r.val = val; r.empty = !val.trim();
+      r.same = !r.empty && r.last !== undefined && norm(val) === r.last;
+      if (!r.empty && !r.same) { r.last = norm(val); r.tries = (r.tries || 0) + 1; const ok = it.p.ans.some(a => a.value && norm(a.value) === norm(val)); if (ok) { r.ok = true; r.rate = 0; } else if (r.tries >= 2) r.ok = false; }
+      save(); focusId = r.ok === undefined && !r.empty ? 'svar' : 'fb'; render(); };
+    ck.onclick = doCheck; document.getElementById('svar').oninput = e => { r.val = e.target.value; save(); };
+    document.getElementById('svar').onkeydown = e => { if (e.key === 'Enter') doCheck(); }; }
+  const nq = document.getElementById('nextq'); if (nq) nq.onclick = nextItem;
+  const ag = document.getElementById('again'); if (ag) ag.onclick = () => retry(i);
+  const first = !rendered; rendered = true;
+  if (focusId) { const f = document.getElementById(focusId); focusId = null;
+    if (f) { f.focus({preventScroll: true}); if (!first) f.scrollIntoView({block: f.id === 'vh' ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+}
+focusId = 'vh';
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { const [a, b] = g.dataset.go.split(':'); go([+a, b]); } });
+render();
+}
+</script>
+</body>
+</html>
