@@ -159,11 +159,12 @@ def orders(monkeypatch):
     monkeypatch.setattr(order_routes, "get_new_orders",
                         lambda sid: [{"order": {"row_id": own}}] if sid == "parent-1" else [])
     monkeypatch.setattr(order_routes, "get_new_orders_for_teacher",
-                        lambda tid: [{"teacher_student": {"row_id": own}}] if tid == "teacher-1" else [])
+                        lambda tid: [{"teacher_student": {"row_id": own}, "student": {"firstname_student": "Ola", "email_parent": "family@example.invalid"}}]
+                        if tid == "teacher-1" else [])
     monkeypatch.setattr(order_routes, "cancel_new_order", lambda row_id: calls.append(("cancel", row_id)))
     monkeypatch.setattr(order_routes, "cloud_update_new_order", lambda *a: calls.append(("update", a[0])))
     monkeypatch.setattr(order_routes, "get_teacher_by_user_id", lambda uid: [{"firstname": "T", "lastname": "L"}])
-    monkeypatch.setattr(order_routes, "enqueue_email_task", lambda *a: calls.append(("email", a[0])))
+    monkeypatch.setattr(order_routes, "enqueue_email_task", lambda *a: calls.append(("email", a[0], a[1])))
     monkeypatch.setattr(order_routes, "is_admin", lambda uid: uid == "admin-1")
     monkeypatch.setattr(order_routes, "insert_new_student", lambda ns: calls.append(("lead", ns["phone"])))
     return _client(order_routes.order_bp), str(own), str(foreign), calls
@@ -186,6 +187,9 @@ def test_teacher_accepts_needs_own_row(orders):
     assert client.post("/teacher-accepts", json={**body, "row_id": foreign}, headers=_auth("teacher-1")).status_code == 403
     assert calls == []
     assert client.post("/teacher-accepts", json={**body, "row_id": own}, headers=_auth("teacher-1")).status_code == 200
+    email = next(c[2] for c in calls if c[0] == "email")
+    # The body's mail_student/firstname_student are ignored: the email goes to the family on the order.
+    assert email["student_email"] == "family@example.invalid" and email["student_name"] == "Ola"
 
 
 def test_manual_lead_admin_only(orders):

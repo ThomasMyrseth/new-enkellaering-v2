@@ -101,3 +101,20 @@ class KursToken(Base):
     link_student_user_id: Mapped[str | None] = mapped_column(
         Text, ForeignKey("students.user_id", ondelete="SET NULL")
     )
+
+
+class KursEmailLog(Base):
+    """One row per signup email sent. Append-only, no foreign key: deleting an account must not reset the caps."""
+
+    __tablename__ = "kurs_email_log"
+    __table_args__ = (
+        Index("ix_kurs_email_log_created", "created_at"),
+        Index("ix_kurs_email_log_recipient", "recipient_hash", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+    ip_hash: Mapped[str | None] = mapped_column(Text)  # None for own-address emails, which never count toward caps
+    recipient_hash: Mapped[str] = mapped_column(Text, nullable=False)

@@ -537,14 +537,17 @@ def teacher_accepts_route(user_id):
         return jsonify({"message": "Unauthorized"}), 401
     data = request.get_json()
     row_id = data.get('row_id')
-    student_user_id = data.get('student_user_id')
-    firstname = data.get('firstname_student')
-    mail = data.get('mail_student')
     accept = data.get('accept')
-    if not (row_id and student_user_id and firstname and mail):
+    if not row_id:
         return jsonify({"message": "Missing fields"}), 400
-    if str(row_id) not in {str(o["teacher_student"]["row_id"]) for o in get_new_orders_for_teacher(teacher_user_id)}:
+    order = next((o for o in get_new_orders_for_teacher(teacher_user_id) if str(o["teacher_student"]["row_id"]) == str(row_id)), None)
+    if order is None:
         return jsonify({"message": "Forbidden"}), 403
+    # Name and recipient come from the order, never from the request body, so the email can't go to any address.
+    firstname = order["student"].get("firstname_student") or ""
+    mail = order["student"].get("email_parent")
+    if not mail:
+        return jsonify({"message": "The family has no email address"}), 400
 
     # Get teacher info
     try:

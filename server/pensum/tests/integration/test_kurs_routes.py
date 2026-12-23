@@ -24,7 +24,7 @@ if make_url(os.environ["POSTGRES_URL"]).host not in LOCAL_HOSTS:  # conftest che
 from firebase_admin import auth  # noqa: E402
 
 from db import session as db_session  # noqa: E402
-from db.models import KursAttempt, KursToken, Learner, Student, Teacher, TeacherStudent  # noqa: E402
+from db.models import KursAttempt, KursEmailLog, KursToken, Learner, Student, Teacher, TeacherStudent  # noqa: E402
 from db.session import session_scope  # noqa: E402
 from server_routes import config, kurs  # noqa: E402
 from server_routes.authentication import auth_bp  # noqa: E402
@@ -40,6 +40,7 @@ YEAR = kurs._this_year()
 def env(monkeypatch):
     """Client plus helpers. Records sent emails and deleted Firebase users; cleans up every test row."""
     monkeypatch.setattr(config, "SECRET_KEY", SECRET)
+    started = datetime.now(timezone.utc)
     sent: list[dict] = []
     deleted: list[str] = []
     monkeypatch.setattr(kurs, "send_kurs_email", lambda to, subject, body, link: sent.append(
@@ -77,6 +78,8 @@ def env(monkeypatch):
         s.execute(text("delete from teacher_student where teacher_user_id = any(:ids) or student_user_id = any(:ids)"), p)
         s.execute(text("delete from students where user_id = any(:ids)"), p)
         s.execute(text("delete from teachers where user_id = any(:ids)"), p)
+        # The email log has no FK to learners (on purpose); drop this test's rows so reruns stay under the hourly cap.
+        s.execute(text("delete from kurs_email_log where created_at >= :t"), {"t": started})
 
 
 def _email(uid: str) -> str:
@@ -304,10 +307,30 @@ def test_per_ip_email_cap(env, monkeypatch):
 def test_site_wide_email_cap(env, monkeypatch):
     since = datetime.now(timezone.utc) - timedelta(hours=1)
     with session_scope() as s:
-        existing = s.scalar(select(func.count()).select_from(KursToken).where(KursToken.created_at >= since))
+        existing = s.scalar(select(func.count()).select_from(KursEmailLog).where(
+            KursEmailLog.created_at >= since, KursEmailLog.ip_hash.is_not(None)))
     monkeypatch.setattr(kurs, "SIGNUP_EMAILS_HOURLY_CAP", existing + 1)
     assert _signup(env, env.new_id(), 15).status_code == 201
     assert _signup(env, env.new_id(), 15).status_code == 429
+
+
+def test_deleting_the_account_does_not_reset_the_ip_cap(env, monkeypatch):
+    monkeypatch.setattr(kurs, "SIGNUP_EMAILS_PER_IP_HOURLY", 1)
+    ip = f"198.51.100.{uuid.uuid4().int % 250}"
+    first = env.new_id()
+    assert _signup(env, first, 15, ip=ip).status_code == 201
+    assert env.client.delete("/kurs/me", headers=_auth(first, "learner")).status_code == 200
+    assert _signup(env, env.new_id(), 15, ip=ip).status_code == 429  # the sent email still counts
+
+
+def test_per_recipient_email_cap(env, monkeypatch):
+    monkeypatch.setattr(kurs, "SIGNUP_EMAILS_PER_RECIPIENT_DAILY", 2)
+    target = f"target-{uuid.uuid4()}@example.test"
+    assert _signup(env, env.new_id(), 15, email_parent=target).status_code == 201
+    assert _signup(env, env.new_id(), 15, email_parent=target.upper()).status_code == 201  # case doesn't dodge it
+    assert _signup(env, env.new_id(), 15, email_parent=target).status_code == 429
+    assert len([m for m in env.sent if m["to"].lower() == target]) == 2
+    assert _signup(env, env.new_id(), 15).status_code == 201  # other parents unaffected
 
 
 def test_cap_ignores_self_managed_signups(env, monkeypatch):

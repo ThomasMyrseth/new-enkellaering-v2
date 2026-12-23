@@ -21,7 +21,7 @@ from sqlalchemy import exists, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from db.gets import is_admin
-from db.models import KursAttempt, KursToken, Learner, Student, Teacher, TeacherStudent
+from db.models import KursAttempt, KursEmailLog, KursToken, Learner, Student, Teacher, TeacherStudent
 from db.session import get_session
 from pensum import container
 from server_routes import config
@@ -34,10 +34,11 @@ SELF_CONSENT_AGE = 14  # birth_year <= year - 14: nobody under 13 consents for t
 SELF_MANAGED_AGE = 18
 PENDING_DAYS = 14  # pending_parent accounts are deleted after this
 TOKEN_DAYS = {"parent_consent": 14, "parent_link": 14, "parent_info": 30}
-# Every signup with a parent sends exactly one email, so these cap emails. Counted from kurs_tokens, like
-# NEW_STUDENT_HOURLY_CAP in order.py, so the caps hold across Cloud Run instances.
+# Every signup with a parent sends exactly one email, so these cap emails. Counted from kurs_email_log (no FK, so
+# deleting the account doesn't reset them), so the caps hold across Cloud Run instances.
 SIGNUP_EMAILS_PER_IP_HOURLY = 5
 SIGNUP_EMAILS_HOURLY_CAP = 100
+SIGNUP_EMAILS_PER_RECIPIENT_DAILY = 3
 SITE_URL = "https://enkellaering.no"
 
 _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{20,100}\Z")
@@ -72,6 +73,10 @@ def _client_ip() -> str:
     # shortcut: trusts the last X-Forwarded-For hop (the one Cloud Run's front end adds); revisit behind another proxy.
     forwarded = request.headers.get("X-Forwarded-For", "")
     return forwarded.split(",")[-1].strip() if forwarded else (request.remote_addr or "")
+
+
+def _recipient_hash(email: str) -> str:
+    return hmac.new(config.SECRET_KEY.encode(), email.strip().lower().encode(), hashlib.sha256).hexdigest()
 
 
 def _ip_hash() -> str:
@@ -297,12 +302,17 @@ def signup():
         since = now - timedelta(hours=1)
         # Only emails sent whatever the family match counts (own-address link tokens are stored without an IP hash),
         # so neither the status code nor a later signup's quota can reveal that an address belongs to a family.
-        recent = select(func.count()).select_from(KursToken).where(
-            KursToken.created_at >= since, KursToken.requester_ip_hash.is_not(None))
-        # shortcut: deleting the account cascades its tokens out of these counts; add a separate log if abused.
+        recent = select(func.count()).select_from(KursEmailLog).where(
+            KursEmailLog.created_at >= since, KursEmailLog.ip_hash.is_not(None))
+        per_recipient = select(func.count()).select_from(KursEmailLog).where(
+            KursEmailLog.created_at >= now - timedelta(days=1),
+            KursEmailLog.ip_hash.is_not(None),
+            KursEmailLog.recipient_hash.in_([_recipient_hash(to) for _, to, _, own in emails if not own] or [""]),
+        )
         if (
             session.scalar(recent) >= SIGNUP_EMAILS_HOURLY_CAP
-            or session.scalar(recent.where(KursToken.requester_ip_hash == ip_hash)) >= SIGNUP_EMAILS_PER_IP_HOURLY
+            or session.scalar(recent.where(KursEmailLog.ip_hash == ip_hash)) >= SIGNUP_EMAILS_PER_IP_HOURLY
+            or session.scalar(per_recipient) >= SIGNUP_EMAILS_PER_RECIPIENT_DAILY
         ):
             logging.warning("kurs signup email cap hit")
             if any(not own for *_, own in emails):
@@ -316,6 +326,7 @@ def signup():
         for purpose, to, family_id, own in emails:
             raw, token_row = _new_token(uid, purpose, None if own else ip_hash, family_id)
             session.add(token_row)
+            session.add(KursEmailLog(ip_hash=None if own else ip_hash, recipient_hash=_recipient_hash(to)))
             outbox.append((purpose, to, raw, own))
     try:
         session.commit()
