@@ -125,6 +125,7 @@ Et figurmønster vokser etter en fast regel. Ved å telle i figur 1, 2 og 3 og s
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: kvadrattall
 
 #### a)
 Figurene er laget av små sirkler. Figur $n$ består av et kvadrat med $n$ rader og $n$ sirkler i hver rad, og under kvadratet ligger én rad med $n + 2$ sirkler. Figur 1 har 4 sirkler, figur 2 har 8 og figur 3 har 14. Hvor mange sirkler er det i figur 4 og i figur 9?
@@ -136,6 +137,10 @@ Tell kvadratet og den nederste raden hver for seg.
 Figur 4: $4 \cdot 4 + (4 + 2) = 16 + 6 = 22$ sirkler.
 
 Figur 9: $9 \cdot 9 + (9 + 2) = 81 + 11 = 92$ sirkler.
+
+##### Svar
+[figur 4] tall: 22
+[figur 9] tall: 92
 
 #### b)
 Beskriv mønsteret, og finn et uttrykk for antall sirkler i figur $n$.
@@ -157,6 +162,7 @@ Kontroll: $S(1) = 4$, $S(2) = 8$ og $S(3) = 14$.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: lineaert-monster
 
 #### a)
 Figur $n$ er et rektangel av små kvadrater. Det er $2n + 1$ kvadrater i bredden og $n + 2$ i høyden. I nest nederste rad er alle kvadratene unntatt de to ytterste hvite. Alle de andre kvadratene er grønne. Hvor mange grønne kvadrater er det i figur 5?
@@ -169,6 +175,9 @@ Figur 5 er $11 \cdot 7 = 77$ kvadrater. Nest nederste rad har 11 kvadrater, og $
 $$77 - 9 = 68$$
 Det er 68 grønne kvadrater i figur 5.
 
+##### Svar
+tall: 68
+
 #### b)
 Lag en formel for antall hvite kvadrater i figur $n$.
 
@@ -177,6 +186,9 @@ Raden har $2n + 1$ kvadrater, og to av dem er grønne.
 
 ##### Løsning
 $$H(n) = (2n + 1) - 2 = 2n - 1$$
+
+##### Svar
+uttrykk: 2n - 1
 
 #### c)
 Lag en formel for antall grønne kvadrater i figur $n$.
@@ -188,9 +200,13 @@ Totalt antall minus hvite.
 $$G(n) = (2n + 1)(n + 2) - (2n - 1) = 2n^2 + 5n + 2 - 2n + 1 = 2n^2 + 3n + 3$$
 Kontroll: $G(1) = 8$, $G(2) = 17$ og $G(5) = 68$.
 
+##### Svar
+uttrykk: 2n^2 + 3n + 3
+
 ## Øvingsoppgaver
 ### oving-1: Fyrstikkmønster
 - nivå: lett
+- regel: lineaert-monster
 
 #### a)
 Et mønster av fyrstikker har 5, 9, 13 og 17 fyrstikker i figur 1 til 4. Finn en formel for figur $n$, og regn ut antallet i figur 20.
@@ -202,3 +218,120 @@ Hvor mange fyrstikker kommer til hver gang?
 Det kommer 4 fyrstikker til hver gang:
 $$F(n) = 5 + (n - 1) \cdot 4 = 4n + 1$$
 $$F(20) = 4 \cdot 20 + 1 = 81$$
+
+##### Svar
+[formel] uttrykk: 4n + 1
+[figur 20] tall: 81
+
+## Flervalg
+### flervalg-1
+- regel: lineaert-monster
+
+Et mønster har 6, 11, 16 og 21 klosser i figur 1 til 4. Hvilken formel gir antall klosser i figur $n$?
+
+- [x] $a_n = 5n + 1$
+  Riktig. $a_1 = 6$ og $d = 5$, så $a_n = 6 + (n - 1) \cdot 5 = 5n + 1$. Sjekk: $a_1 = 6$.
+- [ ] $a_n = 5n + 6$
+  Du har brukt $a_1 + n \cdot d$. Da får figur 1 én økning for mye: $5 + 6 = 11$. Bruk $n - 1$ steg.
+- [ ] $a_n = 6n + 5$
+  Du har byttet om startverdien og økningen. Økningen er 5, så formelen har $5n$.
+- [ ] $a_n = 5n$
+  Du har glemt det faste tallet. $5 \cdot 1 = 5$, men figur 1 har 6 klosser.
+
+### flervalg-2
+- regel: lineaert-monster
+
+Mønsteret har 6, 11, 16, 21, … klosser. Hvor mange klosser er det i figur 30?
+
+- [x] 151
+  Riktig. $a_{30} = 6 + (30 - 1) \cdot 5 = 6 + 145 = 151$.
+- [ ] 156
+  Du har regnet $6 + 30 \cdot 5$. Fra figur 1 til figur 30 er det bare 29 steg.
+- [ ] 180
+  Du har regnet $6 \cdot 30$. Mønsteret øker med 5 for hver figur, ikke med 6.
+- [ ] 150
+  Du har regnet $5 \cdot 30$ og glemt det faste tallet. Formelen er $5n + 1$, så svaret er 151.
+
+### flervalg-3
+- regel: kvadrattall
+
+Figur $n$ er et kvadrat med $n$ rader og $n$ prikker i hver rad. Hvor mange prikker har figur 7?
+
+- [x] 49
+  Riktig. $7^2 = 7 \cdot 7 = 49$.
+- [ ] 14
+  Du har regnet $2 \cdot 7$. $n^2$ betyr $n \cdot n$, ikke $2n$.
+- [ ] 13
+  13 er økningen fra figur 6 til figur 7, $49 - 36$. Antallet i figur 7 er $7^2 = 49$.
+- [ ] 64
+  Det er $8^2$, altså figur 8. Figur 7 har $7^2 = 49$ prikker.
+
+### flervalg-4
+- regel: rektangeltall
+
+Figur $n$ er et rektangel med $n$ rader og $n + 1$ prikker i hver rad. Hvor mange prikker har figur 6?
+
+- [x] 42
+  Riktig. $n(n + 1) = 6 \cdot 7 = 42$.
+- [ ] 37
+  Du har regnet $6 \cdot 6 + 1$. Det gir bare én ekstra prikk. Sett parentes: $6 \cdot (6 + 1)$.
+- [ ] 21
+  Du har delt på 2. Det gir trekanttallet. Rektangelet har $6 \cdot 7 = 42$ prikker.
+- [ ] 36
+  Det er kvadrattallet $6^2$. Rektangelet har én søyle til, så det er $6 \cdot 7$.
+
+### flervalg-5
+- regel: trekanttall
+
+Hva er trekanttall nummer 8?
+
+- [x] 36
+  Riktig. $\frac{8 \cdot 9}{2} = \frac{72}{2} = 36$. Sjekk: $1 + 2 + \dots + 8 = 36$.
+- [ ] 72
+  Du har glemt å dele på 2. Da får du rektangeltallet $8 \cdot 9$.
+- [ ] 32
+  Du har regnet $\frac{8 \cdot 8}{2}$. Formelen er $\frac{n(n + 1)}{2}$, så det er $\frac{8 \cdot 9}{2}$.
+- [ ] 28
+  Du har regnet $\frac{7 \cdot 8}{2}$, som er trekanttall nummer 7. For nummer 8 er det $\frac{8 \cdot 9}{2}$.
+
+### flervalg-6
+- regel: trekanttall
+
+Bokser stables i en trekant: 1 boks øverst, 2 i neste rad og så videre ned til 12 i nederste rad. Hvor mange bokser er det?
+
+- [x] 78
+  Riktig. $1 + 2 + \dots + 12 = \frac{12 \cdot 13}{2} = 78$.
+- [ ] 156
+  Du har glemt å dele på 2. $12 \cdot 13$ er to like trekanter lagt sammen.
+- [ ] 72
+  Du har regnet $\frac{12 \cdot 12}{2}$. Formelen er $\frac{n(n + 1)}{2}$, så det er $\frac{12 \cdot 13}{2}$.
+- [ ] 66
+  Du har regnet $\frac{11 \cdot 12}{2}$. Den nederste raden har 12 bokser, så $n = 12$.
+
+### flervalg-7
+- regel: rektangeltall
+
+Et mønster har 2, 6, 12 og 20 prikker i figur 1 til 4. Hvilken formel passer?
+
+- [x] $n(n + 1)$
+  Riktig. $1 \cdot 2 = 2$, $2 \cdot 3 = 6$, $3 \cdot 4 = 12$ og $4 \cdot 5 = 20$.
+- [ ] $n^2 + 1$
+  Den gir 2, 5, 10, 17. Rektangelet har en hel ekstra søyle, altså $n^2 + n$.
+- [ ] $4n - 2$
+  Den passer bare for de to første figurene. Økningen er 4, 6, 8, så mønsteret er ikke lineært.
+- [ ] $\frac{n(n + 1)}{2}$
+  Det er trekanttallene, 1, 3, 6, 10. Her skal du ikke dele på 2.
+
+### flervalg-8
+- regel: lineaert-monster
+
+Et mønster har 4, 7 og 10 fyrstikker i figur 1 til 3. Hvilken formel passer?
+
+- [x] $3n + 1$
+  Riktig. Den gir $4$, $7$ og $10$. $a_1 = 4$ og $d = 3$, så $4 + (n - 1) \cdot 3 = 3n + 1$.
+- [ ] $4n$
+  Den gir riktig svar for figur 1, men $4 \cdot 2 = 8$ for figur 2. Sjekk med flere enn én figur.
+- [ ] $n^2 + 3$
+  Den gir 4 og 7, men $3^2 + 3 = 12$ for figur 3. Mønsteret øker med 3 hver gang, så det er lineært.
+- [ ] $3n + 4$
+  Du har brukt $a_1 + n \cdot d$. Da gir figur 1 hele $7$. Bruk $n - 1$ steg: $4 + (n - 1) \cdot 3$.

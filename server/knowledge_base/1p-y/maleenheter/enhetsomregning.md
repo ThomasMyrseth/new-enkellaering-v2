@@ -95,6 +95,7 @@ Før du regner, må målene ha enheter som passer sammen. For areal og volum er 
 ## Øvingsoppgaver
 ### oving-1: Gjør om enheter
 - nivå: lett
+- regel: areal, volum
 
 #### a)
 Gjør om 3,2 m² til cm², og 750 mL til liter.
@@ -104,3 +105,106 @@ Gjør om 3,2 m² til cm², og 750 mL til liter.
 
 ##### Løsning
 $$3{,}2 \cdot 10\,000 = 32\,000 \text{ cm}^2 \qquad \frac{750}{1000} = 0{,}75 \text{ L}$$
+
+##### Svar
+[cm²] tall: 32000
+[liter] tall: 0,75
+
+## Flervalg
+### flervalg-1
+- regel: lengde
+
+En rørlegger måler et rør til 1,85 m. Hvor mange millimeter er det?
+
+- [x] 1850 mm
+  Riktig. 1 m er 1000 mm, så $1{,}85 \cdot 1000 = 1850$ mm.
+- [ ] 185 mm
+  Du har ganget med 100. Det gir centimeter. Fra meter til millimeter ganger du med 1000.
+- [ ] 18,5 mm
+  Du har ganget med 10. Det gir desimeter. 1 m er 1000 mm, så du ganger med 1000.
+- [ ] 0,00185 mm
+  Du har delt i stedet for å gange. Mindre enhet gir større tall, så du ganger med 1000.
+
+### flervalg-2
+- regel: areal
+
+Gjør om 2,5 m² til cm².
+
+- [x] 25 000 cm²
+  Riktig. 1 m² er $100 \cdot 100 = 10\,000$ cm², så $2{,}5 \cdot 10\,000 = 25\,000$ cm².
+- [ ] 250 cm²
+  Du har brukt faktoren 100 fra lengde. For areal er faktoren $100 \cdot 100 = 10\,000$.
+- [ ] 2500 cm²
+  Du har ganget med 1000. Fra m² til cm² er faktoren $100 \cdot 100 = 10\,000$.
+- [ ] 0,00025 cm²
+  Du har delt i stedet for å gange. Mindre enhet gir større tall: $2{,}5 \cdot 10\,000$.
+
+### flervalg-3
+- regel: areal
+
+En gipsplate er 80 cm lang og 50 cm bred. Hva er arealet i m²?
+
+- [x] 0,4 m²
+  Riktig. Gjør om til meter først: $0{,}8 \cdot 0{,}5 = 0{,}4$ m². Eller: $80 \cdot 50 = 4000$ cm², og $\frac{4000}{10\,000} = 0{,}4$ m².
+- [ ] 40 m²
+  Du har delt 4000 cm² på 100. For areal er faktoren $10\,000$, så det blir $0{,}4$ m².
+- [ ] 4 m²
+  Du har delt 4000 cm² på 1000. Fra cm² til m² deler du på $10\,000$.
+- [ ] 1,3 m²
+  Du har lagt sammen sidene, $0{,}8 + 0{,}5$. Areal er lengde ganger bredde: $0{,}8 \cdot 0{,}5 = 0{,}4$ m².
+
+### flervalg-4
+- regel: volum
+
+En vanntank rommer 2,4 m³. Hvor mange liter er det?
+
+- [x] 2400 L
+  Riktig. 1 m³ er 1000 L, så $2{,}4 \cdot 1000 = 2400$ L.
+- [ ] 240 L
+  Du har regnet 1 m³ som 100 L. En terning på 1 m rommer $10 \cdot 10 \cdot 10 = 1000$ liter.
+- [ ] 24 L
+  Du har ganget med 10. For volum er hvert steg 1000: 1 m³ er 1000 L.
+- [ ] 0,0024 L
+  Du har delt i stedet for å gange. Liter er en mindre enhet, så tallet skal bli større.
+
+### flervalg-5
+- regel: volum
+
+En kanne rommer 1,5 L. Hvor mange glass på 250 mL kan du fylle?
+
+- [x] 6 glass
+  Riktig. 1,5 L er $1{,}5 \cdot 1000 = 1500$ mL, og $\frac{1500}{250} = 6$.
+- [ ] 0,6 glass
+  Du har regnet 1 L som 100 mL. 1 L er 1000 mL, så kanna rommer 1500 mL.
+- [ ] 0,006 glass
+  Du har delt 1,5 på 250 uten å gjøre om. Gjør liter om til mL først, så enhetene passer.
+- [ ] 375 glass
+  Du har ganget $1{,}5 \cdot 250$. Antall glass er volumet i kanna delt på volumet i ett glass.
+
+### flervalg-6
+- regel: tid
+
+Du jobber 4 timer og 15 minutter, og timelønnen er 200 kroner. Hva tjener du?
+
+- [x] 850 kroner
+  Riktig. 15 minutter er $\frac{15}{60} = 0{,}25$ timer. $4{,}25 \cdot 200 = 850$.
+- [ ] 830 kroner
+  Du har skrevet tiden som 4,15 timer. En time har 60 minutter, så 15 minutter er 0,25 timer.
+- [ ] 800 kroner
+  Du har glemt de 15 minuttene. Tiden er 4,25 timer.
+- [ ] 51 000 kroner
+  Du har ganget minuttene, 255, med timelønnen. Gjør om til timer først: 255 minutter er 4,25 timer.
+
+### flervalg-7
+- regel: tid
+
+En jobb tar 2,4 timer. Hvor lang tid er det i timer og minutter?
+
+- [x] 2 timer og 24 minutter
+  Riktig. Desimaldelen ganger du med 60: $0{,}4 \cdot 60 = 24$ minutter.
+- [ ] 2 timer og 40 minutter
+  Du har lest 0,4 som 40 minutter. En time har 60 minutter, ikke 100, så 0,4 timer er $0{,}4 \cdot 60 = 24$ minutter.
+- [ ] 2 timer og 4 minutter
+  Du har lest 0,4 som 4 minutter. Gang desimaldelen med 60: $0{,}4 \cdot 60 = 24$ minutter.
+- [ ] 240 minutter
+  Du har ganget med 100. En time er 60 minutter, så 2,4 timer er $2{,}4 \cdot 60 = 144$ minutter.

@@ -105,6 +105,7 @@ To størrelser er omvendt proporsjonale når produktet er konstant: $x \cdot y =
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: konstant-produkt, omvendt-proporsjonalitet
 
 #### a)
 En klasse vil leie en buss og dele utgiftene likt. Grafen til $f$ viser prisen per elev som funksjon av antall elever. Grafen går gjennom punktene $(3, 4000)$, $(5, 2400)$, $(8, 1500)$ og $(12, 1000)$. Hvor mye må hver elev betale hvis 24 elever blir med?
@@ -117,6 +118,9 @@ $3 \cdot 4000 = 5 \cdot 2400 = 8 \cdot 1500 = 12 \cdot 1000 = 12\,000$. Bussen k
 $$\frac{12\,000}{24} = 500$$
 Hver elev må betale 500 kroner.
 
+##### Svar
+tall: 500
+
 #### b)
 Bestem funksjonsuttrykket $f(x)$.
 
@@ -125,6 +129,9 @@ Produktet $x \cdot f(x)$ er konstant.
 
 ##### Løsning
 $$f(x) = \frac{12\,000}{x}$$
+
+##### Svar
+uttrykk: 12000/x
 
 ### eksamen-5: Leie av hytte
 - eksamen: 2P-Y vår 2024
@@ -135,6 +142,7 @@ $$f(x) = \frac{12\,000}{x}$$
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: omvendt-proporsjonalitet, konstant-produkt, graf
 
 #### a)
 Noen venner vil leie en hytte en uke. Funksjonen
@@ -176,6 +184,7 @@ Når antall venner øker fra 4 til 8, synker prisen per person i gjennomsnitt me
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v26-LK20.pdf
 - side: 5
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: omvendt-proporsjonalitet, konstant-produkt
 
 #### a)
 En gruppe elever leier en buss for 12 000 kroner og deler utgiftene likt. I tillegg betaler hver elev 300 kroner for en museumsbillett. Avgjør om antall elever og pris per elev er proporsjonale, omvendt proporsjonale eller ingen av delene.
@@ -197,9 +206,13 @@ Bussen deles på $x$, billetten betaler alle.
 ##### Løsning
 $$P(x) = \frac{12\,000}{x} + 300$$
 
+##### Svar
+uttrykk: 12000/x + 300
+
 ## Øvingsoppgaver
 ### oving-2: Snømåking
 - nivå: middels
+- regel: konstant-produkt
 
 #### a)
 Seks personer bruker 10 timer på å måke snø på et stort område. Hvor lang tid bruker fire personer hvis alle jobber like fort?
@@ -212,8 +225,12 @@ $6 \cdot 10 = 60$ persontimer.
 $$\frac{60}{4} = 15$$
 Fire personer bruker 15 timer.
 
+##### Svar
+tall: 15
+
 ### oving-3: Hvor mye synker prisen?
 - nivå: vanskelig
+- regel: omvendt-proporsjonalitet
 
 #### a)
 $x$ og $y$ er omvendt proporsjonale. Hvor mange prosent endrer $y$ seg når $x$ øker med 25 %?
@@ -224,3 +241,119 @@ Bruk $y = \frac{k}{x}$ og bytt ut $x$ med $1{,}25x$.
 ##### Løsning
 $$y_{\text{ny}} = \frac{k}{1{,}25x} = \frac{1}{1{,}25} \cdot \frac{k}{x} = 0{,}8 \cdot y$$
 $y$ synker med 20 %.
+
+##### Svar
+tall: -20
+
+## Flervalg
+### flervalg-1
+- regel: omvendt-proporsjonalitet
+
+En hytte koster 20 000 kroner for en helg. Fem venner deler prisen likt. Hva betaler hver?
+
+- [x] 4000 kroner
+  Riktig. $y = \frac{20\,000}{5} = 4000$.
+- [ ] 100 000 kroner
+  Du har ganget med 5. Når flere deler, blir det mindre på hver, så du deler: $\frac{20\,000}{5}$.
+- [ ] $0{,}000\,25$ kroner
+  Du har delt antall personer på prisen. Totalprisen står i telleren: $\frac{20\,000}{5}$.
+- [ ] 19 995 kroner
+  Du har trukket fra 5. Prisen deles likt, så du deler totalprisen på antall personer.
+
+### flervalg-2
+- regel: omvendt-proporsjonalitet
+
+Hvilken sammenheng er omvendt proporsjonal?
+
+- [x] Pris per person når en hytte til 12 000 kroner deles likt på $x$ personer
+  Riktig. $y = \frac{12\,000}{x}$, og $x \cdot y = 12\,000$ uansett hvor mange som deler.
+- [ ] Totalprisen for $x$ kg epler til 30 kroner kiloen
+  Her er $y = 30x$. Prisen øker når $x$ øker, så sammenhengen er proporsjonal, ikke omvendt proporsjonal.
+- [ ] En pris per person som synker med 100 kroner for hver ekstra person
+  Prisen synker, men med et fast beløp. Det er en lineær sammenheng, og produktet $x \cdot y$ er ikke konstant.
+- [ ] Pris per person når en buss til 12 000 kroner deles likt og alle betaler 300 kroner for billett i tillegg
+  Her er $y = \frac{12\,000}{x} + 300$. Det faste tillegget gjør at $x \cdot y$ ikke er konstant.
+
+### flervalg-3
+- regel: konstant-produkt
+
+Tre malere bruker 8 timer på å male et hus. Hvor lang tid bruker fire malere hvis alle jobber like fort?
+
+- [x] 6 timer
+  Riktig. Arbeidet er $3 \cdot 8 = 24$ timeverk, og $\frac{24}{4} = 6$ timer.
+- [ ] Omtrent 10,7 timer
+  Du har regnet som om tiden var proporsjonal med antall malere. Flere malere må gi kortere tid: $\frac{24}{4} = 6$.
+- [ ] 7 timer
+  Du har trukket fra én time for den ekstra maleren. Finn produktet først: $3 \cdot 8 = 24$, og del på 4.
+- [ ] 24 timer
+  24 er hele arbeidet i timeverk. Del på antall malere: $\frac{24}{4} = 6$ timer.
+
+### flervalg-4
+- regel: konstant-produkt
+
+Tabellen viser to omvendt proporsjonale størrelser: $x$: 2, 4, 5 og $y$: 10, 5, 4. Hva er konstanten $k$?
+
+- [x] $20$
+  Riktig. $2 \cdot 10 = 4 \cdot 5 = 5 \cdot 4 = 20$, så $y = \frac{20}{x}$.
+- [ ] $5$
+  Du har regnet $\frac{y}{x} = \frac{10}{2}$. Forholdet tester proporsjonalitet. Ved omvendt proporsjonalitet er produktet $x \cdot y$ konstant.
+- [ ] $12$
+  Du har lagt sammen $2 + 10$. Konstanten er produktet: $2 \cdot 10 = 20$.
+- [ ] $0{,}2$
+  Du har regnet $\frac{x}{y} = \frac{2}{10}$. Ved omvendt proporsjonalitet er det produktet som er konstant: $2 \cdot 10$.
+
+### flervalg-5
+- regel: konstant-produkt
+
+En kjøretur tar 3 timer i 80 km per time. Hvor lang tid tar turen i 60 km per time?
+
+- [x] 4 timer
+  Riktig. Strekningen er $80 \cdot 3 = 240$ km, og $\frac{240}{60} = 4$ timer.
+- [ ] 2,25 timer
+  Du har regnet som om tid og fart var proporsjonale, $\frac{3 \cdot 60}{80}$. Lavere fart må gi lengre tid.
+- [ ] 0,25 timer
+  Du har delt farten på strekningen, $\frac{60}{240}$. Tiden er strekning delt på fart: $\frac{240}{60}$.
+- [ ] 3 timer
+  Strekningen er lik, men farten er lavere. Da tar turen lengre tid: $\frac{240}{60} = 4$ timer.
+
+### flervalg-6
+- regel: graf
+
+Hva stemmer om grafen til $y = \frac{12}{x}$ for $x > 0$?
+
+- [x] Den nærmer seg begge aksene, men treffer dem aldri.
+  Riktig. $x = 0$ er ikke lov, og $\frac{12}{x}$ blir aldri null. Kurven blir bare flatere og flatere.
+- [ ] Den er en rett linje som synker.
+  Grafen er en hyperbel. Fra $x = 1$ til $x = 2$ synker $y$ med 6, men fra $x = 2$ til $x = 3$ bare med 2.
+- [ ] Den treffer $x$-aksen ved $x = 12$.
+  Ved $x = 12$ er $y = \frac{12}{12} = 1$, ikke 0. Grafen treffer aldri $x$-aksen.
+- [ ] Den går gjennom $(0, 12)$.
+  $x = 0$ er ikke lov, fordi vi ikke kan dele på null. Grafen treffer aldri $y$-aksen.
+
+### flervalg-7
+- regel: graf, omvendt-proporsjonalitet
+
+Hvilket punkt ligger på grafen til $y = \frac{12}{x}$?
+
+- [x] $(4, 3)$
+  Riktig. $\frac{12}{4} = 3$. Sjekk: $4 \cdot 3 = 12$.
+- [ ] $(4, 8)$
+  Du har regnet $12 - 4$. Funksjonen deler 12 på $x$: $\frac{12}{4} = 3$.
+- [ ] $(3, 36)$
+  Du har ganget $12 \cdot 3$. Funksjonen deler 12 på $x$: $\frac{12}{3} = 4$.
+- [ ] $(0, 12)$
+  $x = 0$ er ikke lov, fordi vi ikke kan dele på null.
+
+### flervalg-8
+- regel: omvendt-proporsjonalitet
+
+$x$ og $y$ er omvendt proporsjonale. Hva skjer med $y$ når $x$ dobles?
+
+- [x] $y$ halveres.
+  Riktig. $\frac{k}{2x} = \frac{1}{2} \cdot \frac{k}{x}$, så $y$ blir halvparten så stor.
+- [ ] $y$ dobles.
+  Det gjelder proporsjonale størrelser. Ved omvendt proporsjonalitet blir $y$ mindre når $x$ blir større.
+- [ ] $y$ blir 0.
+  $\frac{k}{x}$ blir aldri null. Dobles $x$, blir $y$ halvparten så stor.
+- [ ] $y$ synker med 2.
+  Det er en lineær tankegang. $y$ ganges med $\frac{1}{2}$, den synker ikke med et fast tall.

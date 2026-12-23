@@ -100,6 +100,7 @@ Et lån gir deg penger nå, men koster renter. Kredittkort og forbrukslån har h
 ## Øvingsoppgaver
 ### oving-5: Kredittkort eller forbrukslån?
 - nivå: vanskelig
+- regel: ubetalt-gjeld-med-manedsrente
 
 #### a)
 Jonas vil kjøpe verktøy for 20 000 kroner. Han kan bruke kredittkort med 2 % rente per måned og betale alt etter 12 måneder. Eller han kan ta opp et forbrukslån og betale 14 % rente for ett år. Hva koster hvert alternativ til sammen etter ett år?
@@ -112,6 +113,10 @@ $$\text{kredittkort: } 20\,000 \cdot 1{,}02^{12} \approx 25\,365$$
 $$\text{forbrukslån: } 20\,000 \cdot 1{,}14 = 22\,800$$
 Kredittkortet koster omtrent 2565 kroner mer.
 
+##### Svar
+[kredittkort] tall: 25365 ± 1
+[forbrukslån] tall: 22800
+
 #### b)
 Hvilke andre forhold bør Jonas tenke på før han låner?
 
@@ -123,6 +128,7 @@ Han bør sjekke at han har råd til nedbetalingen hver måned, og om han kan spa
 
 ### oving-6: Renter på et serielån
 - nivå: middels
+- regel: avdrag-pa-serielan, renter-for-en-termin, terminbelop
 
 #### a)
 Et serielån på 50 000 kroner skal betales ned over 4 år med ett avdrag per år. Renten er 8 % per år. Hva blir terminbeløpet det første året, og hvor mye betaler du i renter til sammen?
@@ -134,3 +140,92 @@ Restgjelden er 50 000, 37 500, 25 000 og 12 500 kroner ved starten av hvert år.
 $$\text{avdrag} = \frac{50\,000}{4} = 12\,500$$
 År 1: $12\,500 + 50\,000 \cdot 0{,}08 = 12\,500 + 4000 = 16\,500$ kroner.
 $$\text{renter til sammen} = 4000 + 3000 + 2000 + 1000 = 10\,000$$
+
+##### Svar
+[terminbeløp år 1] tall: 16500
+[renter til sammen] tall: 10000
+
+## Flervalg
+### flervalg-1
+- regel: avdrag-pa-serielan
+
+Du låner 180 000 kroner til en bil som et serielån over 3 år med månedlige terminer. Hvor stort er avdraget hver måned?
+
+- [x] 5000 kroner
+  Riktig. Det er $3 \cdot 12 = 36$ terminer, og $\frac{180\,000}{36} = 5000$.
+- [ ] 60 000 kroner
+  Du har delt på antall år. Du betaler hver måned, så det er 36 terminer.
+- [ ] 15 000 kroner
+  Du har delt på 12 måneder. Lånet går over 3 år, altså $3 \cdot 12 = 36$ måneder.
+- [ ] 6 480 000 kroner
+  Du har ganget med antall terminer. Avdraget er lånebeløpet delt på antall terminer.
+
+### flervalg-2
+- regel: renter-for-en-termin
+
+Restgjelden på et lån er 75 000 kroner, og renten er 4 % per år med én termin i året. Hvor mye betaler du i renter denne terminen?
+
+- [x] 3000 kroner
+  Riktig. $75\,000 \cdot \frac{4}{100} = 3000$.
+- [ ] 300 000 kroner
+  Du har ganget med 4 i stedet for 0,04. 4 % er $\frac{4}{100} = 0{,}04$.
+- [ ] 78 000 kroner
+  Det er restgjelden pluss rentene. Rentene alene er $75\,000 \cdot 0{,}04 = 3000$.
+- [ ] 18 750 kroner
+  Du har delt restgjelden på 4. 4 % betyr fire hundredeler, så du ganger med 0,04.
+
+### flervalg-3
+- regel: renter-for-en-termin
+
+Et serielån på 100 000 kroner har avdrag på 25 000 kroner per år og 6 % rente. Hvor mye betaler du i renter det tredje året?
+
+- [x] 3000 kroner
+  Riktig. Etter to avdrag er restgjelden $100\,000 - 2 \cdot 25\,000 = 50\,000$, og $50\,000 \cdot 0{,}06 = 3000$.
+- [ ] 6000 kroner
+  Du har regnet renter av det opprinnelige lånet. Renten regnes av restgjelden, som er 50 000 kroner ved starten av år 3.
+- [ ] 4500 kroner
+  Du har brukt restgjelden i år 2, 75 000 kroner. Ved starten av år 3 er det betalt to avdrag.
+- [ ] 1500 kroner
+  Du har brukt restgjelden i år 4, 25 000 kroner. Ved starten av år 3 er restgjelden 50 000 kroner.
+
+### flervalg-4
+- regel: terminbelop
+
+Et serielån på 80 000 kroner betales ned over 4 år med ett avdrag per år. Renten er 5 %. Hva blir terminbeløpet det andre året?
+
+- [x] 23 000 kroner
+  Riktig. Avdraget er $\frac{80\,000}{4} = 20\,000$. Restgjelden i år 2 er 60 000, så rentene er $60\,000 \cdot 0{,}05 = 3000$. Terminbeløpet er $20\,000 + 3000 = 23\,000$.
+- [ ] 24 000 kroner
+  Du har regnet renter av det opprinnelige lånet. Det er terminbeløpet i år 1. I år 2 er restgjelden 60 000 kroner.
+- [ ] 20 000 kroner
+  Det er bare avdraget. Terminbeløpet er avdrag pluss renter.
+- [ ] 3000 kroner
+  Det er bare rentene. Terminbeløpet er avdrag pluss renter.
+
+### flervalg-5
+- regel: terminbelop, renter-for-en-termin
+
+Et serielån på 30 000 kroner betales ned over 3 år med ett avdrag per år. Renten er 10 %. Hvor mye betaler du i renter til sammen?
+
+- [x] 6000 kroner
+  Riktig. Restgjelden er 30 000, 20 000 og 10 000 kroner. Rentene blir $3000 + 2000 + 1000 = 6000$.
+- [ ] 9000 kroner
+  Du har regnet renter av hele lånet hvert år. Restgjelden minker etter hvert avdrag.
+- [ ] 3000 kroner
+  Det er bare rentene det første året. Legg sammen rentene for alle tre årene.
+- [ ] 36 000 kroner
+  Det er alt du betaler, avdrag og renter. Rentene alene er $36\,000 - 30\,000 = 6000$.
+
+### flervalg-6
+- regel: ubetalt-gjeld-med-manedsrente
+
+Du har 5000 kroner i gjeld på et kredittkort med 2 % rente per måned. Du betaler ingenting i 6 måneder. Hvor stor er gjelden da, omtrent?
+
+- [x] 5631 kroner
+  Riktig. $G_6 = 5000 \cdot 1{,}02^6 \approx 5631$.
+- [ ] 5600 kroner
+  Du har regnet $5000 \cdot (1 + 6 \cdot 0{,}02)$. Det tar ikke med renter på rentene. Gang med 1,02 seks ganger.
+- [ ] 5100 kroner
+  Det er gjelden etter én måned. Etter 6 måneder er den $5000 \cdot 1{,}02^6$.
+- [ ] 14 930 kroner
+  Du har brukt 1,2 som vekstfaktor. 2 % gir vekstfaktoren 1,02.

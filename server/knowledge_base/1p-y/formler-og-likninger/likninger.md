@@ -107,6 +107,7 @@ En likning er en påstand om at to uttrykk er like. Du kan løse den ved å prø
 ## Øvingsoppgaver
 ### oving-4: Løs en likning
 - nivå: lett
+- regel: balansemetoden
 
 #### a)
 Løs likningen $4x + 7 = 31$.
@@ -118,8 +119,12 @@ Trekk fra 7 på begge sider, og del så på 4.
 $$4x + 7 = 31 \quad\Rightarrow\quad 4x = 24 \quad\Rightarrow\quad x = 6$$
 Prøve: $4 \cdot 6 + 7 = 31$.
 
+##### Svar
+løsninger: 6
+
 ### oving-5: Timer på en regning
 - nivå: vanskelig
+- regel: lineaer-likning-pa-formen, lose-opp-parenteser
 
 #### a)
 En elektriker tar 650 kroner i oppmøtepris og 780 kroner per time. En regning ble på 4940 kroner. Hvor mange timer arbeidet elektrikeren?
@@ -131,6 +136,9 @@ La $x$ være antall timer. Sett opp en likning for regningen.
 $$650 + 780x = 4940 \quad\Rightarrow\quad 780x = 4290 \quad\Rightarrow\quad x = 5{,}5$$
 Elektrikeren arbeidet 5,5 timer.
 
+##### Svar
+tall: 5,5
+
 #### b)
 Løs likningen $3 \cdot (x - 2) + 4 = 2x + 7$.
 
@@ -140,3 +148,91 @@ Løs opp parentesen først. Samle $x$-leddene på venstre side.
 ##### Løsning
 $$3x - 6 + 4 = 2x + 7 \quad\Rightarrow\quad 3x - 2 = 2x + 7 \quad\Rightarrow\quad x = 9$$
 Prøve: $3 \cdot 7 + 4 = 25$ og $2 \cdot 9 + 7 = 25$.
+
+##### Svar
+løsninger: 9
+
+## Flervalg
+### flervalg-1
+- regel: balansemetoden
+
+Løs likningen $5x - 8 = 27$.
+
+- [x] $x = 7$
+  Riktig. Legg til 8 på begge sider: $5x = 35$. Del på 5: $x = 7$. Prøve: $5 \cdot 7 - 8 = 27$.
+- [ ] $x = 3{,}8$
+  Du har trukket fra 8 i stedet for å legge til. $-8$ fjernes ved å legge til 8 på begge sider: $5x = 35$.
+- [ ] $x = 175$
+  Du har ganget med 5 i stedet for å dele. $5x = 35$ gir $x = \frac{35}{5} = 7$.
+- [ ] $x = 13{,}4$
+  Du har delt bare 27 på 5 og så lagt til 8. Fjern først $-8$, og del så hele høyre side på 5.
+
+### flervalg-2
+- regel: balansemetoden
+
+Løs likningen $3x + 12 = 2x + 20$.
+
+- [x] $x = 8$
+  Riktig. Trekk fra $2x$ på begge sider: $x + 12 = 20$. Trekk fra 12: $x = 8$.
+- [ ] $x = 1{,}6$
+  Du har lagt til $2x$ i stedet for å trekke fra. Da får du $5x = 8$. Trekk fra $2x$ på begge sider, så forsvinner $x$ fra høyre side.
+- [ ] $x = 32$
+  Du har flyttet 12 over uten å skifte fortegn. Trekk fra 12 på begge sider: $x = 20 - 12 = 8$.
+- [ ] $x = 2{,}67$
+  Du har glemt $2x$ på høyre side og løst $3x = 8$. Det du gjør, må gjelde hele siden.
+
+### flervalg-3
+- regel: lose-opp-parenteser
+
+Løs likningen $4 \cdot (x + 5) = 36$.
+
+- [x] $x = 4$
+  Riktig. $4x + 20 = 36$ gir $4x = 16$ og $x = 4$. Prøve: $4 \cdot (4 + 5) = 36$.
+- [ ] $x = 7{,}75$
+  Du har ganget 4 bare med $x$ og skrevet $4x + 5$. Tallet foran parentesen ganges med begge leddene: $4x + 20$.
+- [ ] $x = 14$
+  Du har lagt til 20 i stedet for å trekke fra. $4x + 20 = 36$ gir $4x = 16$.
+- [ ] $x = 16$
+  Du har glemt å dele på 4 til slutt. $4x = 16$ gir $x = 4$.
+
+### flervalg-4
+- regel: lose-opp-parenteser
+
+Løs opp parentesen: $-2 \cdot (x - 3)$.
+
+- [x] $-2x + 6$
+  Riktig. $-2 \cdot x = -2x$ og $-2 \cdot (-3) = +6$.
+- [ ] $-2x - 6$
+  Du har glemt at minus ganger minus gir pluss. $-2 \cdot (-3) = +6$.
+- [ ] $-2x - 3$
+  Du har ganget bare det første leddet. Også $-3$ skal ganges med $-2$, og det gir $+6$.
+- [ ] $2x - 6$
+  Fortegnene er byttet. $-2 \cdot x = -2x$, og $-2 \cdot (-3) = +6$.
+
+### flervalg-5
+- regel: lineaer-likning-pa-formen
+
+Et vaskeri tar 20 kroner i fast avgift og 5 kroner per kilo tøy. Regningen ble 220 kroner. Hvor mange kilo tøy ble vasket?
+
+- [x] 40 kg
+  Riktig. $5x + 20 = 220$ gir $x = \frac{220 - 20}{5} = \frac{200}{5} = 40$.
+- [ ] 24 kg
+  Du har delt 220 på 5 først og så trukket fra 20. Trekk fra den faste avgiften først, og del hele differansen på 5.
+- [ ] 48 kg
+  Du har lagt til 20 i stedet for å trekke fra. Den faste avgiften er en del av regningen, så den skal trekkes fra: $220 - 20$.
+- [ ] 44 kg
+  Du har glemt den faste avgiften og regnet $\frac{220}{5}$. Trekk fra 20 kroner først.
+
+### flervalg-6
+- regel: grafisk-losning
+
+Firma A tar 400 kroner i oppmøte og 250 kroner per time. Firma B tar 100 kroner i oppmøte og 350 kroner per time. Grafene til $f(x) = 400 + 250x$ og $g(x) = 100 + 350x$ skjærer hverandre i $(3, 1150)$. Hva er løsningen av likningen $400 + 250x = 100 + 350x$?
+
+- [x] $x = 3$
+  Riktig. Løsningen er $x$-verdien i skjæringspunktet. Etter 3 timer koster begge firmaene 1150 kroner.
+- [ ] $x = 1150$
+  Det er $y$-verdien, altså prisen. Løsningen av likningen er $x$-verdien i skjæringspunktet.
+- [ ] $x = 400$
+  Det er der grafen til A skjærer $y$-aksen, altså oppmøteprisen. Løsningen er der de to grafene skjærer hverandre.
+- [ ] $x = 300$
+  Det er forskjellen i oppmøtepris. Løsningen er $x$-verdien i skjæringspunktet, $x = 3$.

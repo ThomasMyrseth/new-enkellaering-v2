@@ -83,6 +83,7 @@ Et overslag er en rask, omtrentlig utregning med avrundede tall. Den brukes til 
 ## Øvingsoppgaver
 ### oving-1: Overslag på en handel
 - nivå: lett
+- regel: overslag-ved-ganging
 
 #### a)
 Du kjøper 6 sekker sement til 98 kroner per sekk og 4 esker skruer til 49 kroner per eske. Gjør et overslag over prisen, og regn så ut den nøyaktige prisen.
@@ -94,3 +95,78 @@ Rund 98 til 100 og 49 til 50.
 $$\text{overslag: } 6 \cdot 100 + 4 \cdot 50 = 800$$
 $$\text{nøyaktig: } 6 \cdot 98 + 4 \cdot 49 = 588 + 196 = 784$$
 Overslaget er 800 kroner, og den nøyaktige prisen er 784 kroner.
+
+##### Svar
+[overslag] tall: 800
+[nøyaktig] tall: 784
+
+## Flervalg
+### flervalg-1
+- regel: overslag-ved-ganging
+
+Hvilket overslag over $29 \cdot 61$ er best?
+
+- [x] $30 \cdot 60 = 1800$
+  Riktig. 29 rundes opp og 61 ned, så feilene veier omtrent opp for hverandre. Nøyaktig er $29 \cdot 61 = 1769$.
+- [ ] $30 \cdot 70 = 2100$
+  Du har rundet begge tallene opp. Da blir overslaget unødvendig mye for stort. Rund 61 ned til 60.
+- [ ] $20 \cdot 60 = 1200$
+  Du har rundet 29 ned til 20. 29 ligger mye nærmere 30, så rund til nærmeste tier.
+- [ ] $30 \cdot 60 = 18\,000$
+  Du har fått en null for mye. $3 \cdot 6 = 18$, og to nuller gir 1800.
+
+### flervalg-2
+- regel: overslag-ved-ganging
+
+En snekker trenger 18 planker til 89 kroner per stykk. Hvilket overslag passer best i et pristilbud til kunden?
+
+- [x] $20 \cdot 90 = 1800$ kroner
+  Riktig. I et pristilbud runder du med vilje opp, så tilbudet heller blir litt for høyt. Nøyaktig pris er $18 \cdot 89 = 1602$ kroner.
+- [ ] $20 \cdot 80 = 1600$ kroner
+  Det er lavere enn den nøyaktige prisen, 1602 kroner. Da taper snekkeren penger. I et tilbud runder du begge tallene opp.
+- [ ] $10 \cdot 90 = 900$ kroner
+  Du har rundet 18 ned til 10. Det er alt for lite. 18 rundes til 20.
+- [ ] $18 \cdot 80 = 1440$ kroner
+  Du har rundet 89 ned til 80. Da blir tilbudet for lavt. Rund opp til 90.
+
+### flervalg-3
+- regel: overslag-ved-ganging
+
+Du regner ut $3{,}9 \cdot 52$, og kalkulatoren viser 2028. Gjør et overslag. Hva er riktig svar?
+
+- [x] 202,8
+  Riktig. Overslaget er $4 \cdot 50 = 200$. Kalkulatoren viste ti ganger for mye, så du har trolig tastet 39 i stedet for 3,9.
+- [ ] 2028
+  Overslaget $4 \cdot 50 = 200$ viser at svaret er ti ganger for stort. Sjekk kommaet.
+- [ ] 20,28
+  Det er ti ganger for lite. Overslaget $4 \cdot 50 = 200$ viser at svaret skal være rundt 200.
+- [ ] 200
+  Det er overslaget, ikke det nøyaktige svaret. Det nøyaktige svaret er $3{,}9 \cdot 52 = 202{,}8$.
+
+### flervalg-4
+- regel: avvik-i-prosent
+
+Et overslag over materialene til en jobb ga 2100 kroner. Den nøyaktige prisen var 2000 kroner. Hvor mange prosent bommer overslaget med?
+
+- [x] 5 %
+  Riktig. $\frac{2100 - 2000}{2000} \cdot 100 = 5$. Overslaget er 5 % for høyt.
+- [ ] 4,8 %
+  Du har delt på overslaget. Del på den nøyaktige verdien: $\frac{100}{2000} \cdot 100 = 5$.
+- [ ] 0,05 %
+  Du har glemt å gange med 100. $0{,}05$ er 5 %.
+- [ ] 100 %
+  100 er forskjellen i kroner, ikke i prosent. Del forskjellen på den nøyaktige verdien og gang med 100.
+
+### flervalg-5
+- regel: avvik-i-prosent
+
+Et overslag ga 1500 kroner, og den nøyaktige verdien var 1600 kroner. Hva er avviket i prosent?
+
+- [x] $-6{,}25$ %, overslaget er for lavt
+  Riktig. $\frac{1500 - 1600}{1600} \cdot 100 = -6{,}25$. Negativt avvik betyr at overslaget er for lavt.
+- [ ] $6{,}25$ %, overslaget er for høyt
+  Du har regnet nøyaktig verdi minus overslag. Formelen er overslag minus nøyaktig verdi, og her er overslaget lavest.
+- [ ] $-6{,}67$ %, overslaget er for lavt
+  Du har delt på overslaget, 1500. Del på den nøyaktige verdien, 1600.
+- [ ] $-0{,}0625$ %, overslaget er for lavt
+  Du har glemt å gange med 100. $-0{,}0625$ er $-6{,}25$ %.

@@ -91,6 +91,7 @@ I en rettvinklet trekant er kvadratet av hypotenusen lik summen av kvadratene av
 ## Øvingsoppgaver
 ### oving-3: Stige mot en vegg
 - nivå: middels
+- regel: finn-en-katet
 
 #### a)
 En stige er 5 m lang. Foten står 1,4 m fra veggen. Hvor høyt opp på veggen når stigen?
@@ -101,3 +102,91 @@ Stigen er hypotenusen. Du skal finne en katet.
 ##### Løsning
 $$h = \sqrt{5^2 - 1{,}4^2} = \sqrt{25 - 1{,}96} = \sqrt{23{,}04} = 4{,}8$$
 Stigen når 4,8 m opp på veggen.
+
+##### Svar
+tall: 4,8
+
+## Flervalg
+### flervalg-1
+- regel: pytagoras-setning
+
+Hvilken av trekantene er rettvinklet? Sidene er oppgitt i cm.
+
+- [x] 6, 8 og 10
+  Riktig. $6^2 + 8^2 = 36 + 64 = 100 = 10^2$.
+- [ ] 5, 6 og 7
+  $5^2 + 6^2 = 61$, men $7^2 = 49$. Summen av kvadratene av de to korteste sidene må være lik kvadratet av den lengste.
+- [ ] 4, 5 og 7
+  $4^2 + 5^2 = 41$, men $7^2 = 49$. Likningen stemmer ikke, så trekanten er ikke rettvinklet.
+- [ ] 3, 4 og 6
+  $3^2 + 4^2 = 25$, men $6^2 = 36$. Med 3 og 4 må den lengste siden være 5 for at hjørnet skal være rett.
+
+### flervalg-2
+- regel: pytagoras-setning
+
+En snekker måler 60 cm langs den ene veggen og 80 cm langs den andre fra et hjørne. Hvor lang må diagonalen mellom merkene være for at hjørnet er rett?
+
+- [x] 100 cm
+  Riktig. $\sqrt{60^2 + 80^2} = \sqrt{3600 + 6400} = \sqrt{10\,000} = 100$ cm. Det er 3-4-5-regelen ganget med 20.
+- [ ] 140 cm
+  Du har lagt sammen sidene. Diagonalen er kvadratroten av summen av kvadratene.
+- [ ] 10 000 cm
+  Du har glemt å ta kvadratroten. $10\,000$ er $c^2$, og $c = \sqrt{10\,000} = 100$ cm.
+- [ ] 70 cm
+  Du har tatt gjennomsnittet av sidene. Hypotenusen er alltid lengre enn begge katetene.
+
+### flervalg-3
+- regel: finn-hypotenusen
+
+En grind er 2,4 m bred og 1 m høy. Hvor lang må skråstiveren fra hjørne til hjørne være?
+
+- [x] 2,6 m
+  Riktig. $c = \sqrt{2{,}4^2 + 1^2} = \sqrt{5{,}76 + 1} = \sqrt{6{,}76} = 2{,}6$ m.
+- [ ] 3,4 m
+  Du har lagt sammen sidene. Kvadratroten av en sum er ikke summen av kvadratrøttene.
+- [ ] 6,76 m
+  Du har glemt å ta kvadratroten. $6{,}76$ er $c^2$.
+- [ ] 2,18 m
+  Du har trukket fra, $\sqrt{5{,}76 - 1}$. For å finne hypotenusen legger du sammen kvadratene.
+
+### flervalg-4
+- regel: finn-hypotenusen
+
+Et rør går 80 cm til siden og 1,5 m rett opp. Hvor langt er det i luftlinje mellom endene?
+
+- [x] 1,7 m
+  Riktig. Gjør om til meter: 80 cm er 0,8 m. $\sqrt{0{,}8^2 + 1{,}5^2} = \sqrt{0{,}64 + 2{,}25} = \sqrt{2{,}89} = 1{,}7$ m.
+- [ ] 80,01 m
+  Du har satt inn 80 og 1,5 direkte. Bruk samme enhet på begge sidene: 80 cm er 0,8 m.
+- [ ] 2,3 m
+  Du har lagt sammen sidene. Hypotenusen er $\sqrt{a^2 + b^2}$.
+- [ ] 2,89 m
+  Du har glemt å ta kvadratroten. $2{,}89$ er $c^2$, så $c = 1{,}7$ m.
+
+### flervalg-5
+- regel: finn-en-katet
+
+En rampe er 2,5 m lang og dekker 2,4 m langs bakken. Hvor høy er rampen?
+
+- [x] 0,7 m
+  Riktig. Rampen er hypotenusen: $\sqrt{2{,}5^2 - 2{,}4^2} = \sqrt{6{,}25 - 5{,}76} = \sqrt{0{,}49} = 0{,}7$ m.
+- [ ] 3,47 m
+  Du har lagt sammen kvadratene. Når du skal finne en katet, trekker du fra. Kateten må være kortere enn hypotenusen.
+- [ ] 0,1 m
+  Du har trukket sidene fra hverandre direkte. Trekk fra kvadratene, og ta så kvadratroten.
+- [ ] 0,49 m
+  Du har glemt å ta kvadratroten. $0{,}49$ er $a^2$, så $a = 0{,}7$ m.
+
+### flervalg-6
+- regel: finn-en-katet
+
+En takbjelke er 6,5 m lang og ligger på skrå. Den ene enden er 2,5 m høyere enn den andre. Hvor langt er det vannrett mellom endene?
+
+- [x] 6 m
+  Riktig. Bjelken er hypotenusen: $\sqrt{6{,}5^2 - 2{,}5^2} = \sqrt{42{,}25 - 6{,}25} = \sqrt{36} = 6$ m.
+- [ ] 6,96 m
+  Du har lagt sammen kvadratene. Da blir kateten lengre enn bjelken, og det er umulig. Trekk fra.
+- [ ] 4 m
+  Du har trukket sidene fra hverandre direkte. Regn $6{,}5^2 - 2{,}5^2$ først, og ta så kvadratroten.
+- [ ] 36 m
+  Du har glemt å ta kvadratroten. $36$ er $a^2$, så $a = 6$ m.

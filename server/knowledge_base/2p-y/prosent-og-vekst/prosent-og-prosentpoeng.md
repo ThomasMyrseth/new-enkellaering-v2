@@ -113,6 +113,7 @@ Når et prosenttall endrer seg, kan endringen oppgis i prosentpoeng eller i pros
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 Ved forrige valg fikk parti A 30 % og parti B 10 % av stemmene. En måling viser at begge har økt med 3 prosentpoeng. Hvilket parti har hatt størst prosentvis framgang?
@@ -133,6 +134,7 @@ Parti B har hatt størst prosentvis framgang.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v26-LK20.pdf
 - side: 4
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 En bank har satt ned renten på boliglån fra 5 % til 4,6 %. Hvor mange prosentpoeng er renten satt ned med?
@@ -144,6 +146,9 @@ Prosentpoeng er differansen mellom prosenttallene.
 $$5 - 4{,}6 = 0{,}4$$
 Renten er satt ned med 0,4 prosentpoeng.
 
+##### Svar
+tall: 0,4
+
 #### b)
 Hvor mange prosent er renten satt ned med?
 
@@ -154,6 +159,9 @@ Sammenlign nedgangen med den gamle renten.
 $$\frac{0{,}4}{5} \cdot 100\,\% = 8\,\%$$
 Renten er satt ned med 8 %.
 
+##### Svar
+tall: 8
+
 ### eksamen-3: Fastrenteinnskudd
 - eksamen: 2P-Y vår 2024
 - dato: 2024-05-24
@@ -163,6 +171,7 @@ Renten er satt ned med 8 %.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 Henrik har 300 000 kroner han vil sette på fastrenteinnskudd. Banken gir 4,80 % per år ved binding i 3 måneder og 5,10 % per år ved binding i 1 år. Hvor mange prosentpoeng og hvor mange prosent høyere er renten ved 1 år enn ved 3 måneder?
@@ -174,6 +183,10 @@ Finn differansen først. Del den så på renten for 3 måneder.
 $$5{,}10 - 4{,}80 = 0{,}30 \qquad \frac{0{,}30}{4{,}80} \cdot 100\,\% = 6{,}25\,\%$$
 Renten er 0,30 prosentpoeng, eller 6,25 %, høyere.
 
+##### Svar
+[prosentpoeng] tall: 0,3
+[prosent] tall: 6,25
+
 #### b)
 Hvor mye får Henrik i renter hvis han binder pengene i 1 år?
 
@@ -184,9 +197,13 @@ Gang innskuddet med renten som desimaltall.
 $$300\,000 \cdot 0{,}051 = 15\,300$$
 Han får 15 300 kroner i renter.
 
+##### Svar
+tall: 15300
+
 ## Øvingsoppgaver
 ### oving-1: Billigere i storpakning
 - nivå: lett
+- regel: prosentvis-endring
 
 #### a)
 En butikk selger rundstykker til «2 for 40 kroner» eller «6 for 90 kroner». Hvor mange prosent lavere er prisen per rundstykke med det største tilbudet?
@@ -198,3 +215,105 @@ Finn prisen per rundstykke i hvert tilbud.
 $\frac{40}{2} = 20$ kroner og $\frac{90}{6} = 15$ kroner per rundstykke.
 $$\frac{20 - 15}{20} \cdot 100\,\% = 25\,\%$$
 Prisen per rundstykke er 25 % lavere.
+
+##### Svar
+tall: 25
+
+## Flervalg
+### flervalg-1
+- regel: prosentpoeng
+
+Renten på en sparekonto går fra 3 % til 3,5 %. Hvor mange prosentpoeng har renten økt med?
+
+- [x] $0{,}5$ prosentpoeng
+  Riktig. Prosentpoeng er differansen mellom prosenttallene: $3{,}5 - 3 = 0{,}5$.
+- [ ] Omtrent $16{,}7$ prosentpoeng
+  $16{,}7$ er den prosentvise økningen, $\frac{0{,}5}{3} \cdot 100\,\%$. Prosentpoeng er bare differansen, $3{,}5 - 3$.
+- [ ] $6{,}5$ prosentpoeng
+  Du har lagt sammen rentene. Endringen er differansen: $3{,}5 - 3 = 0{,}5$.
+- [ ] Omtrent $14{,}3$ prosentpoeng
+  Du har delt endringen på den nye renten og regnet prosent. Prosentpoeng er bare differansen, $3{,}5 - 3$.
+
+### flervalg-2
+- regel: prosentvis-endring
+
+Renten på en sparekonto går fra 3 % til 3,5 %. Hvor mange prosent har renten økt med?
+
+- [x] Omtrent $16{,}7\,\%$
+  Riktig. $\frac{3{,}5 - 3}{3} \cdot 100\,\% = \frac{0{,}5}{3} \cdot 100\,\% \approx 16{,}7\,\%$.
+- [ ] $0{,}5\,\%$
+  $0{,}5$ er økningen i prosentpoeng. Den prosentvise økningen sammenligner $0{,}5$ med den gamle renten, 3.
+- [ ] Omtrent $14{,}3\,\%$
+  Du har delt på den nye renten, $3{,}5$. Del alltid på den gamle verdien: $\frac{0{,}5}{3}$.
+- [ ] $50\,\%$
+  Du har ganget prosentpoengene med 100. Del først på den gamle renten: $\frac{0{,}5}{3} \cdot 100\,\%$.
+
+### flervalg-3
+- regel: prosentvis-endring
+
+En jakke kostet 800 kroner og koster nå 600 kroner. Hva er den prosentvise endringen?
+
+- [x] Ned 25 %
+  Riktig. $\frac{600 - 800}{800} \cdot 100\,\% = \frac{-200}{800} \cdot 100\,\% = -25\,\%$.
+- [ ] Ned omtrent 33,3 %
+  Du har delt på den nye prisen, 600. Del alltid på den gamle verdien: $\frac{200}{800}$.
+- [ ] Ned 75 %
+  75 % er det jakka koster nå sammenlignet med før. Nedgangen er $100\,\% - 75\,\% = 25\,\%$.
+- [ ] Opp 25 %
+  Størrelsen er riktig, men prisen har gått ned. $600 - 800$ er negativt, så det er en nedgang.
+
+### flervalg-4
+- regel: prosentdel
+
+I en klasse på 30 elever sykler 12 elever til skolen. Hvor mange prosent sykler?
+
+- [x] 40 %
+  Riktig. $\frac{12}{30} \cdot 100\,\% = 0{,}4 \cdot 100\,\% = 40\,\%$.
+- [ ] 250 %
+  Du har byttet om teller og nevner. Delen står i telleren: $\frac{12}{30}$. Svaret må være under 100 %.
+- [ ] 12 %
+  Du har brukt antallet som prosent. Prosent er per hundre, så del på hele klassen: $\frac{12}{30}$.
+- [ ] 18 %
+  18 er antall elever som ikke sykler. Del de som sykler på hele klassen: $\frac{12}{30} \cdot 100\,\%$.
+
+### flervalg-5
+- regel: prosentpoeng, prosentvis-endring
+
+Et parti går fra 4 % til 8 % på en måling. Hvilken påstand stemmer?
+
+- [x] Partiet har økt med 4 prosentpoeng, som er en økning på 100 %.
+  Riktig. $8 - 4 = 4$ prosentpoeng, og $\frac{4}{4} \cdot 100\,\% = 100\,\%$. Oppslutningen er doblet.
+- [ ] Partiet har økt med 4 %.
+  4 er økningen i prosentpoeng. Den prosentvise økningen er $\frac{4}{4} \cdot 100\,\% = 100\,\%$.
+- [ ] Partiet har økt med 4 prosentpoeng, som er en økning på 50 %.
+  Du har delt på den nye verdien, 8. Del på den gamle: $\frac{4}{4} \cdot 100\,\% = 100\,\%$.
+- [ ] Partiet har økt med 100 prosentpoeng.
+  100 er den prosentvise økningen. Prosentpoeng er bare differansen, $8 - 4 = 4$.
+
+### flervalg-6
+- regel: prosentvis-endring
+
+Månedslønnen til Sara går fra 25 000 kroner til 26 000 kroner. Hvor mange prosent har lønnen økt?
+
+- [x] 4 %
+  Riktig. $\frac{26\,000 - 25\,000}{25\,000} \cdot 100\,\% = \frac{1000}{25\,000} \cdot 100\,\% = 4\,\%$.
+- [ ] Omtrent 3,8 %
+  Du har delt på den nye lønnen. Del alltid på den gamle verdien: $\frac{1000}{25\,000}$.
+- [ ] 104 %
+  Du har delt ny lønn på gammel lønn. Det gir vekstfaktoren $1{,}04$. Økningen er $104\,\% - 100\,\% = 4\,\%$.
+- [ ] 40 %
+  Du har flyttet kommaet feil. $\frac{1000}{25\,000} = 0{,}04$, og $0{,}04 \cdot 100\,\% = 4\,\%$.
+
+### flervalg-7
+- regel: prosentdel
+
+En vare koster 250 kroner. Av dette er 50 kroner merverdiavgift (mva). Hvor mange prosent av prisen er mva?
+
+- [x] 20 %
+  Riktig. $\frac{50}{250} \cdot 100\,\% = 0{,}2 \cdot 100\,\% = 20\,\%$.
+- [ ] 25 %
+  Du har delt på prisen uten mva, 200 kroner. Spørsmålet gjelder hele prisen, 250 kroner.
+- [ ] 50 %
+  Du har brukt kronebeløpet som prosent. Del delen på det hele: $\frac{50}{250}$.
+- [ ] 500 %
+  Du har byttet om teller og nevner. Delen, 50 kroner, står i telleren: $\frac{50}{250}$.

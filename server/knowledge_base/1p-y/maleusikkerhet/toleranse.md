@@ -100,6 +100,7 @@ Toleransen er hvor mye et mål kan avvike fra det nominelle målet og fortsatt g
 ## Øvingsoppgaver
 ### oving-3: Aksel i et hull
 - nivå: middels
+- regel: storste-og-minste-tillatte-mal, klaring-i-en-passning
 
 #### a)
 En aksel har målet $25^{-0{,}02}_{-0{,}05}$ mm, og hullet den skal stå i har målet $25^{+0{,}03}_{0}$ mm. Finn minste og største klaring.
@@ -112,8 +113,13 @@ Aksel: maks $24{,}98$ mm, min $24{,}95$ mm. Hull: maks $25{,}03$ mm, min $25{,}0
 $$\text{minste klaring} = 25{,}00 - 24{,}98 = 0{,}02 \text{ mm}$$
 $$\text{største klaring} = 25{,}03 - 24{,}95 = 0{,}08 \text{ mm}$$
 
+##### Svar
+[minste klaring (mm)] tall: 0,02
+[største klaring (mm)] tall: 0,08
+
 ### oving-4: Tre deler stablet
 - nivå: vanskelig
+- regel: toleranse-for-flere-deler-etter-hverandre
 
 #### a)
 Tre deler stables oppå hverandre. Målene er $12 \pm 0{,}1$ mm, $25 \pm 0{,}2$ mm og $8 \pm 0{,}05$ mm. Den samlede høyden skal være $45 \pm 0{,}3$ mm. Er det sikkert at stabelen alltid blir godkjent?
@@ -124,3 +130,102 @@ Legg sammen de nominelle målene og de absolutte usikkerhetene.
 ##### Løsning
 $$12 + 25 + 8 = 45 \qquad 0{,}1 + 0{,}2 + 0{,}05 = 0{,}35$$
 Stabelen kan bli $45 \pm 0{,}35$ mm, altså mellom $44{,}65$ og $45{,}35$ mm. Kravet er mellom $44{,}70$ og $45{,}30$ mm. I verste fall blir stabelen ikke godkjent, så toleransene på delene må strammes inn, for eksempel på den midterste delen.
+
+## Flervalg
+### flervalg-1
+- regel: mal-med-toleranse
+
+Hva betyr målet $40^{+0{,}1}_{-0{,}3}$ mm på en teknisk tegning?
+
+- [x] Delen er tegnet med 40 mm og kan være opptil 0,1 mm større og opptil 0,3 mm mindre.
+  Riktig. 40 mm er det nominelle målet. Det øvre avviket står oppe, og det nedre står nede. Godkjente mål er fra 39,7 mm til 40,1 mm.
+- [ ] Delen er tegnet med 40 mm og kan være opptil 0,3 mm større og opptil 0,1 mm mindre.
+  Du har byttet om avvikene. Det øvre avviket, $+0{,}1$, sier hvor mye større delen kan være.
+- [ ] Delen er tegnet med 40 mm og kan avvike 0,1 mm begge veier.
+  Du har lest de to avvikene som like store. Her kan delen være 0,1 mm større, men hele 0,3 mm mindre.
+- [ ] Delen er tegnet med 40 mm og kan avvike 0,4 mm begge veier.
+  0,4 mm er toleransevidden, $0{,}1 + 0{,}3$. Avvikene er 0,1 mm opp og 0,3 mm ned.
+
+### flervalg-2
+- regel: storste-og-minste-tillatte-mal
+
+Et hull har målet $30^{+0{,}2}_{-0{,}1}$ mm. Hva er det minste tillatte målet?
+
+- [x] 29,9 mm
+  Riktig. $\text{min} = 30 + (-0{,}1) = 29{,}9$ mm.
+- [ ] 30,1 mm
+  Du har trukket fra et avvik som allerede har minus foran, to ganger. Legg avviket til slik det står: $30 + (-0{,}1)$.
+- [ ] 29,8 mm
+  Du har brukt det øvre avviket, 0,2. Det minste målet bruker det nedre avviket, $-0{,}1$.
+- [ ] 30,2 mm
+  Det er det største tillatte målet, $30 + 0{,}2$.
+
+### flervalg-3
+- regel: storste-og-minste-tillatte-mal
+
+En aksel har målet $25^{-0{,}02}_{-0{,}05}$ mm. Hva er det største tillatte målet?
+
+- [x] 24,98 mm
+  Riktig. Det øvre avviket er $-0{,}02$, så $\text{maks} = 25 + (-0{,}02) = 24{,}98$ mm. Hele toleranseområdet ligger under 25 mm.
+- [ ] 25,02 mm
+  Du har lest det øvre avviket som $+0{,}02$ fordi det står øverst. Fortegnet gjelder alltid: $25 - 0{,}02$.
+- [ ] 24,95 mm
+  Det er det minste tillatte målet, $25 - 0{,}05$.
+- [ ] 25 mm
+  Det er det nominelle målet. Her er begge avvikene negative, så selv det største målet er under 25 mm.
+
+### flervalg-4
+- regel: toleransevidde
+
+Hva er toleransevidden for målet $50^{+0{,}15}_{-0{,}05}$ mm?
+
+- [x] 0,2 mm
+  Riktig. Maks er 50,15 mm og min er 49,95 mm. $T = 50{,}15 - 49{,}95 = 0{,}2$ mm.
+- [ ] 0,1 mm
+  Du har regnet $0{,}15 - 0{,}05$. Med $+o$ og $-u$ er toleransevidden $o + u = 0{,}15 + 0{,}05$.
+- [ ] 0,15 mm
+  Du har svart med bare det øvre avviket. Toleransevidden er maks minus min.
+- [ ] 0,05 mm
+  Du har svart med bare det nedre avviket. Toleransevidden er maks minus min.
+
+### flervalg-5
+- regel: toleransevidde
+
+Hva er toleransevidden for målet $25^{-0{,}02}_{-0{,}05}$ mm?
+
+- [x] 0,03 mm
+  Riktig. Maks er 24,98 mm og min er 24,95 mm. $T = 24{,}98 - 24{,}95 = 0{,}03$ mm.
+- [ ] 0,07 mm
+  Du har lagt sammen avvikene, $0{,}02 + 0{,}05$. Det gjelder bare når avvikene står som $+o$ og $-u$. Her er begge negative, så regn maks minus min.
+- [ ] 0,02 mm
+  Du har svart med bare det øvre avviket. Toleransevidden er maks minus min.
+- [ ] 0,05 mm
+  Du har svart med bare det nedre avviket. Toleransevidden er maks minus min.
+
+### flervalg-6
+- regel: klaring-i-en-passning
+
+Et hull har målet $30^{+0{,}04}_{0}$ mm, og akselen har målet $30^{-0{,}01}_{-0{,}04}$ mm. Hva er den minste klaringen?
+
+- [x] 0,01 mm
+  Riktig. Minste hull er 30,00 mm, og største aksel er 29,99 mm. $30{,}00 - 29{,}99 = 0{,}01$ mm.
+- [ ] 0,05 mm
+  Du har brukt største hull minus største aksel, $30{,}04 - 29{,}99$. Den minste klaringen er minste hull minus største aksel.
+- [ ] 0,08 mm
+  Det er den største klaringen, $30{,}04 - 29{,}96$. Den minste får du når hullet er minst og akselen størst.
+- [ ] 0,04 mm
+  Du har brukt minste hull minus minste aksel, $30{,}00 - 29{,}96$. Den trangeste passningen får du med den største akselen.
+
+### flervalg-7
+- regel: toleranse-for-flere-deler-etter-hverandre
+
+Fem plater på $4 \pm 0{,}05$ mm stables oppå hverandre. Hva er den største mulige høyden på stabelen?
+
+- [x] 20,25 mm
+  Riktig. Nominelt er stabelen $5 \cdot 4 = 20$ mm. I verste fall er alle platene for tykke: $5 \cdot 0{,}05 = 0{,}25$ mm. Største høyde er 20,25 mm.
+- [ ] 20,05 mm
+  Du har tatt med usikkerheten bare én gang, som om feilene jevner seg ut. Alle fem platene kan være for tykke samtidig.
+- [ ] 20,5 mm
+  Du har lagt til hele toleransevidden, $5 \cdot 0{,}1 = 0{,}5$ mm. Største høyde er nominelt mål pluss bare det øvre avviket for hver plate.
+- [ ] 4,05 mm
+  Det er den største tykkelsen på én plate. Stabelen har fem plater.

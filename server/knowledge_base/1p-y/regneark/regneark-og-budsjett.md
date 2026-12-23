@@ -87,6 +87,7 @@ I et regneark skriver du tall i celler og lar formler regne ut resten. Når du e
 ## Øvingsoppgaver
 ### oving-1: Formel for kostnad
 - nivå: lett
+- regel: formel-med-cellereferanser
 
 #### a)
 I et regneark står antall timer i celle B2 og timeprisen i celle C2. B2 inneholder 120 og C2 inneholder 250. Hvilken formel skriver du i D2 for å finne kostnaden, og hva blir svaret?
@@ -101,6 +102,7 @@ D2 viser 30 000.
 
 ### oving-2: Lærlingbudsjett
 - nivå: middels
+- regel: budsjett, sum-av-et-omrade
 
 #### a)
 En lærling har 14 500 kroner i månedlig inntekt. Utgiftene er husleie 5500 kr, mat 3000 kr, mobil 350 kr, transport 800 kr, klær 1000 kr og fritid 1500 kr. Hvor stort er overskuddet?
@@ -113,6 +115,9 @@ $$5500 + 3000 + 350 + 800 + 1000 + 1500 = 12\,150$$
 $$14\,500 - 12\,150 = 2350$$
 Overskuddet er 2350 kroner.
 
+##### Svar
+tall: 2350
+
 #### b)
 Husleien øker med 10 %. Hva blir overskuddet nå?
 
@@ -122,3 +127,91 @@ Ny husleie er $5500 \cdot 1{,}10$. Bare én celle endres.
 ##### Løsning
 $$5500 \cdot 1{,}10 = 6050$$
 Utgiftene øker med 550 kroner, så overskuddet blir $2350 - 550 = 1800$ kroner.
+
+##### Svar
+tall: 1800
+
+## Flervalg
+### flervalg-1
+- regel: formel-med-cellereferanser
+
+I et regneark står antallet i B3 og prisen i C3. Hvilken formel skriver du i D3 for å finne kostnaden?
+
+- [x] `=B3*C3`
+  Riktig. Formelen starter med likhetstegn, og stjerne betyr ganging.
+- [ ] `B3*C3`
+  Likhetstegnet mangler. Uten det tror regnearket at du skriver tekst.
+- [ ] `=B3xC3`
+  Regnearket bruker stjerne for ganging, ikke x.
+- [ ] `=B3+C3`
+  Pluss legger sammen antall og pris. Kostnaden er antall ganget med pris.
+
+### flervalg-2
+- regel: sum-av-et-omrade
+
+Cellene D2 til D6 inneholder 150, 0, 275, 80 og 95. Hva viser `=SUMMER(D2:D6)`?
+
+- [x] 600
+  Riktig. D2:D6 betyr D2, D3, D4, D5 og D6: $150 + 0 + 275 + 80 + 95 = 600$.
+- [ ] 505
+  Du har stoppet én rad for tidlig og tatt med bare D2 til D5. Kolon betyr «til og med».
+- [ ] 450
+  Du har hoppet over D2. Området starter med D2 og tar med den cellen.
+- [ ] 120
+  Det er gjennomsnittet, $\frac{600}{5}$. SUMMER legger sammen tallene.
+
+### flervalg-3
+- regel: absolutt-referanse
+
+Mva-satsen står i F1. I E2 står formelen `=D2*$F$1`. Du kopierer formelen ned til E3. Hvilken formel står i E3?
+
+- [x] `=D3*$F$1`
+  Riktig. D2 er en vanlig referanse og flytter seg til D3. Dollartegnene låser F1.
+- [ ] `=D3*$F$2`
+  Dollartegnene låser både kolonnen og raden, så F1 flytter seg ikke.
+- [ ] `=D2*$F$1`
+  D2 har ingen dollartegn, så den flytter seg til D3 når du kopierer nedover.
+- [ ] `=D3*F2`
+  Slik blir det uten dollartegn. Med dollartegn foran F og 1 står satsen fast.
+
+### flervalg-4
+- regel: absolutt-referanse
+
+I E2 står `=D2*F1` uten dollartegn, og formelen kopieres ned til E3. F1 inneholder 0,25, F2 er tom, og D3 inneholder 400. Hva viser E3?
+
+- [x] 0
+  Riktig. E3 får formelen `=D3*F2`. F2 er tom og regnes som 0, så svaret blir $400 \cdot 0 = 0$.
+- [ ] 100
+  Det hadde E3 vist med `=D2*$F$1` i E2. Uten dollartegn flytter F1 seg til F2.
+- [ ] 400
+  Det er tallet i D3. Formelen ganger D3 med F2, som er tom.
+- [ ] 500
+  Du har lagt mva til, $400 \cdot 1{,}25$. Formelen ganger D3 med F2, og F2 er tom.
+
+### flervalg-5
+- regel: budsjett
+
+En lærling har 16 000 kroner i inntekt en måned. Utgiftene er 6200, 3500, 450, 900, 1200 og 2000 kroner. Hvor stort er overskuddet?
+
+- [x] 1750 kroner
+  Riktig. Utgiftene er til sammen $14\,250$ kroner, og $16\,000 - 14\,250 = 1750$.
+- [ ] 14 250 kroner
+  Det er summen av utgiftene. Overskuddet er inntekter minus utgifter.
+- [ ] −1750 kroner
+  Du har regnet utgifter minus inntekter. Overskudd er inntekter minus utgifter, og her er det positivt.
+- [ ] 3750 kroner
+  Du har glemt utgiften på 2000 kroner. Sjekk at SUMMER-området tar med alle utgiftene.
+
+### flervalg-6
+- regel: budsjett
+
+I et budsjett er overskuddet 1800 kroner. Husleien på 6000 kroner øker med 5 %. Hva blir overskuddet nå?
+
+- [x] 1500 kroner
+  Riktig. Husleien øker med $6000 \cdot 0{,}05 = 300$ kroner, så overskuddet blir $1800 - 300 = 1500$.
+- [ ] 1795 kroner
+  Du har trukket fra 5 kroner i stedet for 5 %. 5 % av 6000 er 300 kroner.
+- [ ] 1710 kroner
+  Du har regnet 5 % av overskuddet. Det er husleien som øker med 5 %.
+- [ ] −4500 kroner
+  Du har trukket hele den nye husleien fra overskuddet. Husleien er allerede med i budsjettet, så bare økningen på 300 kroner skal trekkes fra.

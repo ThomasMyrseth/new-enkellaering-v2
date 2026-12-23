@@ -98,6 +98,7 @@ Volum er hvor mye en gjenstand rommer, for eksempel betong i en såle, jord i et
 ## Øvingsoppgaver
 ### oving-4: Jord i et plantekar
 - nivå: vanskelig
+- regel: sylinder
 
 #### a)
 Et sylinderformet plantekar har indre diameter 60 cm og høyde 50 cm. Hvor mange liter jord trengs for å fylle det? Jorda selges i sekker på 40 liter. Hvor mange sekker må kjøpes?
@@ -109,3 +110,92 @@ Bruk radius 30 cm. Gjør cm³ om til liter ved å dele på 1000.
 $$V = \pi \cdot 30^2 \cdot 50 \approx 141\,372 \text{ cm}^3 \approx 141{,}4 \text{ L}$$
 $$\frac{141{,}4}{40} \approx 3{,}5$$
 Det trengs omtrent 141 liter jord, så det må kjøpes 4 sekker.
+
+##### Svar
+[liter] tall: 141,4 ± 0,5
+[sekker] tall: 4
+
+## Flervalg
+### flervalg-1
+- regel: rettvinklet-prisme-boks
+
+En såle til en mur er 5 m lang, 0,4 m bred og 30 cm høy. Hvor mye betong trengs?
+
+- [x] 0,6 m³
+  Riktig. 30 cm er 0,3 m. $V = 5 \cdot 0{,}4 \cdot 0{,}3 = 0{,}6$ m³.
+- [ ] 60 m³
+  Du har satt inn 30 for 30 cm. Gjør om alle målene til meter først: 30 cm er 0,3 m.
+- [ ] 5,7 m³
+  Du har lagt sammen målene. Volumet er lengde ganger bredde ganger høyde.
+- [ ] 2 m³
+  Du har glemt høyden. $5 \cdot 0{,}4 = 2$ er grunnflaten i m². Gang med høyden 0,3 m.
+
+### flervalg-2
+- regel: rettvinklet-prisme-boks
+
+En plantekasse er 80 cm lang, 40 cm bred og 30 cm høy. Hvor mange liter jord rommer den?
+
+- [x] 96 L
+  Riktig. Regn i dm: $8 \cdot 4 \cdot 3 = 96$ dm³, og 1 dm³ er 1 liter.
+- [ ] 96 000 L
+  Du har regnet i cm og fått $96\,000$ cm³, men skrevet det som liter. Fra cm³ til liter deler du på 1000.
+- [ ] 9,6 L
+  Du har delt $96\,000$ cm³ på $10\,000$. 1 liter er 1000 cm³, så det blir 96 L.
+- [ ] 960 L
+  Du har delt $96\,000$ cm³ på 100. 1 liter er 1000 cm³.
+
+### flervalg-3
+- regel: rett-prisme
+
+Et trappetrinn i betong har en trekant som tverrsnitt. Trekanten har grunnlinje 0,8 m og høyde 0,3 m. Trinnet er 1,5 m langt. Hvor mye betong trengs?
+
+- [x] 0,18 m³
+  Riktig. $G = \frac{0{,}8 \cdot 0{,}3}{2} = 0{,}12$ m², og $V = 0{,}12 \cdot 1{,}5 = 0{,}18$ m³.
+- [ ] 0,36 m³
+  Du har glemt å dele på 2 i trekanten. Grunnflaten er $\frac{0{,}8 \cdot 0{,}3}{2} = 0{,}12$ m².
+- [ ] 0,12 m³
+  Det er grunnflaten i m². Gang med lengden av trinnet, 1,5 m.
+- [ ] 0,036 m³
+  Du har ganget grunnflaten med trekantens høyde, 0,3 m. Prismets høyde er lengden av trinnet, 1,5 m.
+
+### flervalg-4
+- regel: sylinder
+
+En vanntank har form som en sylinder med diameter 0,8 m og høyde 1,5 m. Hvor mange liter rommer den, omtrent?
+
+- [x] 754 L
+  Riktig. Radius er 0,4 m: $V = \pi \cdot 0{,}4^2 \cdot 1{,}5 \approx 0{,}754$ m³, som er omtrent 754 L.
+- [ ] 3016 L
+  Du har brukt diameteren som radius. Da blir volumet fire ganger for stort. Radius er 0,4 m.
+- [ ] 2369 L
+  Du har regnet $(\pi \cdot 0{,}4)^2 \cdot 1{,}5$. Bare radius skal opphøyes i andre: $\pi \cdot 0{,}4^2$.
+- [ ] 3770 L
+  Du har regnet ut sideflaten, $2\pi \cdot 0{,}4 \cdot 1{,}5 \approx 3{,}77$ m². Volumet er $\pi r^2 h$.
+
+### flervalg-5
+- regel: kjegle-og-pyramide
+
+En sandhaug har form som en kjegle med radius 2 m og høyde 1,5 m. Langs skråsiden er den 2,5 m. Hvor mye sand er det, omtrent?
+
+- [x] 6,28 m³
+  Riktig. $V = \frac{\pi \cdot 2^2 \cdot 1{,}5}{3} = 2\pi \approx 6{,}28$ m³.
+- [ ] 18,85 m³
+  Du har glemt å dele på 3. Det er volumet av en sylinder med samme grunnflate og høyde.
+- [ ] 10,47 m³
+  Du har brukt skråsiden, 2,5 m, som høyde. Høyden er den loddrette avstanden fra bakken til toppen, 1,5 m.
+- [ ] 25,13 m³
+  Du har brukt diameteren, 4 m, som radius. Radius er 2 m.
+
+### flervalg-6
+- regel: kjegle-og-pyramide
+
+Et spisst tak på en paviljong har form som en pyramide. Grunnflaten er et kvadrat på 3 m ganger 3 m, og høyden er 2 m. Hvor stort er volumet under taket?
+
+- [x] 6 m³
+  Riktig. $G = 3 \cdot 3 = 9$ m², og $V = \frac{9 \cdot 2}{3} = 6$ m³.
+- [ ] 18 m³
+  Du har glemt å dele på 3. En pyramide rommer en tredel av et prisme med samme grunnflate og høyde.
+- [ ] 2 m³
+  Du har brukt sidelengden 3 m i stedet for grunnflaten. Grunnflaten er $3 \cdot 3 = 9$ m².
+- [ ] 9 m³
+  Du har delt på 2 i stedet for 3. Formelen er $V = \frac{G \cdot h}{3}$.

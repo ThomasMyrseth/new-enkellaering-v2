@@ -50,3 +50,17 @@ Report progress as you go. Before each phase or batch of tool calls, write one s
 ## Learnings
 
 At the end of every run, append dated one-line lessons here (`- YYYY-MM-DD: …`).
+- 2026-12-23: the chrome-devtools MCP only writes screenshots inside the repo root, so save with a relative name (lands in the repo root) and `mv` each batch to the scratchpad straight away; check `git status` at the end for strays.
+- 2026-12-23: a prototype input remounts after «Sjekk svar», so a held element reference goes stale and the second scripted value never reaches the app; re-query by id (or use `take_snapshot` + `fill`) before every attempt, or you report a false «right answer marked wrong».
+- 2026-12-23: a 5 s auto-advance countdown runs out during a single screenshot round-trip; trigger play and the read/screenshot in the same evaluate_script, or click «Bli her» first, to capture the end card.
+- 2026-12-23: always try "mash the biggest button": in the Kurs løypa prototype, ten taps on the yellow bar button («Jeg har lest regelen» / «Hopp over øvingen» / «Marker videoen som sett») gave «11 av 11 steg fullført» with zero answers. Check what the primary button does on every step type, not just the happy path.
+- 2026-12-23: don't script loops that "click the yellow button until X"; on long-answer steps that button is «Hopp over øvingen» and the loop skips the practice. Branch on the step type, or click by label.
+- 2026-12-23: for exam links, download the PDF and run `pdftotext -f N -l N` to confirm the task number on that page and that the task wording matches the lesson.
+- 2026-12-24: test the retry paths on every state: skip a practice, then «Øv på nytt» and get it all right; in the Kurs prototype the step stayed «hoppet over» forever because the done state was written once and never upgraded. Also check what the sticky bar offers during a retry.
+- 2026-12-24: verify "shuffled" claims by computing the order for attempts 0..5 in evaluate_script, not by eyeballing one retry; a weak hash gave the same order on every attempt and left one question unshuffled.
+- 2026-12-24: press Enter twice on a wrong answer without changing it; an unchanged resubmit should not count as the second try.
+- 2026-12-24: jump to the last step and skip everything, then read the end banner; «Leksjonen er fullført» showed with 1 of 11 steps done.
+- 2026-12-24: follow every «Gå til steget» / jump link to a skipped step and tap the biggest button there; in the Kurs prototype a skipped video or practice counts as "visited", so the bar offers «Gå videre» to the next step and the student loops without ever redoing the missing step.
+- 2026-12-24: when the lesson-end bar and the in-card result buttons are both yellow, read both; «Til 1T» in the card contradicted «Du mangler 1 steg · Gå til steget» in the bar.
+- 2026-12-24: to freeze an auto-advance countdown for a screenshot, patch `window.setInterval` in evaluate_script to drop the 1000 ms interval before pressing play, then restore it.
+- 2026-12-24: start playback, then jump to another step mid-play; a playback timer that is not cleared on step change marks the video as seen.

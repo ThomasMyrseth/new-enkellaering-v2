@@ -124,6 +124,7 @@ rekkefølge: 3
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v23-LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/2PY_2023_v%C3%A5r_L%C3%98SNING_LK20
+- regel: eksponentiell-modell, sum-av-belop-som-vokser-med-samme-prosent
 
 #### a)
 En klasse vil samle inn 30 000 kroner til en klassetur i løpet av ti måneder. De bruker modellen
@@ -146,6 +147,9 @@ Den siste måneden er $x = 9$.
 $$P(9) = 2000 \cdot 1{,}06^9 \approx 3379$$
 De regner med å samle inn omtrent 3380 kroner den siste måneden.
 
+##### Svar
+tall: 3379 ± 2
+
 #### c)
 Klassen lager programmet nedenfor. Bruk det til å vise at de ikke når målet, og foreslå en endring i modellen som gjør at de når det.
 
@@ -165,6 +169,7 @@ Programmet skriver ut 26362. Klassen samler inn omtrent 26 400 kroner, som er mi
 ## Øvingsoppgaver
 ### oving-3: Planlegg et modelleringsarbeid
 - nivå: vanskelig
+- regel: lineaer-modell, eksponentiell-modell, modelleringssyklusen
 
 #### a)
 En kommune hadde 12 000 innbyggere i 2020 og 12 900 i 2025. Lag både en lineær og en eksponentiell modell for folketallet, der $x$ er antall år etter 2020. Hva sier modellene om folketallet i 2040, og hvilken vil du bruke i en presentasjon?
@@ -178,3 +183,102 @@ $$L(x) = 12\,000 + 180x \qquad L(20) = 15\,600$$
 Eksponentiell modell: $b = 1{,}075^{\frac{1}{5}} \approx 1{,}0146$.
 $$E(x) = 12\,000 \cdot 1{,}0146^x \qquad E(20) \approx 16\,000$$
 Modellene gir omtrent 15 600 og 16 000 innbyggere i 2040. Forskjellen er liten på kort sikt, men vokser med tiden. I en presentasjon bør du vise begge, si hvilke antakelser de bygger på, og kommentere at mer data trengs for å velge mellom dem.
+
+## Flervalg
+### flervalg-1
+- regel: modelleringssyklusen
+
+Du har laget modellen $S(x) = 1500x + 3500$ for sparepengene dine, og regnet ut at du har 20 000 kroner etter 11 måneder. Hva gjenstår i modelleringssyklusen?
+
+- [x] Å tolke svaret i situasjonen og vurdere modellen
+  Riktig. Etter beregningen kommer tolkning og vurdering. Begge er en del av svaret.
+- [ ] Ingenting, svaret er ferdig når beregningen er gjort
+  Det er den vanligste feilen. Du må også si hva svaret betyr, og vurdere om modellen er rimelig.
+- [ ] Å lage en ny modell før du tolker svaret
+  Du lager en ny modell bare hvis vurderingen viser at den gamle er for enkel. Tolk og vurder først.
+- [ ] Bare å runde av svaret
+  Avrunding er en del av beregningen. Etter den kommer tolkning og vurdering.
+
+### flervalg-2
+- regel: modelleringssyklusen
+
+Hvilken setning er en vurdering av sparemodellen $S(x) = 1500x + 3500$?
+
+- [x] Modellen antar at du sparer like mye hver måned og ser bort fra renter.
+  Riktig. En vurdering sier hva modellen bygger på, og hvor godt den passer med virkeligheten.
+- [ ] $S(11) = 20\,000$.
+  Det er en beregning. En vurdering sier noe om hvor god modellen er.
+- [ ] Du har nok penger etter 11 måneder.
+  Det er en tolkning av beregningen. En vurdering sier hva modellen antar, og om det er rimelig.
+- [ ] Sparepengene kan beskrives med $S(x) = 1500x + 3500$.
+  Det er selve modellen. En vurdering kommer til slutt og sier hvor godt modellen passer.
+
+### flervalg-3
+- regel: sum-av-belop-som-vokser-med-samme-prosent
+
+Du sparer 1000 kroner første måned og øker sparebeløpet med 10 % hver måned. Hvor mye har du spart til sammen etter 3 måneder?
+
+- [x] 3310 kroner
+  Riktig. $1000 + 1000 \cdot 1{,}1 + 1000 \cdot 1{,}1^2 = 1000 + 1100 + 1210 = 3310$.
+- [ ] 4641 kroner
+  Du har tatt med ett ledd for mye, $1000 \cdot 1{,}1^3$. Tre beløp har eksponentene 0, 1 og 2.
+- [ ] 3300 kroner
+  Du har økt med 100 kroner hver gang. Beløpet øker med 10 % av forrige beløp: $1100 \cdot 1{,}1 = 1210$.
+- [ ] 1331 kroner
+  Det er bare ett beløp, $1000 \cdot 1{,}1^3$. Du skal legge sammen beløpene for alle tre månedene.
+
+### flervalg-4
+- regel: sum-av-belop-som-vokser-med-samme-prosent
+
+Du sparer 500 kroner første måned og øker beløpet med 2 % hver måned i ett år. Hvilket uttrykk gir summen for de 12 månedene?
+
+- [x] $500 + 500 \cdot 1{,}02 + \dots + 500 \cdot 1{,}02^{11}$
+  Riktig. 12 beløp har eksponentene 0 til 11. Det siste leddet er $ab^{n - 1}$.
+- [ ] $500 + 500 \cdot 1{,}02 + \dots + 500 \cdot 1{,}02^{12}$
+  Det er 13 ledd, fordi eksponentene går fra 0 til 12. Det siste leddet for 12 beløp er $500 \cdot 1{,}02^{11}$.
+- [ ] $12 \cdot 500 \cdot 1{,}02$
+  Her er alle beløpene like store. Beløpet øker hver måned, så hvert ledd har sin egen potens av $1{,}02$.
+- [ ] $500 \cdot 1{,}02^{12}$
+  Det er ett beløp, ikke en sum. Du skal legge sammen alle de 12 månedsbeløpene.
+
+### flervalg-5
+- regel: lineaer-modell
+
+En kinobillett kostet 100 kroner i 2016 og 140 kroner i 2024. Hvilken lineær modell passer, når $x$ er antall år etter 2016?
+
+- [x] $f(x) = 5x + 100$
+  Riktig. $a = \frac{140 - 100}{2024 - 2016} = \frac{40}{8} = 5$, og startverdien er 100.
+- [ ] $f(x) = 40x + 100$
+  Du har glemt å dele på antall år. Økningen på 40 kroner skjedde over 8 år, så $a = \frac{40}{8}$.
+- [ ] $f(x) = 5x + 140$
+  Du har brukt prisen i 2024 som startverdi. Med $x$ som år etter 2016 er $f(0) = 100$.
+- [ ] $f(x) = 100x + 5$
+  Du har byttet om $a$ og $b$. Økningen per år er 5, og startverdien er 100.
+
+### flervalg-6
+- regel: lineaer-modell
+
+Modellen $f(x) = 5x + 100$ gir prisen i kroner $x$ år etter 2016. Hva sier modellen om prisen i 2030?
+
+- [x] 170 kroner
+  Riktig. 2030 er $2030 - 2016 = 14$ år etter 2016, så $f(14) = 5 \cdot 14 + 100 = 170$.
+- [ ] 10 250 kroner
+  Du har satt inn årstallet, $f(2030)$. $x$ er antall år etter 2016, altså 14.
+- [ ] 250 kroner
+  Du har regnet med 30 år. $x$ er antall år etter 2016: $2030 - 2016 = 14$.
+- [ ] 175 kroner
+  Du har telt 15 år. Fra 2016 til 2030 er det $2030 - 2016 = 14$ år.
+
+### flervalg-7
+- regel: eksponentiell-modell
+
+En pris gikk fra 200 kroner til 242 kroner på 2 år. Hva er den årlige vekstfaktoren i en eksponentiell modell?
+
+- [x] $1{,}10$
+  Riktig. $b^2 = \frac{242}{200} = 1{,}21$, så $b = 1{,}21^{\frac{1}{2}} = 1{,}10$. Prisen øker med 10 % per år.
+- [ ] $1{,}105$
+  Du har delt 21 % på 2 år. Hvert år regnes økningen av en høyere pris, så $b = 1{,}21^{\frac{1}{2}}$.
+- [ ] $1{,}21$
+  Det er vekstfaktoren for begge årene til sammen. Per år er $b = 1{,}21^{\frac{1}{2}}$.
+- [ ] $0{,}605$
+  Du har delt $1{,}21$ på 2. Du skal ta roten: $b = 1{,}21^{\frac{1}{2}} = 1{,}10$.

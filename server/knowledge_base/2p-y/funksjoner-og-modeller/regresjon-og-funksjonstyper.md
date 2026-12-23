@@ -123,6 +123,7 @@ Regresjon gir en funksjon som passer best mulig til en tabell med data. Du velge
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v23-LK20.pdf
 - side: 21
 - løsningsforslag: https://matematikk.net/side/2PY_2023_v%C3%A5r_L%C3%98SNING_LK20
+- regel: potensfunksjon
 
 #### a)
 En skole registrerer hvor mange porsjoner frukt og grønt elevene har spist til sammen.
@@ -164,6 +165,7 @@ Tangenten i $(4, P(4))$ har stigningstall omtrent 250. I uke 4 økte antall regi
 ## Øvingsoppgaver
 ### oving-2: Lineær eller eksponentiell?
 - nivå: middels
+- regel: eksponentiell-funksjon, lineaer-funksjon
 
 #### a)
 Tabellen viser antall brukere av en app.
@@ -182,3 +184,106 @@ Differansene er 120, 132, 145 og 160, som ikke er like. Forholdene er $\frac{132
 $$B(x) = 1200 \cdot 1{,}1^x$$
 $$B(10) = 1200 \cdot 1{,}1^{10} \approx 3112$$
 Modellen gir omtrent 3100 brukere etter 10 år, hvis veksten fortsetter likt.
+
+##### Svar
+[modell] uttrykk: 1200*1,1^x
+[brukere etter 10 år] tall: 3112 ± 20
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-funksjon
+
+For $x = 0, 1, 2, 3$ har fire tabeller disse $y$-verdiene. Hvilken passer best med en lineær modell?
+
+- [x] 10, 15, 20, 25
+  Riktig. Differansene er 5, 5 og 5. Lik økning per enhet betyr lineær modell.
+- [ ] 10, 15, 22,5, 33,75
+  Differansene er 5, 7,5 og 11,25. Forholdet er $1{,}5$ hver gang, så her passer en eksponentiell modell.
+- [ ] 10, 20, 40, 80
+  Tallene dobles hver gang. Lik prosentvis økning betyr eksponentiell modell, ikke lineær.
+- [ ] 10, 11, 14, 19
+  Differansene er 1, 3 og 5. De er ikke like, så en lineær modell passer dårlig.
+
+### flervalg-2
+- regel: lineaer-funksjon
+
+RegLin gir $f(x) = 7{,}4x + 4{,}5$ for hvor mange km en løper har løpt til sammen etter $x$ uker. Hva betyr $7{,}4$?
+
+- [x] Løperen legger til omtrent 7,4 km per uke.
+  Riktig. $7{,}4$ er stigningstallet, altså økningen per uke.
+- [ ] Løperen hadde løpt 7,4 km ved start.
+  Verdien ved start er konstantleddet, $f(0) = 4{,}5$. $7{,}4$ er økningen per uke.
+- [ ] Distansen øker med 7,4 % per uke.
+  Stigningstallet er en økning i km, ikke i prosent. En lineær modell legger til like mange km hver uke.
+- [ ] Løperen har løpt 7,4 km etter én uke.
+  Etter én uke er $f(1) = 7{,}4 + 4{,}5 = 11{,}9$ km. $7{,}4$ er økningen per uke.
+
+### flervalg-3
+- regel: eksponentiell-funksjon
+
+En tabell har verdiene 500, 600, 720 og 864 for $x = 0, 1, 2, 3$. Hvilken modell passer?
+
+- [x] $f(x) = 500 \cdot 1{,}2^x$
+  Riktig. Forholdet er $\frac{600}{500} = \frac{720}{600} = \frac{864}{720} = 1{,}2$ hver gang, og startverdien er 500.
+- [ ] $f(x) = 500 \cdot 0{,}2^x$
+  Du har brukt prosenten i stedet for vekstfaktoren. 20 % økning gir $b = 1{,}2$.
+- [ ] $f(x) = 100x + 500$
+  Den passer bare for de to første verdiene. Differansene er 100, 120 og 144, så veksten er ikke lineær.
+- [ ] $f(x) = 1{,}2 \cdot 500^x$
+  Du har byttet om $a$ og $b$. Startverdien står foran, og vekstfaktoren står i potensen: $500 \cdot 1{,}2^x$.
+
+### flervalg-4
+- regel: eksponentiell-funksjon
+
+RegEksp gir $f(x) = 2000 \cdot 0{,}9^x$. Hva forteller $0{,}9$?
+
+- [x] Størrelsen synker med 10 % per enhet.
+  Riktig. $(0{,}9 - 1) \cdot 100\,\% = -10\,\%$.
+- [ ] Størrelsen synker med 90 % per enhet.
+  90 % er det som er igjen, ikke det som forsvinner. Nedgangen er $100\,\% - 90\,\% = 10\,\%$.
+- [ ] Størrelsen synker med 0,9 % per enhet.
+  $0{,}9$ er vekstfaktoren, ikke prosenten. Nedgangen er $(1 - 0{,}9) \cdot 100\,\% = 10\,\%$.
+- [ ] Størrelsen øker med 10 % per enhet.
+  En økning på 10 % gir $b = 1{,}1$. Når $b$ er mindre enn 1, synker størrelsen.
+
+### flervalg-5
+- regel: potensfunksjon
+
+Hvilken funksjon er en potensfunksjon?
+
+- [x] $f(x) = 3x^2$
+  Riktig. Formen er $a \cdot x^b$ med $a = 3$ og $b = 2$. $x$ står i grunntallet.
+- [ ] $f(x) = 3 \cdot 2^x$
+  Her står $x$ i eksponenten. Det er en eksponentiell funksjon, $a \cdot b^x$.
+- [ ] $f(x) = 2x + 3$
+  Det er en lineær funksjon, $ax + b$. En potensfunksjon har $x$ opphøyd i en konstant.
+- [ ] $f(x) = 3 + x^2$
+  Her er 3 lagt til, ikke ganget med. En potensfunksjon har formen $a \cdot x^b$.
+
+### flervalg-6
+- regel: potensfunksjon
+
+Gitt $f(x) = 2x^3$. Hva er $f(3)$?
+
+- [x] $54$
+  Riktig. $f(3) = 2 \cdot 3^3 = 2 \cdot 27 = 54$.
+- [ ] $18$
+  Du har regnet $2 \cdot 3 \cdot 3$. $3^3$ betyr $3 \cdot 3 \cdot 3 = 27$.
+- [ ] $216$
+  Du har regnet $(2 \cdot 3)^3$. Eksponenten hører bare til $x$: $2 \cdot 3^3$.
+- [ ] $16$
+  Du har regnet $2 \cdot 2^3$ og byttet om $x$ og eksponenten. I $a \cdot x^b$ setter du inn for $x$: $2 \cdot 3^3$.
+
+### flervalg-7
+- regel: omvendt-proporsjonalitet, potensfunksjon
+
+RegPot gir $f(x) = 6000 \cdot x^{-1}$. Hva er $f(4)$?
+
+- [x] $1500$
+  Riktig. $x^{-1} = \frac{1}{x}$, så $f(4) = \frac{6000}{4} = 1500$.
+- [ ] $-24\,000$
+  Du har lest $6000 \cdot x^{-1}$ som $-6000x$. Den negative eksponenten betyr «del på», ikke «minus».
+- [ ] $24\,000$
+  Du har oversett minustegnet i eksponenten. $x^{-1}$ betyr $\frac{1}{x}$, så du deler: $\frac{6000}{4}$.
+- [ ] $-1500$
+  Den negative eksponenten gjør ikke svaret negativt. $4^{-1} = \frac{1}{4}$, så $f(4) = 1500$.

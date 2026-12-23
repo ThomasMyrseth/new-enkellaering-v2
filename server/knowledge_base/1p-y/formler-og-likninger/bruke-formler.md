@@ -108,6 +108,7 @@ En formel viser sammenhengen mellom størrelser. Du setter inn det du vet, og re
 ## Øvingsoppgaver
 ### oving-1: Ohms lov
 - nivå: lett
+- regel: ohms-lov
 
 #### a)
 En motstand på $12\,\Omega$ har en strøm på $0{,}5$ A gjennom seg. Hva er spenningen over motstanden?
@@ -119,8 +120,12 @@ Bruk $U = R \cdot I$.
 $$U = 12 \cdot 0{,}5 = 6$$
 Spenningen er 6 V.
 
+##### Svar
+tall: 6
+
 ### oving-2: Strøm i en vannkoker
 - nivå: middels
+- regel: effekt, snu-en-formel
 
 #### a)
 En vannkoker har effekten 2300 W og kobles til 230 V. Hvor stor strøm går gjennom den?
@@ -132,8 +137,12 @@ Snu $P = U \cdot I$ slik at $I$ står alene.
 $$I = \frac{P}{U} = \frac{2300}{230} = 10$$
 Strømmen er 10 A.
 
+##### Svar
+tall: 10
+
 ### oving-3: Hvor mye maling?
 - nivå: middels
+- regel: malingsforbruk
 
 #### a)
 En vegg på 36 m² skal males med to strøk. Malingen dekker 8 m² per liter. Hvor mange liter maling trengs?
@@ -144,3 +153,105 @@ Sett inn $A = 36$, $n = 2$ og $d = 8$ i malingsformelen.
 ##### Løsning
 $$\frac{36 \cdot 2}{8} = \frac{72}{8} = 9$$
 Det trengs 9 liter maling.
+
+##### Svar
+tall: 9
+
+## Flervalg
+### flervalg-1
+- regel: ohms-lov
+
+En motstand på $23\,\Omega$ har en strøm på 10 A gjennom seg. Hva er spenningen?
+
+- [x] 230 V
+  Riktig. $U = R \cdot I = 23 \cdot 10 = 230$ V.
+- [ ] 2,3 V
+  Du har delt $R$ på $I$. Ohms lov er $U = R \cdot I$, så du ganger.
+- [ ] 0,43 V
+  Du har delt $I$ på $R$. Spenningen er resistansen ganget med strømmen.
+- [ ] 33 V
+  Du har lagt sammen 23 og 10. Ohms lov er et produkt: $U = R \cdot I$.
+
+### flervalg-2
+- regel: effekt
+
+En panelovn kobles til 230 V og trekker 6 A. Hva er effekten?
+
+- [x] 1380 W
+  Riktig. $P = U \cdot I = 230 \cdot 6 = 1380$ W.
+- [ ] 38,3 W
+  Du har delt spenningen på strømmen. Det gir resistansen i ohm, ikke effekten. Effekten er $P = U \cdot I$.
+- [ ] 236 W
+  Du har lagt sammen 230 og 6. Effekten er spenning ganget med strøm.
+- [ ] 1,38 W
+  Du har regnet ut effekten i kW, men skrevet W. 1,38 kW er 1380 W.
+
+### flervalg-3
+- regel: effekt, snu-en-formel
+
+En vannkoker på 2 kW kobles til 230 V. Hvor stor er strømmen, omtrent?
+
+- [x] 8,7 A
+  Riktig. Gjør om til watt først: 2 kW er 2000 W. $I = \frac{P}{U} = \frac{2000}{230} \approx 8{,}7$ A.
+- [ ] 0,0087 A
+  Du har satt inn 2 i stedet for 2000 W. Gjør om kW til W før du regner med volt og ampere.
+- [ ] 115 A
+  Du har delt spenningen på 2 kW. Snu formelen riktig: $I = \frac{P}{U}$, med $P$ i watt.
+- [ ] 460 000 A
+  Du har ganget $P$ med $U$. Snu $P = U \cdot I$ ved å dele begge sider på $U$.
+
+### flervalg-4
+- regel: malingsforbruk
+
+En vegg på 30 m² skal ha to strøk. Malingen dekker 10 m² per liter. Hvor mye maling trengs?
+
+- [x] 6 L
+  Riktig. $\text{liter} = \frac{A \cdot n}{d} = \frac{30 \cdot 2}{10} = 6$ L.
+- [ ] 3 L
+  Du har glemt de to strøkene. Hele arealet skal dekkes to ganger: $30 \cdot 2 = 60$ m².
+- [ ] 600 L
+  Du har ganget med dekkevnen. Dekkevnen er m² per liter, så du deler på den.
+- [ ] 0,17 L
+  Du har snudd brøken, $\frac{10}{30 \cdot 2}$. Arealet ganger antall strøk står i telleren, dekkevnen i nevneren.
+
+### flervalg-5
+- regel: malingsforbruk
+
+Et tak på 45 m² skal ha to strøk. Malingen dekker 8 m² per liter og selges i spann på 3 liter. Hvor mange spann må du kjøpe?
+
+- [x] 4 spann
+  Riktig. $\frac{45 \cdot 2}{8} = 11{,}25$ L, og $\frac{11{,}25}{3} = 3{,}75$. Du må runde opp til 4 spann.
+- [ ] 3 spann
+  Du har rundet ned. 3 spann er bare 9 liter, og du trenger 11,25 liter. Rund alltid opp når du kjøper.
+- [ ] 2 spann
+  Du har glemt de to strøkene. Med to strøk trengs $\frac{45 \cdot 2}{8} = 11{,}25$ L.
+- [ ] 12 spann
+  Du har tatt antall liter som antall spann. Hvert spann rommer 3 liter, så del 11,25 på 3 og rund opp.
+
+### flervalg-6
+- regel: snu-en-formel
+
+Hvilken formel får du når du snur Ohms lov $U = R \cdot I$ slik at $I$ står alene?
+
+- [x] $I = \frac{U}{R}$
+  Riktig. Del begge sider på $R$: $\frac{U}{R} = I$.
+- [ ] $I = \frac{R}{U}$
+  Brøken er snudd feil vei. Sjekk med tall: $U = 230$ og $R = 23$ gir $I = \frac{230}{23} = 10$ A.
+- [ ] $I = U \cdot R$
+  $I$ er ganget med $R$. For å få $I$ alene må du dele på $R$, ikke gange.
+- [ ] $I = U - R$
+  $R$ og $I$ er ganget sammen, ikke lagt sammen. Da må du dele på $R$.
+
+### flervalg-7
+- regel: snu-en-formel, malingsforbruk
+
+Du har 12 liter maling som dekker 9 m² per liter. Du skal male to strøk. Hvor stort areal kan du male?
+
+- [x] 54 m²
+  Riktig. Snu formelen: $A = \frac{\text{liter} \cdot d}{n} = \frac{12 \cdot 9}{2} = 54$ m².
+- [ ] 216 m²
+  Du har ganget med antall strøk. To strøk betyr at malingen rekker over halvparten så stort areal, så du deler på 2.
+- [ ] 108 m²
+  Du har glemt de to strøkene. 12 liter dekker 108 m² én gang, altså 54 m² med to strøk.
+- [ ] 2,7 m²
+  Du har satt inn tallene på feil plass, $\frac{12 \cdot 2}{9}$. Snu formelen først: $A = \frac{\text{liter} \cdot d}{n}$.

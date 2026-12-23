@@ -147,6 +147,7 @@ Prisen stiger med mindre enn 8 % hvert år, og den prosentvise økningen blir mi
 ## Øvingsoppgaver
 ### oving-2: Opp og ned
 - nivå: middels
+- regel: flere-endringer, vekstfaktor
 
 #### a)
 En aksje stiger med 30 % og faller deretter med 30 %. Hvor mange prosent har verdien endret seg til sammen?
@@ -157,3 +158,119 @@ Gang sammen vekstfaktorene $1{,}30$ og $0{,}70$.
 ##### Løsning
 $$1{,}30 \cdot 0{,}70 = 0{,}91$$
 Verdien har falt med 9 % til sammen.
+
+##### Svar
+tall: -9
+
+## Flervalg
+### flervalg-1
+- regel: vekstfaktor
+
+Hva er vekstfaktoren ved en økning på 5 %?
+
+- [x] $1{,}05$
+  Riktig. $V = 1 + \frac{5}{100} = 1{,}05$.
+- [ ] $1{,}5$
+  $1{,}5$ er vekstfaktoren ved en økning på 50 %. Ved 5 % er $\frac{5}{100} = 0{,}05$, så $V = 1{,}05$.
+- [ ] $0{,}05$
+  $0{,}05$ er bare økningen. Vekstfaktoren tar med hele den gamle verdien også: $1 + 0{,}05$.
+- [ ] $0{,}95$
+  $0{,}95$ er vekstfaktoren ved en nedgang på 5 %. Ved økning legger du til: $1 + 0{,}05$.
+
+### flervalg-2
+- regel: vekstfaktor
+
+Prisen på en vare settes ned med 15 %. Hva er vekstfaktoren?
+
+- [x] $0{,}85$
+  Riktig. $V = 1 - \frac{15}{100} = 0{,}85$. Du har 85 % av prisen igjen.
+- [ ] $0{,}15$
+  $0{,}15$ er det som forsvinner. Vekstfaktoren er det som er igjen: $1 - 0{,}15$.
+- [ ] $1{,}15$
+  $1{,}15$ er vekstfaktoren ved en økning på 15 %. Ved nedgang trekker du fra: $1 - 0{,}15$.
+- [ ] $0{,}985$
+  $0{,}985$ er vekstfaktoren ved en nedgang på 1,5 %. 15 % er $0{,}15$, så $V = 1 - 0{,}15$.
+
+### flervalg-3
+- regel: vekstfaktor
+
+Hva betyr vekstfaktoren $V = 0{,}92$?
+
+- [x] En nedgang på 8 %
+  Riktig. $(0{,}92 - 1) \cdot 100\,\% = -8\,\%$. Du har 92 % igjen, så 8 % har forsvunnet.
+- [ ] En nedgang på 92 %
+  92 % er det som er igjen, ikke det som forsvant. Nedgangen er $100\,\% - 92\,\% = 8\,\%$.
+- [ ] En økning på 8 %
+  En økning på 8 % gir $V = 1{,}08$. Når $V$ er mindre enn 1, er det en nedgang.
+- [ ] En nedgang på $0{,}08$ %
+  Du har glemt å gange med $100\,\%$. $1 - 0{,}92 = 0{,}08$, og det er 8 %.
+
+### flervalg-4
+- regel: ny-verdi, vekstfaktor
+
+En sykkel koster 6000 kroner og settes ned med 30 %. Hva koster sykkelen nå?
+
+- [x] 4200 kroner
+  Riktig. $V = 0{,}70$, og $6000 \cdot 0{,}70 = 4200$.
+- [ ] 1800 kroner
+  1800 kroner er avslaget, $6000 \cdot 0{,}30$. Gang med vekstfaktoren $0{,}70$ for å få den nye prisen.
+- [ ] 7800 kroner
+  Du har brukt vekstfaktoren for økning, $1{,}30$. Prisen settes ned, så $V = 0{,}70$.
+- [ ] 5970 kroner
+  Du har trukket fra 30 kroner. Prosent er ikke kroner: $6000 \cdot 0{,}70 = 4200$.
+
+### flervalg-5
+- regel: flere-endringer
+
+En vare koster 800 kroner. Prisen øker først med 10 % og settes så ned med 25 %. Hva koster varen nå?
+
+- [x] 660 kroner
+  Riktig. $800 \cdot 1{,}10 \cdot 0{,}75 = 660$.
+- [ ] 680 kroner
+  Du har slått sammen prosentene til en nedgang på 15 %. Hver endring regnes av prisen etter forrige endring, så gang vekstfaktorene.
+- [ ] 220 kroner
+  Du har ganget med $0{,}25$, som er nedgangen. Vekstfaktoren ved 25 % nedgang er $0{,}75$.
+- [ ] 880 kroner
+  Det er prisen etter bare den første endringen. Gang også med $0{,}75$ for nedgangen.
+
+### flervalg-6
+- regel: flere-endringer
+
+En aksje stiger med 50 % og faller deretter med 50 %. Hva er den samlede endringen?
+
+- [x] En nedgang på 25 %
+  Riktig. $1{,}50 \cdot 0{,}50 = 0{,}75$, og $(0{,}75 - 1) \cdot 100\,\% = -25\,\%$.
+- [ ] Ingen endring
+  Du har lagt sammen prosentene. Nedgangen regnes av en høyere verdi, så den er større i kroner enn økningen.
+- [ ] En nedgang på 75 %
+  $0{,}75$ betyr at 75 % er igjen. Nedgangen er $100\,\% - 75\,\% = 25\,\%$.
+- [ ] En økning på 25 %
+  Den samlede vekstfaktoren er $0{,}75$. Den er mindre enn 1, så det er en nedgang.
+
+### flervalg-7
+- regel: samme-prosent-n-ganger
+
+Du setter 20 000 kroner i banken med 3 % rente per år. Hvor mye har du etter 4 år?
+
+- [x] Omtrent 22 510 kroner
+  Riktig. $20\,000 \cdot 1{,}03^4 \approx 22\,510$.
+- [ ] 22 400 kroner
+  Du har lagt sammen til 12 %. Du får renter på rentene, så bruk $1{,}03^4$.
+- [ ] 82 400 kroner
+  Du har regnet $1{,}03 \cdot 4$ i stedet for $1{,}03^4$. Bruk potenstasten.
+- [ ] 20 600 kroner
+  Det er beløpet etter bare ett år. Etter fire år ganger du med $1{,}03$ fire ganger.
+
+### flervalg-8
+- regel: samme-prosent-n-ganger, vekstfaktor
+
+En bil er verdt 300 000 kroner og taper 10 % av verdien hvert år. Hva er bilen verdt etter 3 år?
+
+- [x] 218 700 kroner
+  Riktig. $V = 0{,}90$, og $300\,000 \cdot 0{,}90^3 = 218\,700$.
+- [ ] 210 000 kroner
+  Du har lagt sammen til 30 %. Hvert år regnes tapet av en lavere verdi, så bruk $0{,}90^3$.
+- [ ] 270 000 kroner
+  Det er verdien etter bare ett år. Etter tre år ganger du med $0{,}90$ tre ganger.
+- [ ] 300 kroner
+  Du har brukt $0{,}10$, som er tapet. Vekstfaktoren er det som er igjen, $0{,}90$.
