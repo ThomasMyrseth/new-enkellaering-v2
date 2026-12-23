@@ -118,6 +118,7 @@ Kvadratsetningene er tre snarveier for å gange ut spesielle parenteser. De kan 
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v23_del1.pdf
 - side: 5
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_utrinn_V%C3%A5r_23
+- regel: forste-kvadratsetning
 
 #### a)
 Et kvadrat $ABCD$ har sider med lengde $x + 5$. Kvadratet er delt i fire deler: et kvadrat med side $x$, et kvadrat med side $5$ og to rektangler med sider $x$ og $5$. Asle påstår at arealet av $ABCD$ kan skrives som $x^2 + 10x + 25$.
@@ -137,6 +138,7 @@ Begge måtene gir samme uttrykk, så Asle har rett.
 ## Øvingsoppgaver
 ### oving-3: Bruk kvadratsetningene
 - nivå: lett
+- regel: forste-kvadratsetning, andre-kvadratsetning, tredje-kvadratsetning
 
 #### a)
 Regn ut $(x + 4)^2$.
@@ -147,6 +149,9 @@ Første kvadratsetning med $a = x$ og $b = 4$.
 ##### Løsning
 $$(x + 4)^2 = x^2 + 8x + 16$$
 
+##### Svar
+uttrykk: x^2 + 8x + 16
+
 #### b)
 Regn ut $(3a - 2)^2$.
 
@@ -155,6 +160,9 @@ Andre kvadratsetning. Kvadratet av $3a$ er $9a^2$.
 
 ##### Løsning
 $$(3a - 2)^2 = 9a^2 - 2 \cdot 3a \cdot 2 + 4 = 9a^2 - 12a + 4$$
+
+##### Svar
+uttrykk: 9a^2 - 12a + 4
 
 #### c)
 Regn ut $(x + 6)(x - 6)$.
@@ -165,8 +173,12 @@ Tredje kvadratsetning.
 ##### Løsning
 $$(x + 6)(x - 6) = x^2 - 36$$
 
+##### Svar
+uttrykk: x^2 - 36
+
 ### oving-4: Hoderegning med kvadratsetningene
 - nivå: middels
+- regel: forste-kvadratsetning, andre-kvadratsetning, tredje-kvadratsetning
 
 #### a)
 Regn ut uten kalkulator: $41^2$, $29 \cdot 31$ og $98^2$.
@@ -179,8 +191,14 @@ $$41^2 = 40^2 + 2 \cdot 40 + 1 = 1600 + 80 + 1 = 1681$$
 $$29 \cdot 31 = 30^2 - 1^2 = 900 - 1 = 899$$
 $$98^2 = 100^2 - 2 \cdot 100 \cdot 2 + 2^2 = 10\,000 - 400 + 4 = 9604$$
 
+##### Svar
+[41²] tall: 1681
+[29 · 31] tall: 899
+[98²] tall: 9604
+
 ### oving-5: Faktoriser og forkort
 - nivå: vanskelig
+- regel: tredje-kvadratsetning, forste-kvadratsetning
 
 #### a)
 Forkort brøken $$\frac{x^2 - 16}{x^2 + 8x + 16}$$
@@ -191,3 +209,119 @@ Faktoriser telleren med tredje kvadratsetning og nevneren med første kvadratset
 ##### Løsning
 $$\frac{x^2 - 16}{x^2 + 8x + 16} = \frac{(x + 4)(x - 4)}{(x + 4)^2} = \frac{x - 4}{x + 4}$$
 Dette gjelder for $x \neq -4$.
+
+##### Svar
+uttrykk: (x - 4)/(x + 4)
+
+## Flervalg
+### flervalg-1
+- regel: forste-kvadratsetning
+
+Regn ut $(x + 5)^2$.
+
+- [x] $x^2 + 10x + 25$
+  Riktig. $a^2 + 2ab + b^2$ med $a = x$ og $b = 5$: $x^2 + 2 \cdot x \cdot 5 + 25 = x^2 + 10x + 25$.
+- [ ] $x^2 + 25$
+  Du har glemt det dobbelte produktet $2ab = 2 \cdot x \cdot 5 = 10x$. Du kan ikke kvadrere hvert ledd for seg.
+- [ ] $x^2 + 5x + 25$
+  Du har tatt med $ab = 5x$ bare én gang. Det midterste leddet er $2ab = 10x$.
+- [ ] $x^2 + 10x + 10$
+  Du har regnet $5^2$ som $5 \cdot 2 = 10$. Riktig er $5^2 = 25$.
+
+### flervalg-2
+- regel: forste-kvadratsetning
+
+Regn ut $(2x + 3)^2$.
+
+- [x] $4x^2 + 12x + 9$
+  Riktig. $(2x)^2 = 4x^2$, $2 \cdot 2x \cdot 3 = 12x$ og $3^2 = 9$.
+- [ ] $2x^2 + 12x + 9$
+  Du har ikke kvadrert hele første ledd. $(2x)^2 = 2x \cdot 2x = 4x^2$.
+- [ ] $4x^2 + 6x + 9$
+  Du har glemt å doble produktet. $2ab = 2 \cdot 2x \cdot 3 = 12x$.
+- [ ] $4x^2 + 9$
+  Det dobbelte produktet $2ab = 12x$ mangler. Sjekk med $x = 1$: $5^2 = 25$, men $4 + 9 = 13$.
+
+### flervalg-3
+- regel: andre-kvadratsetning
+
+Regn ut $(x - 4)^2$.
+
+- [x] $x^2 - 8x + 16$
+  Riktig. $a^2 - 2ab + b^2 = x^2 - 2 \cdot x \cdot 4 + 16$. Det siste leddet er pluss, fordi $(-4) \cdot (-4) = 16$.
+- [ ] $x^2 - 8x - 16$
+  Det siste leddet skal være pluss. Minus ganger minus gir pluss: $(-4) \cdot (-4) = +16$.
+- [ ] $x^2 - 16$
+  Det midterste leddet $-2ab = -8x$ mangler, og fortegnet på $16$ er feil.
+- [ ] $x^2 + 8x + 16$
+  Dette er $(x + 4)^2$. Med minus i parentesen blir det midterste leddet $-8x$.
+
+### flervalg-4
+- regel: tredje-kvadratsetning
+
+Regn ut $(x + 7)(x - 7)$.
+
+- [x] $x^2 - 49$
+  Riktig. Konjugatsetningen gir $a^2 - b^2 = x^2 - 7^2 = x^2 - 49$. De midterste leddene $-7x$ og $+7x$ blir borte.
+- [ ] $x^2 + 49$
+  Fortegnet er feil. $7 \cdot (-7) = -49$.
+- [ ] $x^2 - 14$
+  Du har regnet $7^2$ som $7 \cdot 2 = 14$. Riktig er $7^2 = 49$.
+- [ ] $x^2 - 14x + 49$
+  Dette er andre kvadratsetning, $(x - 7)^2$. Her er det én parentes med pluss og én med minus, og da forsvinner de midterste leddene.
+
+### flervalg-5
+- regel: forste-kvadratsetning
+
+Regn ut $51^2$ uten kalkulator ved å skrive $51 = 50 + 1$.
+
+- [x] $2601$
+  Riktig. $(50 + 1)^2 = 50^2 + 2 \cdot 50 \cdot 1 + 1^2 = 2500 + 100 + 1 = 2601$.
+- [ ] $2501$
+  Du har glemt det dobbelte produktet $2 \cdot 50 \cdot 1 = 100$. Overslag: $51^2$ må være godt over $2500$.
+- [ ] $2551$
+  Du har tatt med $50 \cdot 1 = 50$ bare én gang. Det midterste leddet er $2 \cdot 50 \cdot 1 = 100$.
+- [ ] $2600$
+  Du har glemt det siste leddet, $1^2 = 1$.
+
+### flervalg-6
+- regel: tredje-kvadratsetning
+
+Regn ut $39 \cdot 41$ uten kalkulator ved å skrive det som $(40 - 1)(40 + 1)$.
+
+- [x] $1599$
+  Riktig. $(40 - 1)(40 + 1) = 40^2 - 1^2 = 1600 - 1 = 1599$.
+- [ ] $1601$
+  Du har lagt til $1^2$. Konjugatsetningen gir $a^2 - b^2$, med minus.
+- [ ] $1600$
+  Du har glemt å trekke fra $1^2 = 1$.
+- [ ] $1598$
+  Du har trukket fra $2 \cdot 1$. Det skal være $1^2 = 1$.
+
+### flervalg-7
+- regel: tredje-kvadratsetning
+
+Faktoriser $x^2 - 36$.
+
+- [x] $(x + 6)(x - 6)$
+  Riktig. To kvadrater med minus mellom: $x^2 - 6^2 = (x + 6)(x - 6)$. Sjekk: $x^2 - 6x + 6x - 36 = x^2 - 36$.
+- [ ] $(x - 6)^2$
+  Gang ut: $(x - 6)^2 = x^2 - 12x + 36$. Det er ikke det samme som $x^2 - 36$.
+- [ ] $(x + 6)^2$
+  Gang ut: $(x + 6)^2 = x^2 + 12x + 36$. Her trengs én parentes med pluss og én med minus.
+- [ ] $(x + 18)(x - 18)$
+  Du har delt $36$ på $2$. Du trenger tallet som ganget med seg selv gir $36$, altså $6$.
+
+### flervalg-8
+- regel: forste-kvadratsetning
+
+Faktoriser $x^2 + 10x + 25$.
+
+- [x] $(x + 5)^2$
+  Riktig. $a = x$ og $b = 5$, og $2ab = 2 \cdot x \cdot 5 = 10x$ stemmer med det midterste leddet.
+- [ ] $(x + 5)(x - 5)$
+  Gang ut: det gir $x^2 - 25$. Det midterste leddet $10x$ forsvinner.
+- [ ] $(x - 5)^2$
+  Gang ut: det gir $x^2 - 10x + 25$. Med pluss i det midterste leddet blir det $(x + 5)^2$.
+- [ ] $(x + 10)^2$
+  Du har brukt tallet foran $x$ som $b$. Gang ut: $(x + 10)^2 = x^2 + 20x + 100$. Her er $b = 5$, fordi $5^2 = 25$.

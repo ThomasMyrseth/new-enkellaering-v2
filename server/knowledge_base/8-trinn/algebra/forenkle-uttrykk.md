@@ -106,6 +106,7 @@ rekkefølge: 2
 ## Øvingsoppgaver
 ### oving-4: Samle like ledd
 - nivå: lett
+- regel: samle-like-ledd
 
 #### a)
 Forenkle $7x - 2x + 3$ og $2a + 3b + 4a - b$.
@@ -117,8 +118,13 @@ Samle ledd med $x$ for seg, ledd med $a$ for seg og ledd med $b$ for seg.
 $$7x - 2x + 3 = 5x + 3$$
 $$2a + 3b + 4a - b = 6a + 2b$$
 
+##### Svar
+[7x − 2x + 3] uttrykk: 5x + 3
+[2a + 3b + 4a − b] uttrykk: 6a + 2b
+
 ### oving-5: Parenteser
 - nivå: middels
+- regel: gange-ut-parentes, minus-foran-parentes
 
 #### a)
 Forenkle $4(2x - 3) - 5x$ og $10 - (3y - 2)$.
@@ -130,8 +136,13 @@ Gang ut parentesen først. Minus foran en parentes bytter fortegn på alle ledde
 $$4(2x - 3) - 5x = 8x - 12 - 5x = 3x - 12$$
 $$10 - (3y - 2) = 10 - 3y + 2 = 12 - 3y$$
 
+##### Svar
+[4(2x − 3) − 5x] uttrykk: 3x - 12
+[10 − (3y − 2)] uttrykk: 12 - 3y
+
 ### oving-6: Omkrets av et rektangel
 - nivå: vanskelig
+- regel: gange-ut-parentes, samle-like-ledd
 
 #### a)
 Et rektangel har sidene $x + 3$ og $2x - 1$ (i cm). Skriv et forenklet uttrykk for omkretsen.
@@ -141,6 +152,9 @@ Omkretsen er to ganger den ene siden pluss to ganger den andre.
 
 ##### Løsning
 $$O = 2(x + 3) + 2(2x - 1) = 2x + 6 + 4x - 2 = 6x + 4$$
+
+##### Svar
+uttrykk: 6x + 4
 
 #### b)
 Finn omkretsen når $x = 5$, og kontroller svaret ved å regne ut sidene.
@@ -152,6 +166,9 @@ Sett inn $x = 5$ i uttrykket. Regn så ut sidene $x + 3$ og $2x - 1$ hver for se
 $$O = 6 \cdot 5 + 4 = 34$$
 Sidene er $8$ cm og $9$ cm, og $2 \cdot 8 + 2 \cdot 9 = 34$. Omkretsen er 34 cm.
 
+##### Svar
+tall: 34
+
 #### c)
 For hvilke verdier av $x$ gir uttrykket mening som et rektangel?
 
@@ -160,3 +177,88 @@ Begge sidene må være lengre enn 0.
 
 ##### Løsning
 $x + 3 > 0$ og $2x - 1 > 0$. Den siste gir $x > 0{,}5$, og da er også den første oppfylt. Uttrykket gir mening for $x > 0{,}5$.
+
+## Flervalg
+### flervalg-1
+- regel: samle-like-ledd
+
+Forenkle $5x + 3 - 2x + 4$.
+
+- [x] $3x + 7$
+  Riktig. Ta $x$-leddene for seg og tallene for seg: $5x - 2x = 3x$ og $3 + 4 = 7$.
+- [ ] $7x + 7$
+  Du har glemt minus foran $2x$. Minustegnet hører til leddet, så $5x - 2x = 3x$.
+- [ ] $10$
+  Du har slått sammen alle leddene til ett tall. Bare like ledd kan slås sammen: $x$-leddene for seg og tallene for seg.
+- [ ] $3x - 1$
+  Du har latt minus foran $2x$ gjelde også for $4$. Minustegnet hører bare til $2x$, så tallene blir $3 + 4 = 7$.
+
+### flervalg-2
+- regel: samle-like-ledd
+
+Forenkle $4a + 2b - a$.
+
+- [x] $3a + 2b$
+  Riktig. $4a - a = 3a$, og $2b$ blir stående fordi $b$ er en annen bokstav.
+- [ ] $4 + 2b$
+  Du har regnet $4a - a = 4$. Husk at $a$ er $1a$, så $4a - 1a = 3a$.
+- [ ] $5a + 2b$
+  Du har glemt minus foran $a$. Minustegnet hører til $a$, så $4a - a = 3a$.
+- [ ] $5ab$
+  Du har slått sammen ledd med ulike bokstaver. $a$ og $b$ er som epler og bananer. Samle $a$-ene for seg: $3a + 2b$.
+
+### flervalg-3
+- regel: gange-ut-parentes
+
+Gang ut $3(x + 4)$.
+
+- [x] $3x + 12$
+  Riktig. Gang $3$ med begge leddene: $3 \cdot x + 3 \cdot 4 = 3x + 12$.
+- [ ] $3x + 4$
+  Du har bare ganget det første leddet. Sjekk med $x = 2$: $3(2 + 4) = 18$, men $3 \cdot 2 + 4 = 10$.
+- [ ] $x + 12$
+  Du har bare ganget det andre leddet. Tallet foran parentesen skal ganges med hvert ledd: $3x + 12$.
+- [ ] $3x + 7$
+  Du har lagt $3$ til $4$ i stedet for å gange. $3(x + 4)$ er tre ganger hele parentesen: $3x + 12$.
+
+### flervalg-4
+- regel: gange-ut-parentes, samle-like-ledd
+
+Forenkle $2(3x - 5) + 4x$.
+
+- [x] $10x - 10$
+  Riktig. $2(3x - 5) = 6x - 10$. Så samler du $x$-leddene: $6x + 4x = 10x$.
+- [ ] $10x - 5$
+  Du har bare ganget det første leddet i parentesen. Også $-5$ skal ganges med $2$: $6x - 10 + 4x = 10x - 10$.
+- [ ] $7x - 10$
+  Du har glemt å gange $3x$ med $2$. Begge leddene skal ganges: $6x - 10 + 4x = 10x - 10$.
+- [ ] $10x + 10$
+  Du har mistet fortegnet. $2 \cdot (-5) = -10$, så svaret er $10x - 10$.
+
+### flervalg-5
+- regel: minus-foran-parentes
+
+Forenkle $-(x - 5)$.
+
+- [x] $-x + 5$
+  Riktig. Minus foran parentesen bytter fortegn på alle leddene inni: $x$ blir $-x$, og $-5$ blir $+5$.
+- [ ] $-x - 5$
+  Du har bare byttet fortegn på det første leddet. Også $-5$ skal bytte fortegn og bli $+5$.
+- [ ] $x - 5$
+  Du har fjernet parentesen uten å bytte fortegn. Minus foran en parentes betyr at hele innholdet skal trekkes fra.
+- [ ] $x + 5$
+  Du har bare byttet fortegn på det andre leddet. Også $x$ skal bytte fortegn og bli $-x$.
+
+### flervalg-6
+- regel: minus-foran-parentes, samle-like-ledd
+
+Forenkle $7 - (2x + 4)$.
+
+- [x] $3 - 2x$
+  Riktig. Bytt fortegn på begge leddene inni: $7 - 2x - 4 = 3 - 2x$.
+- [ ] $11 - 2x$
+  Du har bare byttet fortegn på $2x$. Også $4$ skal trekkes fra: $7 - 2x - 4 = 3 - 2x$.
+- [ ] $3 + 2x$
+  Du har bare byttet fortegn på $4$. Også $2x$ skal trekkes fra, så det blir $-2x$.
+- [ ] $11 + 2x$
+  Du har fjernet parentesen uten å bytte fortegn. Minus foran parentesen bytter fortegn på alle leddene inni.

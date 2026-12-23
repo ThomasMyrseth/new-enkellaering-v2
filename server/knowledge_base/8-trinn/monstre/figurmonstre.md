@@ -127,6 +127,7 @@ I et figurmønster vokser figurene etter en regel. Ved å telle hvordan figurene
 ## Øvingsoppgaver
 ### oving-4: Fyrstikkvadrater
 - nivå: lett
+- regel: kvadrater-pa-rekke-med-fyrstikker
 
 #### a)
 Figur 1 er ett kvadrat laget av 4 fyrstikker. Figur 2 er to kvadrater på rekke (7 fyrstikker), og figur 3 er tre kvadrater på rekke (10 fyrstikker). Hvor mange fyrstikker trengs i figur 4 og figur 5?
@@ -137,8 +138,13 @@ Hvor mange nye fyrstikker trengs for hvert nytt kvadrat?
 ##### Løsning
 Hvert nytt kvadrat trenger 3 nye fyrstikker. Figur 4 trenger $10 + 3 = 13$, og figur 5 trenger $13 + 3 = 16$.
 
+##### Svar
+[figur 4] tall: 13
+[figur 5] tall: 16
+
 ### oving-5: Ramme rundt et kvadrat
 - nivå: middels
+- regel: ulike-blikk-gir-like-uttrykk
 
 #### a)
 Figur $n$ består av et kvadrat med $n \cdot n$ hvite fliser og en ramme av grå fliser rundt. Hvor mange grå fliser er det i figur 1, 2 og 3?
@@ -148,6 +154,11 @@ Hele figuren er et kvadrat med side $n + 2$. Trekk fra de hvite flisene.
 
 ##### Løsning
 Figur 1: $3^2 - 1^2 = 8$. Figur 2: $4^2 - 2^2 = 12$. Figur 3: $5^2 - 3^2 = 16$.
+
+##### Svar
+[figur 1] tall: 8
+[figur 2] tall: 12
+[figur 3] tall: 16
 
 #### b)
 Finn et uttrykk for antall grå fliser i figur $n$, og bruk det til å finne antallet i figur 10.
@@ -160,8 +171,13 @@ Fire sider med $n$ fliser og fire hjørner gir
 $$G(n) = 4n + 4$$
 Figur 10: $G(10) = 4 \cdot 10 + 4 = 44$ grå fliser.
 
+##### Svar
+[G(n)] uttrykk: 4n + 4
+[figur 10] tall: 44
+
 ### oving-6: Prikker i rektangler
 - nivå: vanskelig
+- regel: rektangler-med-n-rader-og-n-1-kolonner
 
 #### a)
 Figur $n$ er et rektangel av prikker med $n$ rader og $n + 1$ kolonner. Hvor mange prikker har figur 1, 2, 3, 4 og 15?
@@ -173,6 +189,13 @@ Antall prikker er rader ganger kolonner.
 $P(n) = n(n + 1)$ gir $2, 6, 12, 20$ for figur 1 til 4, og
 $$P(15) = 15 \cdot 16 = 240$$
 
+##### Svar
+[figur 1] tall: 2
+[figur 2] tall: 6
+[figur 3] tall: 12
+[figur 4] tall: 20
+[figur 15] tall: 240
+
 #### b)
 Hvilken figur har 132 prikker?
 
@@ -181,6 +204,9 @@ Finn to tall som ligger etter hverandre og har produkt 132.
 
 ##### Løsning
 $11 \cdot 12 = 132$, så $n(n + 1) = 132$ gir $n = 11$. Figur 11 har 132 prikker.
+
+##### Svar
+[figur nummer] tall: 11
 
 #### c)
 Sammenlign med trekanttallene $1, 3, 6, 10, \ldots$ Hva legger du merke til?
@@ -192,3 +218,102 @@ Del antall prikker på 2.
 $2, 6, 12, 20$ er det dobbelte av $1, 3, 6, 10$. Et rektangel med $n$ rader og $n + 1$ kolonner kan deles i to like trapper, så
 $$n(n + 1) = 2 \cdot \frac{n(n + 1)}{2}$$
 er to ganger trekanttall nummer $n$.
+
+## Flervalg
+### flervalg-1
+- regel: kvadrater-pa-rekke-med-fyrstikker
+
+Figur $n$ er $n$ kvadrater på rekke laget av fyrstikker, og $F(n) = 3n + 1$. Hvor mange fyrstikker trengs i figur $12$?
+
+- [x] $37$
+  Riktig. $F(12) = 3 \cdot 12 + 1 = 37$.
+- [ ] $48$
+  Du har regnet $4$ fyrstikker per kvadrat. Da telles hver felles side to ganger. Hvert nytt kvadrat trenger bare $3$ nye.
+- [ ] $36$
+  Du har glemt den første loddrette fyrstikken helt til venstre. $3 \cdot 12 + 1 = 37$.
+- [ ] $39$
+  Du har regnet $3(12 + 1)$. Det er bare én ekstra fyrstikk, ikke tre: $3 \cdot 12 + 1 = 37$.
+
+### flervalg-2
+- regel: kvadrater-pa-rekke-med-fyrstikker
+
+Med $F(n) = 3n + 1$: hvilken figur bruker $49$ fyrstikker?
+
+- [x] Figur $16$
+  Riktig. $3n + 1 = 49$ gir $3n = 48$ og $n = 16$. Sjekk: $3 \cdot 16 + 1 = 49$.
+- [ ] Figur $148$
+  Du har satt $49$ inn for $n$. Her kjenner du antallet, så du setter formelen lik $49$ og løser for $n$.
+- [ ] Figur $12{,}25$
+  Du har delt $49$ på $4$, som om hvert kvadrat brukte $4$ fyrstikker. Løs $3n + 1 = 49$.
+- [ ] Figur $16{,}7$
+  Du har lagt til $1$ i stedet for å trekke fra og fått $3n = 50$. Trekk fra $1$ på begge sider: $3n = 48$.
+
+### flervalg-3
+- regel: rektangler-med-n-rader-og-n-1-kolonner
+
+Figur $n$ er et rektangel av prikker med $n$ rader og $n + 1$ kolonner. Hvor mange prikker har figur $9$?
+
+- [x] $90$
+  Riktig. $9 \cdot 10 = 90$. Sjekk: $9^2 + 9 = 81 + 9 = 90$.
+- [ ] $82$
+  Du har regnet $n^2 + 1$. Den ekstra kolonnen har $n = 9$ prikker, ikke $1$.
+- [ ] $81$
+  Du har bare tatt med kvadratet $9 \cdot 9$. Den ekstra kolonnen med $9$ prikker kommer i tillegg.
+- [ ] $45$
+  Du har delt på $2$. Det gir trekanttallet, som er halvparten av rektangelet.
+
+### flervalg-4
+- regel: rektangler-med-n-rader-og-n-1-kolonner
+
+Hvilket uttrykk gir antall prikker i et rektangel med $n$ rader og $n + 1$ kolonner?
+
+- [x] $n^2 + n$
+  Riktig. Rader ganger kolonner er $n(n + 1) = n^2 + n$.
+- [ ] $n^2 + 1$
+  Den ekstra kolonnen har $n$ prikker, ikke $1$. Derfor er det $n^2 + n$.
+- [ ] $2n + 1$
+  Du har lagt sammen rader og kolonner. Antall prikker er rader ganger kolonner.
+- [ ] $n^2$
+  Det er bare kvadratet med $n$ rader og $n$ kolonner. Den ekstra kolonnen mangler.
+
+### flervalg-5
+- regel: ulike-blikk-gir-like-uttrykk
+
+Hvilket uttrykk er likt $4 + 3(n - 1)$?
+
+- [x] $3n + 1$
+  Riktig. $4 + 3(n - 1) = 4 + 3n - 3 = 3n + 1$.
+- [ ] $3n + 3$
+  Du har bare ganget $n$ med $3$ og fått $4 + 3n - 1$. Også $-1$ skal ganges med $3$.
+- [ ] $7n - 7$
+  Du har lagt sammen $4$ og $3$ først. Gang ut parentesen før du legger sammen.
+- [ ] $3n + 7$
+  Du har mistet minustegnet. $3 \cdot (-1) = -3$, så det blir $4 - 3$.
+
+### flervalg-6
+- regel: ulike-blikk-gir-like-uttrykk
+
+Rammen av grå fliser rundt et kvadrat kan telles som $2(n + 2) + 2n$. Hvilket uttrykk er likt?
+
+- [x] $4n + 4$
+  Riktig. $2(n + 2) + 2n = 2n + 4 + 2n = 4n + 4$. Det er de fire sidene pluss de fire hjørnene.
+- [ ] $4n + 2$
+  Du har bare ganget $n$ med $2$ i parentesen. Også $2$ skal ganges med $2$: $2n + 4$.
+- [ ] $3n + 2$
+  Du har glemt å gange parentesen med $2$. $2(n + 2)$ er to lange sider.
+- [ ] $4n$
+  Du har glemt hjørnene. $2(n + 2)$ gir $2n + 4$, og de $4$ er hjørneflisene.
+
+### flervalg-7
+- regel: kvadrater-pa-rekke-med-fyrstikker
+
+Figur $1$, $2$ og $3$ har $4$, $7$ og $10$ fyrstikker. Hvilken formel passer for alle tre?
+
+- [x] $F(n) = 3n + 1$
+  Riktig. $F(1) = 4$, $F(2) = 7$ og $F(3) = 10$.
+- [ ] $F(n) = 4n$
+  Den passer for figur $1$, men figur $2$ gir $8$, og figuren har bare $7$. Sjekk alltid flere figurer.
+- [ ] $F(n) = n + 3$
+  Den passer for figur $1$, men figur $2$ gir $5$. Antallet øker med $3$ hver gang, så det skal stå $3n$.
+- [ ] $F(n) = 3n + 4$
+  Du har brukt antallet i figur $1$ som konstantledd. Da gir figur $1$ hele $7$ fyrstikker.

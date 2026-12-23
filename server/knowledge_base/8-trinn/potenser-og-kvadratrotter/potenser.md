@@ -119,6 +119,7 @@ En potens er en kort måte å skrive gjentatt multiplikasjon på. I $2^5$ er 2 g
 ## Øvingsoppgaver
 ### oving-1: Regn ut potensene
 - nivå: lett
+- regel: potens, eksponent-1-og-0, tierpotenser
 
 #### a)
 Regn ut $2^5$, $5^3$, $10^4$ og $7^0$.
@@ -129,8 +130,15 @@ Skriv potensen som et produkt og gang. Husk at alle tall (unntatt 0) opphøyd i 
 ##### Løsning
 $$2^5 = 32 \qquad 5^3 = 125 \qquad 10^4 = 10\,000 \qquad 7^0 = 1$$
 
+##### Svar
+[2^5] tall: 32
+[5^3] tall: 125
+[10^4] tall: 10000
+[7^0] tall: 1
+
 ### oving-2: Potenser og regnerekkefølge
 - nivå: middels
+- regel: potens, negativt-grunntall
 
 #### a)
 Regn ut $3 \cdot 2^3 - 4^2$.
@@ -141,6 +149,9 @@ Regn ut potensene først, så gangingen, til slutt minus.
 ##### Løsning
 $$3 \cdot 2^3 - 4^2 = 3 \cdot 8 - 16 = 24 - 16 = 8$$
 
+##### Svar
+tall: 8
+
 #### b)
 Regn ut $(-1)^7 + (-2)^4$.
 
@@ -149,3 +160,105 @@ Et negativt tall opphøyd i et oddetall blir negativt, og opphøyd i et partall 
 
 ##### Løsning
 $$(-1)^7 + (-2)^4 = -1 + 16 = 15$$
+
+##### Svar
+tall: 15
+
+## Flervalg
+### flervalg-1
+- regel: potens
+
+Hva er $3^4$?
+
+- [x] $81$
+  Riktig. $3^4 = 3 \cdot 3 \cdot 3 \cdot 3 = 81$.
+- [ ] $12$
+  Du har regnet $3 \cdot 4$. En potens er gjentatt ganging: fire treere ganget sammen.
+- [ ] $27$
+  Du har telt gangetegn i stedet for faktorer og regnet $3 \cdot 3 \cdot 3$. Eksponenten $4$ betyr fire faktorer.
+- [ ] $64$
+  Du har byttet om tallene og regnet $4^3$. Grunntallet er $3$, og eksponenten er $4$.
+
+### flervalg-2
+- regel: potens
+
+Regn ut $2 \cdot 3^2$.
+
+- [x] $18$
+  Riktig. Potensen regnes ut først: $3^2 = 9$, og $2 \cdot 9 = 18$.
+- [ ] $36$
+  Du har regnet $2 \cdot 3 = 6$ først og så $6^2$. Uten parentes er det bare $3$ som opphøyes.
+- [ ] $12$
+  Du har regnet $3^2$ som $3 \cdot 2$. $3^2 = 3 \cdot 3 = 9$.
+- [ ] $11$
+  Du har lagt sammen $2$ og $9$. Det står gangetegn: $2 \cdot 9 = 18$.
+
+### flervalg-3
+- regel: eksponent-1-og-0
+
+Regn ut $9^0 + 9^1$.
+
+- [x] $10$
+  Riktig. $9^0 = 1$ og $9^1 = 9$, så summen er $10$.
+- [ ] $9$
+  Du har regnet $9^0 = 0$. Ingen faktorer betyr ikke null: $9^0 = 1$.
+- [ ] $18$
+  Du har regnet $9^0 = 9$. Mønsteret $9^2 = 81$, $9^1 = 9$, $9^0 = 1$ viser at du deler på $9$ for hvert steg ned.
+- [ ] $2$
+  Du har regnet $9^1 = 1$. $9^1$ betyr at $9$ står som faktor én gang, så $9^1 = 9$.
+
+### flervalg-4
+- regel: tierpotenser
+
+Hva er $10^5$?
+
+- [x] $100\,000$
+  Riktig. Eksponenten $5$ gir fem nuller etter $1$-tallet.
+- [ ] $50$
+  Du har regnet $10 \cdot 5$. $10^5$ er fem tiere ganget sammen.
+- [ ] $1\,000\,000$
+  Du har skrevet seks nuller. $10^5$ har fem nuller.
+- [ ] $10\,000$
+  Du har skrevet fire nuller. $10^5$ har fem nuller.
+
+### flervalg-5
+- regel: tierpotenser
+
+Skriv $3 \cdot 10^4$ som et vanlig tall.
+
+- [x] $30\,000$
+  Riktig. $10^4 = 10\,000$, og $3 \cdot 10\,000 = 30\,000$.
+- [ ] $120$
+  Du har regnet $3 \cdot 10 \cdot 4$. $10^4$ er fire tiere ganget sammen, altså $10\,000$.
+- [ ] $3000$
+  Du har skrevet tre nuller. $10^4$ gir fire nuller etter $3$.
+- [ ] $300\,000$
+  Du har skrevet fem nuller. $10^4$ gir fire nuller etter $3$.
+
+### flervalg-6
+- regel: negativt-grunntall
+
+Hva er $-5^2$?
+
+- [x] $-25$
+  Riktig. Uten parentes hører eksponenten bare til $5$: $-(5 \cdot 5) = -25$.
+- [ ] $25$
+  Du har regnet $(-5)^2$. Uten parentes er minus ikke en del av grunntallet.
+- [ ] $-10$
+  Du har regnet $-5 \cdot 2$. $5^2 = 5 \cdot 5 = 25$.
+- [ ] $10$
+  Du har regnet $5 \cdot 2$ og mistet minustegnet. $-5^2 = -(5 \cdot 5) = -25$.
+
+### flervalg-7
+- regel: negativt-grunntall
+
+Regn ut $(-2)^3 + (-3)^2$.
+
+- [x] $1$
+  Riktig. $(-2)^3 = -8$ og $(-3)^2 = 9$, så summen er $-8 + 9 = 1$.
+- [ ] $-17$
+  Du har regnet $(-3)^2$ som $-9$. Minus ganger minus er pluss, så $(-3)^2 = 9$.
+- [ ] $17$
+  Du har regnet $(-2)^3$ som $8$. Med tre minustegn blir det minus til slutt: $(-2)^3 = -8$.
+- [ ] $-1$
+  Du har byttet fortegn på begge: $8 - 9$. Riktig er $-8 + 9 = 1$.

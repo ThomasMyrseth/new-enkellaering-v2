@@ -135,6 +135,7 @@ Med regnereglene kan vi gange ut parenteser, trekke sammen like ledd og faktoris
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del1.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_26
+- regel: gange-to-parenteser
 
 #### a)
 Trapeset $ABCD$ har grunnlinje $AB$ og toppside $CD$, som er parallelle. Høyden i trapeset er $x + 1$. Når vi feller ned normaler fra $C$ og $D$ på $AB$, blir $AB$ delt i tre stykker med lengdene $3$, $x + 1$ og $3$. Toppsiden $CD$ er like lang som det midterste stykket.
@@ -150,9 +151,13 @@ $$A = \frac{(AB + CD) \cdot h}{2} = \frac{(x + 7 + x + 1)(x + 1)}{2} = \frac{(2x
 Kontroll med et rektangel og to trekanter:
 $$(x + 1)^2 + 2 \cdot \frac{3(x + 1)}{2} = x^2 + 2x + 1 + 3x + 3 = x^2 + 5x + 4$$
 
+##### Svar
+uttrykk: x^2 + 5x + 4
+
 ## Øvingsoppgaver
 ### oving-1: Trekk sammen
 - nivå: lett
+- regel: distributiv-lov
 
 #### a)
 Forenkle uttrykket $3(2x - 4) - 2(x - 5)$.
@@ -163,8 +168,12 @@ Gang ut begge parentesene. Husk at minus foran 2 skifter fortegn inne i den andr
 ##### Løsning
 $$3(2x - 4) - 2(x - 5) = 6x - 12 - 2x + 10 = 4x - 2$$
 
+##### Svar
+uttrykk: 4x - 2
+
 ### oving-2: Gang ut og bruk potensregler
 - nivå: middels
+- regel: gange-to-parenteser, potensregler
 
 #### a)
 Gang ut og forenkle $(2x + 3)(x - 4)$.
@@ -175,6 +184,9 @@ Gang hvert ledd i den første parentesen med hvert ledd i den andre.
 ##### Løsning
 $$(2x + 3)(x - 4) = 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$$
 
+##### Svar
+uttrykk: 2x^2 - 5x - 12
+
 #### b)
 Skriv så enkelt som mulig: $$\frac{a^5 \cdot a^2}{a^4}$$
 
@@ -183,3 +195,105 @@ Legg sammen eksponentene i telleren, og trekk så fra eksponenten i nevneren.
 
 ##### Løsning
 $$\frac{a^5 \cdot a^2}{a^4} = \frac{a^7}{a^4} = a^{7 - 4} = a^3$$
+
+##### Svar
+uttrykk: a^3
+
+## Flervalg
+### flervalg-1
+- regel: distributiv-lov
+
+Gang ut parentesen: $4(x - 3)$.
+
+- [x] $4x - 12$
+  Riktig. Tallet foran parentesen ganges med begge leddene: $4 \cdot x = 4x$ og $4 \cdot (-3) = -12$.
+- [ ] $4x - 3$
+  Du har bare ganget det første leddet med $4$. Også $-3$ skal ganges med $4$, og det gir $-12$.
+- [ ] $4x + 12$
+  Fortegnet er feil. $4 \cdot (-3) = -12$, ikke $+12$.
+- [ ] $x - 12$
+  Du har glemt å gange $x$ med $4$. Begge leddene i parentesen skal ganges: $4x - 12$.
+
+### flervalg-2
+- regel: distributiv-lov
+
+Forenkle uttrykket $6x - (2x - 5)$.
+
+- [x] $4x + 5$
+  Riktig. Minus foran parentesen skifter fortegn på begge leddene: $6x - 2x + 5 = 4x + 5$.
+- [ ] $4x - 5$
+  Du har bare skiftet fortegn på det første leddet. Også $-5$ skal skifte fortegn og bli $+5$.
+- [ ] $8x + 5$
+  Du har skrevet $+2x$. Minus foran parentesen gjør $2x$ til $-2x$, så det blir $6x - 2x = 4x$.
+- [ ] $9x$
+  Du har trukket sammen $x$-ledd og tall. Bare like ledd kan trekkes sammen: $4x + 5$ kan ikke skrives enklere.
+
+### flervalg-3
+- regel: gange-to-parenteser
+
+Gang ut og forenkle $(x + 4)(x - 2)$.
+
+- [x] $x^2 + 2x - 8$
+  Riktig. $x \cdot x + x \cdot (-2) + 4 \cdot x + 4 \cdot (-2) = x^2 - 2x + 4x - 8 = x^2 + 2x - 8$.
+- [ ] $x^2 - 8$
+  Du har bare ganget de første og de siste leddene. De to midterste produktene, $-2x$ og $4x$, mangler.
+- [ ] $x^2 + 6x - 8$
+  Du har regnet $-2x + 4x$ som $6x$. Med fortegn blir det $-2x + 4x = 2x$.
+- [ ] $x^2 + 2x + 8$
+  Fortegnet på det siste leddet er feil. $4 \cdot (-2) = -8$.
+
+### flervalg-4
+- regel: faktorisere-ut-en-felles-faktor
+
+Sett den største felles faktoren utenfor en parentes: $6x^2 + 3x$.
+
+- [x] $3x(2x + 1)$
+  Riktig. Begge leddene inneholder $3$ og $x$. $6x^2 = 3x \cdot 2x$ og $3x = 3x \cdot 1$. Sjekk: $3x(2x + 1) = 6x^2 + 3x$.
+- [ ] $3x(2x)$
+  Du har glemt $1$ for leddet $3x$. Gang ut og sjekk: $3x \cdot 2x = 6x^2$. Da mangler $+3x$.
+- [ ] $3(2x^2 + x)$
+  Dette er riktig utregnet, men $x$ er også felles for begge leddene. Den største felles faktoren er $3x$.
+- [ ] $3x(2x + 3)$
+  Du har ikke delt $3x$ på $3x$. Gang ut og sjekk: $3x(2x + 3) = 6x^2 + 9x$, ikke $6x^2 + 3x$.
+
+### flervalg-5
+- regel: potensregler
+
+Regn ut $2^3 \cdot 2^4$ og skriv svaret som én potens.
+
+- [x] $2^7$
+  Riktig. Samme grunntall, og ganging gir pluss i eksponenten: $2^{3 + 4} = 2^7 = 128$.
+- [ ] $2^{12}$
+  Du har ganget eksponentene. Ved ganging av potenser med samme grunntall legger du sammen eksponentene: $3 + 4 = 7$.
+- [ ] $4^7$
+  Du har ganget grunntallene. Grunntallet $2$ skal stå uendret: $2^3 \cdot 2^4 = 2^7$.
+- [ ] $4^{12}$
+  Du har ganget både grunntallene og eksponentene. Riktig er å beholde grunntallet og legge sammen eksponentene: $2^7$.
+
+### flervalg-6
+- regel: potensregler
+
+Skriv så enkelt som mulig: $$\frac{x^8}{x^2}$$
+
+- [x] $x^6$
+  Riktig. Deling gir minus i eksponenten: $x^{8 - 2} = x^6$.
+- [ ] $x^4$
+  Du har delt eksponentene. Ved deling trekker du fra: $8 - 2 = 6$.
+- [ ] $x^{10}$
+  Du har lagt sammen eksponentene. Det gjør du ved ganging. Ved deling trekker du fra: $x^6$.
+- [ ] $x^{16}$
+  Du har ganget eksponentene. Det gjelder potens av potens. Ved deling trekker du fra: $x^6$.
+
+### flervalg-7
+- regel: regnerekkefolge
+
+Regn ut $5 + 2 \cdot 3^2$.
+
+- [x] $23$
+  Riktig. Potensen først: $3^2 = 9$. Så ganging: $2 \cdot 9 = 18$. Til slutt pluss: $5 + 18 = 23$.
+- [ ] $63$
+  Du har regnet $5 + 2 = 7$ først. Ganging og potens kommer før pluss, så $7 \cdot 9$ er feil.
+- [ ] $41$
+  Du har regnet $(2 \cdot 3)^2 = 36$. Potensen gjelder bare $3$, så det blir $2 \cdot 9 = 18$.
+- [ ] $121$
+  Du har regnet hele $5 + 2 \cdot 3 = 11$ før du opphøyde. Potensen regnes først, og bare $3$ skal opphøyes.

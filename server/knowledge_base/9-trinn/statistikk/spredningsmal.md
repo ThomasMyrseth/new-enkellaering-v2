@@ -102,6 +102,7 @@ Spredningsmålene variasjonsbredde, kvartilbredde og standardavvik sier hvor mye
 ## Øvingsoppgaver
 ### oving-3: Sammenlign to klasser
 - nivå: middels
+- regel: variasjonsbredde, kvartilbredde
 
 #### a)
 Sju elever i 9A og sju elever i 9B har registrert hvor mange timer de trener i uka:
@@ -121,8 +122,19 @@ Med sju tall er medianen tall nummer 4. Den nedre halvdelen er de tre første ta
 
 Klassene trener like mye i gjennomsnitt, og medianen er den samme. I 9B er spredningen mye større: noen trener svært lite og noen svært mye. I 9A trener elevene mer likt.
 
+##### Svar
+[9A gjennomsnitt] tall: 5
+[9A median] tall: 5
+[9A variasjonsbredde] tall: 5
+[9A kvartilbredde] tall: 2
+[9B gjennomsnitt] tall: 5
+[9B median] tall: 5
+[9B variasjonsbredde] tall: 8
+[9B kvartilbredde] tall: 5
+
 ### oving-4: Standardavvik for hånd
 - nivå: vanskelig
+- regel: standardavvik
 
 #### a)
 Finn standardavviket til datasettet 2, 4, 4, 4, 5, 5, 7, 9.
@@ -134,3 +146,91 @@ Finn gjennomsnittet først. Regn så ut $(x - \bar{x})^2$ for hver verdi, finn g
 $$\bar{x} = \frac{40}{8} = 5$$
 Kvadrerte avvik: $9, 1, 1, 1, 0, 0, 4, 16$. Summen er 32.
 $$s = \sqrt{\frac{32}{8}} = \sqrt{4} = 2$$
+
+##### Svar
+tall: 2
+
+## Flervalg
+### flervalg-1
+- regel: variasjonsbredde
+
+Hva er variasjonsbredden til 5, 12, 3, 8 og 10?
+
+- [x] 9
+  Riktig. Største verdi er 12 og minste er 3, så $12 - 3 = 9$.
+- [ ] 5
+  Du har brukt det første og det siste tallet i lista, $10 - 5$. Finn den største og den minste verdien.
+- [ ] 15
+  Du har lagt sammen største og minste verdi. Variasjonsbredden er differansen.
+- [ ] 7,6
+  Det er gjennomsnittet. Variasjonsbredden er største verdi minus minste verdi.
+
+### flervalg-2
+- regel: variasjonsbredde
+
+Den laveste temperaturen i en uke var $-4$ °C, og den høyeste var $6$ °C. Hva er variasjonsbredden?
+
+- [x] 10 °C
+  Riktig. $6 - (-4) = 6 + 4 = 10$ °C.
+- [ ] 2 °C
+  Du har regnet $6 - 4$ og glemt minustegnet. $6 - (-4) = 10$.
+- [ ] 1 °C
+  Du har tatt gjennomsnittet, $\frac{-4 + 6}{2}$. Variasjonsbredden er største minus minste verdi.
+- [ ] −10 °C
+  Du har trukket den største fra den minste. Variasjonsbredden er største minus minste, og den er aldri negativ.
+
+### flervalg-3
+- regel: kvartilbredde
+
+Hva er kvartilbredden til 1, 3, 4, 6, 7, 8, 10 og 12?
+
+- [x] 5,5
+  Riktig. Nedre halvdel er 1, 3, 4, 6, så $Q_1 = \frac{3 + 4}{2} = 3{,}5$. Øvre halvdel er 7, 8, 10, 12, så $Q_3 = \frac{8 + 10}{2} = 9$. $9 - 3{,}5 = 5{,}5$.
+- [ ] 11
+  Det er variasjonsbredden, $12 - 1$. Kvartilbredden er $Q_3 - Q_1$.
+- [ ] 9
+  9 er $Q_3$. Trekk fra $Q_1 = 3{,}5$.
+- [ ] 6,5
+  Det er medianen, $\frac{6 + 7}{2}$. Kvartilbredden er $Q_3 - Q_1$.
+
+### flervalg-4
+- regel: kvartilbredde
+
+Hva er kvartilbredden til 2, 4, 5, 7, 9, 11 og 14?
+
+- [x] 7
+  Riktig. Medianen er 7. Nedre halvdel er 2, 4, 5, så $Q_1 = 4$. Øvre halvdel er 9, 11, 14, så $Q_3 = 11$. $11 - 4 = 7$.
+- [ ] 12
+  Det er variasjonsbredden, $14 - 2$. Kvartilbredden er $Q_3 - Q_1$.
+- [ ] 4
+  4 er $Q_1$. Kvartilbredden er $Q_3 - Q_1 = 11 - 4$.
+- [ ] 15
+  Du har lagt sammen $Q_1$ og $Q_3$. Kvartilbredden er differansen.
+
+### flervalg-5
+- regel: standardavvik
+
+Hva er standardavviket til 4, 6 og 8?
+
+- [x] 1,63
+  Riktig. $\bar{x} = 6$. Kvadrerte avvik: 4, 0 og 4. $s = \sqrt{\frac{8}{3}} \approx 1{,}63$.
+- [ ] 2,67
+  Du har glemt å ta kvadratroten til slutt. $\sqrt{\frac{8}{3}} \approx 1{,}63$.
+- [ ] 1,33
+  Du har glemt å kvadrere avstandene og regnet $\frac{2 + 0 + 2}{3}$. Kvadrer hver avstand først.
+- [ ] 2
+  Du har delt på $n - 1 = 2$, som `STDAV.S` gjør. Med regelen i dette emnet deler du på $n = 3$.
+
+### flervalg-6
+- regel: standardavvik
+
+To klasser har samme gjennomsnitt på en prøve. Klasse A har standardavvik 1,2, og klasse B har standardavvik 3,5. Hva betyr det?
+
+- [x] Resultatene i klasse B er mer spredt enn i klasse A.
+  Riktig. Et større standardavvik betyr at verdiene i snitt ligger lenger fra gjennomsnittet.
+- [ ] Klasse B gjorde det bedre enn klasse A.
+  Gjennomsnittet er det samme. Standardavviket sier hvor spredt resultatene er, ikke hvor gode de er.
+- [ ] Klasse B har flere elever enn klasse A.
+  Standardavviket sier ingenting om antall elever.
+- [ ] Klasse B har høyere median enn klasse A.
+  Standardavviket sier ingenting om medianen. Det måler spredning.

@@ -145,6 +145,7 @@ Areal og omkrets av trekanter, firkanter og sirkler, og vinkelsummen i mangekant
 ## Øvingsoppgaver
 ### oving-1: Areal av et trapes
 - nivå: lett
+- regel: trapes
 
 #### a)
 Et trapes har parallelle sider på 8 cm og 12 cm. Høyden er 5 cm. Finn arealet.
@@ -155,8 +156,12 @@ Bruk formelen for areal av trapes: summen av de parallelle sidene, ganget med h�
 ##### Løsning
 $$A = \frac{(8 + 12) \cdot 5}{2} \text{ cm}^2 = \frac{100}{2} \text{ cm}^2 = 50 \text{ cm}^2$$
 
+##### Svar
+tall: 50
+
 ### oving-2: Rektangel med halvsirkel
 - nivå: middels
+- regel: rektangel, sirkel
 
 #### a)
 En terrasse har form som et rektangel på 10 m ganger 6 m, med en halvsirkel på den ene kortsiden. Halvsirkelen har diameter 6 m. Finn arealet av terrassen.
@@ -167,6 +172,9 @@ Radius i halvsirkelen er 3 m. Arealet av en halvsirkel er $\frac{\pi r^2}{2}$.
 ##### Løsning
 $$A = 10 \cdot 6 + \frac{\pi \cdot 3^2}{2} = 60 + 4{,}5\pi \approx 60 + 14{,}1 = 74{,}1 \text{ m}^2$$
 
+##### Svar
+tall: 74,1 ± 0,1
+
 #### b)
 Finn omkretsen av terrassen.
 
@@ -176,3 +184,105 @@ Kortsiden der halvsirkelen sitter, er ikke en del av kanten. Buen er halve omkre
 ##### Løsning
 Kanten består av to langsider, én kortside og en halv sirkelbue:
 $$O = 10 + 10 + 6 + \frac{2\pi \cdot 3}{2} = 26 + 3\pi \approx 35{,}4 \text{ m}$$
+
+##### Svar
+tall: 35,4 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: rektangel
+
+Et rom er 7 m langt og 3 m bredt. Hva er omkretsen?
+
+- [x] 20 m
+  Riktig. $O = 2 \cdot 7 + 2 \cdot 3 = 14 + 6 = 20$ m.
+- [ ] 10 m
+  $7 + 3 = 10$ m er bare halve veien rundt. Du må ta med alle fire sidene.
+- [ ] 21 m
+  Det er arealet, $7 \cdot 3 = 21$ m². Omkretsen er veien rundt.
+- [ ] 17 m
+  Du har tatt med begge langsidene, men bare én kortside: $2 \cdot 7 + 3$.
+
+### flervalg-2
+- regel: trekant
+
+En trekant har grunnlinje 12 cm og høyde 7 cm. Hva er arealet?
+
+- [x] 42 cm²
+  Riktig. $A = \frac{12 \cdot 7}{2} = \frac{84}{2} = 42$ cm².
+- [ ] 84 cm²
+  Du har glemt å dele på 2. 84 cm² er arealet av hele rektangelet rundt trekanten.
+- [ ] 19 cm²
+  Du har lagt sammen grunnlinjen og høyden. Arealet er $\frac{g \cdot h}{2}$.
+- [ ] 9,5 cm²
+  Du har lagt sammen og delt på 2, $\frac{12 + 7}{2}$. Grunnlinjen og høyden skal ganges.
+
+### flervalg-3
+- regel: parallellogram
+
+Et parallellogram har grunnlinje 9 cm og høyde 6 cm. De skrå sidene er 8 cm. Hva er arealet?
+
+- [x] 54 cm²
+  Riktig. $A = g \cdot h = 9 \cdot 6 = 54$ cm².
+- [ ] 72 cm²
+  Du har ganget med den skrå siden, $9 \cdot 8$. Bruk høyden, som står vinkelrett på grunnlinjen.
+- [ ] 27 cm²
+  Du har delt på 2. Det gjør du for en trekant. Parallellogrammet er $g \cdot h$.
+- [ ] 48 cm²
+  Du har ganget høyden med den skrå siden. Arealet er grunnlinje ganger høyde.
+
+### flervalg-4
+- regel: trapes
+
+Et trapes har parallelle sider på 5 cm og 9 cm. Høyden er 6 cm. Hva er arealet?
+
+- [x] 42 cm²
+  Riktig. $A = \frac{(5 + 9) \cdot 6}{2} = \frac{84}{2} = 42$ cm².
+- [ ] 29,5 cm²
+  Du har glemt parentesen og regnet $\frac{5 + 9 \cdot 6}{2}$. Legg sammen $a + b$ før du ganger med høyden.
+- [ ] 84 cm²
+  Du har glemt å dele på 2.
+- [ ] 54 cm²
+  Du har brukt bare den lengste siden, $9 \cdot 6$. Begge de parallelle sidene skal være med.
+
+### flervalg-5
+- regel: sirkel
+
+En sirkel har radius 4 cm. Hva er arealet? Bruk $\pi \approx 3{,}14$.
+
+- [x] 50,24 cm²
+  Riktig. $A = 3{,}14 \cdot 4^2 = 3{,}14 \cdot 16 = 50{,}24$ cm².
+- [ ] 157,75 cm²
+  Du har kvadrert hele $\pi r$, $(3{,}14 \cdot 4)^2$. Bare $r$ skal opphøyes i andre.
+- [ ] 25,12 cm²
+  Det er omkretsen, $2 \cdot 3{,}14 \cdot 4$. Arealet er $\pi r^2$.
+- [ ] 200,96 cm²
+  Du har satt diameteren 8 cm inn i $\pi r^2$. Bruk radius, 4 cm.
+
+### flervalg-6
+- regel: sirkel
+
+Et rundt bord har diameter 1,2 m. Hva er omkretsen? Bruk $\pi \approx 3{,}14$.
+
+- [x] 3,77 m
+  Riktig. $r = 0{,}6$ m, og $O = 2 \cdot 3{,}14 \cdot 0{,}6 \approx 3{,}77$ m.
+- [ ] 7,54 m
+  Du har brukt diameteren som radius. Radius er halve diameteren, 0,6 m.
+- [ ] 1,13 m²
+  Det er arealet, $3{,}14 \cdot 0{,}6^2$. Omkretsen er $2\pi r$.
+- [ ] 1,88 m
+  Du har glemt 2-tallet og regnet $3{,}14 \cdot 0{,}6$. Omkretsen er $2\pi r$.
+
+### flervalg-7
+- regel: vinkelsum-i-en-mangekant
+
+Hva er vinkelsummen i en femkant?
+
+- [x] $540^\circ$
+  Riktig. $S = (5 - 2) \cdot 180^\circ = 3 \cdot 180^\circ = 540^\circ$.
+- [ ] $900^\circ$
+  Du har regnet $5 \cdot 180^\circ$ og glemt å trekke fra 2.
+- [ ] $360^\circ$
+  $360^\circ$ er vinkelsummen i en firkant. Vinkelsummen øker med $180^\circ$ for hvert nytt hjørne.
+- [ ] $720^\circ$
+  Du har trukket fra 1 i stedet for 2. Riktig er $(5 - 2) \cdot 180^\circ$.

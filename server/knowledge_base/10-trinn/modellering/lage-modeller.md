@@ -134,6 +134,7 @@ Mange priser og lønninger kan beskrives med en lineær modell: et fast beløp p
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_25
+- regel: lineaer-modell, to-tilbud-koster-like-mye
 
 #### a)
 10. trinn skal på tur og har fått tre tilbud på buss:
@@ -151,6 +152,11 @@ La $x$ være antall elever. Tilbud 3 koster det samme uansett antall elever.
 $$T_1(x) = 120x, \qquad T_2(x) = 60x + 2400, \qquad T_3(x) = 5400, \qquad 0 \leq x \leq 70$$
 $T_1$ er en rett linje gjennom origo, $T_2$ en slakere linje som starter i 2 400, og $T_3$ en vannrett linje i høyden 5 400.
 
+##### Svar
+[Tilbud 1] uttrykk: 120x
+[Tilbud 2] uttrykk: 60x + 2400
+[Tilbud 3] uttrykk: 5400
+
 #### b)
 Sammenlign tilbudene, og finn ut når klassen bør velge hvert av dem.
 
@@ -165,6 +171,10 @@ $$120x = 60x + 2400 \;\Rightarrow\; x = 40, \qquad 60x + 2400 = 5400 \;\Rightarr
 
 Ved nøyaktig 40 elever koster tilbud 1 og 2 det samme, og ved 50 elever koster tilbud 2 og 3 det samme.
 
+##### Svar
+[tilbud 1 og 2 like dyre (elever)] tall: 40
+[tilbud 2 og 3 like dyre (elever)] tall: 50
+
 ### eksamen-2: Tre lønnstilbud
 - eksamen: 10. trinn vår 2026
 - dato: 2026-05-26
@@ -173,6 +183,7 @@ Ved nøyaktig 40 elever koster tilbud 1 og 2 det samme, og ved 50 elever koster 
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del2.pdf
 - side: 5
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_26
+- regel: lineaer-modell, eksponentiell-modell, to-tilbud-koster-like-mye
 
 #### a)
 Amir skal hjelpe til på en gård. Han får betalt for høyst 10 timer og kan velge mellom tre lønnstilbud:
@@ -189,6 +200,11 @@ Tilbud 3 er eksponentielt: etter $x$ timer er beløpet $2 \cdot 2^x$.
 ##### Løsning
 $$T_1(x) = 175x, \qquad T_2(x) = 50x + 900, \qquad T_3(x) = 2 \cdot 2^x, \qquad 0 \leq x \leq 10$$
 $T_1$ og $T_2$ er rette linjer. $T_3$ ligger nesten langs $x$-aksen de første timene og stiger svært bratt til slutt.
+
+##### Svar
+[Tilbud 1] uttrykk: 175x
+[Tilbud 2] uttrykk: 50x + 900
+[Tilbud 3] uttrykk: 2 * 2^x
 
 #### b)
 Sammenlign tilbudene. Hvor mange timer må Amir jobbe for at hvert av tilbudene skal lønne seg best?
@@ -215,6 +231,7 @@ Tilbud 3 er et sjansespill: blir jobben ferdig etter 9 timer, får han bare 1 02
 ## Øvingsoppgaver
 ### oving-1: Taxipris
 - nivå: lett
+- regel: lineaer-modell
 
 #### a)
 En taxi koster 85 kroner i startpris og 16 kroner per kilometer. Lag en modell for prisen, og finn prisen for en tur på 12 km.
@@ -226,8 +243,13 @@ Startprisen er konstantleddet, og prisen per kilometer er stigningstallet.
 $$f(x) = 16x + 85, \qquad f(12) = 16 \cdot 12 + 85 = 277$$
 En tur på 12 km koster 277 kroner.
 
+##### Svar
+[modell] uttrykk: 16x + 85
+[pris for 12 km (kr)] tall: 277
+
 ### oving-2: Modell fra en tabell
 - nivå: middels
+- regel: lineaer-modell
 
 #### a)
 Temperaturen i en ovn blir målt annenhver minutt etter at den er slått på:
@@ -247,6 +269,10 @@ $$T(x) = 15x + 20$$
 $$15x + 20 = 200 \quad\Rightarrow\quad x = 12$$
 Ifølge modellen er ovnen 200 grader etter 12 minutter.
 
+##### Svar
+[modell] uttrykk: 15x + 20
+[minutter] tall: 12
+
 #### b)
 Hvorfor kan ikke modellen brukes for alle verdier av $x$?
 
@@ -255,3 +281,116 @@ Hva skjer når ovnen når temperaturen den er stilt inn på?
 
 ##### Løsning
 Når ovnen når innstilt temperatur, slutter den å varme opp, og temperaturen holder seg omtrent konstant. Modellen gjelder bare fra $x = 0$ til ovnen er varm, ikke for alle $x$.
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-modell
+
+Du får $500$ kr for å møte opp og $160$ kr per time. Hvilken modell gir lønnen for $x$ timer?
+
+- [x] $160x + 500$
+  Riktig. Beløpet per time ganges med antall timer, og det faste beløpet legges til.
+- [ ] $500x + 160$
+  Du har byttet om tallene. Det er beløpet per time, $160$ kr, som skal ganges med $x$.
+- [ ] $660x$
+  Du har lagt det faste beløpet til timelønnen. De $500$ kronene får du bare én gang, ikke for hver time.
+- [ ] $160x$
+  Du har glemt det faste beløpet på $500$ kr.
+
+### flervalg-2
+- regel: lineaer-modell
+
+Lønnen er $f(x) = 160x + 500$ kroner for $x$ timer. Hva får du for $6$ timer?
+
+- [x] $1460$ kr
+  Riktig. $f(6) = 160 \cdot 6 + 500 = 960 + 500 = 1460$ kr.
+- [ ] $3160$ kr
+  Du har regnet $500 \cdot 6 + 160$. Det er $160$ som ganges med antall timer.
+- [ ] $960$ kr
+  Du har glemt det faste beløpet. $960 + 500 = 1460$ kr.
+- [ ] $3960$ kr
+  Du har regnet $(160 + 500) \cdot 6$. De $500$ kronene får du bare én gang.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+En sykkel koster $8000$ kr og taper $15$ prosent av verdien hvert år. Hvilken modell gir verdien etter $x$ år?
+
+- [x] $8000 \cdot 0{,}85^x$
+  Riktig. En nedgang på $15$ prosent gir vekstfaktoren $1 - 0{,}15 = 0{,}85$.
+- [ ] $8000 \cdot 0{,}15^x$
+  Med $0{,}15$ er bare $15$ prosent av verdien igjen etter ett år. Vekstfaktoren er den delen som er igjen: $0{,}85$.
+- [ ] $8000 - 1200x$
+  Det er en lineær modell, der sykkelen taper $1200$ kr hvert år. Den taper $15$ prosent av verdien den har, og da blir tapet mindre for hvert år.
+- [ ] $8000 \cdot 1{,}15^x$
+  $1{,}15$ betyr en økning på $15$ prosent. Ved nedgang er vekstfaktoren under $1$.
+
+### flervalg-4
+- regel: eksponentiell-modell
+
+Verdien av sykkelen er $f(x) = 8000 \cdot 0{,}85^x$ kroner. Hva er den verdt etter $2$ år?
+
+- [x] $5780$ kr
+  Riktig. $8000 \cdot 0{,}85^2 = 8000 \cdot 0{,}7225 = 5780$ kr.
+- [ ] $5600$ kr
+  Du har trukket fra $1200$ kr to ganger. Det andre året taper sykkelen $15$ prosent av $6800$ kr, altså $1020$ kr.
+- [ ] $180$ kr
+  Du har brukt $0{,}15$ som vekstfaktor. Den delen som er igjen hvert år, er $0{,}85$.
+- [ ] $13\,600$ kr
+  Du har regnet $8000 \cdot 0{,}85 \cdot 2$. Eksponenten betyr at du ganger med $0{,}85$ to ganger.
+
+### flervalg-5
+- regel: overskudd
+
+Klassen selger vafler for $25$ kr stykket. Utstyret koster $600$ kr, og hver vaffel koster $10$ kr å lage. Hva er overskuddet $O(x)$ for $x$ vafler?
+
+- [x] $15x - 600$
+  Riktig. $O(x) = 25x - (10x + 600) = 15x - 600$.
+- [ ] $15x + 600$
+  Du har glemt parentesen rundt kostnaden. Da blir $600$ lagt til i stedet for trukket fra: $25x - (10x + 600) = 25x - 10x - 600$.
+- [ ] $35x - 600$
+  Du har lagt til kostnaden per vaffel. Den skal trekkes fra inntekten: $25x - 10x = 15x$.
+- [ ] $15x$
+  Du har glemt utstyret. De $600$ kronene er en kostnad og skal trekkes fra.
+
+### flervalg-6
+- regel: overskudd
+
+Overskuddet er $O(x) = 15x - 600$ kroner for $x$ vafler. Hvor mange vafler må klassen selge for å gå akkurat i null?
+
+- [x] $40$
+  Riktig. $15x - 600 = 0$ gir $15x = 600$ og $x = 40$.
+- [ ] $24$
+  Du har delt $600$ på salgsprisen $25$. Hver vaffel gir bare $15$ kr i overskudd, fordi den koster $10$ kr å lage.
+- [ ] $60$
+  Du har delt $600$ på kostnaden per vaffel, $10$ kr. Det er overskuddet per vaffel, $15$ kr, du skal dele på.
+- [ ] $17{,}1$
+  Du har delt $600$ på $35$. Kostnaden per vaffel skal trekkes fra salgsprisen: $25 - 10 = 15$.
+
+### flervalg-7
+- regel: to-tilbud-koster-like-mye
+
+Sykkelutleie A koster $30x + 150$ kroner og utleie B koster $55x$ kroner for $x$ timer. Etter hvor mange timer koster de like mye?
+
+- [x] $6$ timer
+  Riktig. $30x + 150 = 55x$ gir $150 = 25x$ og $x = 6$. Da koster begge $330$ kr.
+- [ ] $330$ timer
+  $330$ er prisen i skjæringspunktet, ikke antall timer.
+- [ ] $1{,}76$ timer
+  Du har lagt sammen timeprisene og regnet $\frac{150}{85}$. Samle $x$-leddene på én side: $55x - 30x = 25x$.
+- [ ] $5$ timer
+  Du har delt $150$ på $30$. Sett uttrykkene like og løs: $25x = 150$.
+
+### flervalg-8
+- regel: to-tilbud-koster-like-mye
+
+En bowlinghall tar $150$ kr per person, eller $1800$ kr for hele banen for inntil $15$ personer. Fra hvor mange personer er fastprisen billigst?
+
+- [x] $13$ personer
+  Riktig. $150x = 1800$ gir $x = 12$. Med $12$ personer koster begge $1800$ kr. Med $13$ personer koster prisen per person $1950$ kr, så fastprisen er billigst.
+- [ ] $12$ personer
+  Med $12$ personer koster begge tilbudene $1800$ kr. Da er ingen av dem billigst.
+- [ ] $15$ personer
+  $15$ er grensen for fastpristilbudet. Fastprisen er billigst allerede fra $13$ personer.
+- [ ] $11$ personer
+  Med $11$ personer koster prisen per person $1650$ kr. Det er billigere enn $1800$ kr.

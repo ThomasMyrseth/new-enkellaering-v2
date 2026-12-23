@@ -138,6 +138,7 @@ I et utforskende arbeid stiller du et spørsmål om egen økonomi, samler inform
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v23_del2.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_utrinn_V%C3%A5r_23
+- regel: verditap, sparetid
 
 #### a)
 Jonas er 16 år og vil kjøpe en brukt mopedbil til 76 000 kroner. Han har samlet disse opplysningene:
@@ -159,6 +160,9 @@ Bruk $K_n = K_0 \cdot 1{,}02^n$ med $n = 3$.
 $$40\,000 \cdot 1{,}02^3 \approx 42\,448{,}32$$
 Jonas har 42 448 kroner på kontoen.
 
+##### Svar
+[på kontoen (kr)] tall: 42448,32 ± 0,5
+
 #### b)
 Hva koster dieselen per år? Regn med 52 uker.
 
@@ -169,6 +173,9 @@ Finn først antall liter per uke.
 $$7 \cdot 0{,}3 = 2{,}1 \text{ liter per uke}, \qquad 2{,}1 \cdot 22 \cdot 52 = 2402{,}40$$
 Dieselen koster omtrent 2 400 kroner per år.
 
+##### Svar
+[diesel per år (kr)] tall: 2402,4 ± 2,5
+
 #### c)
 Hva er bilen verdt etter to år?
 
@@ -178,6 +185,9 @@ Verditap på 12 % gir vekstfaktor 0,88.
 ##### Løsning
 $$76\,000 \cdot 0{,}88^2 = 58\,854{,}40$$
 Bilen er verdt omtrent 58 850 kroner etter to år. Verditapet er omtrent 17 150 kroner.
+
+##### Svar
+[verdi etter to år (kr)] tall: 58854,4 ± 5
 
 #### d)
 Kan Jonas betale bilen, omregistreringen, førerkortet og det første årets forsikring med sparepengene nå? Hvis ikke: hvor mange måneder må han spare hele lønnen før han har råd?
@@ -191,9 +201,13 @@ $$93\,700 - 42\,448{,}32 = 51\,251{,}68$$
 $$\frac{51\,251{,}68}{3500} \approx 14{,}6$$
 Jonas har ikke råd nå. Han mangler omtrent 51 250 kroner og må spare hele lønnen i 15 måneder. I vurderingen bør han også ta med diesel og verditap, og at han neppe kan spare hele lønnen hver måned.
 
+##### Svar
+[måneder] tall: 15
+
 ## Øvingsoppgaver
 ### oving-7: Budsjett for en ungdom
 - nivå: vanskelig
+- regel: budsjett, sparetid
 
 #### a)
 Emma tjener 2 800 kroner i måneden på en deltidsjobb og får 600 kroner i lommepenger. Utgiftene hennes per måned er mobilabonnement 299 kroner, trening 350 kroner, mat ute fire ganger à 89 kroner og klær 500 kroner. Lag et budsjett og finn overskuddet per måned.
@@ -215,6 +229,9 @@ Legg sammen inntektene og utgiftene hver for seg. Husk at mat ute er fire ganger
 
 Overskuddet er $3400 - 1505 = 1895$ kroner per måned.
 
+##### Svar
+[overskudd (kr)] tall: 1895
+
 #### b)
 Emma vil spare til en datamaskin til 12 000 kroner. Hvor mange måneder tar det hvis hun sparer hele overskuddet?
 
@@ -224,3 +241,105 @@ Del prisen på overskuddet, og rund opp til et helt antall måneder.
 ##### Løsning
 $$\frac{12\,000}{1895} \approx 6{,}3$$
 Det tar 7 måneder.
+
+##### Svar
+[måneder] tall: 7
+
+## Flervalg
+### flervalg-1
+- regel: budsjett
+
+Du tjener $2500$ kr og får $400$ kr i lommepenger i måneden. Utgiftene er mobil $299$ kr, buss $450$ kr og mat og klær $800$ kr. Hva er overskuddet per måned?
+
+- [x] $1351$ kr
+  Riktig. Inntektene er $2900$ kr og utgiftene $1549$ kr. Overskuddet er $2900 - 1549 = 1351$ kr.
+- [ ] $951$ kr
+  Du har glemt lommepengene. Inntektene er $2500 + 400 = 2900$ kr.
+- [ ] $4449$ kr
+  Du har lagt sammen inntekter og utgifter. Utgiftene skal trekkes fra inntektene.
+- [ ] $-1351$ kr
+  Du har trukket inntektene fra utgiftene. Overskudd er inntekter minus utgifter.
+
+### flervalg-2
+- regel: budsjett
+
+Emma tjener $2400$ kr og får $500$ kr i lommepenger i måneden. Hun bruker $299$ kr på mobil, $350$ kr på trening, $400$ kr på klær og spiser ute fire ganger à $75$ kr. Hva er overskuddet per måned?
+
+- [x] $1551$ kr
+  Riktig. Utgiftene er $299 + 350 + 400 + 4 \cdot 75 = 1349$ kr. Overskuddet er $2900 - 1349 = 1551$ kr.
+- [ ] $1776$ kr
+  Du har tatt med mat ute bare én gang. Hun spiser ute fire ganger: $4 \cdot 75 = 300$ kr.
+- [ ] $1051$ kr
+  Du har glemt lommepengene. Inntektene er $2400 + 500 = 2900$ kr.
+- [ ] $4249$ kr
+  Du har lagt sammen inntekter og utgifter. Utgiftene skal trekkes fra.
+
+### flervalg-3
+- regel: verditap
+
+En elsykkel koster $15\,000$ kr og taper $20$ % av verdien hvert år. Hva er den verdt etter $2$ år?
+
+- [x] $9600$ kr
+  Riktig. Vekstfaktoren er $0{,}8$, og $15\,000 \cdot 0{,}8^2 = 9600$ kr.
+- [ ] $9000$ kr
+  Du har trukket fra $20$ % av kjøpsprisen hvert år. Det andre året taper sykkelen $20$ % av $12\,000$ kr, altså $2400$ kr.
+- [ ] $600$ kr
+  Du har brukt $0{,}2$ som vekstfaktor. Den delen som er igjen hvert år, er $0{,}8$.
+- [ ] $21\,600$ kr
+  Du har brukt $1{,}2$, som betyr økning. Ved verditap er vekstfaktoren $1 - 0{,}2 = 0{,}8$.
+
+### flervalg-4
+- regel: verditap
+
+Samme sykkel: hvor mye taper den i verdi i løpet av det andre året?
+
+- [x] $2400$ kr
+  Riktig. Etter ett år er den verdt $12\,000$ kr. Det andre året taper den $20$ % av det: $2400$ kr.
+- [ ] $3000$ kr
+  $3000$ kr er $20$ % av kjøpsprisen. Det andre året regnes tapet av verdien sykkelen har da, $12\,000$ kr.
+- [ ] $5400$ kr
+  $5400$ kr er tapet for begge årene til sammen.
+- [ ] $9600$ kr
+  $9600$ kr er verdien etter to år, ikke verditapet.
+
+### flervalg-5
+- regel: kostnad-per-maned
+
+En forsikring koster $5400$ kr per år. Hva koster den per måned?
+
+- [x] $450$ kr
+  Riktig. $\frac{5400}{12} = 450$ kr.
+- [ ] $64\,800$ kr
+  Du har ganget med $12$. Årsbeløpet skal deles på $12$.
+- [ ] $104$ kr
+  Du har delt på $52$. Det gir beløpet per uke.
+- [ ] $540$ kr
+  Du har delt på $10$. Et år har $12$ måneder.
+
+### flervalg-6
+- regel: kostnad-per-maned
+
+Du bruker $120$ kr i uka på kantinemat. Hvor mye er det per måned?
+
+- [x] $520$ kr
+  Riktig. Per år: $120 \cdot 52 = 6240$ kr. Per måned: $\frac{6240}{12} = 520$ kr.
+- [ ] $480$ kr
+  Du har ganget med $4$. En måned har litt mer enn fire uker, så det blir for lite.
+- [ ] $6240$ kr
+  $6240$ kr er beløpet per år. Del på $12$ for å få beløpet per måned.
+- [ ] $10$ kr
+  Du har delt ukebeløpet på $12$. Gang først med $52$ for å få beløpet per år.
+
+### flervalg-7
+- regel: sparetid
+
+En PC koster $9000$ kr. Du har $2000$ kr og sparer $800$ kr i måneden. Hvor mange måneder tar det før du har råd?
+
+- [x] $9$ måneder
+  Riktig. Du mangler $7000$ kr, og $\frac{7000}{800} = 8{,}75$. Du runder opp, fordi du ikke har nok etter $8$ måneder.
+- [ ] $8$ måneder
+  Du har rundet ned. Etter $8$ måneder har du spart $6400$ kr, og du mangler $7000$ kr.
+- [ ] $12$ måneder
+  Du har delt hele prisen på $800$. Du har allerede $2000$ kr, så du mangler bare $7000$ kr.
+- [ ] $11$ måneder
+  Du har delt hele prisen og rundet ned. Trekk først fra det du har: $9000 - 2000 = 7000$ kr.

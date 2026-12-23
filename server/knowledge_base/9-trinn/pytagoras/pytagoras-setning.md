@@ -123,6 +123,7 @@ I en rettvinklet trekant er kvadratet av hypotenusen lik summen av kvadratene av
 ## Øvingsoppgaver
 ### oving-1: Finn hypotenusen
 - nivå: lett
+- regel: finne-hypotenusen
 
 #### a)
 I en rettvinklet trekant er katetene 9 cm og 12 cm. Hvor lang er hypotenusen?
@@ -134,8 +135,12 @@ Bruk $c = \sqrt{a^2 + b^2}$.
 $$c = \sqrt{9^2 + 12^2} = \sqrt{81 + 144} = \sqrt{225} = 15$$
 Hypotenusen er 15 cm.
 
+##### Svar
+tall: 15
+
 ### oving-2: Finn en katet
 - nivå: middels
+- regel: finne-en-katet
 
 #### a)
 En rettvinklet trekant har hypotenus 26 cm og en katet på 10 cm. Hvor lang er den andre kateten?
@@ -146,3 +151,91 @@ Kateten er kortere enn hypotenusen. Trekk fra: $b = \sqrt{c^2 - a^2}$.
 ##### Løsning
 $$b = \sqrt{26^2 - 10^2} = \sqrt{676 - 100} = \sqrt{576} = 24$$
 Den andre kateten er 24 cm.
+
+##### Svar
+tall: 24
+
+## Flervalg
+### flervalg-1
+- regel: pytagoras-laeresetning
+
+I trekant $ABC$ er den rette vinkelen ved $C$. Hvilken likning stemmer?
+
+- [x] $AC^2 + BC^2 = AB^2$
+  Riktig. Hypotenusen ligger overfor den rette vinkelen, så den er $AB$. Katetene er $AC$ og $BC$.
+- [ ] $AB^2 + BC^2 = AC^2$
+  Du har brukt $AC$ som hypotenus. Hypotenusen ligger overfor den rette vinkelen ved $C$, og det er $AB$.
+- [ ] $AB^2 + AC^2 = BC^2$
+  Du har brukt $BC$ som hypotenus. Sjekk hvor den rette vinkelen er: Hypotenusen er siden overfor $C$.
+- [ ] $AC + BC = AB$
+  Pytagoras handler om kvadratene av sidene, ikke sidene selv. To sider er alltid lengre til sammen enn den tredje.
+
+### flervalg-2
+- regel: pytagoras-laeresetning
+
+Sidene 3, 4 og 5 passer i Pytagoras: $3^2 + 4^2 = 5^2$. Hvilke tre tall passer også?
+
+- [x] 9, 12 og 15
+  Riktig. Det er 3, 4 og 5 ganget med 3. $81 + 144 = 225 = 15^2$.
+- [ ] 4, 5 og 6
+  Du har lagt til 1 i stedet for å gange. $4^2 + 5^2 = 41$, men $6^2 = 36$.
+- [ ] 5, 6 og 7
+  Du har lagt til 2 i stedet for å gange. $5^2 + 6^2 = 61$, men $7^2 = 49$.
+- [ ] 3, 4 og 7
+  Du har lagt sammen 3 og 4. Pytagoras gjelder kvadratene: $9 + 16 = 25$, ikke $49$.
+
+### flervalg-3
+- regel: finne-hypotenusen
+
+Katetene i en rettvinklet trekant er 12 cm og 16 cm. Hvor lang er hypotenusen?
+
+- [x] 20 cm
+  Riktig. $c = \sqrt{12^2 + 16^2} = \sqrt{144 + 256} = \sqrt{400} = 20$ cm.
+- [ ] 28 cm
+  Du har lagt sammen katetene. $\sqrt{a^2 + b^2}$ er ikke det samme som $a + b$.
+- [ ] 400 cm
+  Du har glemt å ta kvadratroten. $c^2 = 400$, så $c = \sqrt{400} = 20$ cm.
+- [ ] 10,6 cm
+  Du har trukket fra kvadratene. For å finne hypotenusen legger du dem sammen.
+
+### flervalg-4
+- regel: finne-hypotenusen
+
+En drage er 30 m over bakken og 40 m bortover fra Lisa, som holder i snora. Snora er stram og rett. Hvor lang er snora?
+
+- [x] 50 m
+  Riktig. Snora er hypotenusen: $\sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50$ m.
+- [ ] 70 m
+  Du har lagt sammen 30 og 40. Snora går på skrå og er kortere enn veien bortover og opp.
+- [ ] 2500 m
+  Du har glemt å ta kvadratroten. $\sqrt{2500} = 50$.
+- [ ] 26,5 m
+  Du har trukket fra kvadratene, $\sqrt{1600 - 900}$. Snora er hypotenusen, så du legger dem sammen.
+
+### flervalg-5
+- regel: finne-en-katet
+
+En rettvinklet trekant har hypotenus 25 cm og en katet på 7 cm. Hvor lang er den andre kateten?
+
+- [x] 24 cm
+  Riktig. $b = \sqrt{25^2 - 7^2} = \sqrt{625 - 49} = \sqrt{576} = 24$ cm.
+- [ ] 18 cm
+  Du har regnet $25 - 7$. $\sqrt{c^2 - b^2}$ er ikke det samme som $c - b$.
+- [ ] 26,0 cm
+  Du har lagt sammen kvadratene. En katet er kortere enn hypotenusen, så du skal trekke fra.
+- [ ] 576 cm
+  Du har glemt å ta kvadratroten. $\sqrt{576} = 24$.
+
+### flervalg-6
+- regel: finne-en-katet
+
+En 10 m lang stige står mot en vegg. Foten står 6 m fra veggen. Hvor høyt opp på veggen når stigen?
+
+- [x] 8 m
+  Riktig. Stigen er hypotenusen: $\sqrt{10^2 - 6^2} = \sqrt{64} = 8$ m.
+- [ ] 4 m
+  Du har regnet $10 - 6$. Trekk fra kvadratene, og ta roten: $\sqrt{100 - 36}$.
+- [ ] 11,7 m
+  Du har lagt sammen kvadratene. Da blir svaret lengre enn stigen, og det er umulig.
+- [ ] 64 m
+  Du har glemt å ta kvadratroten. $\sqrt{64} = 8$.

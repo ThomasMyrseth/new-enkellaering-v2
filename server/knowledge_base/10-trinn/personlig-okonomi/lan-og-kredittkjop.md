@@ -117,6 +117,7 @@ Når du låner penger eller kjøper på kreditt, betaler du renter og ofte gebyr
 ## Øvingsoppgaver
 ### oving-5: Delbetaling av mobil
 - nivå: middels
+- regel: merkostnad-ved-kredittkjop
 
 #### a)
 En mobil koster 9 000 kroner kontant. Butikken tilbyr delbetaling med 24 månedlige innbetalinger på 449 kroner, pluss et etableringsgebyr på 299 kroner. Hvor mye dyrere blir mobilen med delbetaling?
@@ -129,8 +130,12 @@ $$24 \cdot 449 + 299 = 10\,776 + 299 = 11\,075$$
 $$11\,075 - 9000 = 2075$$
 Mobilen blir 2 075 kroner dyrere, det vil si omtrent 23 % mer enn kontantprisen.
 
+##### Svar
+[dyrere med (kr)] tall: 2075
+
 ### oving-6: Serielån over fire år
 - nivå: vanskelig
+- regel: avdrag-i-et-serielan, terminbelop
 
 #### a)
 Siri låner 60 000 kroner som et serielån. Lånet skal betales tilbake med én termin per år i 4 år, og renten er 8 % per år av restgjelden. Lag en tabell som viser restgjeld, renter, avdrag og terminbeløp hvert år. Hvor mye betaler Siri i renter til sammen?
@@ -147,3 +152,105 @@ Avdraget er $\frac{60\,000}{4} = 15\,000$ kroner hvert år. Rentene regnes av re
 | 4 | 15 000 | 1 200 | 15 000 | 16 200 |
 
 Siri betaler $4800 + 3600 + 2400 + 1200 = 12\,000$ kroner i renter, og 72 000 kroner til sammen.
+
+##### Svar
+[renter til sammen (kr)] tall: 12000
+
+## Flervalg
+### flervalg-1
+- regel: rente-per-maned
+
+Du skylder $90\,000$ kr, og renten er $8$ % per år. Hvor mye er renten for én måned, omtrent?
+
+- [x] $600$ kr
+  Riktig. $90\,000 \cdot \frac{8}{100 \cdot 12} = 600$ kr.
+- [ ] $7200$ kr
+  $7200$ kr er renten for et helt år. Del på $12$ for å få renten for én måned.
+- [ ] $7500$ kr
+  Du har delt lånet på $12$. Det er ikke renten. Regn ut årsrenten, $7200$ kr, og del den på $12$.
+- [ ] $0{,}67$ kr
+  Du har regnet $\frac{8}{12}$ og glemt å gange med restgjelden og dele på $100$.
+
+### flervalg-2
+- regel: rente-per-maned
+
+Du lånte $60\,000$ kr og har betalt ned til $45\,000$ kr. Renten er $12$ % per år. Hva er renten denne måneden, omtrent?
+
+- [x] $450$ kr
+  Riktig. Renten regnes av restgjelden: $45\,000 \cdot \frac{12}{100 \cdot 12} = 450$ kr.
+- [ ] $600$ kr
+  Du har regnet renten av det opprinnelige lånet. Etter nedbetaling regnes renten av restgjelden, $45\,000$ kr.
+- [ ] $5400$ kr
+  $5400$ kr er renten for et helt år av restgjelden. Del på $12$.
+- [ ] $150$ kr
+  Du har regnet renten av det du har betalt ned, $15\,000$ kr. Renten regnes av det du fortsatt skylder.
+
+### flervalg-3
+- regel: avdrag-i-et-serielan
+
+Du låner $48\,000$ kr som et serielån og betaler tilbake hver måned i $2$ år. Hvor stort er hvert avdrag?
+
+- [x] $2000$ kr
+  Riktig. To år med månedlig betaling er $24$ terminer, og $\frac{48\,000}{24} = 2000$ kr.
+- [ ] $24\,000$ kr
+  Du har delt på antall år. Du betaler hver måned, så det er $24$ terminer.
+- [ ] $4000$ kr
+  Du har delt på $12$. Det gir avdraget for et lån over ett år. Her er det $24$ måneder.
+- [ ] $1000$ kr
+  Du har delt på $48$. To år har $24$ måneder, ikke $48$.
+
+### flervalg-4
+- regel: terminbelop
+
+Du låner $24\,000$ kr som et serielån med $12$ månedlige terminer og $12$ % rente per år. Hva er det første terminbeløpet?
+
+- [x] $2240$ kr
+  Riktig. Avdraget er $\frac{24\,000}{12} = 2000$ kr. Renten for én måned er $1$ % av $24\,000$, altså $240$ kr. Terminbeløpet er $2000 + 240 = 2240$ kr.
+- [ ] $2000$ kr
+  $2000$ kr er bare avdraget. Terminbeløpet er avdrag pluss renter.
+- [ ] $4880$ kr
+  Du har lagt til renten for et helt år, $2880$ kr. Renten for én måned er $240$ kr.
+- [ ] $240$ kr
+  $240$ kr er bare renten. Du må også betale avdraget på $2000$ kr.
+
+### flervalg-5
+- regel: terminbelop
+
+Samme lån: etter første termin er restgjelden $22\,000$ kr. Hva er det andre terminbeløpet?
+
+- [x] $2220$ kr
+  Riktig. Renten er $1$ % av $22\,000$, altså $220$ kr. Terminbeløpet er $2000 + 220 = 2220$ kr.
+- [ ] $2240$ kr
+  Du har regnet renten av hele lånebeløpet. Renten regnes av restgjelden, så terminbeløpet synker.
+- [ ] $2000$ kr
+  $2000$ kr er bare avdraget. Legg til renten på $220$ kr.
+- [ ] $220$ kr
+  $220$ kr er bare renten. Terminbeløpet er avdrag pluss renter.
+
+### flervalg-6
+- regel: merkostnad-ved-kredittkjop
+
+En TV koster $5000$ kr kontant. Med delbetaling betaler du $12$ ganger $470$ kr, og hver faktura har et gebyr på $39$ kr. Hva er merkostnaden?
+
+- [x] $1108$ kr
+  Riktig. $12 \cdot (470 + 39) = 6108$ kr, og $6108 - 5000 = 1108$ kr.
+- [ ] $640$ kr
+  Du har glemt gebyrene. $12 \cdot 39 = 468$ kr kommer i tillegg.
+- [ ] $6108$ kr
+  $6108$ kr er alt du betaler. Merkostnaden er det du betaler i tillegg til kontantprisen.
+- [ ] $679$ kr
+  Du har tatt med gebyret bare én gang. Det kommer på hver av de $12$ fakturaene.
+
+### flervalg-7
+- regel: merkostnad-ved-kredittkjop
+
+En mobil koster $6000$ kr kontant. Tilbud A er $12$ innbetalinger på $540$ kr. Tilbud B er $24$ innbetalinger på $289$ kr. Hvor mye dyrere enn kontantprisen blir tilbud B?
+
+- [x] $936$ kr
+  Riktig. $24 \cdot 289 = 6936$ kr, og $6936 - 6000 = 936$ kr. B har lavest beløp per måned, men koster mest til sammen.
+- [ ] $480$ kr
+  $480$ kr er merkostnaden for tilbud A: $12 \cdot 540 - 6000$.
+- [ ] $289$ kr
+  $289$ kr er det du betaler per måned. Regn ut summen av alle innbetalingene og trekk fra kontantprisen.
+- [ ] $6936$ kr
+  $6936$ kr er alt du betaler. Trekk fra kontantprisen for å få merkostnaden.

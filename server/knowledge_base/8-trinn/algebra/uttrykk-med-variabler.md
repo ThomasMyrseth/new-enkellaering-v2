@@ -94,6 +94,7 @@ En variabel er en bokstav som står for et tall som kan variere. En konstant er 
 ## Øvingsoppgaver
 ### oving-1: Sett inn verdier
 - nivå: lett
+- regel: sette-inn-en-verdi-for-variabelen, skrivemate
 
 #### a)
 Regn ut $5a - 3$ når $a = 4$, og $2x + 3y$ når $x = 5$ og $y = -2$.
@@ -105,8 +106,13 @@ Bytt ut bokstaven med tallet, og bruk parentes rundt negative tall.
 $$5 \cdot 4 - 3 = 20 - 3 = 17$$
 $$2 \cdot 5 + 3 \cdot (-2) = 10 - 6 = 4$$
 
+##### Svar
+[5a − 3] tall: 17
+[2x + 3y] tall: 4
+
 ### oving-2: Taxitur
 - nivå: middels
+- regel: fastpris-pluss-pris-per-enhet, sette-inn-en-verdi-for-variabelen
 
 #### a)
 En taxi har startpris 65 kr og koster 18 kr per kilometer. Skriv et uttrykk for prisen $P$ når du kjører $x$ km. Hva er variabelen, og hva er konstanten?
@@ -118,6 +124,9 @@ Startprisen betaler du uansett hvor langt du kjører.
 $$P = 65 + 18x$$
 $x$ (antall kilometer) er variabelen. Startprisen 65 kr er en konstant. Også 18 kr per kilometer er en konstant, fordi den ikke endrer seg i løpet av turen.
 
+##### Svar
+uttrykk: 65 + 18x
+
 #### b)
 Hva koster en tur på 12 km?
 
@@ -128,8 +137,12 @@ Sett inn $x = 12$.
 $$P = 65 + 18 \cdot 12 = 65 + 216 = 281$$
 Turen koster 281 kr.
 
+##### Svar
+tall: 281
+
 ### oving-3: Seter i en kinosal
 - nivå: vanskelig
+- regel: fastpris-pluss-pris-per-enhet, sette-inn-en-verdi-for-variabelen
 
 #### a)
 En kinosal har $r$ rader med 18 seter i hver rad, og i tillegg 12 ekstra seter helt foran. Skriv et uttrykk for antall seter.
@@ -149,3 +162,105 @@ Finn antall seter først, og gang med billettprisen.
 ##### Løsning
 $$18 \cdot 15 + 12 = 282 \qquad 120 \cdot 282 = 33\,840$$
 Kinoen tar inn 33 840 kr. Uttrykket $120(18r + 12)$ er billettprisen ganger antall seter, altså inntekten fra en utsolgt forestilling i en sal med $r$ rader.
+
+##### Svar
+tall: 33840
+
+## Flervalg
+### flervalg-1
+- regel: fastpris-pluss-pris-per-enhet
+
+En sykkelutleie tar $40$ kr i fast pris og $15$ kr per time. Hva koster det å leie en sykkel i $4$ timer?
+
+- [x] $100$ kr
+  Riktig. $K = 40 + 15 \cdot 4 = 40 + 60 = 100$.
+- [ ] $220$ kr
+  Du har lagt sammen $40$ og $15$ først og regnet $55 \cdot 4$. Den faste prisen betaler du bare én gang, ikke for hver time.
+- [ ] $175$ kr
+  Du har byttet om tallene og regnet $15 + 40 \cdot 4$. Den faste prisen er $40$ kr, og det er $15$ kr som ganges med antall timer.
+- [ ] $60$ kr
+  Du har glemt den faste prisen. $15 \cdot 4 = 60$ er bare timeprisen. Legg til $40$ kr: $100$ kr.
+
+### flervalg-2
+- regel: fastpris-pluss-pris-per-enhet
+
+Et treningssenter tar $200$ kr i innmelding og $150$ kr per måned. Hvilket uttrykk gir prisen $K$ i kroner for $x$ måneder?
+
+- [x] $K = 200 + 150x$
+  Riktig. Innmeldingen betaler du én gang, så den er konstantleddet. Prisen per måned står foran $x$.
+- [ ] $K = 150 + 200x$
+  Du har byttet om tallene. Spør deg selv: hva betaler jeg uansett? Det er innmeldingen på $200$ kr. Det du betaler hver måned, $150$ kr, står foran $x$.
+- [ ] $K = 350x$
+  Du har lagt sammen $200$ og $150$. Da betaler du innmeldingen hver måned. Riktig er $K = 200 + 150x$.
+- [ ] $K = 150x$
+  Du har glemt innmeldingen. Den betaler du uansett, så den skal være med som konstantledd: $K = 200 + 150x$.
+
+### flervalg-3
+- regel: sette-inn-en-verdi-for-variabelen
+
+Regn ut $50 + 12x$ når $x = 5$.
+
+- [x] $110$
+  Riktig. Gang før du legger sammen: $50 + 12 \cdot 5 = 50 + 60 = 110$.
+- [ ] $310$
+  Du har regnet fra venstre mot høyre: $62 \cdot 5 = 310$. Ganging kommer før pluss, så $50 + 60 = 110$.
+- [ ] $175$
+  Du har satt $5$ rett inntil $12$ og fått $125$. $12x$ betyr $12 \cdot x$, så $12 \cdot 5 = 60$.
+- [ ] $67$
+  Du har lagt sammen alle tallene: $50 + 12 + 5$. Tallet foran $x$ skal ganges med $x$: $50 + 12 \cdot 5 = 110$.
+
+### flervalg-4
+- regel: sette-inn-en-verdi-for-variabelen
+
+Regn ut $3x + 1$ når $x = -2$.
+
+- [x] $-5$
+  Riktig. $3 \cdot (-2) + 1 = -6 + 1 = -5$.
+- [ ] $2$
+  Du har skrevet $3 - 2 + 1$ uten gangetegn og parentes. Riktig er $3 \cdot (-2) + 1 = -5$.
+- [ ] $7$
+  Du har glemt minustegnet og regnet $3 \cdot 2 + 1$. Med $x = -2$ blir $3x = -6$.
+- [ ] $-7$
+  Du har regnet $-6 + 1$ som $-7$. Når du legger til $1$, går du ett steg mot høyre på tallinjen: $-6 + 1 = -5$.
+
+### flervalg-5
+- regel: skrivemate
+
+Regn ut $3x$ når $x = 4$.
+
+- [x] $12$
+  Riktig. $3x$ betyr $3 \cdot x$, så $3 \cdot 4 = 12$.
+- [ ] $34$
+  Du har satt $4$ rett inntil $3$. Gangetegnet er skjult, så det må fram igjen: $3 \cdot 4 = 12$.
+- [ ] $7$
+  Du har lagt sammen $3$ og $4$. Et tall rett foran en bokstav betyr ganging: $3 \cdot 4 = 12$.
+- [ ] $81$
+  Du har regnet $3^4$. $3x$ er $3$ ganget med $x$, ikke $3$ opphøyd i $x$: $3 \cdot 4 = 12$.
+
+### flervalg-6
+- regel: skrivemate
+
+Skriv $x + 2x$ så kort som mulig.
+
+- [x] $3x$
+  Riktig. $x$ er $1x$, så $x + 2x = 1x + 2x = 3x$.
+- [ ] $2x$
+  Du har glemt den usynlige $1$-eren foran den første $x$-en. $x$ er $1x$, så summen er $3x$.
+- [ ] $2x^2$
+  Du har ganget $x$ med $2x$. Her skal du legge sammen: én $x$ og to $x$-er er tre $x$-er.
+- [ ] $2x + 1$
+  Du har gjort den usynlige $1$-eren til et eget ledd. $x$ betyr $1 \cdot x$, så den hører til $x$: $x + 2x = 3x$.
+
+### flervalg-7
+- regel: sette-inn-en-verdi-for-variabelen, fastpris-pluss-pris-per-enhet
+
+En kinosal har $18r + 12$ seter, der $r$ er antall rader. Hvor mange seter er det når salen har $20$ rader?
+
+- [x] $372$
+  Riktig. $18 \cdot 20 + 12 = 360 + 12 = 372$.
+- [ ] $360$
+  Du har glemt de $12$ ekstra setene. De kommer i tillegg til radene: $360 + 12 = 372$.
+- [ ] $600$
+  Du har lagt sammen $18$ og $12$ først og regnet $30 \cdot 20$. Bare $18$ skal ganges med antall rader.
+- [ ] $576$
+  Du har lagt sammen $20$ og $12$ først og regnet $18 \cdot 32$. Gang først: $18 \cdot 20 = 360$, og legg så til $12$.

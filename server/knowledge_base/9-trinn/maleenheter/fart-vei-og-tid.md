@@ -140,6 +140,7 @@ Fart er vei per tid. Når du kjenner to av de tre størrelsene fart, vei og tid,
 ## Øvingsoppgaver
 ### oving-1: Gjennomsnittsfart på sykkeltur
 - nivå: lett
+- regel: fart, minutter-til-timer
 
 #### a)
 Mia sykler 18 km på 45 minutter. Hva er gjennomsnittsfarten i km/h?
@@ -152,8 +153,12 @@ $45 \text{ min} = 0{,}75 \text{ h}$, så
 $$v = \frac{18 \text{ km}}{0{,}75 \text{ h}} = 24 \ \frac{\text{km}}{\text{h}}$$
 Gjennomsnittsfarten er 24 km/h.
 
+##### Svar
+tall: 24
+
 ### oving-2: Fra km/h til m/s og tilbake
 - nivå: middels
+- regel: fra-km-h-til-m-s, fart
 
 #### a)
 En bil kjører med farten 90 km/h. Hvor mange meter kjører bilen på ett sekund?
@@ -165,6 +170,9 @@ Del på 3,6 for å gå fra km/h til m/s.
 $$90 \ \frac{\text{km}}{\text{h}} = \frac{90}{3{,}6} \ \frac{\text{m}}{\text{s}} = 25 \ \frac{\text{m}}{\text{s}}$$
 Bilen kjører 25 meter på ett sekund.
 
+##### Svar
+tall: 25
+
 #### b)
 En sprinter løper 100 m på 12,5 sekunder. Hva er gjennomsnittsfarten i km/h?
 
@@ -173,3 +181,91 @@ Finn først farten i m/s, og gang så med 3,6.
 
 ##### Løsning
 $$v = \frac{100 \text{ m}}{12{,}5 \text{ s}} = 8 \ \frac{\text{m}}{\text{s}} = 8 \cdot 3{,}6 \ \frac{\text{km}}{\text{h}} = 28{,}8 \ \frac{\text{km}}{\text{h}}$$
+
+##### Svar
+tall: 28,8
+
+## Flervalg
+### flervalg-1
+- regel: fart
+
+En buss kjører 180 km på 3 timer. Hva er gjennomsnittsfarten?
+
+- [x] 60 km/h
+  Riktig. $v = \frac{s}{t} = \frac{180}{3} = 60$ km/h.
+- [ ] 0,017 km/h
+  Du har delt tiden på veien, $\frac{3}{180}$. Fart er vei per tid, så veien står øverst: $\frac{180}{3}$.
+- [ ] 540 km/h
+  Du har ganget veien med tiden. Farten finner du ved å dele veien på tiden.
+- [ ] 183 km/h
+  Du har lagt sammen veien og tiden. Farten er $\frac{s}{t} = \frac{180}{3}$.
+
+### flervalg-2
+- regel: vei, minutter-til-timer
+
+En moped kjører med farten 40 km/h i 45 minutter. Hvor langt kjører den?
+
+- [x] 30 km
+  Riktig. 45 minutter er $\frac{45}{60} = 0{,}75$ h, og $s = 40 \cdot 0{,}75 = 30$ km.
+- [ ] 1800 km
+  Du har ganget farten med tiden i minutter. Farten er i km/h, så gjør om tiden til timer først.
+- [ ] 18 km
+  Du har skrevet 45 minutter som 0,45 h. Riktig er $\frac{45}{60} = 0{,}75$ h.
+- [ ] 0,89 km
+  Du har delt farten på tiden. Veien er fart ganger tid: $s = v \cdot t$.
+
+### flervalg-3
+- regel: tid
+
+Et tog kjører 240 km med farten 80 km/h. Hvor lang tid tar turen?
+
+- [x] 3 timer
+  Riktig. $t = \frac{s}{v} = \frac{240}{80} = 3$ timer.
+- [ ] 0,33 timer
+  Du har delt farten på veien, $\frac{80}{240}$. km delt på km/h gir timer, så veien står øverst.
+- [ ] 19 200 timer
+  Du har ganget veien med farten. Tiden er veien delt på farten.
+- [ ] 320 timer
+  Du har lagt sammen veien og farten. Tiden er $t = \frac{s}{v} = \frac{240}{80}$.
+
+### flervalg-4
+- regel: minutter-til-timer
+
+Hvor mange timer er 3 timer og 45 minutter, skrevet som desimaltall?
+
+- [x] 3,75 h
+  Riktig. $3 + \frac{45}{60} = 3 + 0{,}75 = 3{,}75$ h.
+- [ ] 3,45 h
+  Du har skrevet minuttene rett bak kommaet. En time har 60 minutter, ikke 100, så 45 minutter er $\frac{45}{60} = 0{,}75$ h.
+- [ ] 225 h
+  225 er antall minutter, $3 \cdot 60 + 45$. Spørsmålet ber om timer.
+- [ ] 0,75 h
+  Du har gjort om bare de 45 minuttene. Husk de 3 hele timene: $3 + 0{,}75 = 3{,}75$ h.
+
+### flervalg-5
+- regel: fra-km-h-til-m-s
+
+En bil kjører med farten 54 km/h. Hva er farten i m/s?
+
+- [x] 15 m/s
+  Riktig. $\frac{54}{3{,}6} = 15$ m/s.
+- [ ] 194,4 m/s
+  Du har ganget med 3,6. Fra km/h til m/s deler du på 3,6. Ganger du, går du andre veien.
+- [ ] 0,054 m/s
+  Du har bare delt på 1000. Både meter og sekunder endrer seg, så du deler på $\frac{3600}{1000} = 3{,}6$.
+- [ ] 0,9 m/s
+  Du har delt på 60. Det er 3600 sekunder i en time og 1000 meter i en kilometer, så du deler på 3,6.
+
+### flervalg-6
+- regel: fra-km-h-til-m-s, fart
+
+En løper løper 400 m på 80 sekunder. Hva er farten i km/h?
+
+- [x] 18 km/h
+  Riktig. $v = \frac{400}{80} = 5$ m/s, og $5 \cdot 3{,}6 = 18$ km/h.
+- [ ] 5 km/h
+  5 er farten i m/s. Gang med 3,6 for å få km/h.
+- [ ] 1,39 km/h
+  Du har delt 5 m/s på 3,6. Fra m/s til km/h ganger du med 3,6.
+- [ ] 300 km/h
+  Du har ganget 5 m/s med 60. Fra m/s til km/h ganger du med 3,6.

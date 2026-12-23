@@ -120,6 +120,7 @@ Pyramider og kjegler spisser seg til i toppen. Volumet er en tredel av volumet t
 ## Øvingsoppgaver
 ### oving-3: Iskremkjeks
 - nivå: middels
+- regel: kjegle
 
 #### a)
 En iskremkjeks har form som en kjegle med radius 3 cm og høyde 12 cm. Hvor mye rommer kjeksen?
@@ -130,8 +131,12 @@ Bruk $V = \frac{\pi r^2 h}{3}$.
 ##### Løsning
 $$V = \frac{\pi \cdot 3^2 \cdot 12}{3} = 36\pi \approx 113{,}1 \text{ cm}^3$$
 
+##### Svar
+tall: 113,1 ± 0,1
+
 ### oving-4: Volum av en pyramide
 - nivå: vanskelig
+- regel: pyramide
 
 #### a)
 En pyramide har kvadratisk grunnflate med side 6 m. Høyden i hver av de trekantede sideflatene, målt fra midten av grunnkanten og opp til toppen, er 5 m. Finn volumet av pyramiden.
@@ -144,3 +149,91 @@ Halve grunnkanten er 3 m. Den loddrette høyden er
 $$h = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$$
 $$V = \frac{6^2 \cdot 4}{3} = \frac{144}{3} = 48$$
 Volumet er 48 m³.
+
+##### Svar
+tall: 48
+
+## Flervalg
+### flervalg-1
+- regel: pyramide
+
+En pyramide har kvadratisk grunnflate med side 6 cm. Høyden er 10 cm. Hva er volumet?
+
+- [x] 120 cm³
+  Riktig. $G = 6 \cdot 6 = 36$ cm², og $V = \frac{36 \cdot 10}{3} = 120$ cm³.
+- [ ] 360 cm³
+  Du har glemt å dele på 3. 360 cm³ er volumet av esken med samme grunnflate og høyde.
+- [ ] 180 cm³
+  Du har delt på 2. En pyramide er en tredjedel av esken, så du deler på 3.
+- [ ] 20 cm³
+  Du har brukt siden 6 cm som grunnflate. Grunnflaten er et kvadrat, $6 \cdot 6 = 36$ cm².
+
+### flervalg-2
+- regel: kjegle
+
+En kjegle har radius 6 cm, høyde 8 cm og sidelinje 10 cm. Hva er volumet? Svar med $\pi$.
+
+- [x] $96\pi$ cm³
+  Riktig. $V = \frac{\pi \cdot 6^2 \cdot 8}{3} = \frac{288\pi}{3} = 96\pi$ cm³.
+- [ ] $120\pi$ cm³
+  Du har brukt sidelinjen 10 cm som høyde. Høyden står loddrett og er 8 cm.
+- [ ] $288\pi$ cm³
+  Du har glemt å dele på 3.
+- [ ] $16\pi$ cm³
+  Du har glemt å opphøye radius i andre. Grunnflaten er $\pi \cdot 6^2 = 36\pi$.
+
+### flervalg-3
+- regel: sideflaten-pa-en-kjegle
+
+En kjegle har radius 6 cm, høyde 8 cm og sidelinje 10 cm. Hva er arealet av sideflaten? Svar med $\pi$.
+
+- [x] $60\pi$ cm²
+  Riktig. $A = \pi r s = \pi \cdot 6 \cdot 10 = 60\pi$ cm².
+- [ ] $48\pi$ cm²
+  Du har brukt høyden 8 cm i stedet for sidelinjen 10 cm.
+- [ ] $36\pi$ cm²
+  Det er grunnflaten, $\pi \cdot 6^2$. Sideflaten er $\pi r s$.
+- [ ] $120\pi$ cm²
+  Du har ganget med 2. Sideflaten er $\pi r s$, uten 2.
+
+### flervalg-4
+- regel: kule
+
+En kule har radius 3 cm. Hva er volumet? Svar med $\pi$.
+
+- [x] $36\pi$ cm³
+  Riktig. $V = \frac{4}{3}\pi \cdot 3^3 = \frac{4}{3} \cdot 27\pi = 36\pi$ cm³.
+- [ ] $12\pi$ cm³
+  Du har brukt $r^2$. Volumet har $r^3$: $3^3 = 27$.
+- [ ] $288\pi$ cm³
+  Du har brukt diameteren 6 cm. Sjekk alltid at du har radius.
+- [ ] $108\pi$ cm³
+  Du har glemt å dele på 3 og regnet $4 \cdot 27\pi$.
+
+### flervalg-5
+- regel: kule
+
+En ball har diameter 20 cm. Hva er overflaten? Bruk $\pi \approx 3{,}14$.
+
+- [x] 1256 cm²
+  Riktig. $r = 10$ cm, og $O = 4 \cdot 3{,}14 \cdot 10^2 = 1256$ cm².
+- [ ] 5024 cm²
+  Du har brukt diameteren 20 cm i stedet for radius 10 cm.
+- [ ] 314 cm²
+  Du har glemt 4-tallet. $\pi r^2$ er arealet av én sirkel, og kuleflaten er fire ganger så stor.
+- [ ] 4187 cm³
+  Det er volumet, $\frac{4}{3}\pi r^3$. Overflaten er $4\pi r^2$.
+
+### flervalg-6
+- regel: kjegle
+
+En kjegle har radius 9 cm og sidelinje 15 cm. Hva er volumet? Svar med $\pi$.
+
+- [x] $324\pi$ cm³
+  Riktig. Høyden er $\sqrt{15^2 - 9^2} = \sqrt{144} = 12$ cm, og $V = \frac{\pi \cdot 81 \cdot 12}{3} = 324\pi$ cm³.
+- [ ] $405\pi$ cm³
+  Du har brukt sidelinjen 15 cm som høyde. Finn høyden med Pytagoras først: $h = 12$ cm.
+- [ ] $972\pi$ cm³
+  Du har glemt å dele på 3.
+- [ ] $36\pi$ cm³
+  Du har glemt å opphøye radius i andre. Grunnflaten er $\pi \cdot 9^2 = 81\pi$.

@@ -98,6 +98,7 @@ Når teller og nevner er primtallsfaktorisert, ser vi med en gang hvilke faktore
 ## Øvingsoppgaver
 ### oving-3: Forkort brøkene
 - nivå: middels
+- regel: forkorte, storste-felles-faktor
 
 #### a)
 Forkort så mye som mulig: $\frac{48}{72}$ og $\frac{126}{210}$.
@@ -111,6 +112,7 @@ $$\frac{126}{210} = \frac{2 \cdot 3^2 \cdot 7}{2 \cdot 3 \cdot 5 \cdot 7} = \fra
 
 ### oving-4: Fellesnevner med faktorisering
 - nivå: vanskelig
+- regel: minste-fellesnevner
 
 #### a)
 Regn ut $$\frac{5}{12} + \frac{7}{18}$$
@@ -122,6 +124,9 @@ $12 = 2^2 \cdot 3$ og $18 = 2 \cdot 3^2$. Hva er den minste fellesnevneren?
 Fellesnevneren er $2^2 \cdot 3^2 = 36$.
 $$\frac{5}{12} + \frac{7}{18} = \frac{15}{36} + \frac{14}{36} = \frac{29}{36}$$
 
+##### Svar
+uttrykk: 29/36
+
 #### b)
 Regn ut $$\frac{7}{30} - \frac{2}{45}$$
 
@@ -131,3 +136,105 @@ $30 = 2 \cdot 3 \cdot 5$ og $45 = 3^2 \cdot 5$.
 ##### Løsning
 Fellesnevneren er $2 \cdot 3^2 \cdot 5 = 90$.
 $$\frac{7}{30} - \frac{2}{45} = \frac{21}{90} - \frac{4}{90} = \frac{17}{90}$$
+
+##### Svar
+uttrykk: 17/90
+
+## Flervalg
+### flervalg-1
+- regel: forkorte
+
+Forkort $\frac{36}{60}$ så mye som mulig.
+
+- [x] $\frac{3}{5}$
+  Riktig. $\frac{36}{60} = \frac{2^2 \cdot 3^2}{2^2 \cdot 3 \cdot 5} = \frac{3}{5}$. Det er ingen felles faktorer igjen.
+- [ ] $\frac{6}{10}$
+  Verdien er riktig, men du er ikke ferdig. $6$ og $10$ har fortsatt den felles faktoren $2$.
+- [ ] $\frac{9}{15}$
+  Verdien er riktig, men du er ikke ferdig. $9$ og $15$ har fortsatt den felles faktoren $3$.
+- [ ] $\frac{12}{60}$
+  Du har delt bare telleren på $3$. Du må dele teller og nevner på det samme tallet.
+
+### flervalg-2
+- regel: forkorte
+
+Regn ut $\frac{2 + 6}{2}$.
+
+- [x] $4$
+  Riktig. Regn ut telleren først: $\frac{8}{2} = 4$.
+- [ ] $6$
+  Du har strøket $2$-tallene. $2$ er et ledd i telleren, ikke en faktor, så det kan ikke strykes.
+- [ ] $7$
+  Du har delt bare det første leddet på $2$ og fått $1 + 6$. Hele telleren skal deles: $\frac{8}{2} = 4$.
+- [ ] $8$
+  Du har glemt å dele på $2$. $2 + 6 = 8$ er bare telleren.
+
+### flervalg-3
+- regel: storste-felles-faktor
+
+$60 = 2^2 \cdot 3 \cdot 5$ og $90 = 2 \cdot 3^2 \cdot 5$. Hva er den største felles faktoren (SFF)?
+
+- [x] $30$
+  Riktig. Ta med primtallene som finnes i begge, så mange ganger som i tallet som har færrest: $2 \cdot 3 \cdot 5 = 30$.
+- [ ] $180$
+  Du har tatt det største antallet av hvert primtall: $2^2 \cdot 3^2 \cdot 5$. $180$ er større enn begge tallene og kan ikke gå opp i dem.
+- [ ] $10$
+  Du har glemt $3$. $3$ finnes i begge tallene, så SFF er $2 \cdot 3 \cdot 5 = 30$.
+- [ ] $5400$
+  Du har ganget tallene: $60 \cdot 90$. SFF er det største tallet som går opp i begge, så den kan ikke være større enn $60$.
+
+### flervalg-4
+- regel: storste-felles-faktor, forkorte
+
+Hvilket tall bør du dele teller og nevner på for å forkorte $\frac{84}{126}$ ferdig i ett steg?
+
+- [x] $42$
+  Riktig. $84 = 2^2 \cdot 3 \cdot 7$ og $126 = 2 \cdot 3^2 \cdot 7$, så SFF er $2 \cdot 3 \cdot 7 = 42$. Da får du $\frac{2}{3}$ med en gang.
+- [ ] $2$
+  $2$ går opp i begge, men det er ikke den største felles faktoren. Du får $\frac{42}{63}$ og må forkorte mer.
+- [ ] $14$
+  $14$ går opp i begge, men det er ikke den største felles faktoren. Du får $\frac{6}{9}$ og må dele på $3$ til.
+- [ ] $252$
+  $252$ er minste fellesnevner, ikke SFF. Du har tatt det største antallet av hvert primtall.
+
+### flervalg-5
+- regel: minste-fellesnevner
+
+Hva er den minste fellesnevneren for $\frac{1}{6}$ og $\frac{3}{10}$?
+
+- [x] $30$
+  Riktig. $6 = 2 \cdot 3$ og $10 = 2 \cdot 5$. Ta med hvert primtall så mange ganger som det forekommer mest: $2 \cdot 3 \cdot 5 = 30$.
+- [ ] $60$
+  Du har ganget nevnerne: $6 \cdot 10$. Det er en fellesnevner, men ikke den minste, fordi $2$ er med to ganger.
+- [ ] $2$
+  Du har tatt bare det nevnerne har felles, som for SFF. $6$ og $10$ går ikke opp i $2$.
+- [ ] $16$
+  Du har lagt sammen nevnerne. Verken $6$ eller $10$ går opp i $16$.
+
+### flervalg-6
+- regel: minste-fellesnevner
+
+Regn ut $\frac{1}{6} + \frac{3}{10}$, og forkort svaret.
+
+- [x] $\frac{7}{15}$
+  Riktig. $\frac{5}{30} + \frac{9}{30} = \frac{14}{30}$, og forkortet med $2$ blir det $\frac{7}{15}$.
+- [ ] $\frac{4}{16}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. Gjør om til fellesnevneren $30$ først.
+- [ ] $\frac{14}{30}$
+  Verdien er riktig, men svaret er ikke forkortet. $14$ og $30$ har den felles faktoren $2$.
+- [ ] $\frac{4}{30}$
+  Du har byttet nevner uten å utvide tellerne. $\frac{1}{6} = \frac{5}{30}$ og $\frac{3}{10} = \frac{9}{30}$.
+
+### flervalg-7
+- regel: minste-fellesnevner
+
+Regn ut $\frac{3}{4} + \frac{5}{6}$, og forkort svaret.
+
+- [x] $\frac{19}{12}$
+  Riktig. Fellesnevneren er $2^2 \cdot 3 = 12$: $\frac{9}{12} + \frac{10}{12} = \frac{19}{12}$.
+- [ ] $\frac{8}{10}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. Gjør om til fellesnevneren $12$ først.
+- [ ] $\frac{38}{24}$
+  Verdien er riktig, men $24 = 4 \cdot 6$ er ikke den minste fellesnevneren, og svaret er ikke forkortet. Del på $2$: $\frac{19}{12}$.
+- [ ] $\frac{19}{24}$
+  Du har brukt nevneren $24$, men tellerne til nevneren $12$. Med nevner $24$ blir det $\frac{18}{24} + \frac{20}{24}$.

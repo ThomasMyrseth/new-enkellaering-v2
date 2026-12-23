@@ -119,6 +119,7 @@ Pris per kilo, per liter eller per stykk gjør det mulig å sammenligne varer. T
 ## Øvingsoppgaver
 ### oving-3: Hvilken kaffepakke er billigst?
 - nivå: lett
+- regel: pris-per-enhet
 
 #### a)
 En pakke kaffe på 250 g koster 42 kr. En pakke på 1 kg koster 149 kr. Hvilken pakke er billigst per kilo?
@@ -130,8 +131,12 @@ Hvor mange 250 g-pakker går det på ett kilo?
 $$\frac{42 \text{ kr}}{0{,}25 \text{ kg}} = 168 \ \frac{\text{kr}}{\text{kg}}$$
 Den store pakken koster 149 kr/kg, så den er billigst per kilo.
 
+##### Svar
+[kilopris for 250 g-pakken (kr/kg)] tall: 168
+
 ### oving-4: Massen til en aluminiumsblokk
 - nivå: middels
+- regel: masse-fra-tetthet-og-volum
 
 #### a)
 Aluminium har tettheten 2,7 g/cm³. En aluminiumsblokk har form som et rett prisme med målene 5 cm, 4 cm og 2 cm. Hvor mye veier blokken?
@@ -142,3 +147,91 @@ Regn først ut volumet i cm³. Bruk så $m = \rho \cdot V$.
 ##### Løsning
 $$V = 5 \cdot 4 \cdot 2 \text{ cm}^3 = 40 \text{ cm}^3$$
 $$m = 2{,}7 \ \frac{\text{g}}{\text{cm}^3} \cdot 40 \text{ cm}^3 = 108 \text{ g}$$
+
+##### Svar
+tall: 108
+
+## Flervalg
+### flervalg-1
+- regel: pris-per-enhet
+
+En flaske brus på 1,5 L koster 27 kr. Hva er literprisen?
+
+- [x] 18 kr/L
+  Riktig. $\frac{27 \text{ kr}}{1{,}5 \text{ L}} = 18$ kr/L.
+- [ ] 0,056 kr/L
+  Du har delt mengden på prisen. Pris per enhet har kroner øverst: $\frac{27}{1{,}5}$.
+- [ ] 40,5 kr/L
+  Du har ganget prisen med mengden. Literprisen finner du ved å dele prisen på antall liter.
+- [ ] 1,8 kr/L
+  Du har delt på 15 i stedet for 1,5. Mengden er 1,5 L.
+
+### flervalg-2
+- regel: pris-per-enhet
+
+400 g kjøttdeig koster 56 kr, og 1 kg koster 129 kr. Hva er kiloprisen for den lille pakken, og hvilken pakke er billigst per kilo?
+
+- [x] 140 kr/kg, og den store pakken er billigst
+  Riktig. 400 g er 0,4 kg, og $\frac{56}{0{,}4} = 140$ kr/kg. Den store pakken koster 129 kr/kg.
+- [ ] 0,14 kr/kg, og den lille pakken er billigst
+  Du har delt på gram. Da får du kr per gram, og det kan du ikke sammenligne med 129 kr/kg. 400 g er 0,4 kg.
+- [ ] 56 kr/kg, og den lille pakken er billigst
+  56 kr er prisen for pakken, ikke for et kilo. Pakken er bare 0,4 kg.
+- [ ] 22,40 kr/kg, og den lille pakken er billigst
+  Du har ganget prisen med 0,4. Kiloprisen er prisen delt på antall kilo: $\frac{56}{0{,}4}$.
+
+### flervalg-3
+- regel: tetthet
+
+En stein veier 1,08 kg og har volum 400 cm³. Hva er tettheten i g/cm³?
+
+- [x] 2,7 g/cm³
+  Riktig. 1,08 kg er 1080 g, og $\rho = \frac{1080}{400} = 2{,}7$ g/cm³.
+- [ ] 0,0027 g/cm³
+  Du har brukt massen i kg. Svaret skal være i g/cm³, så gjør om 1,08 kg til 1080 g først.
+- [ ] 0,37 g/cm³
+  Du har delt volumet på massen. Tetthet er masse per volum, så massen står øverst.
+- [ ] 432 000 g/cm³
+  Du har ganget massen med volumet. Tettheten er massen delt på volumet.
+
+### flervalg-4
+- regel: masse-fra-tetthet-og-volum
+
+Jern har tettheten 7,9 g/cm³. Hvor mye veier en jernkloss med volum 2 dm³?
+
+- [x] 15 800 g
+  Riktig. 2 dm³ er 2000 cm³, og $m = 7{,}9 \cdot 2000 = 15\,800$ g, altså 15,8 kg.
+- [ ] 15,8 g
+  Du har brukt volumet i dm³ når tettheten er i g/cm³. Gjør om 2 dm³ til 2000 cm³ først.
+- [ ] 158 g
+  Du har regnet 1 dm³ som 10 cm³. Riktig er 1 dm³ = 1000 cm³.
+- [ ] 253 g
+  Du har delt volumet på tettheten. Massen er tetthet ganger volum: $m = \rho \cdot V$.
+
+### flervalg-5
+- regel: volumenheter
+
+Hvor mange cm³ er 2,5 L?
+
+- [x] 2500 cm³
+  Riktig. 1 L er 1000 cm³, så $2{,}5 \cdot 1000 = 2500$ cm³.
+- [ ] 25 cm³
+  Du har regnet 1 L som 10 cm³. Volum har tre lengder, så du ganger med $10 \cdot 10 \cdot 10 = 1000$.
+- [ ] 250 cm³
+  Du har ganget med 100. 1 L = 1 dm³ = 1000 cm³.
+- [ ] 0,0025 cm³
+  Du har delt på 1000. En cm³ er mye mindre enn en liter, så tallet skal bli større.
+
+### flervalg-6
+- regel: volumenheter, masse-fra-tetthet-og-volum
+
+Vann har tettheten 1 g/cm³. Hvor mye veier 3 L vann?
+
+- [x] 3000 g
+  Riktig. 3 L er 3000 cm³, og $m = 1 \cdot 3000 = 3000$ g, altså 3 kg.
+- [ ] 3 g
+  Du har brukt 3 L som om det var 3 cm³. Gjør om liter til cm³ først: 3 L = 3000 cm³.
+- [ ] 30 g
+  Du har regnet 1 L som 10 cm³. Riktig er 1 L = 1000 cm³.
+- [ ] 300 g
+  Du har regnet 1 L som 100 cm³. Riktig er 1 L = 1000 cm³.

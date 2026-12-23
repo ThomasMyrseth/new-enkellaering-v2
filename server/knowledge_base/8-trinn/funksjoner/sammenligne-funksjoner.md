@@ -102,6 +102,7 @@ Når to funksjoner beskriver hvert sitt tilbud eller hver sin plan, kan vi samme
 ## Øvingsoppgaver
 ### oving-5: Sykkelutleie
 - nivå: middels
+- regel: skjaeringspunkt, hvem-er-storst, proporsjonal-funksjon
 
 #### a)
 Utleier A tar 100 kr i fastpris og 40 kr per time. Utleier B tar 60 kr per time uten fastpris. Skriv et uttrykk for prisen hos hver utleier når du leier i $x$ timer.
@@ -111,6 +112,10 @@ Fastprisen er konstantleddet, og prisen per time er stigningstallet.
 
 ##### Løsning
 $$A(x) = 100 + 40x \qquad B(x) = 60x$$
+
+##### Svar
+[A(x)] uttrykk: 100 + 40x
+[B(x)] uttrykk: 60x
 
 #### b)
 Når koster de like mye? Hvem er billigst hvis du leier i 3 timer?
@@ -122,8 +127,12 @@ Løs $A(x) = B(x)$. Regn så ut $A(3)$ og $B(3)$.
 $$100 + 40x = 60x \;\Rightarrow\; 100 = 20x \;\Rightarrow\; x = 5$$
 De koster like mye ved 5 timer. For 3 timer er $A(3) = 220$ og $B(3) = 180$, så B er billigst. For mer enn 5 timer er A billigst.
 
+##### Svar
+[like mye ved (timer)] tall: 5
+
 ### oving-6: Lineær eller dobling?
 - nivå: vanskelig
+- regel: hvem-er-storst
 
 #### a)
 Du kan velge mellom to tilbud i en sommerjobb.
@@ -142,6 +151,18 @@ Regn ut $2^x$ først, og trekk fra 1.
 | $A(x)$ | $200$ | $400$ | $600$ | $800$ | $1000$ |
 | $B(x)$ | $3$ | $15$ | $63$ | $255$ | $1023$ |
 
+##### Svar
+[A(2)] tall: 200
+[A(4)] tall: 400
+[A(6)] tall: 600
+[A(8)] tall: 800
+[A(10)] tall: 1000
+[B(2)] tall: 3
+[B(4)] tall: 15
+[B(6)] tall: 63
+[B(8)] tall: 255
+[B(10)] tall: 1023
+
 #### b)
 Fra hvilken dag har du tjent mest med tilbud B? Beskriv forskjellen på de to grafene.
 
@@ -151,3 +172,91 @@ Sammenlign $A(9)$ og $B(9)$.
 ##### Løsning
 $A(9) = 900$ og $B(9) = 2^9 - 1 = 511$, så A er best etter 9 dager. $A(10) = 1000$ og $B(10) = 1023$, så fra dag 10 har B gitt mest.
 Grafen til A er en rett linje som stiger like mye hver dag. Grafen til B ligger lavt i starten, men krummer oppover og blir stadig brattere fordi tillegget dobles hver dag.
+
+##### Svar
+[fra dag] tall: 10
+
+## Flervalg
+### flervalg-1
+- regel: skjaeringspunkt
+
+$f(x) = 3x - 2$ og $g(x) = x + 6$. Hva er skjæringspunktet mellom grafene?
+
+- [x] $(4, 10)$
+  Riktig. $3x - 2 = x + 6$ gir $2x = 8$ og $x = 4$. $f(4) = 10$ og $g(4) = 10$.
+- [ ] $(10, 4)$
+  Du har byttet om koordinatene. $x = 4$ står først: $(4, 10)$.
+- [ ] $(2, 8)$
+  Du har flyttet $-2$ over uten å bytte fortegn og fått $2x = 4$. Legg til $2$ på begge sider: $2x = 8$. Sjekk: $f(2) = 4$, men $g(2) = 8$.
+- [ ] $(0, 6)$
+  Der krysser grafen til $g$ $y$-aksen. Skjæringspunktet mellom grafene er der $f(x) = g(x)$.
+
+### flervalg-2
+- regel: skjaeringspunkt
+
+Sykkelutleie A koster $80 + 30x$ kroner, og B koster $50x$ kroner, der $x$ er antall timer. Hva koster det når de koster like mye?
+
+- [x] $200$ kr
+  Riktig. $80 + 30x = 50x$ gir $80 = 20x$ og $x = 4$. Da koster begge $50 \cdot 4 = 200$ kr.
+- [ ] $4$ kr
+  $4$ er antall timer, ikke prisen. Sett $x = 4$ inn i en av funksjonene: $50 \cdot 4 = 200$ kr.
+- [ ] $80$ kr
+  $80$ kr er fastprisen hos A. Finn først $x$ der prisene er like, og regn så ut prisen.
+- [ ] $440$ kr
+  Du har regnet $(80 + 30) \cdot 4$. Fastprisen skal bare telles én gang: $80 + 30 \cdot 4 = 200$.
+
+### flervalg-3
+- regel: hvem-er-storst
+
+Sykkelutleie A koster $80 + 30x$ kroner, og B koster $50x$ kroner. For hvilke $x$ er A billigst?
+
+- [x] $x > 4$
+  Riktig. De koster like mye ved $x = 4$. Test $x = 5$: A koster $230$ kr og B $250$ kr, så A er billigst når $x > 4$.
+- [ ] $x < 4$
+  Der er A dyrest. Test $x = 3$: A koster $170$ kr og B $150$ kr. Når funksjonene er priser, er det den laveste grafen som er billigst.
+- [ ] $x = 4$
+  Ved $x = 4$ koster de like mye. A er billigst på den ene siden av skjæringspunktet.
+- [ ] $x > 20$
+  Du har stoppet ved $20x = 80$ og tatt med $20$. Del på $20$: grensen er $x = 4$.
+
+### flervalg-4
+- regel: hvem-er-storst
+
+Tilbud A gir $A(x) = 50x$ kroner etter $x$ dager. Tilbud B gir $B(x) = 2^x - 1$ kroner. Fra hvilken dag har B gitt mest?
+
+- [x] Dag $9$
+  Riktig. $A(8) = 400$ og $B(8) = 255$, men $A(9) = 450$ og $B(9) = 511$. Byttet skjer mellom dag $8$ og dag $9$.
+- [ ] Dag $8$
+  $A(8) = 400$ og $B(8) = 2^8 - 1 = 255$. A er fortsatt størst.
+- [ ] Dag $10$
+  B er størst allerede på dag $9$: $511$ mot $450$.
+- [ ] Dag $7$
+  $A(7) = 350$ og $B(7) = 127$. A er størst. Doblingen trenger litt tid før den tar igjen.
+
+### flervalg-5
+- regel: proporsjonal-funksjon
+
+Hvilken funksjon er proporsjonal?
+
+- [x] $f(x) = 25x$
+  Riktig. Den har ikke noe konstantledd, så grafen går gjennom origo. Dobbel $x$ gir dobbel $f(x)$.
+- [ ] $f(x) = 25x + 10$
+  Konstantleddet $10$ gjør at $f(0) = 10$. Grafen går ikke gjennom origo.
+- [ ] $f(x) = x + 25$
+  Her er $f(0) = 25$. Grafen går ikke gjennom origo, så funksjonen er ikke proporsjonal.
+- [ ] $f(x) = 25$
+  Her er $f(x) = 25$ for alle $x$. Grafen er vannrett og går ikke gjennom origo.
+
+### flervalg-6
+- regel: proporsjonal-funksjon
+
+Sykkelutleie A koster $A(x) = 100 + 40x$ kroner. To timer koster $180$ kr. Hva koster fire timer?
+
+- [x] $260$ kr
+  Riktig. $A(4) = 100 + 40 \cdot 4 = 260$. Det er ikke det dobbelte av $180$, fordi fastprisen er med begge gangene.
+- [ ] $360$ kr
+  Du har doblet $180$. Det gjelder bare for proporsjonale funksjoner. $A$ har fastpris, så $A(4) = 100 + 160 = 260$.
+- [ ] $160$ kr
+  Du har glemt fastprisen. $40 \cdot 4 = 160$, og så kommer $100$ kr i tillegg.
+- [ ] $560$ kr
+  Du har regnet $(100 + 40) \cdot 4$. Fastprisen skal bare telles én gang.

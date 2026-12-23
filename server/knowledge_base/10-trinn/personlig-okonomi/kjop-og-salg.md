@@ -123,6 +123,7 @@ Butikker bruker mange typer tilbud: «3 for 2», prosentrabatt, fast pris for fl
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_25
+- regel: pris-per-enhet, rabatt-i-prosent, kjop-3-betal-for-2
 
 #### a)
 En T-skjorte koster 120 kroner til full pris. Fire butikker har hvert sitt tilbud:
@@ -145,6 +146,12 @@ Finn hva du betaler totalt for det antallet tilbudet gjelder, og del på antalle
 
 Tilbud 3 er billigst per T-skjorte hvis du trenger tre. Trenger du bare én eller to, er tilbud 2 best, fordi rabatten gjelder uansett antall. Tilbud 1 er dyrest per stykk.
 
+##### Svar
+[Tilbud 1 (kr per T-skjorte)] tall: 99,75
+[Tilbud 2 (kr per T-skjorte)] tall: 84
+[Tilbud 3 (kr per T-skjorte)] tall: 80
+[Tilbud 4 (kr per T-skjorte)] tall: 90
+
 ### eksamen-2: Hvilken pakke kaffekapsler er billigst?
 - eksamen: 10. trinn vår 2026
 - dato: 2026-05-26
@@ -153,6 +160,7 @@ Tilbud 3 er billigst per T-skjorte hvis du trenger tre. Trenger du bare én elle
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del2.pdf
 - side: 4
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_26
+- regel: pris-per-enhet, rabatt-i-prosent
 
 #### a)
 Fire butikker selger kaffekapsler:
@@ -175,9 +183,16 @@ Regn ut prisen per kapsel med tilbudet. Hvor mange kapsler får du, og hva betal
 
 Butikk A er klart billigst per kapsel, og du trenger bare å kjøpe 20 kapsler for å få tilbudet. Jeg ville valgt butikk A.
 
+##### Svar
+[A (kr per kapsel)] tall: 2,45
+[B (kr per kapsel)] tall: 3,23 ± 0,01
+[C (kr per kapsel)] tall: 3,38 ± 0,01
+[D (kr per kapsel)] tall: 3,58
+
 ## Øvingsoppgaver
 ### oving-1: Billigst per liter
 - nivå: lett
+- regel: pris-per-enhet
 
 #### a)
 En flaske brus på 1,5 liter koster 32 kroner. En flaske på 0,5 liter koster 12 kroner. Hvilken er billigst per liter?
@@ -189,8 +204,13 @@ Del prisen på antall liter.
 $$\frac{32}{1{,}5} \approx 21{,}33 \text{ kr per liter}, \qquad \frac{12}{0{,}5} = 24 \text{ kr per liter}$$
 Den store flasken er billigst per liter.
 
+##### Svar
+[1,5 liter (kr per liter)] tall: 21,33 ± 0,01
+[0,5 liter (kr per liter)] tall: 24
+
 ### oving-2: Pris uten merverdiavgift
 - nivå: middels
+- regel: pris-med-merverdiavgift
 
 #### a)
 En sykkel koster 6 250 kroner med 25 % merverdiavgift. Hva koster sykkelen uten merverdiavgift, og hvor mye er avgiften?
@@ -201,3 +221,120 @@ Prisen med avgift er prisen uten avgift ganget med 1,25. Del derfor på 1,25.
 ##### Løsning
 $$\frac{6250}{1{,}25} = 5000$$
 Uten merverdiavgift koster sykkelen 5 000 kroner. Avgiften er $6250 - 5000 = 1250$ kroner.
+
+##### Svar
+[uten mva (kr)] tall: 5000
+[avgift (kr)] tall: 1250
+
+## Flervalg
+### flervalg-1
+- regel: pris-per-enhet
+
+$750$ g ost koster $90$ kr. Hva er kiloprisen?
+
+- [x] $120$ kr per kg
+  Riktig. $750$ g er $0{,}75$ kg, og $\frac{90}{0{,}75} = 120$ kr per kg.
+- [ ] $0{,}12$ kr per kg
+  Du har delt på $750$ uten å gjøre om til kilo. $\frac{90}{750}$ er prisen per gram.
+- [ ] $67{,}5$ kr per kg
+  Du har ganget $90$ med $0{,}75$. Enhetsprisen er totalprisen delt på antall kilo.
+- [ ] $8{,}33$ kr per kg
+  Du har delt mengden på prisen: $\frac{750}{90}$. Det er gram per krone, ikke kroner per kilo.
+
+### flervalg-2
+- regel: pris-per-enhet
+
+En flaske på $1{,}5$ liter koster $30$ kr. En flaske på $0{,}5$ liter koster $12$ kr. Hvilken er billigst per liter?
+
+- [x] Den store, med $20$ kr per liter mot $24$ kr per liter
+  Riktig. $\frac{30}{1{,}5} = 20$ og $\frac{12}{0{,}5} = 24$. Den store flasken er billigst per liter.
+- [ ] Den lille, fordi den koster minst
+  Du har sammenlignet totalprisene. Flaskene har ulik størrelse, så du må sammenligne prisen per liter.
+- [ ] Den lille, med $6$ kr per liter
+  Du har ganget $12$ med $0{,}5$. Del prisen på antall liter: $\frac{12}{0{,}5} = 24$ kr per liter.
+- [ ] De er like billige per liter
+  $20$ kr per liter og $24$ kr per liter er ikke like. Den store er billigst.
+
+### flervalg-3
+- regel: kjop-3-betal-for-2
+
+Hvor stor rabatt i prosent gir «kjøp 3, betal for 2»?
+
+- [x] Omtrent $33$ %
+  Riktig. Du får én av tre varer gratis, og $\frac{1}{3} \approx 33$ %.
+- [ ] $50$ %
+  Du har sammenlignet den gratis varen med de to du betaler for. Rabatten regnes av den vanlige prisen for alle tre: $\frac{1}{3}$.
+- [ ] Omtrent $67$ %
+  $\frac{2}{3} \approx 67$ % er den delen du betaler. Rabatten er resten, $\frac{1}{3}$.
+- [ ] $25$ %
+  $25$ % får du med «$50$ % på vare nummer to». Med tre for to sparer du en tredjedel.
+
+### flervalg-4
+- regel: kjop-3-betal-for-2
+
+En vare koster $45$ kr. Hva blir prisen per vare med «kjøp 3, betal for 2»?
+
+- [x] $30$ kr
+  Riktig. Du betaler $2 \cdot 45 = 90$ kr for tre varer, og $\frac{90}{3} = 30$ kr per vare.
+- [ ] $22{,}50$ kr
+  Det er halv pris. Med tre for to betaler du to tredjedeler av prisen: $\frac{2}{3} \cdot 45 = 30$ kr.
+- [ ] $90$ kr
+  $90$ kr er det du betaler for alle tre. Del på $3$ for å få prisen per vare.
+- [ ] $15$ kr
+  $15$ kr er det du sparer per vare. Prisen per vare er $45 - 15 = 30$ kr.
+
+### flervalg-5
+- regel: rabatt-i-prosent
+
+En jakke er satt ned fra $800$ kr til $600$ kr. Hvor mange prosent er rabatten?
+
+- [x] $25$ %
+  Riktig. Rabatten er $200$ kr, og $\frac{200}{800} \cdot 100 = 25$ %.
+- [ ] Omtrent $33$ %
+  Du har delt på den nye prisen: $\frac{200}{600}$. Førprisen er det hele, så du deler på $800$.
+- [ ] $200$ %
+  $200$ er rabatten i kroner. Del på førprisen og gang med $100$ for å få prosent.
+- [ ] $75$ %
+  $\frac{600}{800} = 75$ % er den delen du betaler. Rabatten er $100 - 75 = 25$ %.
+
+### flervalg-6
+- regel: rabatt-i-prosent
+
+To varer koster $300$ kr hver. Butikken gir $50$ % rabatt på vare nummer to. Hvor mange prosent rabatt får du på hele kjøpet?
+
+- [x] $25$ %
+  Riktig. Du betaler $300 + 150 = 450$ kr i stedet for $600$ kr. Rabatten er $\frac{150}{600} \cdot 100 = 25$ %.
+- [ ] $50$ %
+  Halv pris gjelder bare den ene varen. Regnet av hele kjøpet blir rabatten $\frac{150}{600} = 25$ %.
+- [ ] $75$ %
+  $\frac{450}{600} = 75$ % er den delen du betaler. Rabatten er $25$ %.
+- [ ] $150$ %
+  $150$ er rabatten i kroner. Del på den vanlige prisen, $600$ kr, og gang med $100$.
+
+### flervalg-7
+- regel: pris-med-merverdiavgift
+
+En vare koster $640$ kr uten merverdiavgift. Hva koster den med $25$ % mva?
+
+- [x] $800$ kr
+  Riktig. $640 \cdot 1{,}25 = 800$ kr.
+- [ ] $665$ kr
+  Du har lagt til $25$ kr. Det er $25$ prosent som skal legges til, altså $160$ kr.
+- [ ] $160$ kr
+  $160$ kr er bare avgiften. Prisen med mva er $640 + 160 = 800$ kr.
+- [ ] $512$ kr
+  Du har delt på $1{,}25$. Det gjør du for å gå fra pris med mva til pris uten mva. Her skal du gange.
+
+### flervalg-8
+- regel: pris-med-merverdiavgift
+
+En vare koster $1500$ kr med $25$ % mva. Hva koster den uten mva?
+
+- [x] $1200$ kr
+  Riktig. $\frac{1500}{1{,}25} = 1200$ kr. Sjekk: $1200 \cdot 1{,}25 = 1500$.
+- [ ] $1125$ kr
+  Du har trukket $25$ % fra prisen med mva. De $25$ prosentene er regnet av prisen uten mva, så du må dele på $1{,}25$.
+- [ ] $1875$ kr
+  Du har ganget med $1{,}25$. Det gir en enda høyere pris. For å fjerne mva deler du.
+- [ ] $300$ kr
+  $300$ kr er avgiften. Prisen uten mva er $1500 - 300 = 1200$ kr.

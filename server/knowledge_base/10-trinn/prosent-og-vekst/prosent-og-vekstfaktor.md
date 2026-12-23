@@ -146,6 +146,7 @@ Vekstfaktoren er tallet vi ganger med når en størrelse endres med en fast pros
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del1.pdf
 - side: 4
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_26
+- regel: prosentvis-endring, gammel-verdi
 
 #### a)
 En jakke er satt ned fra 1 200 kroner til 900 kroner. Hvor mange prosent er rabatten?
@@ -157,6 +158,9 @@ Finn rabatten i kroner, og del på den opprinnelige prisen.
 Rabatten er $1200 - 900 = 300$ kroner.
 $$\frac{300}{1200} = \frac{1}{4} = 25\,\%$$
 
+##### Svar
+[rabatt (%)] tall: 25
+
 #### b)
 I en annen butikk koster den samme jakken 780 kroner etter 35 % rabatt. Hva kostet jakken før rabatten?
 
@@ -167,9 +171,13 @@ I en annen butikk koster den samme jakken 780 kroner etter 35 % rabatt. Hva kost
 $$\text{pris før rabatt} = \frac{780}{0{,}65} = 1200$$
 Jakken kostet 1 200 kroner. Kontroll: $1200 \cdot 0{,}65 = 780$.
 
+##### Svar
+[pris før rabatt (kr)] tall: 1200
+
 ## Øvingsoppgaver
 ### oving-1: Pris med merverdiavgift
 - nivå: lett
+- regel: vekstfaktor-ved-okning, ny-verdi
 
 #### a)
 En vare koster 2 000 kroner uten merverdiavgift. Merverdiavgiften er 25 %. Hva er vekstfaktoren, og hva koster varen med merverdiavgift?
@@ -182,8 +190,13 @@ Vekstfaktoren er 1,25.
 $$2000 \cdot 1{,}25 = 2500$$
 Varen koster 2 500 kroner med merverdiavgift.
 
+##### Svar
+[vekstfaktor] tall: 1,25
+[pris med mva (kr)] tall: 2500
+
 ### oving-2: Opp og ned
 - nivå: middels
+- regel: vekstfaktor-ved-okning, vekstfaktor-ved-nedgang
 
 #### a)
 En aksje stiger 20 % i verdi og synker deretter 20 %. Hvor mange prosent har verdien endret seg totalt?
@@ -194,3 +207,119 @@ Gang de to vekstfaktorene.
 ##### Løsning
 $$1{,}20 \cdot 0{,}80 = 0{,}96$$
 Vekstfaktoren 0,96 betyr en nedgang på 4 %. Nedgangen på 20 % regnes av et større beløp enn økningen.
+
+##### Svar
+[nedgang (%)] tall: 4
+
+## Flervalg
+### flervalg-1
+- regel: vekstfaktor-ved-okning
+
+Hva er vekstfaktoren ved en økning på $6$ %?
+
+- [x] $1{,}06$
+  Riktig. $V = 1 + \frac{6}{100} = 1{,}06$.
+- [ ] $1{,}6$
+  $1{,}6$ betyr en økning på $60$ %. $6$ % er $0{,}06$, så vekstfaktoren er $1{,}06$.
+- [ ] $0{,}06$
+  $0{,}06$ er bare selve økningen. Vekstfaktoren tar med den gamle verdien også: $1 + 0{,}06$.
+- [ ] $6$
+  Med vekstfaktor $6$ blir verdien seks ganger så stor. Del prosenten på $100$ og legg til $1$.
+
+### flervalg-2
+- regel: vekstfaktor-ved-nedgang
+
+Hva er vekstfaktoren ved en nedgang på $35$ %?
+
+- [x] $0{,}65$
+  Riktig. $V = 1 - \frac{35}{100} = 0{,}65$. Det er $65$ % igjen.
+- [ ] $0{,}35$
+  $0{,}35$ er den delen som forsvinner. Vekstfaktoren er den delen som er igjen.
+- [ ] $1{,}35$
+  $1{,}35$ betyr en økning på $35$ %. Ved nedgang trekker du fra $1$.
+- [ ] $0{,}035$
+  Du har delt på $1000$. $35$ % er $0{,}35$, og vekstfaktoren er $1 - 0{,}35 = 0{,}65$.
+
+### flervalg-3
+- regel: ny-verdi, vekstfaktor-ved-okning
+
+En vare koster $480$ kr. Prisen øker med $25$ %. Hva er den nye prisen?
+
+- [x] $600$ kr
+  Riktig. $480 \cdot 1{,}25 = 600$ kr.
+- [ ] $120$ kr
+  $120$ kr er bare økningen. Den nye prisen er $480 + 120 = 600$ kr.
+- [ ] $505$ kr
+  Du har lagt til $25$ kr. Det er $25$ prosent som skal legges til.
+- [ ] $12\,000$ kr
+  Du har ganget med $25$. Gang med vekstfaktoren $1{,}25$.
+
+### flervalg-4
+- regel: ny-verdi, vekstfaktor-ved-nedgang
+
+En sykkel koster $750$ kr. Prisen settes ned med $20$ %. Hva er den nye prisen?
+
+- [x] $600$ kr
+  Riktig. $750 \cdot 0{,}80 = 600$ kr.
+- [ ] $150$ kr
+  $150$ kr er bare rabatten. Den nye prisen er $750 - 150 = 600$ kr.
+- [ ] $730$ kr
+  Du har trukket fra $20$ kr. Det er $20$ prosent som skal trekkes fra.
+- [ ] $900$ kr
+  Du har ganget med $1{,}20$. Det er en økning. Ved nedgang er vekstfaktoren $0{,}80$.
+
+### flervalg-5
+- regel: gammel-verdi
+
+Et spill koster $360$ kr etter $40$ % rabatt. Hva kostet det før rabatten?
+
+- [x] $600$ kr
+  Riktig. Vekstfaktoren er $0{,}60$, og $\frac{360}{0{,}60} = 600$ kr. Sjekk: $600 \cdot 0{,}60 = 360$.
+- [ ] $504$ kr
+  Du har lagt $40$ % til den nye prisen: $360 \cdot 1{,}40$. Rabatten ble regnet av den gamle prisen, så du må dele på $0{,}60$.
+- [ ] $216$ kr
+  Du har ganget med $0{,}60$. Det gir en enda lavere pris. For å gå tilbake deler du.
+- [ ] $900$ kr
+  Du har delt på $0{,}40$. Det er den delen som forsvant. Del på den delen som er igjen, $0{,}60$.
+
+### flervalg-6
+- regel: prosentvis-endring
+
+En pris går fra $160$ kr til $200$ kr. Hvor mange prosent har prisen økt?
+
+- [x] $25$ %
+  Riktig. $\frac{200 - 160}{160} \cdot 100 = \frac{40}{160} \cdot 100 = 25$ %.
+- [ ] $20$ %
+  Du har delt på den nye prisen: $\frac{40}{200}$. Prosentvis endring regnes av den gamle verdien.
+- [ ] $40$ %
+  $40$ er økningen i kroner. Del på den gamle prisen og gang med $100$.
+- [ ] $125$ %
+  $\frac{200}{160} \cdot 100 = 125$ % er den nye prisen i prosent av den gamle. Økningen er $125 - 100 = 25$ %.
+
+### flervalg-7
+- regel: prosentvis-endring
+
+En pris går fra $250$ kr til $200$ kr. Hva er den prosentvise endringen?
+
+- [x] $-20$ %
+  Riktig. $\frac{200 - 250}{250} \cdot 100 = -20$ %. Prisen har sunket med $20$ %.
+- [ ] $-25$ %
+  Du har delt på den nye prisen: $\frac{-50}{200}$. Del på den opprinnelige prisen, $250$ kr.
+- [ ] $-50$ %
+  $-50$ er endringen i kroner. Del på den gamle prisen og gang med $100$.
+- [ ] $80$ %
+  $80$ % er hvor mye av den gamle prisen som er igjen. Endringen er $80 - 100 = -20$ %.
+
+### flervalg-8
+- regel: vekstfaktor-ved-okning, vekstfaktor-ved-nedgang
+
+En vare koster $2000$ kr. Prisen øker først med $10$ % og synker så med $10$ %. Hva er prisen nå?
+
+- [x] $1980$ kr
+  Riktig. $2000 \cdot 1{,}1 \cdot 0{,}9 = 2000 \cdot 0{,}99 = 1980$ kr. Nedgangen regnes av den høyere prisen.
+- [ ] $2000$ kr
+  $10$ % opp og $10$ % ned gir ikke null endring. Den andre endringen regnes av $2200$ kr, så den er $220$ kr.
+- [ ] $2200$ kr
+  Du har bare tatt med økningen. Prisen synker etterpå med $10$ % av $2200$ kr.
+- [ ] $1800$ kr
+  Du har bare tatt med nedgangen, og regnet den av $2000$ kr. Først kommer økningen til $2200$ kr.

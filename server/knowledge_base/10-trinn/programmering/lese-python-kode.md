@@ -199,6 +199,7 @@ Et Python-program kjøres linje for linje ovenfra og ned. Variabler lagrer verdi
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 9
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_25
+- regel: potens
 
 #### a)
 Nora har skrevet dette programmet. Variabelen `c` er alltid den lengste siden i trekanten.
@@ -244,6 +245,9 @@ Løs $6^2 + 8^2 = c^2$.
 $$c = \sqrt{100} = 10$$
 Med `c = 10` skriver programmet ut «Rettvinklet».
 
+##### Svar
+[c] tall: 10
+
 ### eksamen-2: En while-løkke som regner ut verditap
 - eksamen: 10. trinn vår 2026
 - dato: 2026-05-26
@@ -252,6 +256,7 @@ Med `c = 10` skriver programmet ut «Rettvinklet».
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del1.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_26
+- regel: while-lokke, tilordning
 
 #### a)
 Henrik har laget dette programmet:
@@ -285,9 +290,13 @@ Gang 250 000 med 0,85 to ganger.
 $$250\,000 \cdot 0{,}85^2 = 250\,000 \cdot 0{,}7225 = 180\,625$$
 Programmet skriver ut `2 180625`.
 
+##### Svar
+[verdi år 2] tall: 180625
+
 ## Øvingsoppgaver
 ### oving-1: Sporingstabell
 - nivå: lett
+- regel: for-lokke, tilordning
 
 #### a)
 Hva skriver programmet ut?
@@ -312,8 +321,12 @@ print(s)
 
 Programmet skriver ut 10, som er $1 + 2 + 3 + 4$.
 
+##### Svar
+tall: 10
+
 ### oving-2: Hvilke tall skrives ut?
 - nivå: middels
+- regel: for-lokke, rest-ved-deling
 
 #### a)
 Hva skriver programmet ut? Beskriv tallene med ord.
@@ -329,3 +342,163 @@ for n in range(1, 21):
 
 ##### Løsning
 Programmet skriver ut 3, 9 og 15. Det er oddetallene fra 1 til 20 som er delelige med 3.
+
+##### Svar
+tall: 3
+tall: 9
+tall: 15
+
+## Flervalg
+### flervalg-1
+- regel: tilordning
+
+Hva skriver programmet ut?
+
+```python
+x = 4
+x = x + 3
+x = x * 2
+print(x)
+```
+
+- [x] $14$
+  Riktig. `x` blir først $4$, så $4 + 3 = 7$, og til slutt $7 \cdot 2 = 14$.
+- [ ] $8$
+  Du har hoppet over linjen `x = x + 3`. Hver linje bruker verdien fra linjen over: $7 \cdot 2 = 14$.
+- [ ] $7$
+  Du har stoppet etter andre linje. Linjen `x = x * 2` gir `x` en ny verdi, $14$.
+- [ ] $11$
+  Du har regnet i feil rekkefølge: $4 \cdot 2 + 3$. Programmet kjøres ovenfra og ned.
+
+### flervalg-2
+- regel: tilordning
+
+Hva skriver programmet ut?
+
+```python
+a = 10
+b = a
+a = 3
+print(b)
+```
+
+- [x] $10$
+  Riktig. `b = a` gir `b` verdien $10$. Når `a` får en ny verdi etterpå, endres ikke `b`.
+- [ ] $3$
+  `b` fikk verdien til `a` da linjen `b = a` ble kjørt. Den gangen var `a` lik $10$.
+- [ ] $13$
+  Ingenting legges sammen her. `=` betyr at variabelen får en ny verdi.
+- [ ] Programmet gir en feilmelding
+  Alle linjene er lovlige. Programmet skriver ut $10$.
+
+### flervalg-3
+- regel: potens
+
+Hva skriver `print(3**4)` ut?
+
+- [x] $81$
+  Riktig. `**` betyr potens, så `3**4` er $3^4 = 3 \cdot 3 \cdot 3 \cdot 3 = 81$.
+- [ ] $12$
+  Du har ganget $3 \cdot 4$. Ganging skrives med én stjerne. To stjerner betyr potens.
+- [ ] $64$
+  Du har regnet $4^3$. Tallet foran `**` er grunntallet, og tallet etter er eksponenten.
+- [ ] $7$
+  Du har lagt sammen $3 + 4$. `**` betyr potens: $3^4 = 81$.
+
+### flervalg-4
+- regel: for-lokke
+
+Hvilke tall skriver programmet ut?
+
+```python
+for i in range(2, 6):
+    print(i)
+```
+
+- [x] $2, 3, 4, 5$
+  Riktig. `range(2, 6)` starter på $2$ og stopper rett før $6$.
+- [ ] $2, 3, 4, 5, 6$
+  Sluttallet er ikke med. `range(2, 6)` stopper på $5$.
+- [ ] $3, 4, 5$
+  Starttallet er med. Det første tallet er $2$.
+- [ ] $0, 1, 2, 3, 4, 5$
+  Det er `range(6)`. Med to tall i `range` er det første tallet starttallet.
+
+### flervalg-5
+- regel: for-lokke, tilordning
+
+Hva skriver programmet ut?
+
+```python
+s = 0
+for i in range(1, 6):
+    s = s + i
+print(s)
+```
+
+- [x] $15$
+  Riktig. `i` får verdiene $1, 2, 3, 4, 5$, og $1 + 2 + 3 + 4 + 5 = 15$.
+- [ ] $10$
+  Du har stoppet på $4$. `range(1, 6)` gir også $5$, så summen blir $10 + 5 = 15$.
+- [ ] $21$
+  Du har tatt med $6$. Sluttallet i `range` er ikke med.
+- [ ] $5$
+  $5$ er den siste verdien til `i`. `s = s + i` legger til hver verdi, så `s` blir summen.
+
+### flervalg-6
+- regel: while-lokke
+
+Hva skriver programmet ut?
+
+```python
+x = 1
+while x < 20:
+    x = x * 3
+print(x)
+```
+
+- [x] $27$
+  Riktig. `x` blir $3$, så $9$, så $27$. Da er `x < 20` usann, og løkka stopper.
+- [ ] $9$
+  Med `x = 9` er `x < 20` fortsatt sann, så løkka går én runde til og gir $27$.
+- [ ] $20$
+  Løkka stopper første gang betingelsen er usann. Det skjer ved $27$, som er forbi $20$.
+- [ ] $81$
+  Etter $27$ er `x < 20` usann, så løkka går ikke flere runder.
+
+### flervalg-7
+- regel: while-lokke
+
+Hva skriver programmet ut?
+
+```python
+kapital = 1000
+år = 0
+while kapital < 2000:
+    kapital = kapital * 1.1
+    år = år + 1
+print(år)
+```
+
+- [x] $8$
+  Riktig. $1000 \cdot 1{,}1^7 \approx 1949$ er fortsatt under $2000$, men $1000 \cdot 1{,}1^8 \approx 2144$ er over. Løkka går $8$ runder.
+- [ ] $7$
+  Etter $7$ runder er kapitalen omtrent $1949$, som er under $2000$. Løkka går én runde til.
+- [ ] $10$
+  Du har regnet med $100$ kr hvert år, som ved lineær vekst. Kapitalen ganges med $1{,}1$, så økningen blir større for hvert år.
+- [ ] Løkka stopper aldri
+  `kapital` blir større for hver runde, så før eller siden er `kapital < 2000` usann.
+
+### flervalg-8
+- regel: rest-ved-deling
+
+Hva er `23 % 4` i Python?
+
+- [x] $3$
+  Riktig. $23 = 5 \cdot 4 + 3$, så resten er $3$.
+- [ ] $5$
+  $5$ er hvor mange ganger $4$ går opp i $23$. `%` gir resten, som er $3$.
+- [ ] $5{,}75$
+  $5{,}75$ er svaret på delingen $\frac{23}{4}$. `%` gir bare resten.
+- [ ] $0{,}23$
+  `%` betyr ikke prosent i Python. Det gir resten ved deling.

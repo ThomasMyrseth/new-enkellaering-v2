@@ -139,6 +139,7 @@ Et likningssett er to likninger med to ukjente som skal gjelde samtidig. Vi løs
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 5
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_25
+- regel: addisjonsmetoden
 
 #### a)
 En kiosk selger toast og smoothies. På mandag selger kiosken 25 toast og 30 smoothies for til sammen 2 150 kroner. På tirsdag selger den 15 toast og 30 smoothies for til sammen 1 650 kroner. Prisene er de samme begge dagene.
@@ -156,6 +157,9 @@ $$10x = 500 \quad\Rightarrow\quad x = 50$$
 $$25 \cdot 50 + 30y = 2150 \quad\Rightarrow\quad 30y = 900 \quad\Rightarrow\quad y = 30$$
 Én smoothie koster 30 kroner.
 
+##### Svar
+[smoothie (kr)] tall: 30
+
 ### eksamen-2: Lag et likningssett for salg på kafé
 - eksamen: 10. trinn vår 2026
 - dato: 2026-05-26
@@ -164,6 +168,7 @@ $$25 \cdot 50 + 30y = 2150 \quad\Rightarrow\quad 30y = 900 \quad\Rightarrow\quad
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del2.pdf
 - side: 6
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_26
+- regel: likningssett-med-to-ukjente, innsettingsmetoden
 
 #### a)
 På en skolekafé solgte 10B til sammen 148 vafler og kopper kaffe for 3 040 kroner. En vaffel kostet 25 kroner og en kopp kaffe 15 kroner.
@@ -180,9 +185,14 @@ $$25x + 15(148 - x) = 3040 \quad\Rightarrow\quad 10x + 2220 = 3040 \quad\Rightar
 $$y = 148 - 82 = 66$$
 Klassen solgte 82 vafler og 66 kopper kaffe. Prøve: $82 \cdot 25 + 66 \cdot 15 = 2050 + 990 = 3040$.
 
+##### Svar
+[vafler] tall: 82
+[kopper kaffe] tall: 66
+
 ## Øvingsoppgaver
 ### oving-3: Løs ved innsetting
 - nivå: middels
+- regel: innsettingsmetoden
 
 #### a)
 Løs likningssettet $$\begin{cases} y = 2x - 1 \\ 3x + 2y = 12 \end{cases}$$
@@ -195,8 +205,13 @@ $$3x + 2(2x - 1) = 12 \quad\Rightarrow\quad 7x - 2 = 12 \quad\Rightarrow\quad x 
 $$y = 2 \cdot 2 - 1 = 3$$
 Løsningen er $x = 2$ og $y = 3$.
 
+##### Svar
+[x] tall: 2
+[y] tall: 3
+
 ### oving-4: Kinobilletter
 - nivå: vanskelig
+- regel: likningssett-med-to-ukjente, innsettingsmetoden
 
 #### a)
 To voksne og tre barn betaler til sammen 590 kroner for kinobilletter. Tre voksne og ett barn betaler 570 kroner. Hva koster en voksenbillett og en barnebillett?
@@ -211,3 +226,106 @@ Fra den andre likningen er $b = 570 - 3v$. Innsatt i den første:
 $$2v + 3(570 - 3v) = 590 \quad\Rightarrow\quad -7v + 1710 = 590 \quad\Rightarrow\quad v = 160$$
 $$b = 570 - 3 \cdot 160 = 90$$
 En voksenbillett koster 160 kroner og en barnebillett 90 kroner.
+
+##### Svar
+[voksenbillett (kr)] tall: 160
+[barnebillett (kr)] tall: 90
+
+## Flervalg
+### flervalg-1
+- regel: likningssett-med-to-ukjente
+
+Hvilket tallpar er løsningen av likningssettet $x + y = 10$ og $x - y = 4$?
+
+- [x] $x = 7$ og $y = 3$
+  Riktig. $7 + 3 = 10$ og $7 - 3 = 4$. Paret passer i begge likningene.
+- [ ] $x = 6$ og $y = 4$
+  $6 + 4 = 10$ stemmer, men $6 - 4 = 2$, ikke $4$. Paret må passe i begge likningene.
+- [ ] $x = 5$ og $y = 1$
+  $5 - 1 = 4$ stemmer, men $5 + 1 = 6$, ikke $10$.
+- [ ] $x = 3$ og $y = 7$
+  Du har byttet om $x$ og $y$. $3 - 7 = -4$, ikke $4$.
+
+### flervalg-2
+- regel: innsettingsmetoden
+
+Likningssettet er $x + y = 9$ og $2x + 3y = 22$. Fra den første likningen er $y = 9 - x$. Hva blir $x$?
+
+- [x] $x = 5$
+  Riktig. $2x + 3(9 - x) = 22$ gir $2x + 27 - 3x = 22$, altså $-x = -5$ og $x = 5$.
+- [ ] $x = -5$
+  Du har glemt parentesen og skrevet $2x + 3 \cdot 9 - x$. Da ganges bare $9$ med $3$. Riktig er $3(9 - x) = 27 - 3x$.
+- [ ] $x = -1$
+  Du har skrevet $27 + 3x$. Minus inne i parentesen gir $3 \cdot (-x) = -3x$.
+- [ ] $x = 4$
+  $4$ er verdien av $y$. Når $x = 5$, er $y = 9 - 5 = 4$.
+
+### flervalg-3
+- regel: innsettingsmetoden
+
+Likningssettet er $y = 2x + 1$ og $x + y = 13$. Hva blir $y$?
+
+- [x] $y = 9$
+  Riktig. $x + (2x + 1) = 13$ gir $3x = 12$ og $x = 4$. Da er $y = 2 \cdot 4 + 1 = 9$. Sjekk: $4 + 9 = 13$.
+- [ ] $y = 4$
+  $4$ er $x$. Sett $x = 4$ inn i $y = 2x + 1$ for å finne $y$.
+- [ ] $y = 13$
+  $13$ er summen $x + y$. Du må løse likningssettet for å finne $y$.
+- [ ] $y = 8$
+  Du har glemt $+1$ når du regnet ut $y$. $y = 2 \cdot 4 + 1 = 9$.
+
+### flervalg-4
+- regel: addisjonsmetoden
+
+Løs likningssettet $5x + 2y = 26$ og $2x + 2y = 14$. Hva blir $x$?
+
+- [x] $x = 4$
+  Riktig. Trekk den andre likningen fra den første: $3x = 12$, så $x = 4$. Da er $2y = 14 - 8 = 6$ og $y = 3$.
+- [ ] $x = 12$
+  Du har glemt å dele på $3$ til slutt. $3x = 12$ gir $x = 4$.
+- [ ] $x = 8{,}67$
+  Du har trukket fra bare på venstre side og fått $3x = 26$. Trekk fra på begge sider: $26 - 14 = 12$.
+- [ ] $x = 3$
+  $3$ er verdien av $y$. Spørsmålet gjelder $x$.
+
+### flervalg-5
+- regel: addisjonsmetoden
+
+Løs likningssettet $x + y = 11$ og $2x - y = 7$. Hva blir $x$?
+
+- [x] $x = 6$
+  Riktig. $y$ har motsatt fortegn, så du legger likningene sammen: $3x = 18$ og $x = 6$. Da er $y = 5$.
+- [ ] $x = 18$
+  Du har glemt å dele på $3$. $3x = 18$ gir $x = 6$.
+- [ ] $x = 5$
+  $5$ er verdien av $y$. $x + y = 11$ gir $y = 11 - 6 = 5$.
+- [ ] $x = 4$
+  Du har trukket fra i stedet for å legge sammen og bare sett på høyre side: $11 - 7 = 4$. Når $y$ har motsatt fortegn, legger du likningene sammen.
+
+### flervalg-6
+- regel: addisjonsmetoden
+
+$3$ epler og $2$ bananer koster $34$ kr. $3$ epler og $4$ bananer koster $50$ kr. Hva koster én banan?
+
+- [x] $8$ kr
+  Riktig. Kurvene skiller seg bare i $2$ bananer, og prisforskjellen er $50 - 34 = 16$ kr. Én banan koster $\frac{16}{2} = 8$ kr.
+- [ ] $16$ kr
+  $16$ kr er prisen for de $2$ ekstra bananene. Del på $2$ for å få prisen for én.
+- [ ] $6$ kr
+  $6$ kr er prisen for ett eple: $3$ epler koster $34 - 2 \cdot 8 = 18$ kr.
+- [ ] $12{,}5$ kr
+  Du har delt $50$ på $4$ og glemt at eplene også koster noe. Trekk den ene kurven fra den andre.
+
+### flervalg-7
+- regel: likningssett-med-to-ukjente
+
+Det ble solgt $200$ billetter for til sammen $24\,400$ kr. En voksenbillett kostet $150$ kr og en barnebillett $80$ kr. La $x$ være antall voksenbilletter og $y$ antall barnebilletter. Hvilket likningssett passer?
+
+- [x] $x + y = 200$ og $150x + 80y = 24\,400$
+  Riktig. Den ene likningen teller billettene, og den andre regner ut beløpet. Løsningen er $x = 120$ og $y = 80$.
+- [ ] $x + y = 24\,400$ og $150x + 80y = 200$
+  Du har blandet antall og kroner. $x + y$ er antall billetter, så den skal være $200$.
+- [ ] $x + y = 200$ og $80x + 150y = 24\,400$
+  Prisene står på feil plass. $x$ er antall voksenbilletter, og de koster $150$ kr, så det skal stå $150x$.
+- [ ] $150x + 80y = 24\,400$ og $x - y = 200$
+  Antall billetter er summen $x + y$, ikke differansen.

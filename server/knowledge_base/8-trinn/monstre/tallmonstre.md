@@ -121,6 +121,7 @@ Et tallmønster er en følge av tall som er laget etter en regel. Eleven skal fi
 ## Øvingsoppgaver
 ### oving-1: Fortsett mønsteret
 - nivå: lett
+- regel: fast-differanse-d, fast-faktor-k
 
 #### a)
 Finn de to neste tallene i hvert mønster, og beskriv regelen med ord: $$7,\ 12,\ 17,\ 22,\ \ldots \qquad 3,\ 6,\ 12,\ 24,\ \ldots$$
@@ -132,8 +133,15 @@ Se på hva som skjer fra ett tall til det neste: legges det til, eller ganges de
 Det første mønsteret øker med 5 hver gang: $27$ og $32$.
 Det andre mønsteret dobles hver gang: $48$ og $96$.
 
+##### Svar
+[7, 12, 17, 22: neste] tall: 27
+[7, 12, 17, 22: nest neste] tall: 32
+[3, 6, 12, 24: neste] tall: 48
+[3, 6, 12, 24: nest neste] tall: 96
+
 ### oving-2: Formel for et lineært mønster
 - nivå: middels
+- regel: fast-differanse-d
 
 #### a)
 Finn en formel for ledd nummer $n$ i mønsteret $5, 9, 13, 17, \ldots$
@@ -145,6 +153,9 @@ Differansen er 4. Sammenlign mønsteret med 4-gangen: $4, 8, 12, 16$.
 Hvert ledd er én mer enn 4-gangen, så $$a_n = 4n + 1$$
 Kontroll: $a_1 = 5$ og $a_4 = 17$.
 
+##### Svar
+uttrykk: 4n + 1
+
 #### b)
 Hva er ledd nummer 50?
 
@@ -153,6 +164,9 @@ Sett inn $n = 50$ i formelen.
 
 ##### Løsning
 $$a_{50} = 4 \cdot 50 + 1 = 201$$
+
+##### Svar
+tall: 201
 
 #### c)
 Er 98 med i mønsteret?
@@ -166,6 +180,7 @@ $n$ er ikke et helt tall, så 98 er ikke med i mønsteret. Alle tallene i mønst
 
 ### oving-3: Trekanttall
 - nivå: vanskelig
+- regel: trekanttall, kvadrattall
 
 #### a)
 Trekanttallene er $1, 3, 6, 10, 15, \ldots$ Beskriv med egne ord hvordan mønsteret vokser, og finn trekanttall nummer 20.
@@ -177,6 +192,9 @@ Se på differansene: $2, 3, 4, 5, \ldots$ Bruk formelen for trekanttall.
 Fra trekanttall nummer $n - 1$ til nummer $n$ legger vi til $n$. Trekanttall nummer $n$ er altså $1 + 2 + \ldots + n$.
 $$a_{20} = \frac{20 \cdot 21}{2} = 210$$
 
+##### Svar
+[trekanttall nummer 20] tall: 210
+
 #### b)
 Regn ut $1 + 3$, $3 + 6$ og $6 + 10$. Hva legger du merke til? Vis at det alltid gjelder.
 
@@ -186,3 +204,116 @@ Svarene er kvadrattall. Legg sammen formlene for trekanttall nummer $n$ og numme
 ##### Løsning
 $1 + 3 = 4 = 2^2$, $3 + 6 = 9 = 3^2$ og $6 + 10 = 16 = 4^2$. Summen av to naboledd er et kvadrattall:
 $$\frac{n(n + 1)}{2} + \frac{(n + 1)(n + 2)}{2} = \frac{(n + 1)(n + n + 2)}{2} = \frac{(n + 1) \cdot 2(n + 1)}{2} = (n + 1)^2$$
+
+## Flervalg
+### flervalg-1
+- regel: fast-differanse-d
+
+Mønsteret er $4, 10, 16, 22, \ldots$ Hva er ledd nummer $20$?
+
+- [x] $118$
+  Riktig. $a_1 = 4$ og $d = 6$. $4 + (20 - 1) \cdot 6 = 4 + 114 = 118$.
+- [ ] $124$
+  Du har ganget $d$ med $n$ i stedet for $n - 1$. Fra ledd $1$ til ledd $20$ er det bare $19$ steg.
+- [ ] $120$
+  Du har regnet $20 \cdot 6$ og glemt startverdien. Formelen er $a_1 + (n - 1) \cdot d$.
+- [ ] $28$
+  $28$ er bare det neste leddet, ledd nummer $5$. Bruk formelen for å hoppe rett til ledd $20$.
+
+### flervalg-2
+- regel: fast-differanse-d
+
+Hvilken formel gir ledd nummer $n$ i mønsteret $3, 8, 13, 18, \ldots$?
+
+- [x] $a_n = 5n - 2$
+  Riktig. Differansen er $5$, så formelen har $5n$. $5 \cdot 1 = 5$, men første ledd er $3$, så du trekker fra $2$.
+- [ ] $a_n = n + 5$
+  Differansen $5$ skal ganges med $n$, ikke legges til. $n + 5$ øker bare med $1$ per ledd.
+- [ ] $a_n = 5n + 3$
+  Du har brukt første ledd som konstantledd. Da blir $a_1 = 8$, men mønsteret starter på $3$.
+- [ ] $a_n = 3n + 5$
+  Du har byttet om tallene. Det er differansen $5$ som står foran $n$.
+
+### flervalg-3
+- regel: kvadrattall
+
+Hva er kvadrattall nummer $15$?
+
+- [x] $225$
+  Riktig. $15^2 = 15 \cdot 15 = 225$.
+- [ ] $30$
+  Du har regnet $2 \cdot 15$. Et kvadrattall er tallet ganget med seg selv.
+- [ ] $196$
+  Det er $14^2$, kvadrattall nummer $14$.
+- [ ] $120$
+  Det er trekanttall nummer $15$, $\frac{15 \cdot 16}{2}$. Kvadrattallet er $15 \cdot 15$.
+
+### flervalg-4
+- regel: kvadrattall
+
+Hvilket av tallene er et kvadrattall?
+
+- [x] $81$
+  Riktig. $81 = 9 \cdot 9$.
+- [ ] $50$
+  $50$ ligger mellom $7^2 = 49$ og $8^2 = 64$. Det er ikke et kvadrattall.
+- [ ] $27$
+  $27 = 3 \cdot 3 \cdot 3$, et kubikktall. Det finnes ikke noe helt tall som ganget med seg selv gir $27$.
+- [ ] $12$
+  $12 = 2 \cdot 6$. Du har kanskje tenkt $2n$ med $n = 6$. Kvadrattall nummer $6$ er $36$.
+
+### flervalg-5
+- regel: trekanttall
+
+Hva er trekanttall nummer $12$?
+
+- [x] $78$
+  Riktig. $\frac{12 \cdot 13}{2} = \frac{156}{2} = 78$.
+- [ ] $156$
+  Du har glemt å dele på $2$. $12 \cdot 13$ er rektangelet, og trekanten er halvparten.
+- [ ] $144$
+  Det er kvadrattall nummer $12$, $12^2$. Trekanttallet er $\frac{12 \cdot 13}{2}$.
+- [ ] $66$
+  Det er trekanttall nummer $11$, $\frac{11 \cdot 12}{2}$. Formelen bruker $n(n + 1)$.
+
+### flervalg-6
+- regel: trekanttall
+
+$8$ personer hilser på hverandre én gang hver. Hvor mange håndtrykk blir det?
+
+- [x] $28$
+  Riktig. Den første hilser på $7$, den neste på $6$ nye, og så videre: $7 + 6 + \ldots + 1 = \frac{7 \cdot 8}{2} = 28$.
+- [ ] $56$
+  Du har telt hvert håndtrykk to ganger, én gang for hver person. Del på $2$.
+- [ ] $36$
+  Du har regnet $\frac{8 \cdot 9}{2}$. Den første personen hilser bare på $7$ andre, så summen er $1 + 2 + \ldots + 7$.
+- [ ] $64$
+  Du har regnet $8 \cdot 8$. Da hilser hver person også på seg selv, og hvert håndtrykk telles to ganger.
+
+### flervalg-7
+- regel: fast-faktor-k
+
+Mønsteret er $2, 6, 18, 54, \ldots$ Hva er ledd nummer $6$?
+
+- [x] $486$
+  Riktig. $a_1 = 2$ og $k = 3$. $a_6 = 2 \cdot 3^5 = 2 \cdot 243 = 486$.
+- [ ] $1458$
+  Du har brukt $k^n$ i stedet for $k^{n-1}$: $2 \cdot 3^6$. Det er ett ledd for langt.
+- [ ] $7776$
+  Du har ganget $2$ og $3$ først og regnet $6^5$. Bare $3$ skal opphøyes: $2 \cdot 3^5$.
+- [ ] $162$
+  Det er ledd nummer $5$. Fortsett ett ledd til: $162 \cdot 3 = 486$.
+
+### flervalg-8
+- regel: fast-faktor-k
+
+Hvilken formel passer til mønsteret $5, 10, 20, 40, \ldots$?
+
+- [x] $a_n = 5 \cdot 2^{n-1}$
+  Riktig. Hvert ledd er det forrige ganget med $2$. $a_1 = 5 \cdot 2^0 = 5$ og $a_4 = 5 \cdot 2^3 = 40$.
+- [ ] $a_n = 5 \cdot 2^n$
+  Da blir $a_1 = 10$. Fra ledd $1$ til ledd $n$ ganger du med $2$ bare $n - 1$ ganger.
+- [ ] $a_n = 5n$
+  Den gir $5, 10, 15, 20$. Mønsteret har ikke lik differanse, men lik faktor.
+- [ ] $a_n = 2 \cdot 5^{n-1}$
+  Du har byttet om tallene. Første ledd er $5$, og faktoren er $2$.

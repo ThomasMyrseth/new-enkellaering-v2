@@ -134,6 +134,7 @@ En likning er løst når vi har funnet den verdien av $x$ som gjør venstre og h
 ## Øvingsoppgaver
 ### oving-1: Løs likningen
 - nivå: lett
+- regel: flytt-og-bytt-fortegn, prove
 
 #### a)
 Løs likningen $5x - 7 = 2x + 8$.
@@ -145,8 +146,12 @@ Samle $x$-leddene på venstre side og tallene på høyre side.
 $$5x - 2x = 8 + 7 \quad\Rightarrow\quad 3x = 15 \quad\Rightarrow\quad x = 5$$
 Prøve: $5 \cdot 5 - 7 = 18$ og $2 \cdot 5 + 8 = 18$.
 
+##### Svar
+løsninger: 5
+
 ### oving-2: Likning med brøker
 - nivå: middels
+- regel: likning-med-broker
 
 #### a)
 Løs likningen $$\frac{x}{3} + \frac{x - 1}{2} = 6$$
@@ -156,3 +161,119 @@ Fellesnevneren er 6. Gang alle tre leddene med 6, og husk parentes rundt $x - 1$
 
 ##### Løsning
 $$2x + 3(x - 1) = 36 \quad\Rightarrow\quad 5x - 3 = 36 \quad\Rightarrow\quad 5x = 39 \quad\Rightarrow\quad x = 7{,}8$$
+
+##### Svar
+løsninger: 7,8
+
+## Flervalg
+### flervalg-1
+- regel: samme-operasjon-pa-begge-sider
+
+Løs likningen $4x + 6 = 30$.
+
+- [x] $x = 6$
+  Riktig. Trekk fra $6$ på begge sider: $4x = 24$. Del begge sider på $4$: $x = 6$. Prøve: $4 \cdot 6 + 6 = 30$.
+- [ ] $x = 9$
+  Du har lagt til $6$ i stedet for å trekke fra. Da får du $4x = 36$. For å fjerne $+6$ trekker du fra $6$ på begge sider.
+- [ ] $x = 24$
+  Du har glemt å dele på $4$ til slutt. $4x = 24$ gir $x = 6$.
+- [ ] $x = 1{,}5$
+  Du har delt bare $4x$ på $4$ og latt $6$ stå. Da må du dele hele venstre side, også $6$. Fjern heller $6$ først.
+
+### flervalg-2
+- regel: flytt-og-bytt-fortegn
+
+Løs likningen $x + 9 = 4$.
+
+- [x] $x = -5$
+  Riktig. Flytt $9$ over og bytt fortegn: $x = 4 - 9 = -5$. Prøve: $-5 + 9 = 4$.
+- [ ] $x = 13$
+  Du har glemt å bytte fortegn. $+9$ blir $-9$ på den andre siden: $x = 4 - 9$.
+- [ ] $x = 5$
+  Du har regnet $9 - 4$. Riktig er $4 - 9 = -5$. Prøve med $5$: $5 + 9 = 14$, ikke $4$.
+- [ ] $x = 0{,}44$
+  Du har delt $4$ på $9$. $9$ er lagt til $x$, ikke ganget med $x$. Da trekker du fra: $x = 4 - 9$.
+
+### flervalg-3
+- regel: flytt-og-bytt-fortegn
+
+Løs likningen $3x = 12$.
+
+- [x] $x = 4$
+  Riktig. $3$ er ganget med $x$, så du deler begge sider på $3$: $x = \frac{12}{3} = 4$.
+- [ ] $x = 9$
+  Du har «flyttet» faktoren $3$ og regnet $12 - 3$. Flytt og bytt fortegn gjelder bare ledd som legges til eller trekkes fra.
+- [ ] $x = 36$
+  Du har ganget med $3$ i stedet for å dele. Prøve: $3 \cdot 36 = 108$, ikke $12$.
+- [ ] $x = 0{,}25$
+  Du har regnet $\frac{3}{12}$. Det er $12$ som skal deles på $3$.
+
+### flervalg-4
+- regel: flytt-og-bytt-fortegn
+
+Løs likningen $7x - 4 = 3x + 16$.
+
+- [x] $x = 5$
+  Riktig. $7x - 3x = 16 + 4$ gir $4x = 20$ og $x = 5$. Prøve: $35 - 4 = 31$ og $15 + 16 = 31$.
+- [ ] $x = 3$
+  Du har glemt å bytte fortegn på $-4$. Den blir $+4$ på høyre side: $4x = 16 + 4 = 20$.
+- [ ] $x = 2$
+  Du har lagt til $3x$ i stedet for å trekke fra. Da får du $10x = 20$. $+3x$ blir $-3x$ når det flyttes.
+- [ ] $x = 1{,}2$
+  Du har byttet fortegn feil på begge leddene og fått $10x = 12$. Flytt $3x$ til venstre som $-3x$ og $-4$ til høyre som $+4$.
+
+### flervalg-5
+- regel: likning-med-broker
+
+Løs likningen $$\frac{x}{2} + \frac{x}{3} = 10$$
+
+- [x] $x = 12$
+  Riktig. Gang alle ledd med fellesnevneren $6$: $3x + 2x = 60$. Det gir $5x = 60$ og $x = 12$. Prøve: $6 + 4 = 10$.
+- [ ] $x = 2$
+  Du har glemt å gange $10$ med $6$. Da får du $5x = 10$. Alle ledd skal ganges, også det på høyre side.
+- [ ] $x = 25$
+  Du har lagt sammen nevnerne og skrevet $\frac{2x}{5} = 10$. Brøker legges ikke sammen slik. Gang med fellesnevneren $6$.
+- [ ] $x = 60$
+  Du har glemt å dele på $5$ til slutt. $5x = 60$ gir $x = 12$.
+
+### flervalg-6
+- regel: likning-med-broker
+
+Løs likningen $$\frac{x + 1}{2} - \frac{x - 3}{4} = 2$$
+
+- [x] $x = 3$
+  Riktig. Gang med $4$ og sett parentes rundt tellerne: $2(x + 1) - (x - 3) = 8$. Det gir $2x + 2 - x + 3 = 8$ og $x = 3$. Prøve: $\frac{4}{2} - \frac{0}{4} = 2$.
+- [ ] $x = 9$
+  Du har ikke satt parentes rundt $x - 3$. Da skifter ikke $-3$ fortegn. $-(x - 3) = -x + 3$.
+- [ ] $x = -3$
+  Du har glemt å gange $2$ på høyre side med $4$. Alle ledd skal ganges med fellesnevneren.
+- [ ] $x = 4$
+  Du har bare ganget $x$ med $2$ og skrevet $2x + 1$. Hele telleren skal ganges: $2(x + 1) = 2x + 2$.
+
+### flervalg-7
+- regel: prove
+
+En elev løste $3x - (x - 4) = 10$ og fikk $x = 7$. Hva gir venstre side når du setter prøve med $x = 7$?
+
+- [x] $18$
+  Riktig. $3 \cdot 7 - (7 - 4) = 21 - 3 = 18$. Det er ikke $10$, så $x = 7$ er feil. Riktig svar er $x = 3$.
+- [ ] $10$
+  Det er høyre side. Prøven skal vise om venstre side blir $10$. Med $x = 7$ blir den $18$.
+- [ ] $14$
+  Du har regnet $21 - 7$ og glemt $-4$ inne i parentesen. $7 - 4 = 3$, så det blir $21 - 3 = 18$.
+- [ ] $24$
+  Du har regnet $21 + 3$. Minus foran parentesen betyr at $3$ trekkes fra: $21 - 3 = 18$.
+
+### flervalg-8
+- regel: prove, samme-operasjon-pa-begge-sider
+
+Løs likningen $4(x - 2) = 2x + 6$. Sjekk svaret med prøve.
+
+- [x] $x = 7$
+  Riktig. $4x - 8 = 2x + 6$ gir $2x = 14$ og $x = 7$. Prøve: $4 \cdot 5 = 20$ og $14 + 6 = 20$.
+- [ ] $x = 4$
+  Du har bare ganget $x$ med $4$ og skrevet $4x - 2$. Prøve: $4 \cdot 2 = 8$, men $8 + 6 = 14$.
+- [ ] $x = -1$
+  Du har flyttet $-8$ uten å bytte fortegn og fått $2x = -2$. Prøve: $4 \cdot (-3) = -12$, men $-2 + 6 = 4$.
+- [ ] $x = 2{,}33$
+  Du har lagt til $2x$ i stedet for å trekke fra og fått $6x = 14$. Prøven viser at sidene ikke blir like.

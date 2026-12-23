@@ -129,6 +129,7 @@ Med standardform skriver vi svært store og svært små tall kort, ved hjelp av 
 ## Øvingsoppgaver
 ### oving-7: Skriv på standardform
 - nivå: lett
+- regel: standardform, negative-eksponenter
 
 #### a)
 Skriv $3\,800\,000$ på standardform.
@@ -140,6 +141,9 @@ Flytt kommaet til det står ett siffer foran det. Tell hvor mange plasser du fly
 Kommaet flyttes 6 plasser til venstre:
 $$3\,800\,000 = 3{,}8 \cdot 10^6$$
 
+##### Svar
+tall: 3800000
+
 #### b)
 Skriv $0{,}000\,52$ på standardform.
 
@@ -150,8 +154,12 @@ Her flytter du kommaet til høyre. Da blir eksponenten negativ.
 Kommaet flyttes 4 plasser til høyre:
 $$0{,}000\,52 = 5{,}2 \cdot 10^{-4}$$
 
+##### Svar
+tall: 0,00052
+
 ### oving-8: Hvor langt går lyset?
 - nivå: middels
+- regel: gange-pa-standardform
 
 #### a)
 Lyset går omtrent $3 \cdot 10^8$ meter per sekund. Det tar omtrent 8 minutter for lyset å komme fra sola til jorda. Hvor langt er det fra sola til jorda? Skriv svaret på standardform.
@@ -164,8 +172,12 @@ $$8 \text{ min} = 8 \cdot 60 \text{ s} = 480 \text{ s} = 4{,}8 \cdot 10^2 \text{
 $$s = \left(3 \cdot 10^8 \, \frac{\text{m}}{\text{s}}\right) \cdot \left(4{,}8 \cdot 10^2 \text{ s}\right) = 14{,}4 \cdot 10^{10} \text{ m} = 1{,}44 \cdot 10^{11} \text{ m}$$
 Det er omtrent $1{,}44 \cdot 10^{11}$ meter, altså omtrent $144$ millioner kilometer.
 
+##### Svar
+tall: 144000000000
+
 ### oving-9: Hvor mange molekyler?
 - nivå: vanskelig
+- regel: dele-pa-standardform, negative-eksponenter
 
 #### a)
 Ett vannmolekyl har en masse på omtrent $3{,}0 \cdot 10^{-26}$ kg. Hvor mange vannmolekyler er det i $1{,}5$ kg vann? Skriv svaret på standardform.
@@ -176,3 +188,105 @@ Del den totale massen på massen til ett molekyl. Del tallene for seg og tierpot
 ##### Løsning
 $$\frac{1{,}5}{3{,}0 \cdot 10^{-26}} = \frac{1{,}5}{3{,}0} \cdot 10^{0-(-26)} = 0{,}5 \cdot 10^{26} = 5{,}0 \cdot 10^{25}$$
 Det er omtrent $5{,}0 \cdot 10^{25}$ vannmolekyler i $1{,}5$ kg vann.
+
+##### Svar
+tall: 50000000000000000000000000
+
+## Flervalg
+### flervalg-1
+- regel: standardform
+
+Hvordan skrives $6\,300\,000$ på standardform?
+
+- [x] $6{,}3 \cdot 10^6$
+  Riktig. Kommaet flyttes 6 plasser til venstre, og $1 \leq 6{,}3 < 10$.
+- [ ] $63 \cdot 10^5$
+  Verdien er riktig, men 63 er større enn 10. På standardform står det ett siffer foran kommaet.
+- [ ] $6{,}3 \cdot 10^5$
+  Du har talt feil plasser. $6{,}3 \cdot 10^5 = 630\,000$. Kommaet flyttes 6 plasser.
+- [ ] $6{,}3 \cdot 10^7$
+  Du har talt én plass for mye. $6{,}3 \cdot 10^7 = 63\,000\,000$.
+
+### flervalg-2
+- regel: standardform, negative-eksponenter
+
+Hvordan skrives $0{,}0036$ på standardform?
+
+- [x] $3{,}6 \cdot 10^{-3}$
+  Riktig. Kommaet flyttes 3 plasser til høyre. Da blir eksponenten $-3$.
+- [ ] $3{,}6 \cdot 10^3$
+  Du har glemt minustegnet. $3{,}6 \cdot 10^3 = 3600$. Et lite tall får negativ eksponent.
+- [ ] $36 \cdot 10^{-4}$
+  Verdien er riktig, men 36 er større enn 10. På standardform står det ett siffer foran kommaet.
+- [ ] $3{,}6 \cdot 10^{-4}$
+  Du har talt én plass for mye. $3{,}6 \cdot 10^{-4} = 0{,}00036$.
+
+### flervalg-3
+- regel: negative-eksponenter
+
+Hva er $10^{-3}$?
+
+- [x] $0{,}001$
+  Riktig. $10^{-3} = \frac{1}{10^3} = \frac{1}{1000} = 0{,}001$.
+- [ ] $-1000$
+  Minustegnet i eksponenten gjør tallet lite, ikke negativt. $10^{-3} = \frac{1}{1000}$.
+- [ ] $0{,}0001$
+  Du har skrevet én null for mye. $\frac{1}{1000} = 0{,}001$ har tre desimaler.
+- [ ] $1000$
+  Du har sett bort fra minustegnet. $10^3 = 1000$, men $10^{-3} = \frac{1}{1000}$.
+
+### flervalg-4
+- regel: gange-pa-standardform
+
+Regn ut $\left(2 \cdot 10^4\right) \cdot \left(3 \cdot 10^2\right)$.
+
+- [x] $6 \cdot 10^6$
+  Riktig. $2 \cdot 3 = 6$ og $10^{4+2} = 10^6$.
+- [ ] $6 \cdot 10^8$
+  Du har ganget eksponentene. Når du ganger tierpotenser, legger du sammen eksponentene: $4 + 2 = 6$.
+- [ ] $5 \cdot 10^6$
+  Du har lagt sammen 2 og 3. Tallene foran skal ganges: $2 \cdot 3 = 6$.
+- [ ] $6 \cdot 10^2$
+  Du har trukket fra eksponentene. Det gjør du når du deler. Når du ganger, legger du dem sammen.
+
+### flervalg-5
+- regel: gange-pa-standardform
+
+Regn ut $\left(4 \cdot 10^5\right) \cdot \left(5 \cdot 10^3\right)$ og skriv svaret på standardform.
+
+- [x] $2 \cdot 10^9$
+  Riktig. $4 \cdot 5 = 20$ og $10^{5+3} = 10^8$. $20 \cdot 10^8 = 2 \cdot 10^9$.
+- [ ] $2 \cdot 10^8$
+  Du har gjort om 20 til 2 uten å endre eksponenten. $20 = 2 \cdot 10$, så eksponenten blir én større.
+- [ ] $2 \cdot 10^{15}$
+  Du har ganget eksponentene. Når du ganger, legger du sammen eksponentene: $5 + 3 = 8$.
+- [ ] $9 \cdot 10^8$
+  Du har lagt sammen 4 og 5. Tallene foran skal ganges: $4 \cdot 5 = 20$.
+
+### flervalg-6
+- regel: dele-pa-standardform
+
+Regn ut $\dfrac{8 \cdot 10^9}{2 \cdot 10^3}$.
+
+- [x] $4 \cdot 10^6$
+  Riktig. $\frac{8}{2} = 4$ og $10^{9-3} = 10^6$.
+- [ ] $4 \cdot 10^3$
+  Du har delt eksponentene, $\frac{9}{3} = 3$. Når du deler, trekker du fra: $9 - 3 = 6$.
+- [ ] $4 \cdot 10^{12}$
+  Du har lagt sammen eksponentene. Det gjør du når du ganger. Når du deler, trekker du fra.
+- [ ] $6 \cdot 10^6$
+  Du har trukket 2 fra 8. Tallene foran skal deles: $\frac{8}{2} = 4$.
+
+### flervalg-7
+- regel: dele-pa-standardform, negative-eksponenter
+
+Regn ut $\dfrac{3 \cdot 10^4}{6 \cdot 10^{-2}}$ og skriv svaret på standardform.
+
+- [x] $5 \cdot 10^5$
+  Riktig. $\frac{3}{6} = 0{,}5$ og $10^{4-(-2)} = 10^6$. $0{,}5 \cdot 10^6 = 5 \cdot 10^5$.
+- [ ] $5 \cdot 10^1$
+  Du har regnet $4 - 2$. Eksponenten i nevneren er $-2$, og $4 - (-2) = 6$.
+- [ ] $2 \cdot 10^6$
+  Du har delt 6 på 3. Det er telleren som deles på nevneren: $\frac{3}{6} = 0{,}5$.
+- [ ] $5 \cdot 10^6$
+  Du har gjort om 0,5 til 5 uten å endre eksponenten. $0{,}5 = 5 \cdot 10^{-1}$, så eksponenten blir én mindre.

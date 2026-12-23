@@ -97,6 +97,7 @@ Mange hverdagsproblemer kan løses med en ligning: når to tilbud koster det sam
 ## Øvingsoppgaver
 ### oving-4: To treningssentre
 - nivå: middels
+- regel: nar-koster-to-tilbud-det-samme
 
 #### a)
 Treningssenter A koster 300 kr i innmelding og 250 kr per måned. Treningssenter B har ingen innmelding og koster 290 kr per måned. Etter hvor mange måneder har de to sentrene kostet like mye?
@@ -107,6 +108,9 @@ Sett opp et uttrykk for prisen etter $x$ måneder for hvert senter, og sett dem 
 ##### Løsning
 $$300 + 250x = 290x \;\Rightarrow\; 300 = 40x \;\Rightarrow\; x = 7{,}5$$
 Etter 7,5 måneder har de kostet like mye.
+
+##### Svar
+[måneder] tall: 7,5
 
 #### b)
 Man betaler for hele måneder. Vurder svaret: hvilket senter er billigst om du trener i 7 måneder, og om du trener i 8?
@@ -121,6 +125,7 @@ Siden man betaler per hel måned, koster de aldri nøyaktig det samme. A lønner
 
 ### oving-5: Mor og datter
 - nivå: vanskelig
+- regel: fra-situasjon-til-ligning
 
 #### a)
 En mor er 4 ganger så gammel som datteren sin. Om 6 år er hun 3 ganger så gammel som datteren. Hvor gamle er de nå?
@@ -132,6 +137,10 @@ La datteren være $x$ år. Om 6 år er datteren $x + 6$ og moren $4x + 6$.
 $$4x + 6 = 3(x + 6) \;\Rightarrow\; 4x + 6 = 3x + 18 \;\Rightarrow\; x = 12$$
 Datteren er 12 år, og moren er 48 år. Prøve: om 6 år er de 18 og 54 år, og $54 = 3 \cdot 18$.
 
+##### Svar
+[datteren (år)] tall: 12
+[moren (år)] tall: 48
+
 #### b)
 Kan moren være 5 ganger så gammel som datteren om 6 år, hvis hun i dag er 4 ganger så gammel? Vurder løsningen.
 
@@ -141,3 +150,88 @@ Sett opp ligningen $4x + 6 = 5(x + 6)$ og løs den.
 ##### Løsning
 $$4x + 6 = 5x + 30 \;\Rightarrow\; x = -24$$
 En alder kan ikke være negativ, så dette er umulig. Forholdet mellom alderen til mor og datter blir mindre med årene, ikke større.
+
+## Flervalg
+### flervalg-1
+- regel: fra-situasjon-til-ligning
+
+Fire kinobilletter og én popcorn til $50$ kr koster til sammen $450$ kr. La $x$ være prisen for én billett i kroner. Hvilken ligning passer?
+
+- [x] $4x + 50 = 450$
+  Riktig. Fire billetter koster $4x$, og popcornen kommer i tillegg. Ligningen gir $x = 100$.
+- [ ] $4(x + 50) = 450$
+  Den ligningen betyr at du kjøper popcorn til hver billett. Det er bare én popcorn, så $50$ skal ikke ganges med $4$.
+- [ ] $x + 50 = 450$
+  Du har glemt at det er fire billetter. Fire billetter koster $4x$.
+- [ ] $50x + 4 = 450$
+  Du har byttet om tallene. Det er prisen per billett, $x$, som skal ganges med antall billetter, $4$.
+
+### flervalg-2
+- regel: fra-situasjon-til-ligning
+
+Ola er $4$ år eldre enn Kari. Til sammen er de $30$ år. Hvor gammel er Kari?
+
+- [x] $13$ år
+  Riktig. La $x$ være alderen til Kari. $x + (x + 4) = 30$ gir $2x = 26$ og $x = 13$.
+- [ ] $17$ år
+  $17$ år er alderen til Ola. Les spørsmålet igjen: det spør om Kari.
+- [ ] $15$ år
+  Du har delt $30$ på $2$ og glemt at Ola er $4$ år eldre. Da ville de vært like gamle.
+- [ ] $26$ år
+  Du har glemt å dele på $2$ til slutt. $2x = 26$ gir $x = 13$.
+
+### flervalg-3
+- regel: fra-situasjon-til-ligning
+
+Et rektangel er $4$ cm lengre enn det er bredt. Omkretsen er $32$ cm. Hva er arealet?
+
+- [x] $60$ cm²
+  Riktig. La $x$ være bredden. $2x + 2(x + 4) = 32$ gir $4x + 8 = 32$ og $x = 6$. Sidene er $6$ cm og $10$ cm, og arealet er $60$ cm².
+- [ ] $6$ cm²
+  $6$ er bredden i cm, ikke arealet. Oppgaven spør om arealet: $6 \cdot 10 = 60$ cm².
+- [ ] $10$ cm²
+  $10$ er lengden i cm. Arealet er bredde ganger lengde: $6 \cdot 10 = 60$ cm².
+- [ ] $252$ cm²
+  Du har skrevet $x + (x + 4) = 32$ og glemt at omkretsen har to av hver side. Da blir sidene $14$ og $18$ cm.
+
+### flervalg-4
+- regel: nar-koster-to-tilbud-det-samme
+
+Bowlinghall A tar $80$ kr for skoleie og $60$ kr per spill. Hall B tar $100$ kr per spill og ingen skoleie. Etter hvor mange spill koster de det samme?
+
+- [x] $2$ spill
+  Riktig. $80 + 60x = 100x$ gir $80 = 40x$ og $x = 2$. Begge koster da $200$ kr.
+- [ ] $0{,}5$ spill
+  Du har lagt sammen $60x$ og $100x$ og fått $160x = 80$. Trekk fra $60x$ på begge sider: $40x = 80$.
+- [ ] $0{,}8$ spill
+  Du har delt skoleia på prisen per spill i hall B. Sett prisene like og løs: $80 + 60x = 100x$.
+- [ ] $40$ spill
+  Du har stoppet ved $40x = 80$. Del på $40$: $x = 2$.
+
+### flervalg-5
+- regel: fra-situasjon-til-ligning
+
+$260$ elever skal på tur. Hver buss har $50$ plasser. Hvor mange busser trengs?
+
+- [x] $6$ busser
+  Riktig. $50x = 260$ gir $x = 5{,}2$. Fem busser gir bare $250$ plasser, så alle får plass først med $6$ busser.
+- [ ] $5$ busser
+  Du har rundet av etter vanlige regler. Fem busser gir $250$ plasser, og da får ikke $10$ elever plass.
+- [ ] $5{,}2$ busser
+  Du kan ikke bestille en del av en buss. Antall busser må være et helt tall, og alle skal med.
+- [ ] $13\,000$ busser
+  Du har ganget $260$ med $50$. Ligningen er $50x = 260$, så du deler.
+
+### flervalg-6
+- regel: nar-koster-to-tilbud-det-samme
+
+Taxi A koster $50$ kr i startpris og $15$ kr per km. Taxi B koster $20$ kr i startpris og $20$ kr per km. Etter hvor mange km koster de det samme?
+
+- [x] $6$ km
+  Riktig. $50 + 15x = 20 + 20x$ gir $30 = 5x$ og $x = 6$. Begge koster da $140$ kr.
+- [ ] $14$ km
+  Du har flyttet $20$ over uten å bytte fortegn og fått $70 = 5x$. Trekk fra $20$ på begge sider: $30 = 5x$.
+- [ ] $30$ km
+  Du har stoppet ved $30 = 5x$. Del på $5$: $x = 6$.
+- [ ] $-6$ km
+  Du har mistet fortegnet underveis. Sett prøve: $50 + 15 \cdot 6 = 140$ og $20 + 20 \cdot 6 = 140$, så $x = 6$.

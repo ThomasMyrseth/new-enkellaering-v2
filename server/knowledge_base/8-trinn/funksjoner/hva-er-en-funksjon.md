@@ -110,6 +110,7 @@ En funksjon er en sammenheng der hver verdi av $x$ gir nøyaktig én verdi av $y
 ## Øvingsoppgaver
 ### oving-1: Fra uttrykk til tabell
 - nivå: lett
+- regel: funksjonsuttrykk, funksjonsverdi
 
 #### a)
 Funksjonen er $f(x) = 3x - 2$. Fyll ut tabellen.
@@ -126,8 +127,16 @@ Sett inn hver $x$-verdi i uttrykket. For eksempel er $f(-1) = 3 \cdot (-1) - 2$.
 |---|---|---|---|---|---|
 | $f(x)$ | $-5$ | $-2$ | $1$ | $4$ | $7$ |
 
+##### Svar
+[f(-1)] tall: -5
+[f(0)] tall: -2
+[f(1)] tall: 1
+[f(2)] tall: 4
+[f(3)] tall: 7
+
 ### oving-2: Fra tabell til uttrykk
 - nivå: middels
+- regel: fire-representasjoner-av-samme-funksjon, funksjonsuttrykk
 
 #### a)
 Tabellen viser en funksjon. Finn et uttrykk for $f(x)$, og lag en situasjon som passer.
@@ -143,3 +152,93 @@ Hvor mye øker $f(x)$ når $x$ øker med 1? Hva er $f(0)$?
 $f(x)$ øker med 3 for hver gang $x$ øker med 1, og $f(0) = 5$. Da er
 $$f(x) = 3x + 5$$
 Eksempel på situasjon: Du har 5 kr i sparegrisen og legger inn 3 kr hver dag. $f(x)$ er antall kroner etter $x$ dager.
+
+##### Svar
+uttrykk: 3x + 5
+
+## Flervalg
+### flervalg-1
+- regel: funksjonsverdi
+
+$f(x) = 3x - 4$. Hva er $f(5)$?
+
+- [x] $11$
+  Riktig. $f(5) = 3 \cdot 5 - 4 = 15 - 4 = 11$.
+- [ ] $31$
+  Du har satt $5$ rett inntil $3$ og fått $35$. $3x$ betyr $3 \cdot x$, så $3 \cdot 5 = 15$.
+- [ ] $3$
+  Du har regnet $5 - 4$ først. Gang før du trekker fra: $15 - 4 = 11$.
+- [ ] $19$
+  Du har lagt til $4$ i stedet for å trekke fra. Uttrykket er $3x - 4$, så $15 - 4 = 11$.
+
+### flervalg-2
+- regel: funksjonsverdi
+
+$f(x) = 2x + 3$. Hva er $f(-2)$?
+
+- [x] $-1$
+  Riktig. $f(-2) = 2 \cdot (-2) + 3 = -4 + 3 = -1$.
+- [ ] $3$
+  Du har skrevet $2 - 2 + 3$ uten gangetegn og parentes. Sett $-2$ i parentes: $2 \cdot (-2) = -4$.
+- [ ] $7$
+  Du har glemt minustegnet og regnet $2 \cdot 2 + 3$. Med $x = -2$ blir $2x = -4$.
+- [ ] $-7$
+  Du har regnet $-4 + 3$ som $-7$. Når du legger til $3$, går du tre steg mot høyre på tallinjen: $-1$.
+
+### flervalg-3
+- regel: funksjonsuttrykk
+
+Du har $20$ kr i sparegrisen og legger inn $5$ kr hver uke. Hvilket uttrykk gir antall kroner etter $x$ uker?
+
+- [x] $f(x) = 5x + 20$
+  Riktig. Det som kommer til hver uke, $5$ kr, står foran $x$. Startbeløpet $20$ kr er konstantleddet.
+- [ ] $f(x) = 20x + 5$
+  Du har byttet om tallene. $20$ kr har du fra start, og det er $5$ kr som kommer til hver uke.
+- [ ] $f(x) = 25x$
+  Du har lagt sammen $20$ og $5$. Da legger du inn $25$ kr hver uke. Startbeløpet skal bare telles én gang.
+- [ ] $f(x) = 5x$
+  Du har glemt startbeløpet. Etter $0$ uker har du $20$ kr, så $f(0)$ skal være $20$.
+
+### flervalg-4
+- regel: fire-representasjoner-av-samme-funksjon
+
+Tabellen viser en funksjon. Hvilket uttrykk passer?
+
+$$\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\ \hline f(x) & 2 & 6 & 10 & 14 \end{array}$$
+
+- [x] $f(x) = 4x + 2$
+  Riktig. $f(x)$ øker med $4$ for hvert steg, og $f(0) = 2$. Sjekk: $f(3) = 12 + 2 = 14$.
+- [ ] $f(x) = 2x + 4$
+  Du har byttet om tallene. Økningen per steg er $4$, og den skal stå foran $x$. Startverdien $f(0) = 2$ er konstantleddet.
+- [ ] $f(x) = 4x$
+  Du har glemt startverdien. $4x$ gir $f(0) = 0$, men tabellen har $f(0) = 2$.
+- [ ] $f(x) = x + 4$
+  Du har brukt økningen som konstantledd. $x + 4$ gir $f(0) = 4$ og øker bare med $1$ per steg.
+
+### flervalg-5
+- regel: fire-representasjoner-av-samme-funksjon, funksjonsverdi
+
+$f(x) = 3x - 2$. Hvilket punkt ligger på grafen til $f$?
+
+- [x] $(2, 4)$
+  Riktig. $f(2) = 3 \cdot 2 - 2 = 4$, så punktet $(2, 4)$ ligger på grafen.
+- [ ] $(4, 2)$
+  Du har byttet om koordinatene. $x$-verdien står først i punktet: $f(2) = 4$ gir $(2, 4)$.
+- [ ] $(0, 2)$
+  Du har mistet fortegnet. $f(0) = 3 \cdot 0 - 2 = -2$, så grafen går gjennom $(0, -2)$.
+- [ ] $(1, 3)$
+  Du har glemt $-2$. $f(1) = 3 - 2 = 1$, så punktet er $(1, 1)$.
+
+### flervalg-6
+- regel: funksjonsverdi
+
+I hvilket punkt krysser grafen til $f(x) = -x + 6$ $y$-aksen?
+
+- [x] $(0, 6)$
+  Riktig. $y$-aksen er der $x = 0$, og $f(0) = -0 + 6 = 6$.
+- [ ] $(6, 0)$
+  Der krysser grafen $x$-aksen, fordi $f(6) = 0$. På $y$-aksen er $x = 0$.
+- [ ] $(0, -1)$
+  Du har brukt tallet foran $x$. Sett inn $x = 0$: $f(0) = 6$.
+- [ ] $(0, 5)$
+  Du har regnet ut $f(1) = -1 + 6 = 5$. På $y$-aksen er $x = 0$, så du må regne ut $f(0)$.

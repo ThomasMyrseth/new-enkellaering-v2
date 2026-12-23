@@ -133,6 +133,7 @@ Sentralmålene gjennomsnitt, median og typetall sier noe om hva som er typisk i 
 ## Øvingsoppgaver
 ### oving-1: Gjennomsnitt, median og typetall
 - nivå: lett
+- regel: gjennomsnitt, median, typetall
 
 #### a)
 Åtte elever ble spurt hvor mange timer de sov natt til mandag: 4, 7, 7, 3, 9, 7, 5 og 6. Finn gjennomsnitt, median og typetall.
@@ -144,8 +145,14 @@ Sorter tallene først. Med åtte tall er medianen gjennomsnittet av tall nummer 
 $$\bar{x} = \frac{4 + 7 + 7 + 3 + 9 + 7 + 5 + 6}{8} = \frac{48}{8} = 6$$
 Sortert: 3, 4, 5, 6, 7, 7, 7, 9. Medianen er $\frac{6 + 7}{2} = 6{,}5$. Typetallet er 7.
 
+##### Svar
+[gjennomsnitt] tall: 6
+[median] tall: 6,5
+[typetall] tall: 7
+
 ### oving-2: Den manglende karakteren
 - nivå: middels
+- regel: gjennomsnitt
 
 #### a)
 Jonas hadde gjennomsnitt 4,2 etter fem prøver. Etter den sjette prøven er gjennomsnittet 4,5. Hvilken karakter fikk han på den sjette prøven?
@@ -156,3 +163,98 @@ Regn ut summen av karakterene før og etter den sjette prøven.
 ##### Løsning
 $$\text{sum etter 5 prøver} = 5 \cdot 4{,}2 = 21, \qquad \text{sum etter 6 prøver} = 6 \cdot 4{,}5 = 27$$
 Den sjette karakteren er $27 - 21 = 6$.
+
+##### Svar
+tall: 6
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnitt
+
+Seks elever leste 3, 0, 5, 2, 0 og 4 bøker i sommer. Hva er gjennomsnittet?
+
+- [x] 2,33
+  Riktig. $\bar{x} = \frac{3 + 0 + 5 + 2 + 0 + 4}{6} = \frac{14}{6} \approx 2{,}33$.
+- [ ] 3,5
+  Du har delt på 4 og glemt elevene som leste 0 bøker. De er også observasjoner.
+- [ ] 2,5
+  Det er medianen. Sortert er dataene 0, 0, 2, 3, 4, 5, og $\frac{2 + 3}{2} = 2{,}5$.
+- [ ] 14
+  14 er summen. Del på antall observasjoner, 6.
+
+### flervalg-2
+- regel: median
+
+Hva er medianen til 7, 3, 9, 4 og 8?
+
+- [x] 7
+  Riktig. Sortert: 3, 4, 7, 8, 9. Plass nummer $\frac{5 + 1}{2} = 3$ er 7.
+- [ ] 3
+  3 er plassnummeret. Medianen er tallet som står på plass 3 i den sorterte lista.
+- [ ] 9
+  9 står i midten av lista slik den er gitt. Sorter dataene først.
+- [ ] 6,2
+  Det er gjennomsnittet, $\frac{31}{5}$. Medianen er den midterste verdien.
+
+### flervalg-3
+- regel: median
+
+Hva er medianen til 2, 8, 4, 6, 10 og 12?
+
+- [x] 7
+  Riktig. Sortert: 2, 4, 6, 8, 10, 12. De to midterste er 6 og 8, og $\frac{6 + 8}{2} = 7$.
+- [ ] 3,5
+  3,5 er plassnummeret, $\frac{6 + 1}{2}$. Medianen er gjennomsnittet av tall nummer 3 og 4 i den sorterte lista.
+- [ ] 5
+  Du har brukt de to midterste i lista slik den er gitt, 4 og 6. Sorter dataene først.
+- [ ] 6
+  Med et partall observasjoner er det to tall i midten. Ta gjennomsnittet av 6 og 8.
+
+### flervalg-4
+- regel: typetall
+
+Sju elever har skostørrelsene 37, 38, 38, 40, 38, 41 og 37. Hva er typetallet?
+
+- [x] 38
+  Riktig. Størrelse 38 kommer tre ganger, oftere enn noen annen.
+- [ ] 3
+  3 er hvor mange ganger 38 kommer. Typetallet er selve verdien, 38.
+- [ ] 38,4
+  Det er gjennomsnittet, $\frac{269}{7}$. Typetallet er verdien som kommer flest ganger.
+- [ ] 41
+  41 er den største verdien. Typetallet er verdien som kommer flest ganger.
+
+### flervalg-5
+- regel: gjennomsnitt-fra-en-frekvenstabell
+
+Tabellen viser hvor mange mål et lag scoret i 20 kamper. Hva er gjennomsnittlig antall mål per kamp?
+
+| Mål | Antall kamper |
+|---|---|
+| 0 | 5 |
+| 1 | 7 |
+| 2 | 6 |
+| 3 | 2 |
+
+- [x] 1,25
+  Riktig. $\bar{x} = \frac{0 \cdot 5 + 1 \cdot 7 + 2 \cdot 6 + 3 \cdot 2}{20} = \frac{25}{20} = 1{,}25$.
+- [ ] 6,25
+  Du har delt på antall rader i tabellen, 4. Du skal dele på antall kamper, 20.
+- [ ] 1,5
+  Du har tatt gjennomsnittet av 0, 1, 2 og 3 uten å bruke frekvensene. Hver verdi må ganges med antall kamper.
+- [ ] 5
+  Du har tatt gjennomsnittet av frekvensene, $\frac{20}{4}$. Det sier ingenting om antall mål per kamp.
+
+### flervalg-6
+- regel: gjennomsnitt
+
+Lina hadde gjennomsnitt 4 etter fire prøver. Etter den femte prøven er gjennomsnittet 4,2. Hvilken karakter fikk hun på den femte prøven?
+
+- [x] 5
+  Riktig. Summen var $4 \cdot 4 = 16$ og er nå $5 \cdot 4{,}2 = 21$. Den femte karakteren er $21 - 16 = 5$.
+- [ ] 4,4
+  Du har lagt økningen 0,2 til 4,2. Regn med summene i stedet: $21 - 16 = 5$.
+- [ ] 4,1
+  Du har tatt gjennomsnittet av 4 og 4,2. Regn ut summen før og etter.
+- [ ] 21
+  21 er summen av alle fem karakterene. Trekk fra summen av de fire første, 16.
