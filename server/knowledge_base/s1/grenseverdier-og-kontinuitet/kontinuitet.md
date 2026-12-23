@@ -109,6 +109,7 @@ En funksjon er kontinuerlig i et punkt når grafen henger sammen der. For funksj
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: kontinuitet-i-x-a, ved-en-skjot, delt-forskrift
 
 #### a)
 Avgjør om $f$ er kontinuerlig i $x = 0$:
@@ -134,6 +135,7 @@ Grenseverdien fra begge sider er 3, men $g(0) = 1$. Siden $\lim_{x \to 0} g(x) \
 ## Øvingsoppgaver
 ### oving-4: Bestem en konstant
 - nivå: middels
+- regel: ved-en-skjot, delt-forskrift
 
 #### a)
 Bestem $a$ slik at $f$ blir kontinuerlig:
@@ -145,8 +147,12 @@ Krev at begge delene gir samme verdi i $x = 2$.
 ##### Løsning
 $$2^2 + a = 3 \cdot 2 - 1 \quad\Rightarrow\quad 4 + a = 5 \quad\Rightarrow\quad a = 1$$
 
+##### Svar
+tall: 1
+
 ### oving-5: To konstanter og tre deler
 - nivå: vanskelig
+- regel: ved-en-skjot, delt-forskrift
 
 #### a)
 Bestem $a$ og $b$ slik at $f$ blir kontinuerlig for alle $x$:
@@ -159,8 +165,13 @@ Det gir to likninger: én for skjøten i $x = 1$ og én for $x = 3$.
 $$x = 1: \quad 1 = a + b, \qquad x = 3: \quad 3a + b = 18 - 9 = 9$$
 Trekker vi likningene fra hverandre, får vi $2a = 8$, altså $a = 4$ og $b = -3$.
 
+##### Svar
+[a] tall: 4
+[b] tall: -3
+
 ### oving-6: Parkering per påbegynte time
 - nivå: lett
+- regel: kontinuitet-i-x-a
 
 #### a)
 Et parkeringshus tar 30 kr for hver påbegynte time. La $P(t)$ være prisen når du står parkert i $t$ timer, $0 < t \leq 3$. Hva koster 1 time og 1,1 time? Hvor er $P$ ikke kontinuerlig?
@@ -170,3 +181,84 @@ Tegn grafen. Den ser ut som en trapp.
 
 ##### Løsning
 $P(1) = 30$ kr og $P(1{,}1) = 60$ kr. Grafen hopper i $t = 1$ og $t = 2$, så $P$ er ikke kontinuerlig der. Grenseverdien fra høyre er 30 kr høyere enn funksjonsverdien.
+
+##### Svar
+[P(1)] tall: 30
+[P(1,1)] tall: 60
+[Ikke kontinuerlig i t =] løsninger: 1; 2
+
+## Flervalg
+### flervalg-1
+- regel: kontinuitet-i-x-a
+
+Funksjonen $f$ er gitt ved $f(x) = \frac{x^2 - 4}{x - 2}$ for $x \neq 2$ og $f(2) = 3$. Er $f$ kontinuerlig i $x = 2$?
+
+- [x] Nei, fordi $\lim_{x \to 2} f(x) = 4$, mens $f(2) = 3$.
+  Riktig. $\frac{(x - 2)(x + 2)}{x - 2} = x + 2 \to 4$. Grenseverdien finnes, men den er ikke lik funksjonsverdien.
+- [ ] Ja, fordi $f(2)$ er definert.
+  Det holder ikke at $f(2)$ finnes. Grenseverdien må også finnes og være lik $f(2)$.
+- [ ] Ja, fordi grenseverdien eksisterer.
+  Det holder ikke at grenseverdien finnes. Den er 4, mens $f(2) = 3$, og de må være like.
+- [ ] Nei, fordi grenseverdien ikke eksisterer.
+  Innsetting gir $\frac{0}{0}$, men det betyr ikke at grenseverdien mangler. Forkort, så får du $\lim_{x \to 2} f(x) = 4$.
+
+### flervalg-2
+- regel: ved-en-skjot
+
+$$f(x) = \begin{cases} x^2 + 1, & x < 2 \\ 3x + 1, & x \geq 2 \end{cases}$$
+
+Hva er $\lim_{x \to 2^-} f(x)$, og er $f$ kontinuerlig i $x = 2$?
+
+- [x] Grenseverdien er 5, og $f$ er ikke kontinuerlig i $x = 2$.
+  Riktig. Fra venstre gjelder $x^2 + 1 \to 5$. Fra høyre gjelder $3x + 1 \to 7$. De to er ulike.
+- [ ] Grenseverdien er 7, og $f$ er ikke kontinuerlig i $x = 2$.
+  Du har brukt formelen for $x \geq 2$. For venstre grenseverdi gjelder formelen for $x < 2$: $2^2 + 1 = 5$.
+- [ ] Grenseverdien er 5, og $f$ er kontinuerlig i $x = 2$.
+  Du har bare sjekket venstre side. Høyre grenseverdi og $f(2)$ er $3 \cdot 2 + 1 = 7$, så delene møtes ikke.
+- [ ] Grenseverdien er 7, og $f$ er kontinuerlig fordi $f(2) = 7$.
+  Du har brukt feil formel fra venstre. Venstre grenseverdi er 5, og den må være lik $f(2) = 7$ for kontinuitet.
+
+### flervalg-3
+- regel: delt-forskrift
+
+$$f(x) = \begin{cases} 2x, & x < 3 \\ x + 4, & x \geq 3 \end{cases}$$
+
+Hva er $f(3)$?
+
+- [x] $7$
+  Riktig. Likhetstegnet står i $x \geq 3$, så $f(3) = 3 + 4 = 7$.
+- [ ] $6$
+  Du har brukt delen for $x < 3$. Den gjelder ikke i $x = 3$. Se etter hvilken del som har likhetstegnet.
+- [ ] $f(3)$ er ikke definert.
+  $x = 3$ er med i delen $x \geq 3$, så $f(3)$ er definert.
+- [ ] $13$
+  Du har lagt sammen begge delene. I hvert punkt gjelder bare én av formlene.
+
+### flervalg-4
+- regel: ved-en-skjot, delt-forskrift
+
+Bestem $a$ slik at $f$ blir kontinuerlig:
+$$f(x) = \begin{cases} ax + 1, & x < 2 \\ x^2 - 1, & x \geq 2 \end{cases}$$
+
+- [x] $a = 1$
+  Riktig. Delene må møtes i $x = 2$: $2a + 1 = 2^2 - 1 = 3$, så $2a = 2$ og $a = 1$.
+- [ ] $a = \frac{3}{2}$
+  Du har glemt $+1$ i venstre del. Likningen er $2a + 1 = 3$, ikke $2a = 3$.
+- [ ] $a = 2$
+  Du har regnet $2^2 - 1 = 5$. Riktig er $4 - 1 = 3$, så $2a + 1 = 3$.
+- [ ] Det finnes ingen slik $a$.
+  Du har satt formlene like og prøvd å løse for $x$. Du vet at skjøten er $x = 2$. Sett inn den, og løs for $a$.
+
+### flervalg-5
+- regel: kontinuitet-i-x-a
+
+Et parkeringshus tar 20 kr for hver påbegynte halvtime. $P(t)$ er prisen for $t$ timer, $0 < t \leq 2$. For hvilke $t$ er $P$ ikke kontinuerlig?
+
+- [x] $t = 0{,}5$, $t = 1$ og $t = 1{,}5$
+  Riktig. Prisen hopper 20 kr hver gang en ny halvtime begynner. Like etter $t = 0{,}5$ koster det 40 kr, mens $P(0{,}5) = 20$ kr.
+- [ ] $P$ er kontinuerlig overalt.
+  Grafen er en trapp. I hvert trinn hopper funksjonen, så grenseverdien fra høyre er ikke lik funksjonsverdien.
+- [ ] Bare $t = 1$
+  Prisen regnes per halvtime, ikke per time. Den hopper også i $t = 0{,}5$ og $t = 1{,}5$.
+- [ ] $t = 0{,}5$, $t = 1$, $t = 1{,}5$ og $t = 2$
+  $t = 2$ er endepunktet, og grafen hopper ikke der innenfor $0 < t \leq 2$. Hoppene er i $0{,}5$, $1$ og $1{,}5$.

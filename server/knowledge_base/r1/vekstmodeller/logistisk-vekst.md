@@ -101,6 +101,7 @@ Logistisk vekst starter nesten eksponentielt og flater ut mot en øvre grense $C
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/R1_2024_V%C3%A5r_L%C3%98SNING
+- regel: logistisk-modell, storst-vekstfart, startverdi-og-baereevne
 
 #### a)
 Et virus sprer seg på en skole med 1200 elever. Antallet smittede elever etter $t$ dager er tilnærmet
@@ -114,6 +115,9 @@ Løs $S(t) = 200$ med CAS, eller isoler $e^{-0{,}25t}$.
 $$1 + 39e^{-0{,}25t} = 3 \quad\Rightarrow\quad e^{-0{,}25t} = \frac{2}{39} \quad\Rightarrow\quad t = 4\ln\frac{39}{2} \approx 11{,}9$$
 Det tar omtrent 12 dager.
 
+##### Svar
+tall: 11,9 ± 0,15
+
 #### b)
 Når sprer smitten seg raskest, og hvor mange blir smittet per dag da?
 
@@ -123,6 +127,10 @@ Finn toppunktet til $S'(t)$, eller bruk formelen for vendepunktet i en logistisk
 ##### Løsning
 $$t = \frac{\ln 39}{0{,}25} \approx 14{,}7 \qquad S'(t) = \frac{kC}{4} = \frac{0{,}25 \cdot 600}{4} = 37{,}5$$
 Smitten sprer seg raskest etter omtrent 14,7 dager. Da blir omtrent 37 til 38 nye elever smittet per dag.
+
+##### Svar
+[tidspunkt (dager)] tall: 14,7 ± 0,1
+[smittet per dag] tall: 37,5 ± 0,5
 
 #### c)
 Undersøk om $S$ har asymptoter, og forklar hva de betyr i praksis.
@@ -142,6 +150,7 @@ $y = 600$ og $y = 0$ er horisontale asymptoter. I praksis betyr $y = 600$ at mod
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: startverdi-og-baereevne, storst-vekstfart
 
 #### a)
 Et selskap lanserer en ny strømmetjeneste og antar at
@@ -162,9 +171,15 @@ Størst vekst ved $t = \frac{\ln a}{k} = 50$:
 $$k = \frac{\ln 1999}{50} \approx 0{,}152$$
 $$F(t) = \frac{800\,000}{1 + 1999e^{-0{,}152t}}$$
 
+##### Svar
+[C] tall: 800000
+[a] tall: 1999
+[k] tall: 0,152 ± 0,001
+
 ## Øvingsoppgaver
 ### oving-3: Vekstfarten i en logistisk modell
 - nivå: vanskelig
+- regel: vekstfarten-uttrykt-ved-n, storst-vekstfart
 
 #### a)
 Vis at $N(t) = \frac{C}{1 + a\,e^{-kt}}$ oppfyller $$N'(t) = k\,N\left(1 - \frac{N}{C}\right)$$ og bruk dette til å forklare hvorfor veksten er størst når $N = \frac{C}{2}$.
@@ -179,3 +194,102 @@ $$1 - \frac{N}{C} = 1 - \frac{1}{1 + a e^{-kt}} = \frac{a e^{-kt}}{1 + a e^{-kt}
 så
 $$k N\left(1 - \frac{N}{C}\right) = k \cdot \frac{C}{1 + a e^{-kt}} \cdot \frac{a e^{-kt}}{1 + a e^{-kt}} = N'(t)$$
 Som funksjon av $N$ er $kN\left(1 - \frac{N}{C}\right)$ en andregradsfunksjon med nullpunkter i $N = 0$ og $N = C$. Toppunktet ligger midt mellom, i $N = \frac{C}{2}$.
+
+## Flervalg
+### flervalg-1
+- regel: startverdi-og-baereevne
+
+En bestand følger $N(t) = \frac{600}{1 + 5e^{-0{,}3t}}$. Hva er startverdien $N(0)$?
+
+- [x] $100$
+  Riktig. $e^0 = 1$, så $N(0) = \frac{600}{1 + 5} = 100$.
+- [ ] $120$
+  Du har brukt $N(0) = \frac{C}{a}$. Nevneren er $1 + a$, fordi $e^0 = 1$: $N(0) = \frac{600}{1 + 5}$.
+- [ ] $5$
+  $a = 5$ er ikke startverdien. Startverdien er $\frac{C}{1 + a}$.
+- [ ] $600$
+  $600$ er bæreevnen, verdien modellen nærmer seg når $t \to \infty$. Ved $t = 0$ er $N = \frac{600}{6}$.
+
+### flervalg-2
+- regel: startverdi-og-baereevne
+
+En logistisk modell $N(t) = \frac{500}{1 + a\,e^{-kt}}$ har startverdi 20. Hva er $a$?
+
+- [x] $a = 24$
+  Riktig. $\frac{500}{1 + a} = 20$ gir $1 + a = 25$, så $a = 24$.
+- [ ] $a = 25$
+  Du har brukt $N(0) = \frac{C}{a}$. Nevneren er $1 + a = 25$, så $a = 24$.
+- [ ] $a = 20$
+  $a$ er ikke startverdien. Startverdien er $\frac{C}{1 + a}$.
+- [ ] $a = 480$
+  Du har trukket startverdien fra bæreevnen. Løs $\frac{500}{1 + a} = 20$ i stedet.
+
+### flervalg-3
+- regel: startverdi-og-baereevne
+
+Hva skjer med $N(t) = \frac{2000}{1 + 4e^{-0{,}1t}}$ når $t \to \infty$?
+
+- [x] $N(t)$ nærmer seg 2000.
+  Riktig. $e^{-0{,}1t} \to 0$, så $N(t) \to \frac{2000}{1 + 0} = 2000$. Det er bæreevnen $C$.
+- [ ] $N(t)$ nærmer seg 400.
+  $400 = \frac{2000}{1 + 4}$ er startverdien $N(0)$, ikke grenseverdien.
+- [ ] $N(t)$ nærmer seg 500.
+  Du har regnet $\frac{C}{a}$. Når $t \to \infty$, går $a\,e^{-0{,}1t}$ mot 0, så $a$ forsvinner.
+- [ ] $N(t)$ vokser uten grense.
+  Det gjelder eksponentiell vekst. Den logistiske modellen flater ut mot bæreevnen $C = 2000$.
+
+### flervalg-4
+- regel: storst-vekstfart
+
+Når er vekstfarten størst for $N(t) = \frac{1000}{1 + 9e^{-0{,}5t}}$?
+
+- [x] $t = \frac{\ln 9}{0{,}5} \approx 4{,}39$
+  Riktig. Vendepunktet ligger ved $t = \frac{\ln a}{k} = \frac{\ln 9}{0{,}5} = 2\ln 9 \approx 4{,}39$.
+- [ ] $t = 500$
+  $500 = \frac{C}{2}$ er antallet $N$ når veksten er størst, ikke tidspunktet.
+- [ ] $t = 18$
+  Du har glemt logaritmen og regnet $\frac{a}{k} = \frac{9}{0{,}5}$. Tidspunktet er $\frac{\ln a}{k}$.
+- [ ] $t = 0{,}5\ln 9 \approx 1{,}10$
+  Du har ganget med $k$. Formelen deler på $k$: $t = \frac{\ln a}{k}$.
+
+### flervalg-5
+- regel: storst-vekstfart
+
+Hva er den største vekstfarten til $N(t) = \frac{1000}{1 + 9e^{-0{,}5t}}$?
+
+- [x] $125$ per tidsenhet
+  Riktig. Største vekstfart er $\frac{kC}{4} = \frac{0{,}5 \cdot 1000}{4} = 125$.
+- [ ] $500$ per tidsenhet
+  $500 = \frac{C}{2}$ er antallet når veksten er størst, ikke vekstfarten.
+- [ ] $250$ per tidsenhet
+  Du har regnet $\frac{kC}{2}$. Med $N = \frac{C}{2}$ gir $kN\left(1 - \frac{N}{C}\right) = k \cdot \frac{C}{2} \cdot \frac{1}{2} = \frac{kC}{4}$.
+- [ ] $4{,}39$ per tidsenhet
+  $4{,}39$ er tidspunktet $t = \frac{\ln 9}{0{,}5}$ der veksten er størst, ikke vekstfarten.
+
+### flervalg-6
+- regel: vekstfarten-uttrykt-ved-n
+
+En bestand følger en logistisk modell med $k = 0{,}2$ og $C = 800$. Hva er vekstfarten når $N = 200$?
+
+- [x] $30$ per tidsenhet
+  Riktig. $N' = kN\left(1 - \frac{N}{C}\right) = 0{,}2 \cdot 200 \cdot \left(1 - \frac{200}{800}\right) = 40 \cdot 0{,}75 = 30$.
+- [ ] $40$ per tidsenhet
+  Du har glemt faktoren $1 - \frac{N}{C}$. Uten den er modellen eksponentiell.
+- [ ] $10$ per tidsenhet
+  Du har brukt $\frac{N}{C}$ i stedet for $1 - \frac{N}{C}$. Det er $1 - \frac{200}{800} = 0{,}75$ som skal med.
+- [ ] $120$ per tidsenhet
+  Du har satt inn $C$ i stedet for $N$ foran parentesen. Formelen er $kN\left(1 - \frac{N}{C}\right)$ med $N = 200$.
+
+### flervalg-7
+- regel: logistisk-modell
+
+En bestand vokser fra 100 og flater ut mot 800. Hvilken modell kan beskrive den?
+
+- [x] $N(t) = \frac{800}{1 + 7e^{-0{,}4t}}$
+  Riktig. Den har formen $\frac{C}{1 + a\,e^{-kt}}$ med $C = 800$. $N(0) = \frac{800}{8} = 100$, og $N(t) \to 800$ når $t \to \infty$.
+- [ ] $N(t) = \frac{800}{1 + 7e^{0{,}4t}}$
+  Eksponenten i nevneren skal være negativ. Med $e^{0{,}4t}$ vokser nevneren, og modellen avtar mot 0.
+- [ ] $N(t) = 100e^{0{,}4t}$
+  Det er eksponentiell vekst. Den vokser uten grense og flater ikke ut mot 800.
+- [ ] $N(t) = 800 - 7e^{-0{,}4t}$
+  Den nærmer seg 800, men starter i 793, ikke i 100. Veksten er også størst helt i starten, så grafen er ikke S-formet.

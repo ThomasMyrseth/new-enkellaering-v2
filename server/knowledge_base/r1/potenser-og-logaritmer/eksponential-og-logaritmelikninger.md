@@ -121,6 +121,7 @@ I en eksponentiallikning står den ukjente i eksponenten. I en logaritmelikning 
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: samme-grunntall, logaritmelikning
 
 #### a)
 Løs likningen $$2^{2x+1} - 3 = 29$$
@@ -131,6 +132,9 @@ Isoler potensen, og skriv høyresiden som en potens av 2.
 ##### Løsning
 $$2^{2x+1} = 32 = 2^5$$
 $$2x + 1 = 5 \quad\Rightarrow\quad x = 2$$
+
+##### Svar
+løsninger: 2
 
 #### b)
 Løs likningen $$2\lg x + 3\lg x^2 + \lg\frac{1}{x^5} = 6$$
@@ -143,6 +147,9 @@ $$2\lg x + 6\lg x - 5\lg x = 6$$
 $$3\lg x = 6 \quad\Rightarrow\quad \lg x = 2 \quad\Rightarrow\quad x = 10^2 = 100$$
 $x = 100 > 0$, så løsningen er gyldig.
 
+##### Svar
+løsninger: 100
+
 ### eksamen-3: Logaritmelikning av andre grad
 - eksamen: R1 vår 2024
 - dato: 2024-05-24
@@ -152,6 +159,7 @@ $x = 100 > 0$, så løsningen er gyldig.
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/R1_2024_V%C3%A5r_L%C3%98SNING
+- regel: andregradslikning-i-forkledning, logaritmelikning
 
 #### a)
 Løs likningen $$(\ln x)^2 - 2\ln x = 3$$
@@ -165,9 +173,13 @@ $$u^2 - 2u - 3 = 0 \quad\Rightarrow\quad (u - 3)(u + 1) = 0 \quad\Rightarrow\qua
 $$\ln x = 3 \Rightarrow x = e^3 \qquad \ln x = -1 \Rightarrow x = e^{-1} = \frac{1}{e}$$
 Begge er positive, så begge er løsninger.
 
+##### Svar
+løsninger: e^3; e^(-1)
+
 ## Øvingsoppgaver
 ### oving-2: Eksponentiallikning med substitusjon
 - nivå: middels
+- regel: andregradslikning-i-forkledning, eksponentiallikning
 
 #### a)
 Løs likningen $$e^{2x} - 5e^{x} + 6 = 0$$
@@ -179,8 +191,12 @@ $e^{2x} = \left(e^x\right)^2$. Sett $u = e^x$.
 $$u^2 - 5u + 6 = 0 \quad\Rightarrow\quad u = 2 \;\text{eller}\; u = 3$$
 $$e^x = 2 \Rightarrow x = \ln 2 \qquad e^x = 3 \Rightarrow x = \ln 3$$
 
+##### Svar
+løsninger: ln(2); ln(3)
+
 ### oving-3: Logaritmelikning med en falsk løsning
 - nivå: middels
+- regel: logaritmelikning
 
 #### a)
 Løs likningen $$\lg x + \lg(x - 3) = 1$$
@@ -193,8 +209,12 @@ $$\lg\big(x(x - 3)\big) = 1 \quad\Rightarrow\quad x(x - 3) = 10 \quad\Rightarrow
 $$(x - 5)(x + 2) = 0 \quad\Rightarrow\quad x = 5 \;\text{eller}\; x = -2$$
 $x = -2$ gir $\lg(-2)$, som ikke er definert. Løsningen er $x = 5$.
 
+##### Svar
+løsninger: 5
+
 ### oving-4: Negativ eksponent
 - nivå: vanskelig
+- regel: andregradslikning-i-forkledning, eksponentiallikning
 
 #### a)
 Løs likningen $$e^{x} - 2e^{-x} = 1$$
@@ -206,3 +226,91 @@ Gang begge sider med $e^x$, og sett $u = e^x$.
 $$e^{2x} - 2 = e^{x} \quad\Rightarrow\quad u^2 - u - 2 = 0 \quad\Rightarrow\quad (u - 2)(u + 1) = 0$$
 $u = e^x > 0$, så $u = -1$ forkastes. Da er
 $$e^x = 2 \quad\Rightarrow\quad x = \ln 2$$
+
+##### Svar
+løsninger: ln(2)
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiallikning
+
+Løs likningen $2e^{3x} = 10$.
+
+- [x] $x = \frac{\ln 5}{3}$
+  Riktig. Isoler potensen først: $e^{3x} = 5$. Da er $3x = \ln 5$ og $x = \frac{\ln 5}{3}$.
+- [ ] $x = \frac{\ln 10}{6}$
+  Du har tatt $\ln$ før potensen var isolert, og skrevet $\ln\left(2e^{3x}\right) = 2 \cdot 3x$. Riktig er $\ln 2 + 3x$. Del heller på 2 først.
+- [ ] $x = 3\ln 5$
+  Du har ganget med 3 i stedet for å dele. $3x = \ln 5$ gir $x = \frac{\ln 5}{3}$.
+- [ ] $x = \ln\frac{5}{3}$
+  Du har delt tallet inni logaritmen på 3. Det er hele logaritmen som skal deles: $x = \frac{\ln 5}{3}$.
+
+### flervalg-2
+- regel: eksponentiallikning
+
+Løs likningen $3^x = 7$.
+
+- [x] $x = \frac{\ln 7}{\ln 3}$
+  Riktig. Ta $\ln$ på begge sider: $x\ln 3 = \ln 7$, så $x = \frac{\ln 7}{\ln 3}$.
+- [ ] $x = \frac{\ln 3}{\ln 7}$
+  Du har snudd brøken. Det er $\ln 3$ som står sammen med $x$, så du deler på $\ln 3$.
+- [ ] $x = \ln\frac{7}{3}$
+  En brøk av logaritmer er ikke logaritmen av en brøk. $\frac{\ln 7}{\ln 3}$ kan ikke skrives som $\ln\frac{7}{3}$.
+- [ ] $x = \frac{7}{3}$
+  Du har delt tallene direkte. Den ukjente står i eksponenten, så du må ta $\ln$ på begge sider først.
+
+### flervalg-3
+- regel: logaritmelikning
+
+Løs likningen $\ln(x + 2) = 1$.
+
+- [x] $x = e - 2$
+  Riktig. Opphøy $e$ i begge sider: $x + 2 = e^1 = e$, så $x = e - 2$.
+- [ ] $x = -1$
+  Du har satt argumentet lik 1. Men $\ln(x + 2) = 1$ betyr $x + 2 = e^1$. Det er $\ln 1$ som er 0.
+- [ ] $x = -2$
+  Du har skrevet $x + 2 = \ln 1 = 0$. Grunntallet $e$ skal opphøyes i høyresiden: $x + 2 = e^1$.
+- [ ] $x = 8$
+  Du har brukt grunntall 10 og fått $x + 2 = 10$. Det gjelder $\lg$. For $\ln$ er grunntallet $e$.
+
+### flervalg-4
+- regel: samme-grunntall
+
+Løs likningen $9^x = 27^{x - 1}$.
+
+- [x] $x = 3$
+  Riktig. $9^x = 3^{2x}$ og $27^{x - 1} = 3^{3x - 3}$. Samme grunntall gir $2x = 3x - 3$, så $x = 3$.
+- [ ] Likningen har ingen løsning.
+  Du har satt eksponentene like før grunntallene var like, og fått $x = x - 1$. Skriv begge sidene som potenser av 3 først.
+- [ ] $x = 1$
+  Du har skrevet $27^{x - 1} = 3^{3x - 1}$. Hele eksponenten skal ganges med 3: $3(x - 1) = 3x - 3$.
+- [ ] $x = -3$
+  Fortegnsfeil når du løste $2x = 3x - 3$. Trekk $2x$ fra begge sider: $0 = x - 3$, så $x = 3$.
+
+### flervalg-5
+- regel: andregradslikning-i-forkledning
+
+Løs likningen $e^{2x} - e^x - 12 = 0$.
+
+- [x] $x = \ln 4$
+  Riktig. Med $u = e^x$ blir likningen $u^2 - u - 12 = (u - 4)(u + 3) = 0$. $u = -3$ forkastes fordi $e^x > 0$, og $u = 4$ gir $x = \ln 4$.
+- [ ] $x = \ln 4$ eller $x = \ln(-3)$
+  $e^x$ er alltid positiv, så $e^x = -3$ har ingen løsning. $\ln(-3)$ er ikke definert.
+- [ ] $x = 4$ eller $x = -3$
+  Det er verdiene av $u = e^x$, ikke av $x$. Gå tilbake til $x$: $e^x = 4$ gir $x = \ln 4$.
+- [ ] $x = \ln 3$
+  Fortegnsfeil i faktoriseringen. $u^2 - u - 12 = (u - 4)(u + 3)$, ikke $(u + 4)(u - 3)$. Sjekk: $3^2 - 3 - 12 = -6 \neq 0$.
+
+### flervalg-6
+- regel: logaritmelikning
+
+Løs likningen $\ln x + \ln(x - 4) = \ln 5$.
+
+- [x] $x = 5$
+  Riktig. $\ln\big(x(x - 4)\big) = \ln 5$ gir $x^2 - 4x - 5 = (x - 5)(x + 1) = 0$. $x = -1$ gir $\ln(-1)$ og forkastes.
+- [ ] $x = 5$ eller $x = -1$
+  Du har ikke satt prøve. $x = -1$ gir $\ln(-1)$ og $\ln(-5)$, som ikke er definert. Bare $x = 5$ er en løsning.
+- [ ] $x = \frac{9}{2}$
+  Du har gjort summen av logaritmer om til logaritmen av en sum, $x + (x - 4) = 5$. Produktregelen gir $x(x - 4) = 5$.
+- [ ] $x = -1$
+  Du har forkastet feil løsning. $x = 5$ gir $\ln 5 + \ln 1 = \ln 5$, som stemmer. $x = -1$ gir logaritmen av et negativt tall.

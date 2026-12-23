@@ -105,6 +105,7 @@ Gjennomsnittlig vekstfart er stigningstallet til en sekant. Når vi lar det andr
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: gjennomsnittlig-vekstfart
 
 #### a)
 Avgjør om påstanden er sann eller usann, og forklar hvordan du resonnerer: «Den gjennomsnittlige vekstfarten til $f(x) = x^2 - 3$ i intervallet $[1, 5]$ er 6.»
@@ -125,6 +126,7 @@ Påstanden er sann.
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: gjennomsnittlig-vekstfart, tangenten-i-a-f-a
 
 #### a)
 Grafen til en funksjon $f$ går gjennom $(0, 1)$ og $(3, 4)$. Bestem den gjennomsnittlige vekstfarten til $f$ i intervallet $[0, 3]$.
@@ -134,6 +136,9 @@ Bruk de to punktene.
 
 ##### Løsning
 $$\frac{4 - 1}{3 - 0} = 1$$
+
+##### Svar
+tall: 1
 
 #### b)
 Tangenten til grafen i $(0, 1)$ går også gjennom $(1, 5)$, og tangenten i $(3, 4)$ går også gjennom $(4, 2)$. Bestem den momentane vekstfarten når $x = 0$ og når $x = 3$, og forklar hvordan du kommer fram til svarene.
@@ -145,9 +150,14 @@ Den momentane vekstfarten er stigningstallet til tangenten.
 $$f'(0) = \frac{5 - 1}{1 - 0} = 4, \qquad f'(3) = \frac{2 - 4}{4 - 3} = -2$$
 Den momentane vekstfarten er stigningstallet til tangenten i punktet, og hver tangent er gitt ved to punkter.
 
+##### Svar
+[f′(0)] tall: 4
+[f′(3)] tall: -2
+
 ## Øvingsoppgaver
 ### oving-1: Gjennomsnittlig vekstfart for en eksponentialfunksjon
 - nivå: lett
+- regel: gjennomsnittlig-vekstfart
 
 #### a)
 Finn den gjennomsnittlige vekstfarten til $f(x) = 2^x$ i intervallet $[0, 3]$.
@@ -158,8 +168,12 @@ $f(0) = 1$ og $f(3) = 8$.
 ##### Løsning
 $$\frac{8 - 1}{3 - 0} = \frac{7}{3}$$
 
+##### Svar
+uttrykk: 7/3
+
 ### oving-2: Derivasjon med definisjonen
 - nivå: middels
+- regel: den-deriverte-som-grenseverdi
 
 #### a)
 Bruk definisjonen av den deriverte til å vise at $f(x) = 3x^2$ har $f'(x) = 6x$.
@@ -169,3 +183,102 @@ Regn ut $f(x + h) - f(x)$ og forkort med $h$ før du lar $h \to 0$.
 
 ##### Løsning
 $$\frac{3(x + h)^2 - 3x^2}{h} = \frac{6xh + 3h^2}{h} = 6x + 3h \;\to\; 6x \quad\text{når } h \to 0$$
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnittlig-vekstfart
+
+Hva er den gjennomsnittlige vekstfarten til $f(x) = x^2 + 1$ i intervallet $[1, 3]$?
+
+- [x] $4$
+  Riktig. $\frac{f(3) - f(1)}{3 - 1} = \frac{10 - 2}{2} = 4$.
+- [ ] $-4$
+  Du har byttet rekkefølge bare i telleren. Begynn med $b = 3$ både oppe og nede: $\frac{f(3) - f(1)}{3 - 1}$.
+- [ ] $8$
+  Du har glemt å dele på lengden av intervallet. $\Delta f = 8$, men $\Delta x = 2$.
+- [ ] $6$
+  Det er den momentane vekstfarten $f'(3) = 2 \cdot 3$. Oppgaven spør etter gjennomsnittet over hele intervallet.
+
+### flervalg-2
+- regel: gjennomsnittlig-vekstfart
+
+Hva er den gjennomsnittlige vekstfarten til $f(x) = 3 \cdot 2^x$ i intervallet $[1, 3]$?
+
+- [x] $9$
+  Riktig. $f(1) = 6$ og $f(3) = 24$, så $\frac{24 - 6}{3 - 1} = \frac{18}{2} = 9$.
+- [ ] $18$
+  Du har glemt å dele på $\Delta x = 3 - 1 = 2$.
+- [ ] $4$
+  Du har delt funksjonsverdiene på hverandre, $\frac{24}{6} = 4$. Vekstfart er differansen $\Delta f$ delt på $\Delta x$.
+- [ ] $-9$
+  Fortegnet er feil. Du har regnet $f(1) - f(3)$ i telleren, men $3 - 1$ i nevneren.
+
+### flervalg-3
+- regel: den-deriverte-som-grenseverdi
+
+Bruk definisjonen av den deriverte til å finne $f'(3)$ når $f(x) = x^2$.
+
+- [x] $6$
+  Riktig. $\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h \to 6$ når $h \to 0$.
+- [ ] $0$
+  Du har brukt $(3 + h)^2 = 9 + h^2$. Med første kvadratsetning er $(3 + h)^2 = 9 + 6h + h^2$.
+- [ ] $9$
+  Det er funksjonsverdien $f(3)$. Den deriverte er stigningstallet, altså grenseverdien av differansebrøken.
+- [ ] Grenseverdien eksisterer ikke, fordi nevneren går mot 0.
+  Telleren går også mot 0. Forkort med $h$ først, så går brøken mot 6.
+
+### flervalg-4
+- regel: den-deriverte-som-grenseverdi
+
+Hvilket uttrykk er $f'(2)$?
+
+- [x] $\lim_{h \to 0} \frac{f(2 + h) - f(2)}{h}$
+  Riktig. Det er stigningstallet til sekanten gjennom $(2, f(2))$ og $(2 + h, f(2 + h))$ når $h \to 0$.
+- [ ] $\lim_{h \to 0} \frac{f(2 + h) - f(2)}{2 + h}$
+  Nevneren skal være avstanden mellom $x$-verdiene, $(2 + h) - 2 = h$, ikke $2 + h$.
+- [ ] $\lim_{h \to 0} \frac{f(2 + h) - f(h)}{h}$
+  Det andre punktet skal være $x = 2$, så du trekker fra $f(2)$, ikke $f(h)$.
+- [ ] $\frac{f(3) - f(2)}{1}$
+  Det er den gjennomsnittlige vekstfarten på $[2, 3]$. Den deriverte krever at $h \to 0$.
+
+### flervalg-5
+- regel: tangenten-i-a-f-a
+
+Finn likningen for tangenten til $f(x) = x^2$ i punktet $(1, f(1))$.
+
+- [x] $y = 2x - 1$
+  Riktig. $f(1) = 1$ og $f'(1) = 2$, så $y = 2(x - 1) + 1 = 2x - 1$.
+- [ ] $y = 2x - 2$
+  Du har glemt $+ f(a)$ til slutt. $y = 2(x - 1) + 1$, ikke bare $2(x - 1)$.
+- [ ] $y = 2x(x - 1) + 1$
+  Du har brukt uttrykket $f'(x) = 2x$ som stigningstall. Bruk tallet $f'(1) = 2$, så blir tangenten en rett linje.
+- [ ] $y = 2x + 1$
+  Fortegnsfeil i parentesen. Formelen har $(x - a)$, og med $a = 1$ blir det $(x - 1)$.
+
+### flervalg-6
+- regel: tangenten-i-a-f-a
+
+Om en funksjon $f$ vet vi at $f(2) = 5$ og $f'(2) = -3$. Hva er likningen for tangenten i $x = 2$?
+
+- [x] $y = -3x + 11$
+  Riktig. $y = -3(x - 2) + 5 = -3x + 6 + 5 = -3x + 11$.
+- [ ] $y = -3x - 1$
+  Du har skrevet $(x + 2)$. Med $a = 2$ er parentesen $(x - 2)$, og $-3 \cdot (-2) = +6$.
+- [ ] $y = 5x - 3$
+  Du har byttet om tallene. Stigningstallet er $f'(2) = -3$, og punktet har $y$-verdi $f(2) = 5$.
+- [ ] $y = -3x + 5$
+  Du har glemt $-a$ i parentesen. Tangenten går gjennom $(2, 5)$, og $-3 \cdot 2 + 5 = -1$, ikke 5.
+
+### flervalg-7
+- regel: den-deriverte-som-grenseverdi
+
+$S(t)$ er salget i kroner $t$ måneder etter at en butikk åpnet. Hva betyr $S'(6) = 2000$?
+
+- [x] Etter 6 måneder øker salget med omtrent 2000 kr per måned.
+  Riktig. Den deriverte er momentan vekstfart: hvor fort salget endrer seg akkurat da.
+- [ ] Etter 6 måneder er salget 2000 kr.
+  Det ville vært $S(6) = 2000$. $S'(6)$ sier hvor fort salget endrer seg, ikke hvor stort det er.
+- [ ] Salget økte med 2000 kr per måned i gjennomsnitt de 6 første månedene.
+  Det er gjennomsnittlig vekstfart på $[0, 6]$. $S'(6)$ gjelder ett tidspunkt, ikke et intervall.
+- [ ] Salget øker med 2000 kr hver måned de neste 6 månedene.
+  $S'(6)$ gjelder bare tidspunktet $t = 6$. Vekstfarten kan endre seg senere.

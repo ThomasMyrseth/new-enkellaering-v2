@@ -107,6 +107,7 @@ rekkefølge: 3
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: logistisk-modell, vekstfarten-i-modellen
 
 #### a)
 Tabellen viser antall brukere (i tusen) av en ny app $t$ dager etter lanseringen.
@@ -124,6 +125,11 @@ Legg dataene inn i regnearket i GeoGebra og bruk logistisk regresjon.
 Logistisk regresjon gir omtrent
 $$B(t) = \frac{250}{1 + 30e^{-0{,}05t}}$$
 
+##### Svar
+[C] tall: 250 ± 2
+[a] tall: 30 ± 1
+[k] tall: 0,05 ± 0,002
+
 #### b)
 Hvor lang tid tar det før appen har 100 000 brukere?
 
@@ -134,6 +140,9 @@ Hvor lang tid tar det før appen har 100 000 brukere?
 $$B(t) = 100 \quad\Rightarrow\quad t \approx 59{,}9$$
 Det tar omtrent 60 dager.
 
+##### Svar
+tall: 59,9 ± 0,5
+
 #### c)
 Når øker antallet brukere raskest, og hvor stor er økningen da?
 
@@ -143,6 +152,10 @@ Finn toppunktet til $B'(t)$.
 ##### Løsning
 $$t = \frac{\ln 30}{0{,}05} \approx 68{,}0 \qquad B'(68{,}0) = \frac{0{,}05 \cdot 250}{4} = 3{,}125$$
 Etter omtrent 68 dager øker antallet raskest, med omtrent 3100 nye brukere per dag.
+
+##### Svar
+[tidspunkt (dager)] tall: 68,0 ± 0,5
+[økning (tusen brukere per dag)] tall: 3,125 ± 0,03
 
 #### d)
 Hvor lenge øker antallet brukere med mer enn 2000 per dag?
@@ -155,9 +168,13 @@ $$B'(t) = 2 \quad\Rightarrow\quad t \approx 40{,}3 \;\text{eller}\; t \approx 95
 $$95{,}7 - 40{,}3 = 55{,}4$$
 Antallet øker med mer enn 2000 per dag i omtrent 55 dager.
 
+##### Svar
+tall: 55,4 ± 0,5
+
 ## Øvingsoppgaver
 ### oving-4: Velg modell for verdien av en bil
 - nivå: middels
+- regel: lineaer-modell, eksponentiell-modell
 
 #### a)
 Tabellen viser verdien av en bil $x$ år etter at den ble kjøpt.
@@ -176,3 +193,91 @@ Differansene er $45\,000$, $38\,250$ og $32\,512$, så de er ikke like. Forholde
 $$\frac{255\,000}{300\,000} = \frac{216\,750}{255\,000} = 0{,}85 \qquad \frac{184\,238}{216\,750} \approx 0{,}85$$
 Verdien synker med 15 % per år, så en eksponentiell modell passer:
 $$f(x) = 300\,000 \cdot 0{,}85^{x}$$
+
+##### Svar
+uttrykk: 300000 * 0,85^x
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-modell
+
+En størrelse måles til 200, 240, 288 og $345{,}6$ med ett års mellomrom. Hvilken modell passer for $x$ år etter første måling?
+
+- [x] $f(x) = 200 \cdot 1{,}2^{x}$
+  Riktig. Forholdet er $\frac{240}{200} = \frac{288}{240} = \frac{345{,}6}{288} = 1{,}2$ hver gang. Like forhold betyr eksponentiell vekst.
+- [ ] $f(x) = 40x + 200$
+  Du har bare sett på den første differansen. Differansene er 40, 48 og $57{,}6$, så de er ikke like. Forholdene er like.
+- [ ] $f(x) = 200 \cdot 0{,}2^{x}$
+  $0{,}2$ er vekstraten, ikke vekstfaktoren. En økning på 20 % gir $b = 1 + 0{,}2 = 1{,}2$.
+- [ ] $f(x) = 1{,}2 \cdot 200^{x}$
+  Du har byttet om $a$ og $b$. $a = 200$ er startverdien, og $b = 1{,}2$ er vekstfaktoren i eksponenten.
+
+### flervalg-2
+- regel: lineaer-modell
+
+Tabellen viser $x = 0, 2, 6, 10$ og $y = 50, 56, 68, 80$. Hvilken modell passer?
+
+- [x] $f(x) = 3x + 50$
+  Riktig. Stegene er ulike, så del differansen på steglengden: $\frac{6}{2} = \frac{12}{4} = \frac{12}{4} = 3$. Endringen er 3 per enhet, og $f(0) = 50$.
+- [ ] $f(x) = 6x + 50$
+  6 er endringen over to enheter, fra $x = 0$ til $x = 2$. Del på steglengden: $\frac{6}{2} = 3$ per enhet.
+- [ ] Ingen lineær modell passer, fordi differansene er 6, 12 og 12.
+  Du har glemt at stegene i tabellen er ulike. Delt på steglengdene 2, 4 og 4 er alle endringene 3 per enhet.
+- [ ] $f(x) = 50x + 3$
+  Du har byttet om $a$ og $b$. Stigningstallet er endringen per enhet, 3, og konstantleddet er $f(0) = 50$.
+
+### flervalg-3
+- regel: logistisk-modell
+
+Antall registrerte brukere av en tjeneste er 5, 12, 28, 55, 80, 92 og 97 (i tusen), målt én gang i måneden. Hvilken modell passer best?
+
+- [x] En logistisk modell
+  Riktig. Økningene er 7, 16, 27, 25, 12 og 5. Veksten øker først og avtar så, og verdiene flater ut mot omtrent 100.
+- [ ] En eksponentiell modell
+  Starten ser eksponentiell ut, men en eksponentiell modell vokser stadig raskere. Her blir økningene mindre mot slutten.
+- [ ] En lineær modell
+  En lineær modell har like økninger. Her varierer økningene fra 5 til 27.
+- [ ] En andregradsmodell
+  En parabel snur og synker igjen etter toppunktet. Dataene flater ut mot en øvre grense, og det beskriver en logistisk modell.
+
+### flervalg-4
+- regel: logistisk-modell
+
+En kommune har 20 000 innbyggere. Logistisk regresjon på antall brukere av en lokal app gir $C = 35\,000$ og $R^2 = 0{,}99$. Hva er den beste vurderingen?
+
+- [x] Modellen er urimelig på lang sikt, fordi den gir flere brukere enn det bor folk i kommunen.
+  Riktig. $C$ er antallet modellen nærmer seg. Det kan ikke være større enn målgruppen, uansett hvor høy $R^2$ er.
+- [ ] Modellen er god, fordi $R^2$ er nesten 1.
+  $R^2$ sier bare at modellen passer godt med dataene vi har. Den sier ingenting om hva som er rimelig langt fram i tid.
+- [ ] Modellen er god, fordi $C$ alltid er større enn de målte verdiene.
+  At $C$ er større enn de målte verdiene, er ikke nok. $C$ må også passe med situasjonen.
+- [ ] En eksponentiell modell ville vært bedre.
+  En eksponentiell modell vokser uten grense og bryter enda mer med at det bare bor 20 000 folk i kommunen.
+
+### flervalg-5
+- regel: vekstfarten-i-modellen
+
+Verdien av en bil er $f(x) = 300\,000 \cdot 0{,}85^{x}$ kroner etter $x$ år. Hva er $f'(2)$, avrundet?
+
+- [x] Omtrent $-35\,200$ kr per år
+  Riktig. $f'(x) = 300\,000 \cdot \ln 0{,}85 \cdot 0{,}85^{x}$, så $f'(2) = 216\,750 \cdot \ln 0{,}85 \approx -35\,200$.
+- [ ] $-83\,250$ kr
+  Det er den totale endringen fra $x = 0$ til $x = 2$, $f(2) - f(0)$. $f'(2)$ er endringen per år akkurat ved $x = 2$.
+- [ ] $216\,750$ kr
+  Det er verdien $f(2)$, ikke vekstfarten. Deriver først, og sett så inn $x = 2$.
+- [ ] Omtrent $-32\,500$ kr per år
+  Du har brukt $-0{,}15$ i stedet for $\ln 0{,}85 \approx -0{,}163$. Den deriverte av $b^x$ er $\ln b \cdot b^x$.
+
+### flervalg-6
+- regel: vekstfarten-i-modellen
+
+$B(t)$ er antall brukere i tusen etter $t$ dager, og $B'(10) = 1{,}5$. Hva betyr det?
+
+- [x] Ved dag 10 øker antallet med omtrent 1500 brukere per dag.
+  Riktig. $B'$ er endringen per dag, og $y$ er målt i tusen, så $1{,}5$ betyr 1500 brukere per dag.
+- [ ] Ved dag 10 øker antallet med omtrent $1{,}5$ brukere per dag.
+  Du har glemt at $B$ er målt i tusen brukere. $1{,}5$ tusen er 1500.
+- [ ] Antallet har økt med 1500 brukere de første 10 dagene.
+  $B'(10)$ er vekstfarten akkurat ved dag 10, ikke den totale endringen siden start. Den totale endringen er $B(10) - B(0)$.
+- [ ] Antallet øker med $1{,}5$ % per dag ved dag 10.
+  $B'$ er en endring i antall per dag, ikke i prosent. Enheten er tusen brukere per dag.

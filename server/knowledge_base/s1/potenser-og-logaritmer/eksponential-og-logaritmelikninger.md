@@ -145,6 +145,7 @@ I en eksponentiallikning står den ukjente i eksponenten, og vi løser den med l
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: samme-grunntall, opphoye
 
 #### a)
 Løs likningen $$2^{2x + 1} - 3 = 29$$
@@ -155,6 +156,9 @@ Isoler potensen og skriv høyre side som en potens av 2.
 ##### Løsning
 $$2^{2x + 1} = 32 = 2^5 \quad\Rightarrow\quad 2x + 1 = 5 \quad\Rightarrow\quad x = 2$$
 
+##### Svar
+løsninger: 2
+
 #### b)
 Løs likningen $$2\lg x + 3\lg x^2 + \lg\frac{1}{x^5} = 3$$
 
@@ -163,6 +167,9 @@ Skriv alle leddene som et tall ganger $\lg x$.
 
 ##### Løsning
 $$2\lg x + 6\lg x - 5\lg x = 3 \quad\Rightarrow\quad 3\lg x = 3 \quad\Rightarrow\quad \lg x = 1 \quad\Rightarrow\quad x = 10$$
+
+##### Svar
+løsninger: 10
 
 ### eksamen-5: Andregradslikning i ln x
 - eksamen: S1 vår 2024
@@ -173,6 +180,7 @@ $$2\lg x + 6\lg x - 5\lg x = 3 \quad\Rightarrow\quad 3\lg x = 3 \quad\Rightarrow
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: andregradslikning-i-forkledning, opphoye
 
 #### a)
 Løs likningen $$(\ln x)^2 - 2\ln x - 3 = 0$$
@@ -184,6 +192,9 @@ Sett $u = \ln x$ og løs andregradslikningen.
 $$u^2 - 2u - 3 = (u - 3)(u + 1) = 0 \quad\Rightarrow\quad u = 3 \text{ eller } u = -1$$
 $$\ln x = 3 \Rightarrow x = e^3, \qquad \ln x = -1 \Rightarrow x = e^{-1} = \frac{1}{e}$$
 
+##### Svar
+løsninger: e^3; e^(-1)
+
 ### eksamen-6: Eksponentiallikning med to potenser av 2
 - eksamen: S1 høst 2024
 - dato: 2024-11-14
@@ -193,6 +204,7 @@ $$\ln x = 3 \Rightarrow x = e^3, \qquad \ln x = -1 \Rightarrow x = e^{-1} = \fra
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: andregradslikning-i-forkledning, samme-grunntall
 
 #### a)
 Løs likningen $$4^x - 6 \cdot 2^x = 16$$
@@ -204,9 +216,13 @@ $4^x = \left(2^x\right)^2$. Sett $u = 2^x$.
 $$u^2 - 6u - 16 = 0 \quad\Rightarrow\quad (u - 8)(u + 2) = 0$$
 $u = 2^x > 0$, så $u = -2$ forkastes. $2^x = 8$ gir $x = 3$.
 
+##### Svar
+løsninger: 3
+
 ## Øvingsoppgaver
 ### oving-3: Når når verdien 8?
 - nivå: middels
+- regel: ta-logaritmen
 
 #### a)
 Løs likningen $5 \cdot 1{,}04^x = 8$. Gi svaret med to desimaler.
@@ -217,8 +233,12 @@ Del på 5, og ta logaritmen på begge sider.
 ##### Løsning
 $$1{,}04^x = 1{,}6 \quad\Rightarrow\quad x = \frac{\lg 1{,}6}{\lg 1{,}04} \approx 11{,}98$$
 
+##### Svar
+tall: 11,98 ± 0,01
+
 ### oving-4: Andregradslikning i e^x
 - nivå: vanskelig
+- regel: andregradslikning-i-forkledning, naturlig-logaritme
 
 #### a)
 Løs likningen $e^{2x} - 5e^x + 6 = 0$.
@@ -230,8 +250,12 @@ Sett $u = e^x$, så $e^{2x} = u^2$.
 $$u^2 - 5u + 6 = (u - 2)(u - 3) = 0 \quad\Rightarrow\quad u = 2 \text{ eller } u = 3$$
 $$x = \ln 2 \quad\text{eller}\quad x = \ln 3$$
 
+##### Svar
+løsninger: ln(2); ln(3)
+
 ### oving-5: Logaritmelikning med en falsk løsning
 - nivå: vanskelig
+- regel: opphoye
 
 #### a)
 Løs likningen $\lg(x + 3) + \lg x = 1$.
@@ -242,3 +266,119 @@ Slå sammen til én logaritme, opphøy, og sjekk at argumentene er positive.
 ##### Løsning
 $$\lg\big(x(x + 3)\big) = 1 \quad\Rightarrow\quad x^2 + 3x = 10 \quad\Rightarrow\quad (x + 5)(x - 2) = 0$$
 $x = -5$ gir $\lg(-5)$, som ikke er definert. Den eneste løsningen er $x = 2$.
+
+##### Svar
+løsninger: 2
+
+## Flervalg
+### flervalg-1
+- regel: samme-grunntall
+
+Løs likningen $3^{x + 1} = 81$.
+
+- [x] $x = 3$
+  Riktig. $81 = 3^4$, så $3^{x + 1} = 3^4$ gir $x + 1 = 4$ og $x = 3$.
+- [ ] $x = 4$
+  Du har satt $x = 4$, men det er $x + 1$ som er lik 4. Trekk fra 1: $x = 3$.
+- [ ] $x = 26$
+  Du har delt 81 på 3 og trukket fra 1. Skriv heller 81 som en potens av 3, og sett eksponentene like.
+- [ ] $x = 80$
+  Du har satt eksponenten lik 81. Begge sidene må ha samme grunntall først: $81 = 3^4$.
+
+### flervalg-2
+- regel: ta-logaritmen
+
+Løs likningen $2^x = 10$.
+
+- [x] $x = \frac{1}{\lg 2} \approx 3{,}32$
+  Riktig. $x = \frac{\lg 10}{\lg 2} = \frac{1}{\lg 2}$. Sjekk: $2^{3{,}32} \approx 10$.
+- [ ] $x = \lg 5$
+  Du har regnet $\frac{\lg 10}{\lg 2}$ som $\lg\frac{10}{2}$. Del de to logaritmene på hverandre i stedet.
+- [ ] $x = 5$
+  Du har delt 10 på 2. Eksponenten finner du med logaritmer: $x = \frac{\lg 10}{\lg 2}$. Sjekk: $2^5 = 32$.
+- [ ] $x = \lg 2$
+  Brøken er snudd. Det er $\lg c$ som står i telleren: $x = \frac{\lg 10}{\lg 2}$.
+
+### flervalg-3
+- regel: naturlig-logaritme
+
+Løs likningen $e^{2x} = 7$.
+
+- [x] $x = \frac{\ln 7}{2}$
+  Riktig. Ta $\ln$ på begge sider: $2x = \ln 7$, så $x = \frac{\ln 7}{2} \approx 0{,}97$.
+- [ ] $x = \ln 7$
+  Du har glemt å dele på $k = 2$. Etter at du har tatt $\ln$, står det $2x = \ln 7$.
+- [ ] $x = \ln\frac{7}{2}$
+  Du har delt 7 på 2 inni logaritmen. Det er $2x$ som er lik $\ln 7$, så du deler $\ln 7$ på 2.
+- [ ] $x = \frac{\lg 7}{2}$
+  Grunntallet er $e$, så du må bruke $\ln$. Med $\lg$ får du $2x \cdot \lg e = \lg 7$, ikke $2x = \lg 7$.
+
+### flervalg-4
+- regel: opphoye
+
+Løs likningen $\lg x = 3$.
+
+- [x] $x = 1000$
+  Riktig. $\lg x = 3$ betyr $x = 10^3 = 1000$.
+- [ ] $x = 3^{10}$
+  Du har byttet om grunntall og eksponent. Grunntallet til $\lg$ er 10, så $x = 10^3$.
+- [ ] $x = 30$
+  Du har ganget 10 med 3. Du skal opphøye: $x = 10^3$.
+- [ ] $x = e^3$
+  Det er løsningen av $\ln x = 3$. Her står det $\lg$, med grunntall 10, så $x = 10^3$.
+
+### flervalg-5
+- regel: samme-grunntall
+
+Løs likningen $3 \cdot 2^x = 24$.
+
+- [x] $x = 3$
+  Riktig. Isoler potensen først: $2^x = 8 = 2^3$, så $x = 3$.
+- [ ] $x = \frac{\lg 24}{\lg 6}$
+  Du har slått sammen 3 og 2 til $6^x$. Eksponenten gjelder bare grunntallet 2, så del på 3 først.
+- [ ] $x = \frac{\lg 24}{\lg 2}$
+  Du har tatt logaritmen før du isolerte potensen. Del på 3 først: $2^x = 8$.
+- [ ] $x = 8$
+  Du har stoppet ved $2^x = 8$. Det er $x$ du skal finne: $8 = 2^3$, så $x = 3$.
+
+### flervalg-6
+- regel: andregradslikning-i-forkledning
+
+Løs likningen $e^{2x} - 3e^x + 2 = 0$.
+
+- [x] $x = 0$ eller $x = \ln 2$
+  Riktig. Med $u = e^x$ får du $u^2 - 3u + 2 = (u - 1)(u - 2) = 0$. $e^x = 1$ gir $x = 0$, og $e^x = 2$ gir $x = \ln 2$.
+- [ ] $x = 1$ eller $x = 2$
+  Det er verdiene for $u = e^x$. Du må gå tilbake til $x$: $e^x = 1$ og $e^x = 2$.
+- [ ] Bare $x = \ln 2$
+  Du har mistet $e^x = 1$. Den gir $x = \ln 1 = 0$, som er en gyldig løsning.
+- [ ] $x = e$ eller $x = e^2$
+  Du har opphøyd $e$ i verdiene for $u$. Men $u = e^x$, så du må ta $\ln$: $x = \ln 1$ og $x = \ln 2$.
+
+### flervalg-7
+- regel: andregradslikning-i-forkledning
+
+Løs likningen $4^x - 2^x - 12 = 0$.
+
+- [x] $x = 2$
+  Riktig. Med $u = 2^x$ er $4^x = u^2$, og $u^2 - u - 12 = (u - 4)(u + 3) = 0$. $u = -3$ forkastes fordi $2^x > 0$, og $2^x = 4$ gir $x = 2$.
+- [ ] $x = 4$
+  Det er verdien for $u = 2^x$. Gå tilbake til $x$: $2^x = 4$ gir $x = 2$.
+- [ ] Likningen har ingen løsning.
+  Bare $u = -3$ faller bort, fordi $2^x$ aldri er negativ. $u = 4$ gir en løsning.
+- [ ] $x = \lg 4$
+  Du har glemt å dele på $\lg 2$. $2^x = 4$ gir $x = \frac{\lg 4}{\lg 2} = 2$.
+
+### flervalg-8
+- regel: opphoye
+
+Løs likningen $\ln(x - 1) + \ln(x + 1) = \ln 8$.
+
+- [x] $x = 3$
+  Riktig. $\ln\big((x - 1)(x + 1)\big) = \ln 8$ gir $x^2 - 1 = 8$, så $x = \pm 3$. $x = -3$ gir $\ln(-4)$, som ikke finnes.
+- [ ] $x = 3$ eller $x = -3$
+  Du har ikke sjekket argumentene. $x = -3$ gir $\ln(-4)$ og $\ln(-2)$, som ikke er definert.
+- [ ] $x = 4$
+  Du har lagt sammen argumentene: $(x - 1) + (x + 1) = 2x$. En sum av logaritmer gir logaritmen av et produkt.
+- [ ] $x = 9$
+  Du har stoppet ved $x^2 = 9$. Ta kvadratroten: $x = 3$.

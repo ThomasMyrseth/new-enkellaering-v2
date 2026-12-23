@@ -138,6 +138,7 @@ En potens $a^n$ er grunntallet $a$ multiplisert med seg selv $n$ ganger. Reglene
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V23_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2023_V%C3%A5r_LK20_L%C3%98SNING
+- regel: potens-av-et-produkt, potens-av-en-potens, brok-med-samme-grunntall, null-og-negativ-eksponent
 
 #### a)
 Skriv så enkelt som mulig $$\frac{(3a^2b)^2 \cdot \left(ab^{-1}\right)^{-3}}{9a^{-1}b^4}$$
@@ -149,9 +150,13 @@ Regn ut hver parentes for seg med reglene for potens av et produkt og potens av 
 $$(3a^2b)^2 = 9a^4b^2, \qquad \left(ab^{-1}\right)^{-3} = a^{-3}b^3$$
 $$\frac{9a^4b^2 \cdot a^{-3}b^3}{9a^{-1}b^4} = \frac{9ab^5}{9a^{-1}b^4} = a^{1 - (-1)}b^{5 - 4} = a^2b$$
 
+##### Svar
+uttrykk: a^2b
+
 ## Øvingsoppgaver
 ### oving-1: Bruk potensreglene
 - nivå: lett
+- regel: produkt-med-samme-grunntall, brok-med-samme-grunntall, potens-av-en-potens, null-og-negativ-eksponent
 
 #### a)
 Regn ut $$\frac{2^5 \cdot 2^{-2}}{2^4}$$
@@ -162,6 +167,9 @@ Legg sammen eksponentene i telleren, og trekk fra eksponenten i nevneren.
 ##### Løsning
 $$\frac{2^5 \cdot 2^{-2}}{2^4} = 2^{5 - 2 - 4} = 2^{-1} = \frac{1}{2}$$
 
+##### Svar
+tall: 0,5
+
 #### b)
 Skriv så enkelt som mulig $\left(x^3\right)^2 \cdot x^{-4}$.
 
@@ -170,3 +178,119 @@ $\left(x^3\right)^2 = x^6$.
 
 ##### Løsning
 $$\left(x^3\right)^2 \cdot x^{-4} = x^6 \cdot x^{-4} = x^2$$
+
+##### Svar
+uttrykk: x^2
+
+## Flervalg
+### flervalg-1
+- regel: produkt-med-samme-grunntall
+
+Skriv $2^3 \cdot 2^4$ som én potens.
+
+- [x] $2^7$
+  Riktig. Samme grunntall, så eksponentene legges sammen: $2^{3 + 4} = 2^7 = 128$.
+- [ ] $4^7$
+  Du har ganget grunntallene. Grunntallet 2 skal stå uendret, og bare eksponentene legges sammen.
+- [ ] $2^{12}$
+  Du har ganget eksponentene. Ved produkt med samme grunntall skal de legges sammen: $3 + 4 = 7$.
+- [ ] $4^{12}$
+  Du har ganget både grunntallene og eksponentene. Riktig er $2^{3 + 4} = 2^7$.
+
+### flervalg-2
+- regel: brok-med-samme-grunntall
+
+Skriv $\frac{x^8}{x^2}$ så enkelt som mulig.
+
+- [x] $x^6$
+  Riktig. Eksponenten i nevneren trekkes fra eksponenten i telleren: $x^{8 - 2} = x^6$.
+- [ ] $x^4$
+  Du har delt eksponentene, $8 : 2 = 4$. Ved brøk med samme grunntall skal de trekkes fra hverandre.
+- [ ] $x^{10}$
+  Du har lagt sammen eksponentene. Det gjør du ved produkt. Ved brøk trekker du fra: $8 - 2 = 6$.
+- [ ] $x^{-6}$
+  Du har trukket fra i feil rekkefølge. Det er tellerens eksponent minus nevnerens: $8 - 2 = 6$.
+
+### flervalg-3
+- regel: potens-av-en-potens
+
+Skriv $\left(a^4\right)^3$ som én potens.
+
+- [x] $a^{12}$
+  Riktig. Potens av en potens: eksponentene ganges, $4 \cdot 3 = 12$.
+- [ ] $a^7$
+  Du har lagt sammen eksponentene. Det er regelen for $a^4 \cdot a^3$. Ved potens av en potens skal de ganges.
+- [ ] $a^{64}$
+  Du har regnet $4^3 = 64$. Eksponentene skal ganges, ikke opphøyes: $4 \cdot 3 = 12$.
+- [ ] $3a^4$
+  Eksponenten 3 betyr at $a^4$ ganges med seg selv tre ganger, ikke at den ganges med 3: $a^4 \cdot a^4 \cdot a^4 = a^{12}$.
+
+### flervalg-4
+- regel: potens-av-et-produkt
+
+Regn ut $(2a)^3$.
+
+- [x] $8a^3$
+  Riktig. Begge faktorene opphøyes: $(2a)^3 = 2^3 \cdot a^3 = 8a^3$.
+- [ ] $2a^3$
+  Du har bare opphøyd $a$. Eksponenten gjelder hele parentesen, så også $2$ skal opphøyes: $2^3 = 8$.
+- [ ] $6a^3$
+  Du har regnet $2 \cdot 3 = 6$. Tallet skal opphøyes, ikke ganges med eksponenten: $2^3 = 8$.
+- [ ] $8a$
+  Du har bare opphøyd tallet. Også $a$ skal opphøyes: $(2a)^3 = 2^3 \cdot a^3$.
+
+### flervalg-5
+- regel: null-og-negativ-eksponent
+
+Skriv $3a^{-2}$ uten negativ eksponent.
+
+- [x] $\frac{3}{a^2}$
+  Riktig. Det er bare $a$ som har eksponenten $-2$, så bare $a$ flyttes under brøkstreken.
+- [ ] $\frac{1}{3a^2}$
+  Du har flyttet koeffisienten 3 også. Eksponenten $-2$ hører bare til $a$, så 3 blir stående i telleren.
+- [ ] $-3a^2$
+  En negativ eksponent gir ikke et minus foran. Den betyr at faktoren flyttes under brøkstreken: $a^{-2} = \frac{1}{a^2}$.
+- [ ] $\frac{1}{9a^2}$
+  Det er svaret for $(3a)^{-2}$. Uten parentes gjelder eksponenten bare $a$, så svaret er $\frac{3}{a^2}$.
+
+### flervalg-6
+- regel: null-og-negativ-eksponent
+
+Regn ut $4^0 + 4^{-1}$.
+
+- [x] $\frac{5}{4}$
+  Riktig. $4^0 = 1$ og $4^{-1} = \frac{1}{4}$, så summen er $1 + \frac{1}{4} = \frac{5}{4}$.
+- [ ] $\frac{1}{4}$
+  Du har brukt $4^0 = 0$. Men $a^0 = 1$ for alle $a \neq 0$, så svaret er $1 + \frac{1}{4}$.
+- [ ] $-3$
+  Du har brukt $4^{-1} = -4$. En negativ eksponent betyr «én delt på»: $4^{-1} = \frac{1}{4}$.
+- [ ] $\frac{3}{4}$
+  Du har tolket den negative eksponenten som et minus foran leddet. $4^{-1} = +\frac{1}{4}$, så det er $1 + \frac{1}{4}$.
+
+### flervalg-7
+- regel: rasjonal-eksponent
+
+Hva er $64^{\frac{1}{3}}$?
+
+- [x] $4$
+  Riktig. $64^{\frac{1}{3}} = \sqrt[3]{64} = 4$, fordi $4^3 = 64$.
+- [ ] $\frac{64}{3}$
+  Du har delt på 3. Eksponenten $\frac{1}{3}$ betyr tredjeroten, ikke deling: $64^{\frac{1}{3}} = \sqrt[3]{64}$.
+- [ ] $8$
+  Du har tatt kvadratroten. $\frac{1}{3}$ i eksponenten betyr tredjeroten, og $8^3 = 512$, ikke 64.
+- [ ] $\frac{1}{4}$
+  Det er $64^{-\frac{1}{3}}$. Eksponenten her er positiv, så svaret er $\sqrt[3]{64} = 4$.
+
+### flervalg-8
+- regel: rasjonal-eksponent, produkt-med-samme-grunntall
+
+Skriv $\sqrt{x} \cdot x^2$ som én potens, der $x > 0$.
+
+- [x] $x^{\frac{5}{2}}$
+  Riktig. $\sqrt{x} = x^{\frac{1}{2}}$, så $x^{\frac{1}{2}} \cdot x^2 = x^{\frac{1}{2} + 2} = x^{\frac{5}{2}}$.
+- [ ] $x$
+  Du har ganget eksponentene, $\frac{1}{2} \cdot 2 = 1$. Ved produkt med samme grunntall skal de legges sammen.
+- [ ] $x^3$
+  Du har brukt $\sqrt{x} = x^1$. Kvadratroten er $x^{\frac{1}{2}}$, så eksponenten blir $\frac{1}{2} + 2$.
+- [ ] $x^{\frac{3}{2}}$
+  Du har brukt $\sqrt{x} = x^{-\frac{1}{2}}$. Kvadratroten har eksponent $+\frac{1}{2}$, så summen blir $\frac{5}{2}$.

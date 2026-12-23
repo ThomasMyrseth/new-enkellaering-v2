@@ -124,6 +124,7 @@ Når vi har en modell, forteller funksjonsverdien hvor stor størrelsen er, og d
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: deriverte-av-eksponentiell-modell, momentan-vekstfart
 
 #### a)
 Verdien av et fond i milliarder kroner $t$ år etter 2000 er modellert ved $V(t) = 250 \cdot 1{,}15^t$. Bestem $V(20)$ og $V'(20)$, og gi en praktisk tolkning av svarene.
@@ -135,6 +136,10 @@ $V'(t) = 250 \cdot 1{,}15^t \cdot \ln 1{,}15$.
 $$V(20) \approx 4092, \qquad V'(20) = V(20) \cdot \ln 1{,}15 \approx 572$$
 I 2020 var fondet verdt omtrent 4092 milliarder kroner, og verdien økte da med omtrent 572 milliarder kroner per år.
 
+##### Svar
+[V(20)] tall: 4092 ± 1
+[V′(20)] tall: 572 ± 1
+
 #### b)
 Sammenlign den gjennomsnittlige vekstfarten i intervallene $[0, 10]$ og $[15, 25]$.
 
@@ -145,6 +150,10 @@ Regn ut $\frac{V(10) - V(0)}{10}$ og $\frac{V(25) - V(15)}{10}$.
 $$\frac{V(10) - V(0)}{10} \approx 76{,}1, \qquad \frac{V(25) - V(15)}{10} \approx 619{,}5$$
 I 2000–2010 økte verdien med omtrent 76 milliarder kroner per år i gjennomsnitt, mens den i 2015–2025 økte med omtrent 620 milliarder per år. Med fast prosentvis vekst blir den årlige økningen i kroner større og større.
 
+##### Svar
+[Fra t = 0 til t = 10] tall: 76,1 ± 0,1
+[Fra t = 15 til t = 25] tall: 619,5 ± 0,1
+
 ### eksamen-3: Potensmodell for appelsiner
 - eksamen: S1 vår 2026
 - dato: 2026-05-21
@@ -154,6 +163,7 @@ I 2000–2010 økte verdien med omtrent 76 milliarder kroner per år i gjennomsn
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: deriverte-av-potensmodell, dobling-i-en-potensmodell, momentan-vekstfart
 
 #### a)
 Tabellen viser diameter og masse for noen appelsiner.
@@ -172,6 +182,10 @@ Potensregresjon gir
 $$m(x) \approx 0{,}486 \cdot x^{3{,}00}$$
 Det er rimelig: massen er proporsjonal med volumet, og volumet av en kule er proporsjonalt med diameteren i tredje.
 
+##### Svar
+[a] tall: 0,486 ± 0,005
+[b] tall: 3,00 ± 0,05
+
 #### b)
 Bestem $m'(8)$, og gi en praktisk tolkning.
 
@@ -182,6 +196,9 @@ Deriver med potensregelen, eller bruk CAS.
 $$m'(x) = 0{,}486 \cdot 3{,}00 \cdot x^{2{,}00}, \qquad m'(8) \approx 94$$
 Når diameteren er 8 cm, øker massen med omtrent 94 gram per centimeter økning i diameter.
 
+##### Svar
+tall: 94 ± 1
+
 #### c)
 Hvor mange ganger større blir massen når diameteren dobles, ifølge modellen?
 
@@ -191,9 +208,13 @@ $m(2x) = 2^b \cdot m(x)$.
 ##### Løsning
 $2^{3{,}00} \approx 8$. Massen blir omtrent 8 ganger så stor.
 
+##### Svar
+tall: 8 ± 0,1
+
 ## Øvingsoppgaver
 ### oving-3: Vekstfart og gyldighet i en smittemodell
 - nivå: vanskelig
+- regel: deriverte-av-eksponentiell-modell, momentan-vekstfart
 
 #### a)
 I starten av et utbrudd er antall smittede $S(t) = 20 \cdot 1{,}3^t$ etter $t$ dager. Bestem $S'(5)$, og gi en tolkning.
@@ -205,6 +226,9 @@ $S'(t) = 20 \cdot 1{,}3^t \cdot \ln 1{,}3$.
 $$S'(5) = 20 \cdot 1{,}3^5 \cdot \ln 1{,}3 \approx 19{,}5$$
 Etter 5 dager øker antallet smittede med omtrent 20 per dag.
 
+##### Svar
+tall: 19,5 ± 0,1
+
 #### b)
 Vurder om modellen kan brukes for $t = 60$.
 
@@ -213,3 +237,88 @@ Regn ut $S(60)$ og sammenlign med folketallet i Norge.
 
 ##### Løsning
 $S(60) \approx 1{,}4 \cdot 10^8$, som er langt mer enn Norges befolkning på omtrent 5,6 millioner. Modellen kan ikke gjelde så lenge. Veksten må avta når mange allerede er smittet eller tiltak settes inn.
+
+## Flervalg
+### flervalg-1
+- regel: momentan-vekstfart
+
+Verdien av et fond er $V(t)$ milliarder kroner $t$ år etter 2000, og $V'(20) \approx 572$. Hva er en riktig tolkning?
+
+- [x] I 2020 økte verdien med omtrent 572 milliarder kroner per år.
+  Riktig. $V'$ har enheten milliarder kroner per år, og den sier hvor fort verdien endret seg i 2020.
+- [ ] I 2020 var fondet verdt omtrent 572 milliarder kroner.
+  Det er en verdi, $V(20)$. $V'(20)$ er en endring, med enheten milliarder kroner per år.
+- [ ] I 2020 økte verdien med omtrent 572 % per år.
+  $V'$ har samme enhet som $V$ per år, ikke prosent.
+- [ ] Fra 2000 til 2020 økte verdien med omtrent 572 milliarder kroner.
+  Det er en total endring over et intervall. $V'(20)$ gjelder ett tidspunkt.
+
+### flervalg-2
+- regel: deriverte-av-eksponentiell-modell
+
+Deriver $f(t) = 200 \cdot 1{,}05^t$.
+
+- [x] $f'(t) = 200 \cdot 1{,}05^t \cdot \ln 1{,}05$
+  Riktig. $\left(a \cdot b^t\right)' = a \cdot b^t \cdot \ln b$.
+- [ ] $f'(t) = 200t \cdot 1{,}05^{t - 1}$
+  Du har brukt potensregelen. Her står $t$ i eksponenten, så du må bruke regelen for $b^t$.
+- [ ] $f'(t) = 200 \cdot 1{,}05^t$
+  Du har glemt faktoren $\ln 1{,}05$. Bare $e^t$ er sin egen deriverte.
+- [ ] $f'(t) = 200 \cdot 1{,}05^t \cdot 0{,}05$
+  Faktoren er $\ln 1{,}05 \approx 0{,}0488$, ikke vekstraten 0,05. Tallene ligger nær hverandre, men er ikke like.
+
+### flervalg-3
+- regel: deriverte-av-potensmodell
+
+Deriver $f(x) = 4x^{0{,}5}$.
+
+- [x] $f'(x) = 2x^{-0{,}5}$
+  Riktig. $4 \cdot 0{,}5 \cdot x^{0{,}5 - 1} = 2x^{-0{,}5}$.
+- [ ] $f'(x) = 2x^{1{,}5}$
+  Du har lagt til 1 i eksponenten. Ved derivasjon trekker du fra 1: $0{,}5 - 1 = -0{,}5$.
+- [ ] $f'(x) = 4 \cdot 0{,}5^x \cdot \ln 0{,}5$
+  Du har brukt regelen for eksponentielle modeller. Her står variabelen i grunntallet, så potensregelen gjelder.
+- [ ] $f'(x) = 4x^{-0{,}5}$
+  Du har glemt å gange med eksponenten $b = 0{,}5$.
+
+### flervalg-4
+- regel: dobling-i-en-potensmodell
+
+Massen er $m(x) = a \cdot x^3$. Hvor mange ganger større blir massen når $x$ dobles?
+
+- [x] 8 ganger
+  Riktig. $m(2x) = a \cdot (2x)^3 = 2^3 \cdot a \cdot x^3 = 8 \cdot m(x)$.
+- [ ] 2 ganger
+  $m$ dobles bare når $b = 1$. Her er $b = 3$, så faktoren er $2^3$.
+- [ ] 6 ganger
+  Du har regnet $2b = 2 \cdot 3$. Faktoren er $2^b = 2^3$.
+- [ ] 9 ganger
+  Du har regnet $3^2$. Det er $x$ som dobles, så faktoren er $2^3$.
+
+### flervalg-5
+- regel: dobling-i-en-potensmodell
+
+$f(x) = a \cdot x^{0{,}5}$. Hvor mange ganger større blir $f$ når $x$ dobles?
+
+- [x] $\sqrt{2} \approx 1{,}41$ ganger
+  Riktig. $f(2x) = 2^{0{,}5} \cdot f(x)$, og $2^{0{,}5} = \sqrt{2}$.
+- [ ] 2 ganger
+  $f$ dobles bare når $b = 1$. Her er $b = 0{,}5$, så faktoren er $2^{0{,}5}$.
+- [ ] 1 gang, altså uendret
+  Du har regnet $2b = 2 \cdot 0{,}5 = 1$. Faktoren er $2^b$.
+- [ ] 0,25 ganger
+  Du har regnet $0{,}5^2$. Det er tallet 2 som opphøyes i $b$: $2^{0{,}5}$.
+
+### flervalg-6
+- regel: momentan-vekstfart
+
+$P(t)$ er folketallet i en kommune $t$ år etter 2010, og CAS gir $P'(10) = -154$. Hvordan tolker du det?
+
+- [x] I 2020 sank folketallet med omtrent 154 personer per år.
+  Riktig. Et negativt fortegn betyr at størrelsen synker. Skriv det med ord.
+- [ ] I 2020 økte folketallet med omtrent 154 personer per år.
+  Du har oversett minuset. $P'(10) < 0$ betyr at folketallet synker.
+- [ ] I 2020 var folketallet $-154$.
+  Det er en endring per år, ikke en verdi. Et folketall kan heller ikke være negativt.
+- [ ] I 2020 sank folketallet med omtrent 154 % per år.
+  $P'$ har enheten personer per år, ikke prosent.

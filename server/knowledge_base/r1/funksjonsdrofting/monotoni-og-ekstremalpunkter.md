@@ -91,6 +91,7 @@ Fortegnet til $f'(x)$ forteller om grafen stiger eller synker. Der $f'$ skifter 
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: monotoni, toppunkt-og-bunnpunkt
 
 #### a)
 En funksjon er gitt ved $f(x) = e^x\left(4 - e^x\right)$. Bestem eventuelle nullpunkter til $f$.
@@ -101,6 +102,9 @@ Et produkt er null når en av faktorene er null. Kan $e^x$ være null?
 ##### Løsning
 $e^x > 0$, så $f(x) = 0$ bare når
 $$4 - e^x = 0 \quad\Rightarrow\quad e^x = 4 \quad\Rightarrow\quad x = \ln 4$$
+
+##### Svar
+løsninger: ln(4)
 
 #### b)
 Vis at $f'(x) = 2e^x\left(2 - e^x\right)$.
@@ -123,6 +127,10 @@ For $x < \ln 2$ er $2 - e^x > 0$, og for $x > \ln 2$ er $2 - e^x < 0$. $f'$ skif
 $$f(\ln 2) = 2(4 - 2) = 4$$
 Toppunktet er $(\ln 2, 4)$.
 
+##### Svar
+[toppunkt x] uttrykk: ln(2)
+[toppunkt y] tall: 4
+
 ### eksamen-2: Produkt av eksponentialfunksjon og kvadrat
 - eksamen: R1 vår 2025
 - dato: 2025-05-19
@@ -132,6 +140,7 @@ Toppunktet er $(\ln 2, 4)$.
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: monotoni, toppunkt-og-bunnpunkt
 
 #### a)
 En funksjon er gitt ved $g(x) = e^x (x - 2)^2$. Bestem eventuelle nullpunkter til $g$.
@@ -141,6 +150,9 @@ $e^x$ er aldri null.
 
 ##### Løsning
 $$(x - 2)^2 = 0 \quad\Rightarrow\quad x = 2$$
+
+##### Svar
+løsninger: 2
 
 #### b)
 Vis at $g'(x) = x(x - 2)e^x$.
@@ -167,9 +179,16 @@ $g'(x) = 0$ for $x = 0$ og $x = 2$.
 $$g(0) = e^0 \cdot 4 = 4 \qquad g(2) = 0$$
 Toppunkt $(0, 4)$ og bunnpunkt $(2, 0)$.
 
+##### Svar
+[toppunkt x] tall: 0
+[toppunkt y] tall: 4
+[bunnpunkt x] tall: 2
+[bunnpunkt y] tall: 0
+
 ## Øvingsoppgaver
 ### oving-1: Bunnpunkt for en andregradsfunksjon
 - nivå: lett
+- regel: monotoni, toppunkt-og-bunnpunkt
 
 #### a)
 Finn hvor $f(x) = x^2 - 4x + 1$ vokser og avtar, og finn bunnpunktet.
@@ -181,3 +200,92 @@ $f'(x) = 2x - 4$.
 $f'(x) = 2(x - 2)$ er negativ for $x < 2$ og positiv for $x > 2$. $f$ avtar for $x < 2$ og vokser for $x > 2$.
 $$f(2) = 4 - 8 + 1 = -3$$
 Bunnpunktet er $(2, -3)$.
+
+##### Svar
+[bunnpunkt x] tall: 2
+[bunnpunkt y] tall: -3
+
+## Flervalg
+### flervalg-1
+- regel: monotoni
+
+Hvor avtar $f(x) = x^3 - 3x$?
+
+- [x] For $-1 < x < 1$
+  Riktig. $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$, som er negativ mellom $-1$ og $1$.
+- [ ] For $x < -1$ og for $x > 1$
+  Der er $f'(x) > 0$, så der vokser $f$. Du har byttet om vokser og avtar.
+- [ ] For $x < -\sqrt{3}$ og for $0 < x < \sqrt{3}$
+  Der er $f(x) < 0$, altså under $x$-aksen. Monotoni avgjøres av fortegnet til $f'(x)$, ikke $f(x)$.
+- [ ] For $x < 1$
+  Du har glemt faktoren $x + 1$ i fortegnslinjen. For $x < -1$ er begge faktorene negative, og $f'(x) > 0$.
+
+### flervalg-2
+- regel: toppunkt-og-bunnpunkt
+
+En funksjon har $f'(x) = (x - 1)^2(x + 2)$. Hvilke ekstremalpunkter har $f$?
+
+- [x] Bare et bunnpunkt i $x = -2$
+  Riktig. $(x - 1)^2 \geq 0$, så fortegnet bestemmes av $x + 2$. $f'$ skifter fra $-$ til $+$ i $x = -2$, men skifter ikke fortegn i $x = 1$.
+- [ ] Et bunnpunkt i $x = -2$ og et toppunkt i $x = 1$
+  Du har tatt med hvert nullpunkt for $f'$. I $x = 1$ er $f' \geq 0$ på begge sider, så der er det ikke noe ekstremalpunkt.
+- [ ] Bare et toppunkt i $x = -2$
+  Du har byttet om. $f'$ går fra $-$ til $+$ i $x = -2$, og det gir et bunnpunkt.
+- [ ] Ingen ekstremalpunkter
+  $f'$ skifter fortegn i $x = -2$, fra negativ til positiv. Der er det et bunnpunkt.
+
+### flervalg-3
+- regel: toppunkt-og-bunnpunkt
+
+Finn bunnpunktet til $f(x) = x^2 - 6x + 5$.
+
+- [x] $(3, -4)$
+  Riktig. $f'(x) = 2x - 6 = 0$ gir $x = 3$, og $f(3) = 9 - 18 + 5 = -4$.
+- [ ] $(3, 0)$
+  Du har satt $x = 3$ inn i $f'$. Da får du 0 hver gang. $y$-koordinaten er $f(3) = -4$.
+- [ ] $(-3, 32)$
+  Fortegnsfeil. $2x - 6 = 0$ gir $x = 3$, ikke $x = -3$.
+- [ ] $(-4, 3)$
+  Du har byttet om koordinatene. $x$-koordinaten står først: $(3, -4)$.
+
+### flervalg-4
+- regel: andrederiverttesten
+
+$f(x) = x^3 - 12x$ har $f'(2) = 0$. Hva sier andrederiverttesten om $x = 2$?
+
+- [x] Bunnpunkt, fordi $f''(2) = 12 > 0$
+  Riktig. $f''(x) = 6x$, så $f''(2) = 12 > 0$. Grafen krummer opp, og da er det et bunnpunkt.
+- [ ] Toppunkt, fordi $f''(2) > 0$
+  Du har snudd testen. $f''(a) > 0$ betyr at grafen krummer opp, som i bunnen av en dal.
+- [ ] Ingenting, fordi $f'(2) = 0$
+  $f'(2) = 0$ er kravet for å bruke testen. Testen sier ingenting bare når $f''(a) = 0$.
+- [ ] Toppunkt, fordi $f(2) = -16 < 0$
+  Testen bruker fortegnet til $f''(2)$, ikke til $f(2)$.
+
+### flervalg-5
+- regel: andrederiverttesten
+
+$f(x) = x^4 + 1$ har $f'(0) = 0$ og $f''(0) = 0$. Hva gjelder i $x = 0$?
+
+- [x] Testen sier ingenting, men fortegnslinjen for $f'$ viser et bunnpunkt.
+  Riktig. $f'(x) = 4x^3$ skifter fra $-$ til $+$ i 0. Når $f''(a) = 0$, må du bruke fortegnslinjen.
+- [ ] Det er et vendepunkt, fordi $f''(0) = 0$.
+  $f''(0) = 0$ er ikke nok for et vendepunkt. $f''(x) = 12x^2 \geq 0$ skifter ikke fortegn.
+- [ ] Det er et toppunkt.
+  $f'(x) = 4x^3$ er negativ til venstre og positiv til høyre for 0. Det gir et bunnpunkt.
+- [ ] Det er ikke et ekstremalpunkt, fordi $f''(0) = 0$.
+  Når $f''(a) = 0$, sier testen ingenting, verken ja eller nei. Fortegnslinjen for $f'$ viser at det er et bunnpunkt.
+
+### flervalg-6
+- regel: toppunkt-og-bunnpunkt
+
+Hva er den største verdien til $f(x) = x^2$ når $D_f = [-1, 3]$?
+
+- [x] $9$
+  Riktig. Bunnpunktet er $(0, 0)$, og endepunktene gir $f(-1) = 1$ og $f(3) = 9$. Den største er 9.
+- [ ] $1$
+  Du har bare sjekket det venstre endepunktet. Begge endepunktene må undersøkes: $f(3) = 9$.
+- [ ] $0$
+  $0$ er den minste verdien, i bunnpunktet $x = 0$.
+- [ ] Ingen største verdi
+  $f$ har ikke noe toppunkt, men i en lukket definisjonsmengde kan endepunktene gi største verdi. Her er $x = 3$ med.

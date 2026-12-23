@@ -103,6 +103,7 @@ Et budsjett er en plan for inntekter og utgifter. Sparing med rente gir eksponen
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: fast-sparebelop-s-ved-starten-av-hvert-ar
 
 #### a)
 Lea har 50 000 kroner på en sparekonto. Hun har laget programmet nedenfor.
@@ -148,6 +149,7 @@ Programmet skriver ut hvor mange år det tar før kontoen har minst 200 000 kron
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 25
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: budsjett
 
 #### a)
 Tobias kjøper kaffe og et rundstykke med ost på en kafé på vei til jobb hver arbeidsdag. Det koster 89 kroner. Han vurderer heller å lage frokosten hjemme og ta den med.
@@ -165,6 +167,7 @@ Med disse antakelsene sparer Tobias omtrent 1450 kroner i måneden. Andre rimeli
 ## Øvingsoppgaver
 ### oving-3: Månedsbudsjett
 - nivå: middels
+- regel: budsjett
 
 #### a)
 Eline har en nettoinntekt på 24 500 kroner i måneden. Hun budsjetterer med husleie 9800 kr, mat 4200 kr, transport 900 kr, mobil 399 kr, sparing 2000 kr og andre utgifter 3500 kr. Hvor stort overskudd har hun?
@@ -176,3 +179,77 @@ Legg sammen alle utgiftene og trekk summen fra inntekten.
 $$9800 + 4200 + 900 + 399 + 2000 + 3500 = 20\,799$$
 $$24\,500 - 20\,799 = 3701$$
 Eline har et overskudd på 3701 kroner.
+
+##### Svar
+tall: 3701
+
+## Flervalg
+### flervalg-1
+- regel: budsjett
+
+Jonas har bruttolønn 28 000 kroner og nettolønn 22 000 kroner i måneden. Utgiftene hans er husleie 8000 kr, mat 4000 kr, transport 3500 kr og andre utgifter 1500 kr. Hva blir resultatet i budsjettet hans?
+
+- [x] Overskudd på 5000 kroner
+  Riktig. Utgiftene er $8000 + 4000 + 3500 + 1500 = 17\,000$, og $22\,000 - 17\,000 = 5000$.
+- [ ] Overskudd på 11 000 kroner
+  Du har brukt bruttolønna. I et budsjett er inntekten det du får utbetalt, altså nettolønna.
+- [ ] Underskudd på 5000 kroner
+  Du har trukket fra i feil rekkefølge. Overskudd er inntekter minus utgifter, og inntektene er størst her.
+- [ ] Overskudd på 39 000 kroner
+  Du har lagt sammen inntekt og utgifter. Utgiftene skal trekkes fra inntekten.
+
+### flervalg-2
+- regel: sparing-med-rente
+
+Du setter 20 000 kroner i banken til 5 % rente per år. Hvor mye har du etter 2 år?
+
+- [x] 22 050 kroner
+  Riktig. $20\,000 \cdot 1{,}05^2 = 22\,050$.
+- [ ] 22 000 kroner
+  Du har gitt 5 % av 20 000 begge årene. Det andre året får også renten fra første år rente. Bruk $1{,}05^2$.
+- [ ] 45 000 kroner
+  Du har brukt vekstfaktoren $1{,}5$, som er 50 %. 5 % gir $1{,}05$.
+- [ ] 21 000 kroner
+  Det er beløpet etter ett år. Etter 2 år har vekstfaktoren virket to ganger.
+
+### flervalg-3
+- regel: sparing-med-rente
+
+Hvilket uttrykk gir hvor mye 8000 kroner vokser til på 10 år med 4 % rente per år?
+
+- [x] $8000 \cdot 1{,}04^{10}$
+  Riktig. Vekstfaktoren er $1{,}04$, og den brukes én gang per år.
+- [ ] $8000 \cdot 1{,}4^{10}$
+  $1{,}4$ er vekstfaktoren for 40 %. 4 % gir $1{,}04$.
+- [ ] $8000 \cdot 1{,}04 \cdot 10$
+  Å gange med 10 betyr ti ganger så mye penger. Vekstfaktoren skal brukes ti ganger, altså opphøyes i 10.
+- [ ] $8000 \cdot 0{,}04^{10}$
+  $0{,}04$ er bare renten. Vekstfaktoren er $1 + 0{,}04 = 1{,}04$.
+
+### flervalg-4
+- regel: fast-sparebelop-s-ved-starten-av-hvert-ar
+
+Mia har 10 000 kroner på konto. Ved starten av året setter hun inn 2000 kroner til. Renten er 5 % per år. Hvor mye står på kontoen ved slutten av året?
+
+- [x] 12 600 kroner
+  Riktig. Innskuddet kommer først: $(10\,000 + 2000) \cdot 1{,}05 = 12\,600$.
+- [ ] 12 500 kroner
+  Du har regnet renten før innskuddet, $10\,000 \cdot 1{,}05 + 2000$. Pengene settes inn ved starten av året, så de får rente.
+- [ ] 12 100 kroner
+  Du har bare gitt rente på innskuddet. Hele beløpet på kontoen får rente.
+- [ ] 18 000 kroner
+  Du har brukt vekstfaktoren $1{,}5$. 5 % rente gir $1{,}05$.
+
+### flervalg-5
+- regel: fast-sparebelop-s-ved-starten-av-hvert-ar
+
+Emma starter med 0 kroner og setter inn 1000 kroner ved starten av hvert år. Renten er 10 % per år. Hvor mye har hun ved slutten av år 2?
+
+- [x] 2310 kroner
+  Riktig. År 1: $1000 \cdot 1{,}10 = 1100$. År 2: $(1100 + 1000) \cdot 1{,}10 = 2310$.
+- [ ] 2210 kroner
+  Du har satt inn det andre beløpet etter renten. Innskuddet kommer ved starten av året: $(1100 + 1000) \cdot 1{,}10$.
+- [ ] 2200 kroner
+  Du har gitt begge innskuddene rente bare én gang. Det første innskuddet får rente i to år.
+- [ ] 2000 kroner
+  Det er bare summen av innskuddene. Pengene får 10 % rente hvert år.

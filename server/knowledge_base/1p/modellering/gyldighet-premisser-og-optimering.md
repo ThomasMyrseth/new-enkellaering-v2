@@ -114,6 +114,7 @@ En modell bygger på antakelser og gjelder bare for noen verdier. I optimeringso
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: volum-av-en-eske, gyldighetsomrade-for-esken
 
 #### a)
 Mia lager esker av rektangulære pappplater som er 60 cm lange og 40 cm brede. Hun skjærer bort et kvadrat med side $x$ cm i hvert hjørne og bretter opp kantene.
@@ -140,6 +141,9 @@ Bruk regneark og la $x$ gå fra 0 til 20 med steg på 2.
 
 Volumet er størst omtrent ved $x = 8$.
 
+##### Svar
+tall: 8
+
 #### c)
 Sett opp et funksjonsuttrykk for volumet, og tegn grafen.
 
@@ -150,6 +154,9 @@ Bruk regelen for volum av en eske med $l = 60$ og $b = 40$.
 $$V(x) = x \cdot (60 - 2x) \cdot (40 - 2x), \quad 0 < x < 20$$
 Grafen starter i 0, stiger til et toppunkt og synker til 0 ved $x = 20$.
 
+##### Svar
+uttrykk: x(60 - 2x)(40 - 2x)
+
 #### d)
 Hvor store kvadrater må Mia skjære bort for at volumet skal bli størst mulig? Hvor stort blir volumet?
 
@@ -158,6 +165,10 @@ Bruk Ekstremalpunkt på grafen i c).
 
 ##### Løsning
 Toppunktet er omtrent $(7{,}85; 8450)$. Mia bør skjære bort kvadrater med side omtrent 7,9 cm. Esken rommer da omtrent 8450 cm³, altså omtrent 8,5 liter.
+
+##### Svar
+[side i cm] tall: 7,85 ± 0,1
+[volum i cm³] tall: 8450 ± 10
 
 #### e)
 Hva er gyldighetsområdet til modellen? Begrunn svaret.
@@ -171,6 +182,7 @@ $x$ må være større enn 0 for at esken skal få høyde, og bredden $40 - 2x$ m
 ## Øvingsoppgaver
 ### oving-2: Høyden til et barn
 - nivå: middels
+- regel: modelleringsprosessen
 
 #### a)
 Høyden til et barn er modellert med $h(x) = 6x + 80$ cm, der $x$ er alderen i år. Modellen passer godt fra 1 til 10 år. Hvorfor kan modellen ikke brukes når $x = 40$?
@@ -184,6 +196,7 @@ En voksen er ikke 320 cm høy. Barn slutter å vokse i tenårene, så en lineær
 
 ### oving-3: Sykkel eller buss?
 - nivå: vanskelig
+- regel: modelleringsprosessen
 
 #### a)
 Sofie bruker et månedskort på bussen som koster 700 kroner. Hun vurderer å kjøpe en sykkel til 6000 kroner. Vedlikehold av sykkelen koster omtrent 1200 kroner per år. Anta at hun sykler hele året. Etter hvor mange måneder har sykkelen lønt seg?
@@ -196,6 +209,9 @@ Vedlikehold per måned er $\frac{1200}{12} = 100$ kroner, så hun sparer $700 - 
 $$\frac{6000}{600} = 10$$
 Sykkelen har lønt seg etter 10 måneder.
 
+##### Svar
+tall: 10
+
 #### b)
 Endre premisset: Sofie sykler bare 8 måneder i året og tar buss de andre 4 månedene. Hvor lang tid tar det nå før sykkelen har lønt seg?
 
@@ -206,3 +222,77 @@ Regn ut hvor mye hun sparer per år når hun bare slipper 8 månedskort.
 Per år sparer hun $8 \cdot 700 - 1200 = 4400$ kroner.
 $$\frac{6000}{4400} \approx 1{,}36$$
 Det tar nå omtrent 1,4 år, altså mer enn 16 måneder. Premisset om hvor mye hun sykler endrer svaret mye.
+
+##### Svar
+[antall år] tall: 1,36 ± 0,05
+
+## Flervalg
+### flervalg-1
+- regel: volum-av-en-eske
+
+Fra en plate på 30 cm ganger 20 cm skjærer du bort kvadrater med side 3 cm i hvert hjørne og bretter opp kantene. Hva blir volumet av esken?
+
+- [x] $1008 \text{ cm}^3$
+  Riktig. $V = 3 \cdot (30 - 6) \cdot (20 - 6) = 3 \cdot 24 \cdot 14 = 1008$.
+- [ ] $1377 \text{ cm}^3$
+  Du har trukket fra $x$ bare én gang. Det skjæres bort et kvadrat i begge ender, så det blir $2x$.
+- [ ] $1800 \text{ cm}^3$
+  Du har glemt å trekke fra kvadratene. Bunnen blir $30 - 2x$ lang og $20 - 2x$ bred.
+- [ ] $432 \text{ cm}^3$
+  Du har trukket fra $4x$. På hver side skjæres det bort ett kvadrat i hver ende, altså $2x$.
+
+### flervalg-2
+- regel: gyldighetsomrade-for-esken
+
+Esken lages av en plate på 30 cm ganger 20 cm. Hva er gyldighetsområdet for sidelengden $x$ på kvadratene?
+
+- [x] $0 < x < 10$
+  Riktig. $x > 0$ gir høyde, og bredden $20 - 2x$ må være positiv, så $x < 10$.
+- [ ] $0 < x < 15$
+  Du har brukt den lange siden. For $x$ mellom 10 og 15 blir bredden $20 - 2x$ negativ.
+- [ ] $0 < x < 20$
+  Du har glemt at det skjæres bort $2x$ fra bredden. $20 - 2x > 0$ gir $x < 10$.
+- [ ] $0 \leq x \leq 10$
+  For $x = 0$ får esken ingen høyde, og for $x = 10$ blir bredden 0. Endepunktene gir ingen eske.
+
+### flervalg-3
+- regel: gyldighetsomrade-for-esken
+
+Hvorfor kan du ikke bruke $x = 12$ for en plate på 30 cm ganger 20 cm?
+
+- [x] Bredden på bunnen blir $20 - 24 = -4$ cm.
+  Riktig. En lengde kan ikke være negativ, så $x$ må være mindre enn 10.
+- [ ] Lengden på bunnen blir negativ.
+  Lengden blir $30 - 24 = 6$ cm, som er positiv. Det er bredden som blir negativ først.
+- [ ] Volumet blir for stort.
+  Volumet blir negativt, $12 \cdot 6 \cdot (-4) = -288$. Det er grunnen til at modellen ikke gjelder.
+- [ ] $x$ må være et helt tall.
+  12 er et helt tall. Problemet er at bredden $20 - 2 \cdot 12$ blir negativ.
+
+### flervalg-4
+- regel: modelleringsprosessen
+
+En familie drikker anslagsvis 2 liter melk per dag, og melken koster 20 kroner literen. Hvor mye bruker familien på melk i et år, med disse antakelsene?
+
+- [x] 14 600 kroner
+  Riktig. $365 \cdot 2 \cdot 20 = 14\,600$.
+- [ ] 7300 kroner
+  Du har glemt at familien drikker 2 liter per dag. Det er $365 \cdot 20 = 7300$ for én liter per dag.
+- [ ] 1200 kroner
+  Det er omtrent det familien bruker på 30 dager. Spørsmålet gjelder et helt år.
+- [ ] 40 kroner
+  Det er kostnaden for én dag. Gang med 365 dager.
+
+### flervalg-5
+- regel: modelleringsprosessen
+
+Du har laget en modell og regnet ut et svar. Hva er neste steg i modelleringsprosessen?
+
+- [x] Vurdere om svaret er rimelig og hvordan antakelsene påvirker det
+  Riktig. Vurderingen er siste steg: situasjon, antakelser, modell, løsning og vurdering.
+- [ ] Ingenting, oppgaven er ferdig når du har et tall
+  Uten vurdering vet du ikke om svaret gir mening. Den viser at du forstår hva modellen kan brukes til.
+- [ ] Gjøre antakelser om situasjonen
+  Antakelsene gjør du før du lager modellen, ikke etter løsningen.
+- [ ] Finne en mer nøyaktig modell før du ser på svaret
+  Først vurderer du svaret. Det er vurderingen som viser om modellen må forbedres.

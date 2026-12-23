@@ -96,6 +96,7 @@ Den hypergeometriske fordelingen beskriver trekning uten tilbakelegging fra en e
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: hypergeometrisk-sannsynlighet, minst-k
 
 #### a)
 En butikk har fått 60 søknader på sommerjobber. 12 av søkerne er under 18 år. Butikken trekker tilfeldig 8 søkere til intervju. Bestem sannsynligheten for at minst 6 av dem er 18 år eller eldre.
@@ -106,6 +107,9 @@ $N = 60$, og $m = 48$ søkere er 18 år eller eldre. $n = 8$ trekkes uten tilbak
 ##### Løsning
 $$P(X \geq 6) = \sum_{k = 6}^{8} \frac{\binom{48}{k} \cdot \binom{12}{8 - k}}{\binom{60}{8}} \approx 0{,}809$$
 
+##### Svar
+tall: 0,809 ± 0,001
+
 #### b)
 Hvor mange søkere må butikken minst trekke ut for å være 90 % sikker på at minst 8 av dem er 18 år eller eldre?
 
@@ -114,6 +118,9 @@ Hvor mange søkere må butikken minst trekke ut for å være 90 % sikker på at 
 
 ##### Løsning
 Med $n = 11$ er $P(X \geq 8) \approx 0{,}860$. Med $n = 12$ er $P(X \geq 8) \approx 0{,}949$. Butikken må trekke ut minst 12 søkere.
+
+##### Svar
+tall: 12
 
 ### eksamen-7: Binomisk eller hypergeometrisk?
 - eksamen: S1 vår 2025
@@ -124,6 +131,7 @@ Med $n = 11$ er $P(X \geq 8) \approx 0{,}860$. Med $n = 12$ er $P(X \geq 8) \app
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: tilnaerming-med-binomisk, hypergeometrisk-sannsynlighet, minst-k
 
 #### a)
 Ved et valg fikk parti A 25 % av stemmene i hele landet. Vi velger tilfeldig 8 personer som stemte. Bestem sannsynligheten for at minst 3 av dem stemte på parti A.
@@ -135,6 +143,9 @@ Populasjonen er svært stor, så sannsynligheten endrer seg nesten ikke fra trek
 Binomisk med $n = 8$ og $p = 0{,}25$:
 $$P(X \geq 3) \approx 0{,}321$$
 
+##### Svar
+tall: 0,321 ± 0,001
+
 #### b)
 I en liten valgkrets stemte 180 personer, og 54 av dem stemte på parti A. Vi velger tilfeldig 8 av dem. Bestem sannsynligheten for at minst 3 stemte på parti A, og begrunn valget av metode.
 
@@ -145,9 +156,13 @@ Her er populasjonen liten, og vi trekker uten tilbakelegging.
 Vi trekker uten tilbakelegging fra bare 180 personer, så vi bruker hypergeometrisk fordeling med $N = 180$, $m = 54$ og $n = 8$:
 $$P(X \geq 3) = \sum_{k = 3}^{8} \frac{\binom{54}{k} \cdot \binom{126}{8 - k}}{\binom{180}{8}} \approx 0{,}449$$
 
+##### Svar
+tall: 0,449 ± 0,001
+
 ## Øvingsoppgaver
 ### oving-4: Lodd med gevinst
 - nivå: middels
+- regel: hypergeometrisk-sannsynlighet
 
 #### a)
 I en hatt ligger 20 lodd, og 5 av dem gir gevinst. Du trekker 4 lodd. Bestem sannsynligheten for minst én gevinst.
@@ -158,3 +173,91 @@ Bruk komplementet: ingen av de 4 loddene gir gevinst.
 ##### Løsning
 $$P(\text{ingen}) = \frac{\binom{15}{4}}{\binom{20}{4}} = \frac{1365}{4845} = \frac{91}{323}$$
 $$P(\text{minst én}) = 1 - \frac{91}{323} = \frac{232}{323} \approx 0{,}718$$
+
+##### Svar
+uttrykk: 232/323
+
+## Flervalg
+### flervalg-1
+- regel: hypergeometrisk-sannsynlighet
+
+15 personer søker på en jobb, og 6 av dem er kvinner. 5 søkere trekkes tilfeldig til intervju. Hvilket uttrykk gir sannsynligheten for at nøyaktig 2 av dem er kvinner?
+
+- [x] $\frac{\binom{6}{2} \cdot \binom{9}{3}}{\binom{15}{5}}$
+  Riktig. Velg 2 av 6 kvinner og 3 av de 9 mennene, og del på antall måter å velge 5 av 15.
+- [ ] $\frac{\binom{6}{2} \cdot \binom{9}{5}}{\binom{15}{5}}$
+  Feil tall nederst i den andre binomialkoeffisienten. Når 2 av de 5 er kvinner, er resten av utvalget $5 - 2 = 3$ menn.
+- [ ] $\frac{\binom{6}{2} \cdot \binom{15}{3}}{\binom{15}{5}}$
+  Øverst i den andre binomialkoeffisienten skal det stå antall menn, $15 - 6 = 9$, ikke alle 15.
+- [ ] $\binom{5}{2} \cdot 0{,}4^2 \cdot 0{,}6^3$
+  Det er binomisk fordeling med $p = \frac{6}{15}$. Gruppen er liten og trekkes uten tilbakelegging, så andelen endres underveis. Svaret blir for lite.
+
+### flervalg-2
+- regel: hypergeometrisk-sannsynlighet
+
+En klasse har 10 elever, og 4 av dem er jenter. 3 elever trekkes tilfeldig. Hva er sannsynligheten for at ingen er jenter?
+
+- [x] $\frac{1}{6}$
+  Riktig. $\frac{\binom{4}{0} \cdot \binom{6}{3}}{\binom{10}{3}} = \frac{20}{120} = \frac{1}{6}$.
+- [ ] $\frac{27}{125}$
+  Det er binomisk, $0{,}6^3$. Uten tilbakelegging fra 10 elever endres andelen gutter for hvert trekk.
+- [ ] $\frac{1}{120}$
+  Du har glemt $\binom{6}{3}$, antall måter å velge 3 av de 6 guttene.
+- [ ] $\frac{3}{25}$
+  Du har bare gjort tellerne mindre: $\frac{6}{10} \cdot \frac{5}{10} \cdot \frac{4}{10}$. Nevneren skal også bli én mindre for hvert trekk.
+
+### flervalg-3
+- regel: minst-k
+
+$X$ er hypergeometrisk fordelt, og det trekkes $n = 5$. Hvilket uttrykk er lik $P(X \geq 4)$?
+
+- [x] $P(X = 4) + P(X = 5)$
+  Riktig. «Minst 4» starter på 4 og går opp til $n = 5$.
+- [ ] $P(X = 5)$
+  Det er «mer enn 4». «Minst 4» tar også med $X = 4$.
+- [ ] $1 - P(X \leq 4)$
+  Det er også bare $P(X = 5)$. Komplementet til «minst 4» er «høyst 3».
+- [ ] $P(X = 4)$
+  Du har glemt leddet $P(X = 5)$. Summen går fra 4 til $n$.
+
+### flervalg-4
+- regel: hypergeometrisk-sannsynlighet, minst-k
+
+I en hatt ligger 20 lodd, og 5 av dem gir gevinst. Du trekker 3 lodd. Hva er sannsynligheten for minst én gevinst?
+
+- [x] $\frac{137}{228}$
+  Riktig. $P(\text{ingen}) = \frac{\binom{15}{3}}{\binom{20}{3}} = \frac{455}{1140} = \frac{91}{228}$, så $P(\text{minst én}) = 1 - \frac{91}{228}$.
+- [ ] $\frac{37}{64}$
+  Det er binomisk, $1 - 0{,}75^3$. Uten tilbakelegging fra 20 lodd endres andelen etter hvert trekk.
+- [ ] $\frac{91}{228}$
+  Det er sannsynligheten for ingen gevinst. Du må trekke den fra 1.
+- [ ] $\frac{3}{4}$
+  Du har lagt sammen $3 \cdot \frac{5}{20}$. Da telles tilfellene med flere gevinster flere ganger. Bruk komplementet.
+
+### flervalg-5
+- regel: tilnaerming-med-binomisk
+
+I hvilken situasjon kan du bruke binomisk fordeling som tilnærming?
+
+- [x] Du trekker 10 av 50 000 velgere.
+  Riktig. Utvalget er en svært liten del av populasjonen, så andelen endrer seg nesten ikke fra trekk til trekk.
+- [ ] Du trekker 8 av 20 elever.
+  Utvalget er en stor del av populasjonen. Andelen endrer seg mye underveis, så du må bruke hypergeometrisk fordeling.
+- [ ] Du trekker 4 av 20 lodd.
+  20 lodd er en liten populasjon. Hvert trekk endrer andelen merkbart.
+- [ ] Du trekker 6 av 15 søkere.
+  Med bare 15 søkere gir binomisk fordeling feil svar. Bruk hypergeometrisk.
+
+### flervalg-6
+- regel: tilnaerming-med-binomisk
+
+Av 100 000 kunder er 40 000 medlemmer. Du trekker 10 kunder, og $X$ er antall medlemmer. Hvilken binomisk fordeling er en god tilnærming?
+
+- [x] $n = 10$ og $p = 0{,}4$
+  Riktig. $n$ er hvor mange du trekker, og $p \approx \frac{m}{N} = \frac{40\,000}{100\,000}$.
+- [ ] $n = 40\,000$ og $p = 0{,}4$
+  Du har brukt antall medlemmer $m$ som $n$. $n$ er hvor mange du trekker, altså 10.
+- [ ] $n = 10$ og $p = 0{,}0001$
+  Du har delt utvalget på populasjonen. $p$ er andelen medlemmer, $\frac{m}{N} = 0{,}4$.
+- [ ] $n = 100\,000$ og $p = 0{,}4$
+  $n$ er ikke populasjonen. Du trekker bare 10 kunder.

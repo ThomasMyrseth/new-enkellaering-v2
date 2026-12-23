@@ -103,6 +103,7 @@ En formel er en regel skrevet med bokstaver. Du setter inn kjente verdier for å
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/MAT1019%20Matematikk%201P%20H26%20pdfx.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/1P_2026_h%C3%B8st_LK20_L%C3%98SNING
+- regel: regnerekkefolge, lineaer-formel
 
 #### a)
 Lina har gått på skole i et land der karakterskalaen går fra 0 til 20. Den høyeste karakteren er 20, og den laveste ståkarakteren er 10. Hun kan regne om gjennomsnittskarakteren sin til en norsk gjennomsnittskarakter $Y$ med formelen
@@ -116,6 +117,9 @@ Sett inn $A = 14$, $B = 20$ og $C = 10$.
 
 ##### Løsning
 $$Y = 2 + \frac{4 \cdot (14 - 10)}{20 - 10} = 2 + \frac{16}{10} = 2 + 1{,}6 = 3{,}6$$
+
+##### Svar
+tall: 3,6
 
 #### b)
 Vis at elever fra dette landet kan bruke formelen $Y = 0{,}4 \cdot A - 2$.
@@ -144,6 +148,7 @@ Nei. Formelen $Y = 0{,}4A - 2$ har konstantledd $-2$, så grafen går ikke gjenn
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: regnerekkefolge, snu-en-formel
 
 #### a)
 Når en strekning på $s$ kilometer kjøres to ganger, er tidsforskjellen $t$ minutter gitt ved
@@ -159,6 +164,9 @@ Sett inn $s = 24$, $v_1 = 48$ og $v_2 = 60$.
 $$t = \left(\frac{1}{48} - \frac{1}{60}\right) \cdot 24 \cdot 60 = \frac{1}{240} \cdot 1440 = 6$$
 Han bruker 6 minutter lengre tid den første dagen.
 
+##### Svar
+tall: 6
+
 #### b)
 To andre dager var gjennomsnittsfarten den ene dagen dobbelt så høy som den andre dagen. Tidsforskjellen var 15 minutter. Hvor lang tid brukte Sindre på hver av turene?
 
@@ -171,9 +179,14 @@ Farten var 48 km/h og 96 km/h.
 $$\frac{24}{48} \text{ h} = 30 \text{ min} \qquad \frac{24}{96} \text{ h} = 15 \text{ min}$$
 Turene tok 30 minutter og 15 minutter.
 
+##### Svar
+[tur med lavest fart, minutter] tall: 30
+[tur med høyest fart, minutter] tall: 15
+
 ## Øvingsoppgaver
 ### oving-1: Kroppsmasseindeks
 - nivå: lett
+- regel: regnerekkefolge
 
 #### a)
 Kroppsmasseindeksen er gitt ved $\text{KMI} = \frac{m}{h^2}$, der $m$ er massen i kg og $h$ er høyden i meter. Regn ut KMI for en person som veier 72 kg og er 1,80 m høy.
@@ -184,8 +197,12 @@ Regn ut $h^2$ først.
 ##### Løsning
 $$\text{KMI} = \frac{72}{1{,}80^2} = \frac{72}{3{,}24} \approx 22{,}2$$
 
+##### Svar
+tall: 22,2 ± 0,05
+
 ### oving-2: Fra fahrenheit til celsius
 - nivå: middels
+- regel: snu-en-formel
 
 #### a)
 Formelen $F = 1{,}8 \cdot C + 32$ gjør om fra grader celsius $C$ til grader fahrenheit $F$. Snu formelen slik at du får $C$ alene, og finn ut hvor mange grader celsius 95 °F er.
@@ -197,3 +214,91 @@ Trekk fra 32 på begge sider, og del så på $1{,}8$.
 $$F - 32 = 1{,}8 \cdot C \quad\Rightarrow\quad C = \frac{F - 32}{1{,}8}$$
 $$C = \frac{95 - 32}{1{,}8} = \frac{63}{1{,}8} = 35$$
 95 °F er 35 °C.
+
+##### Svar
+tall: 35
+
+## Flervalg
+### flervalg-1
+- regel: regnerekkefolge
+
+Regn ut $5 + 3 \cdot 2^2$.
+
+- [x] $17$
+  Riktig. Potensen først, så ganging, så pluss: $5 + 3 \cdot 4 = 5 + 12 = 17$.
+- [ ] $32$
+  Du har regnet pluss før ganging, $(5 + 3) \cdot 4$. Ganging kommer før pluss.
+- [ ] $41$
+  Du har ganget før du regnet ut potensen, $5 + 6^2$. Eksponenten hører bare til 2, og potenser kommer før ganging.
+- [ ] $11$
+  Du har glemt eksponenten og regnet $5 + 3 \cdot 2$. $2^2 = 4$.
+
+### flervalg-2
+- regel: regnerekkefolge
+
+Kroppsmasseindeksen er $\text{KMI} = \frac{m}{h^2}$. Hva er KMI for en person som veier 64 kg og er $1{,}60$ m høy?
+
+- [x] $25$
+  Riktig. $h^2 = 1{,}60^2 = 2{,}56$, og $\frac{64}{2{,}56} = 25$.
+- [ ] $40$
+  Du har glemt å kvadrere høyden. Regn ut $h^2$ først.
+- [ ] $1600$
+  Du har delt først og kvadrert etterpå, $\left(\frac{64}{1{,}6}\right)^2$. Bare $h$ skal kvadreres.
+- [ ] $20$
+  Du har regnet $h^2$ som $2 \cdot h = 3{,}2$. Men $1{,}6^2 = 1{,}6 \cdot 1{,}6 = 2{,}56$.
+
+### flervalg-3
+- regel: snu-en-formel
+
+Arealet av et rektangel er $A = l \cdot b$. Hva blir formelen for $b$?
+
+- [x] $b = \frac{A}{l}$
+  Riktig. Del begge sider på $l$: $\frac{A}{l} = b$.
+- [ ] $b = A \cdot l$
+  Du har ganget med $l$. For å få $b$ alene må du gjøre det motsatte av å gange, altså dele på $l$.
+- [ ] $b = \frac{l}{A}$
+  Du har delt feil vei. Sjekk med $A = 24$ og $l = 6$: $b$ skal bli 4, ikke $\frac{6}{24}$.
+- [ ] $b = A - l$
+  $l$ og $b$ er ganget sammen, så du skal dele, ikke trekke fra.
+
+### flervalg-4
+- regel: snu-en-formel
+
+Formelen $F = 1{,}8 \cdot C + 32$ gjør om grader celsius til grader fahrenheit. Hvor mange grader celsius er 68 °F?
+
+- [x] 20 °C
+  Riktig. $C = \frac{F - 32}{1{,}8} = \frac{68 - 32}{1{,}8} = \frac{36}{1{,}8} = 20$.
+- [ ] 36 °C
+  Du har trukket fra 32, men glemt å dele på $1{,}8$.
+- [ ] Omtrent $37{,}8$ °C
+  Du har delt på $1{,}8$, men glemt å trekke fra 32 først.
+- [ ] Omtrent $5{,}8$ °C
+  Du har delt før du trakk fra, $\frac{68}{1{,}8} - 32$. Trekk fra 32 på begge sider først, og del så på $1{,}8$.
+
+### flervalg-5
+- regel: lineaer-formel
+
+En taxi koster 50 kroner i startpris og 12 kroner per kilometer. Hvilken formel gir prisen $y$ for $x$ kilometer?
+
+- [x] $y = 12x + 50$
+  Riktig. Tallet som kommer til for hver kilometer, 12, ganges med $x$. Startprisen står alene.
+- [ ] $y = 50x + 12$
+  Du har byttet om tallene. Det er prisen per kilometer som ganges med $x$.
+- [ ] $y = 62x$
+  Startprisen betales bare én gang, ikke for hver kilometer.
+- [ ] $y = 12x$
+  Du har glemt startprisen. Den kommer i tillegg som et fast ledd.
+
+### flervalg-6
+- regel: lineaer-formel
+
+Strømregningen er $y = 1{,}5x + 40$ kroner, der $x$ er antall kWh. Hva koster 300 kWh?
+
+- [x] 490 kroner
+  Riktig. $y = 1{,}5 \cdot 300 + 40 = 450 + 40 = 490$.
+- [ ] 450 kroner
+  Du har glemt det faste beløpet på 40 kroner.
+- [ ] 12 001,5 kroner
+  Du har satt $x$ inn foran 40 i stedet for foran $1{,}5$. Det er $1{,}5$ kroner per kWh som ganges med $x$.
+- [ ] 12 450 kroner
+  Du har lagt sammen $1{,}5 + 40$ før du ganget. Ganging kommer før pluss: $1{,}5 \cdot 300 + 40$.

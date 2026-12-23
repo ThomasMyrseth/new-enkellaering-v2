@@ -126,6 +126,7 @@ I 1P møter du lineære funksjoner, eksponentialfunksjoner, omvendt proporsjonal
 ## Øvingsoppgaver
 ### oving-2: Velg riktig funksjonstype
 - nivå: middels
+- regel: omvendt-proporsjonal, eksponentialfunksjon, lineaer
 
 #### a)
 Hvilken type funksjon passer til hver situasjon? Sett opp et funksjonsuttrykk.
@@ -141,3 +142,107 @@ Fast sum som deles: omvendt proporsjonal. Fast prosent: eksponentiell. Fast till
 - A: Omvendt proporsjonal: $f(x) = \frac{2000}{x}$
 - B: Eksponentialfunksjon: $g(x) = 300 \cdot 1{,}05^x$
 - C: Lineær: $h(x) = 15x + 60$
+
+##### Svar
+[A] uttrykk: 2000/x
+[B] uttrykk: 300 * 1,05^x
+[C] uttrykk: 15x + 60
+
+## Flervalg
+### flervalg-1
+- regel: eksponentialfunksjon
+
+En bestand på 500 fisk minker med 12 % hvert år. Hvilken funksjon gir antall fisk etter $x$ år?
+
+- [x] $f(x) = 500 \cdot 0{,}88^x$
+  Riktig. Startverdien er 500, og vekstfaktoren for 12 % nedgang er $1 - 0{,}12 = 0{,}88$.
+- [ ] $f(x) = 500 \cdot 0{,}12^x$
+  Du har brukt prosenten som $b$. $0{,}12$ er delen som forsvinner. Delen som blir igjen, er $0{,}88$.
+- [ ] $f(x) = 500 - 60x$
+  Det er en lineær modell der bestanden minker med 60 fisk hvert år. Fast prosent per år gir en eksponentialfunksjon.
+- [ ] $f(x) = 500 \cdot 12^x$
+  $b = 12$ betyr at bestanden blir tolv ganger så stor hvert år. For 12 % nedgang er $b = 0{,}88$.
+
+### flervalg-2
+- regel: eksponentialfunksjon, lineaer
+
+Tabellen viser $x = 0, 1, 2, 3$ og $y = 100, 120, 144, 172{,}8$. Hvilken funksjonstype passer?
+
+- [x] Eksponentialfunksjon
+  Riktig. $\frac{120}{100} = \frac{144}{120} = \frac{172{,}8}{144} = 1{,}2$. Fast vekstfaktor gir $y = 100 \cdot 1{,}2^x$.
+- [ ] Lineær funksjon
+  Differansene er 20, 24 og $28{,}8$, så de er ikke like. En lineær funksjon øker med like mye hver gang.
+- [ ] Omvendt proporsjonal funksjon
+  $y$ øker når $x$ øker. Ved omvendt proporsjonalitet synker $y$, og $x \cdot y$ er fast.
+- [ ] Andregradsfunksjon
+  Grafen krummer, men det gjør også andregradsfunksjoner. Her er forholdet mellom to naboverdier fast, og det kjennetegner en eksponentialfunksjon.
+
+### flervalg-3
+- regel: omvendt-proporsjonal
+
+6000 kroner skal deles likt på $x$ personer. Hvilken funksjon gir beløpet per person?
+
+- [x] $f(x) = \frac{6000}{x}$
+  Riktig. Produktet av antall personer og beløpet per person er alltid 6000.
+- [ ] $f(x) = 6000x$
+  Da øker beløpet per person når flere deler. Flere personer gir mindre til hver.
+- [ ] $f(x) = 6000 - x$
+  Da minker beløpet med 1 krone per person. Beløpet skal deles, så du må dele på $x$.
+- [ ] $f(x) = \frac{x}{6000}$
+  Du har delt feil vei. Med 2 personer skal hver få 3000 kroner, ikke $\frac{2}{6000}$.
+
+### flervalg-4
+- regel: andregradsfunksjon
+
+Hva slags ekstremalpunkt har grafen til $h(x) = -5x^2 + 10x + 1$?
+
+- [x] Et toppunkt, fordi $a = -5$ er negativ
+  Riktig. Når tallet foran $x^2$ er negativt, vender parabelen ned og har et toppunkt.
+- [ ] Et bunnpunkt, fordi $c = 1$ er positiv
+  $c$ sier bare hvor grafen krysser $y$-aksen. Det er fortegnet til $a$ som avgjør.
+- [ ] Et bunnpunkt, fordi $b = 10$ er positiv
+  Det er fortegnet til $a$, tallet foran $x^2$, som avgjør om grafen har toppunkt eller bunnpunkt.
+- [ ] Ingen, fordi grafen er en rett linje
+  Leddet $-5x^2$ gjør grafen til en parabel, ikke en rett linje.
+
+### flervalg-5
+- regel: potensfunksjon
+
+Hvilken av funksjonene er en potensfunksjon?
+
+- [x] $V(x) = x^3$
+  Riktig. Den har formen $a \cdot x^b$ med $a = 1$ og $b = 3$.
+- [ ] $f(x) = 3^x$
+  Her står $x$ i eksponenten. Det er en eksponentialfunksjon.
+- [ ] $g(x) = 3x + 1$
+  Det er en lineær funksjon, og den har et konstantledd.
+- [ ] $h(x) = 3x^2 + x$
+  Det er en andregradsfunksjon med to ledd. En potensfunksjon har bare ett ledd, $a \cdot x^b$.
+
+### flervalg-6
+- regel: potensfunksjon, eksponentialfunksjon
+
+$f(x) = x^2$ og $g(x) = 2^x$. Hva er $f(10)$ og $g(10)$?
+
+- [x] $f(10) = 100$ og $g(10) = 1024$
+  Riktig. $10^2 = 100$, og $2^{10} = 1024$.
+- [ ] $f(10) = 1024$ og $g(10) = 100$
+  Du har blandet $x^2$ og $2^x$. I $x^2$ er $x$ grunntallet, i $2^x$ er $x$ eksponenten.
+- [ ] $f(10) = 20$ og $g(10) = 20$
+  Du har ganget med 2 i begge. $10^2 = 10 \cdot 10$, og $2^{10}$ er ti totall ganget sammen.
+- [ ] $f(10) = 100$ og $g(10) = 20$
+  $f(10)$ er riktig, men $2^{10}$ er ikke $2 \cdot 10$. Det er $2 \cdot 2 \cdot \ldots \cdot 2$ med ti faktorer.
+
+### flervalg-7
+- regel: lineaer
+
+Strømprisen er 49 kroner i fastbeløp per måned og $1{,}2$ kroner per kWh. Hvilken funksjon gir prisen for $x$ kWh?
+
+- [x] $f(x) = 1{,}2x + 49$
+  Riktig. Fast endring per kWh gir en lineær funksjon. $1{,}2$ ganges med $x$, og fastbeløpet står alene.
+- [ ] $f(x) = 49x + 1{,}2$
+  Du har byttet om tallene. Det er prisen per kWh som ganges med $x$.
+- [ ] $f(x) = 49 \cdot 1{,}2^x$
+  Det er en eksponentialfunksjon, der prisen øker med 20 % per kWh. Her øker prisen med fast beløp, $1{,}2$ kroner.
+- [ ] $f(x) = 50{,}2x$
+  Fastbeløpet betales én gang, ikke for hver kWh.

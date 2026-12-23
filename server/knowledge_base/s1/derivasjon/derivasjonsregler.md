@@ -131,6 +131,7 @@ Med noen få grunnregler og tre sammensetningsregler (produkt, brøk og kjerne) 
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: produktregelen, eksponential-og-logaritme, kjerneregelen
 
 #### a)
 Deriver funksjonen $f(x) = 3x^2 \cdot \ln(2x)$.
@@ -141,6 +142,9 @@ Bruk produktregelen med $u = 3x^2$ og $v = \ln(2x)$.
 ##### Løsning
 $$f'(x) = 6x \cdot \ln(2x) + 3x^2 \cdot \frac{1}{x} = 6x\ln(2x) + 3x$$
 
+##### Svar
+uttrykk: 6x ln(2x) + 3x
+
 ### eksamen-4: Brøkregelen med e
 - eksamen: S1 høst 2024
 - dato: 2024-11-14
@@ -150,6 +154,7 @@ $$f'(x) = 6x \cdot \ln(2x) + 3x^2 \cdot \frac{1}{x} = 6x\ln(2x) + 3x$$
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: brokregelen, eksponential-og-logaritme
 
 #### a)
 Deriver funksjonen $$f(x) = \frac{e^{3x}}{x}$$
@@ -160,6 +165,9 @@ Bruk brøkregelen. Den deriverte av $e^{3x}$ er $3e^{3x}$.
 ##### Løsning
 $$f'(x) = \frac{3e^{3x} \cdot x - e^{3x} \cdot 1}{x^2} = \frac{e^{3x}(3x - 1)}{x^2}$$
 
+##### Svar
+uttrykk: e^(3x)(3x - 1)/x^2
+
 ### eksamen-5: Kjerneregelen
 - eksamen: S1 vår 2026
 - dato: 2026-05-21
@@ -169,6 +177,7 @@ $$f'(x) = \frac{3e^{3x} \cdot x - e^{3x} \cdot 1}{x^2} = \frac{e^{3x}(3x - 1)}{x
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: kjerneregelen, potens, eksponential-og-logaritme
 
 #### a)
 Deriver $$g(x) = 4x^2 + 1 - \frac{2}{x + 3}$$
@@ -179,6 +188,9 @@ Skriv brøken som $2(x + 3)^{-1}$.
 ##### Løsning
 $$g'(x) = 8x - 2 \cdot (-1)(x + 3)^{-2} = 8x + \frac{2}{(x + 3)^2}$$
 
+##### Svar
+uttrykk: 8x + 2/(x + 3)^2
+
 #### b)
 Deriver $$h(x) = (2x - 1)^4 + \ln(5x)$$
 
@@ -188,9 +200,13 @@ Kjernen i første ledd er $u = 2x - 1$ med $u' = 2$.
 ##### Løsning
 $$h'(x) = 4(2x - 1)^3 \cdot 2 + \frac{5}{5x} = 8(2x - 1)^3 + \frac{1}{x}$$
 
+##### Svar
+uttrykk: 8(2x - 1)^3 + 1/x
+
 ## Øvingsoppgaver
 ### oving-3: Deriver et polynom
 - nivå: lett
+- regel: potens
 
 #### a)
 Deriver $f(x) = 4x^3 - 2x + 7$.
@@ -201,8 +217,12 @@ Bruk potensregelen på hvert ledd. Konstanten forsvinner.
 ##### Løsning
 $$f'(x) = 12x^2 - 2$$
 
+##### Svar
+uttrykk: 12x^2 - 2
+
 ### oving-4: Produkt og kjerne
 - nivå: middels
+- regel: produktregelen, kjerneregelen, eksponential-og-logaritme
 
 #### a)
 Deriver $f(x) = x^2 e^{-x}$, og faktoriser svaret.
@@ -212,3 +232,120 @@ Produktregelen, og $\left(e^{-x}\right)' = -e^{-x}$.
 
 ##### Løsning
 $$f'(x) = 2x e^{-x} + x^2 \cdot \left(-e^{-x}\right) = (2x - x^2)e^{-x} = x(2 - x)e^{-x}$$
+
+##### Svar
+uttrykk: x(2 - x)e^(-x)
+form: faktorisert
+
+## Flervalg
+### flervalg-1
+- regel: potens
+
+Deriver $f(x) = x^{-2}$.
+
+- [x] $f'(x) = -2x^{-3}$
+  Riktig. $n = -2$ gir $-2x^{-2 - 1} = -2x^{-3}$.
+- [ ] $f'(x) = -2x^{-1}$
+  Du har trukket fra 1 feil vei. $-2 - 1 = -3$, ikke $-1$.
+- [ ] $f'(x) = 2x^{-3}$
+  Du har mistet fortegnet. Eksponenten $-2$ settes ned foran, så koeffisienten blir $-2$.
+- [ ] $f'(x) = -2x^{-2}$
+  Du har glemt å senke eksponenten. Den nye eksponenten er $n - 1 = -3$.
+
+### flervalg-2
+- regel: potens
+
+Deriver $f(x) = \sqrt{x}$.
+
+- [x] $f'(x) = \frac{1}{2\sqrt{x}}$
+  Riktig. $\sqrt{x} = x^{\frac{1}{2}}$, så $f'(x) = \frac{1}{2}x^{-\frac{1}{2}} = \frac{1}{2\sqrt{x}}$.
+- [ ] $f'(x) = \frac{1}{2}x^{\frac{3}{2}}$
+  Du har lagt til 1 i eksponenten. Ved derivasjon trekker du fra 1: $\frac{1}{2} - 1 = -\frac{1}{2}$.
+- [ ] $f'(x) = \frac{\sqrt{x}}{2}$
+  Du har glemt å senke eksponenten. Den nye eksponenten er $\frac{1}{2} - 1 = -\frac{1}{2}$.
+- [ ] $f'(x) = \frac{1}{\sqrt{x}}$
+  Du har glemt faktoren $n = \frac{1}{2}$ foran.
+
+### flervalg-3
+- regel: eksponential-og-logaritme
+
+Deriver $f(x) = e^{4x}$.
+
+- [x] $f'(x) = 4e^{4x}$
+  Riktig. $\left(e^{kx}\right)' = ke^{kx}$ med $k = 4$.
+- [ ] $f'(x) = e^{4x}$
+  Det gjelder bare $e^x$. Med $e^{kx}$ må du gange med $k = 4$.
+- [ ] $f'(x) = 4x e^{4x - 1}$
+  Du har brukt potensregelen. Den gjelder ikke når $x$ står i eksponenten.
+- [ ] $f'(x) = 4x e^{4x}$
+  Du har ganget med kjernen $4x$. Du skal gange med den deriverte av kjernen, som er 4.
+
+### flervalg-4
+- regel: eksponential-og-logaritme, kjerneregelen
+
+Deriver $f(x) = \ln(5x)$, der $x > 0$.
+
+- [x] $f'(x) = \frac{1}{x}$
+  Riktig. $\ln(5x) = \ln 5 + \ln x$, og konstanten $\ln 5$ forsvinner. Med kjerneregelen: $\frac{5}{5x} = \frac{1}{x}$.
+- [ ] $f'(x) = \frac{1}{5x}$
+  Du har glemt å gange med den deriverte av kjernen, som er 5.
+- [ ] $f'(x) = \frac{5}{x}$
+  Du har ganget med 5, men glemt at nevneren er hele kjernen $5x$: $\frac{5}{5x} = \frac{1}{x}$.
+- [ ] $f'(x) = \ln 5 + \frac{1}{x}$
+  $\ln 5$ er en konstant, og konstanter forsvinner ved derivasjon.
+
+### flervalg-5
+- regel: produktregelen
+
+Deriver $f(x) = x e^x$.
+
+- [x] $f'(x) = (x + 1)e^x$
+  Riktig. $u = x$ og $v = e^x$ gir $1 \cdot e^x + x \cdot e^x = (x + 1)e^x$.
+- [ ] $f'(x) = e^x$
+  Du har ganget de deriverte: $u' \cdot v' = 1 \cdot e^x$. Produktregelen er $u'v + uv'$.
+- [ ] $f'(x) = x e^x$
+  Du har bare tatt med $u \cdot v'$. Leddet $u' \cdot v = 1 \cdot e^x$ mangler.
+- [ ] $f'(x) = 1 + e^x$
+  Du har derivert faktorene hver for seg og lagt sammen. Det gjelder bare for en sum, ikke for et produkt.
+
+### flervalg-6
+- regel: brokregelen
+
+Deriver $f(x) = \frac{x}{x + 1}$.
+
+- [x] $f'(x) = \frac{1}{(x + 1)^2}$
+  Riktig. $\frac{1 \cdot (x + 1) - x \cdot 1}{(x + 1)^2} = \frac{1}{(x + 1)^2}$.
+- [ ] $f'(x) = -\frac{1}{(x + 1)^2}$
+  Du har byttet rekkefølge i telleren. Start med $u' \cdot v$: $1 \cdot (x + 1) - x \cdot 1$.
+- [ ] $f'(x) = 1$
+  Du har delt de deriverte på hverandre, $\frac{u'}{v'} = \frac{1}{1}$. Bruk brøkregelen.
+- [ ] $f'(x) = \frac{1}{x + 1}$
+  Du har glemt å kvadrere nevneren. Den skal være $v^2 = (x + 1)^2$.
+
+### flervalg-7
+- regel: kjerneregelen
+
+Deriver $f(x) = (2x - 1)^4$.
+
+- [x] $f'(x) = 8(2x - 1)^3$
+  Riktig. $g(u) = u^4$ og $u = 2x - 1$ gir $4u^3 \cdot u' = 4(2x - 1)^3 \cdot 2$.
+- [ ] $f'(x) = 4(2x - 1)^3$
+  Du har glemt å gange med den deriverte av kjernen, $u' = 2$.
+- [ ] $f'(x) = 8x(2x - 1)^3$
+  Du har ganget med $2x$. Den deriverte av kjernen $2x - 1$ er 2, ikke $2x$.
+- [ ] $f'(x) = 8(2x - 1)^4$
+  Du har glemt å senke eksponenten. Den ytre deriverte er $4u^3$.
+
+### flervalg-8
+- regel: kjerneregelen
+
+Deriver $f(x) = -\frac{3}{x - 1}$.
+
+- [x] $f'(x) = \frac{3}{(x - 1)^2}$
+  Riktig. $f(x) = -3(x - 1)^{-1}$ gir $-3 \cdot (-1)(x - 1)^{-2} = \frac{3}{(x - 1)^2}$. To minuser blir pluss.
+- [ ] $f'(x) = -\frac{3}{(x - 1)^2}$
+  Du har mistet minuset fra eksponenten $-1$. Det og minuset foran brøken gir sammen pluss.
+- [ ] $f'(x) = \frac{3}{x - 1}$
+  Du har bare byttet fortegn. Eksponenten skal senkes fra $-1$ til $-2$, så nevneren blir $(x - 1)^2$.
+- [ ] $f'(x) = 0$
+  Telleren er konstant, men nevneren varierer med $x$. Skriv brøken som $-3(x - 1)^{-1}$, og bruk kjerneregelen.

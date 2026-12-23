@@ -146,6 +146,7 @@ En sammensatt måleenhet er en enhet delt på en annen, for eksempel km/h, kr/kg
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/MAT1019%20Matematikk%201P%20H26%20pdfx.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1P_2026_h%C3%B8st_LK20_L%C3%98SNING
+- regel: fart
 
 #### a)
 Hanna sykler med en jevn fart på 12 km/h. Hvor mange minutter bruker hun per kilometer?
@@ -158,6 +159,9 @@ Hun sykler 12 km på 60 minutter.
 $$\frac{60}{12} = 5$$
 Hanna bruker 5 minutter per kilometer.
 
+##### Svar
+tall: 5
+
 ### eksamen-3: Dose av en medisin
 - eksamen: 1P høst 2024
 - dato: 2024-11-20
@@ -167,6 +171,7 @@ Hanna bruker 5 minutter per kilometer.
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: dosering
 
 #### a)
 En sykepleier blander en medisin slik at det er 5 mg virkestoff per milliliter. En pasient som veier 60 kg, skal ha 12 mg virkestoff per kilogram kroppsvekt hvert døgn, fordelt på fire like store doser.
@@ -182,9 +187,13 @@ $$\frac{720}{4} = 180 \text{ mg per dose}$$
 $$\frac{180}{5} = 36 \text{ mL}$$
 Pasienten skal ha 36 mL i hver dose.
 
+##### Svar
+tall: 36
+
 ## Øvingsoppgaver
 ### oving-3: Bensin på en biltur
 - nivå: middels
+- regel: forbruk
 
 #### a)
 En bil bruker 0,55 liter bensin per mil. Hva koster bensinen på en tur på 340 km når bensinen koster 21,50 kroner per liter? (1 mil = 10 km.)
@@ -198,8 +207,12 @@ $$34 \cdot 0{,}55 = 18{,}7 \text{ L}$$
 $$18{,}7 \cdot 21{,}50 = 402{,}05$$
 Bensinen koster omtrent 402 kroner.
 
+##### Svar
+tall: 402,05 ± 0,5
+
 ### oving-4: Ost i utlandet
 - nivå: middels
+- regel: pris-per-enhet
 
 #### a)
 I en butikk i Tyskland koster en ost 12 euro per kilogram. 1 euro tilsvarer 11,70 kroner. Hva koster 300 g av osten i norske kroner?
@@ -211,3 +224,91 @@ Finn prisen for 300 g i euro først, og gjør så om til kroner.
 $$0{,}3 \cdot 12 = 3{,}6 \text{ euro}$$
 $$3{,}6 \cdot 11{,}70 = 42{,}12$$
 300 g ost koster omtrent 42 kroner.
+
+##### Svar
+tall: 42,12 ± 0,5
+
+## Flervalg
+### flervalg-1
+- regel: fart
+
+En bil kjører 150 km på 2 timer og 30 minutter. Hva er gjennomsnittsfarten?
+
+- [x] 60 km/h
+  Riktig. $t = 2{,}5$ h, så $v = \frac{150}{2{,}5} = 60$.
+- [ ] Omtrent $65{,}2$ km/h
+  Du har satt inn $2{,}30$ for 2 timer og 30 minutter. Det riktige er $2{,}5$ timer.
+- [ ] 375 km/h
+  Du har ganget strekningen med tiden. Fart er strekning delt på tid.
+- [ ] 75 km/h
+  Du har glemt de 30 minuttene. Tiden er $2{,}5$ timer, ikke 2.
+
+### flervalg-2
+- regel: fart
+
+Amir løper med jevn fart 10 km/h. Hvor mange minutter bruker han per kilometer?
+
+- [x] 6 minutter
+  Riktig. Han løper 10 km på 60 minutter, og $\frac{60}{10} = 6$.
+- [ ] $0{,}17$ minutter
+  Du har regnet $\frac{10}{60}$. Det er kilometer per minutt, ikke minutter per kilometer.
+- [ ] 10 minutter
+  Det ville betydd 6 km/h. Ved 10 km/h går det 10 km på en time.
+- [ ] 600 minutter
+  Du har ganget 60 med 10. Del minuttene på antall kilometer.
+
+### flervalg-3
+- regel: pris-per-enhet
+
+En pakke med 0,25 kg kaffe koster 55 kroner, og en pakke med 0,5 kg koster 99 kroner. Hvilken pakke er billigst per kilo?
+
+- [x] Den store pakken, 198 kroner per kg
+  Riktig. $\frac{55}{0{,}25} = 220$ og $\frac{99}{0{,}5} = 198$. Den store pakken har lavest kilopris.
+- [ ] Den lille pakken, fordi den koster minst
+  Lavest pris betyr ikke lavest pris per kilo. Sammenlign enhetsprisene.
+- [ ] Den lille pakken, 220 kroner per kg
+  Kiloprisen er riktig regnet, men 220 kroner er mer enn 198 kroner. Den store pakken er billigst per kilo.
+- [ ] Den lille pakken, $0{,}0045$ kg per krone
+  Du har delt mengden på prisen. Regn ut pris delt på mengde, kroner per kg.
+
+### flervalg-4
+- regel: massetetthet
+
+Jern har massetettheten $7{,}9$ g per $\text{cm}^3$. Hvor mye veier en jernkloss på $20 \text{ cm}^3$?
+
+- [x] 158 g
+  Riktig. $m = \rho \cdot V = 7{,}9 \cdot 20 = 158$.
+- [ ] Omtrent $2{,}5$ g
+  Du har delt volumet på massetettheten. Massen er massetetthet ganget med volum.
+- [ ] Omtrent $0{,}4$ g
+  Du har delt massetettheten på volumet. Massen er $\rho \cdot V$.
+- [ ] $27{,}9$ g
+  Du har lagt sammen tallene. Massetetthet er gram per $\text{cm}^3$, så du skal gange med antall $\text{cm}^3$.
+
+### flervalg-5
+- regel: forbruk
+
+En bil bruker $0{,}6$ liter bensin per mil. Hvor mye bensin går med på 250 km? (1 mil = 10 km.)
+
+- [x] 15 L
+  Riktig. 250 km er 25 mil, og $25 \cdot 0{,}6 = 15$.
+- [ ] 150 L
+  Du har regnet med km når forbruket er per mil. Da blir svaret ti ganger for stort.
+- [ ] $1{,}5$ L
+  Du har gjort om 250 km til $2{,}5$ mil. 1 mil er 10 km, så 250 km er 25 mil.
+- [ ] Omtrent 417 L
+  Du har delt strekningen på forbruket. Mengden bensin er forbruk ganget med strekning.
+
+### flervalg-6
+- regel: dosering
+
+Et barn som veier 25 kg, skal ha 10 mg virkestoff per kilo kroppsvekt. Medisinen har 5 mg virkestoff per mL. Hvor mange mL skal barnet ha?
+
+- [x] 50 mL
+  Riktig. Barnet trenger $10 \cdot 25 = 250$ mg, og $\frac{250}{5} = 50$ mL.
+- [ ] 1250 mL
+  Du har ganget med konsentrasjonen i stedet for å dele. Mengden væske er virkestoff delt på mg per mL.
+- [ ] 250 mL
+  250 er antall mg virkestoff. Del på 5 mg per mL for å få antall mL.
+- [ ] 2 mL
+  Du har glemt kroppsvekten. Dosen er 10 mg per kg, så barnet trenger $10 \cdot 25$ mg.

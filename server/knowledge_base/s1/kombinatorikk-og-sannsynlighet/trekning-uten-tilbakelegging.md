@@ -115,6 +115,7 @@ Når vi trekker kuler, sokker eller personer uten å legge tilbake, endres sanns
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: trekk-for-trekk, minst-to-like, med-kombinasjoner
 
 #### a)
 I en skuff ligger 5 røde, 4 blå og 3 grønne sokker. Du tar 2 sokker tilfeldig. Bestem sannsynligheten for at begge er røde.
@@ -124,6 +125,9 @@ Det er 12 sokker. Regn trekk for trekk.
 
 ##### Løsning
 $$P = \frac{5}{12} \cdot \frac{4}{11} = \frac{20}{132} = \frac{5}{33}$$
+
+##### Svar
+uttrykk: 5/33
 
 #### b)
 Du tar 3 sokker tilfeldig. Bestem sannsynligheten for at minst 2 av dem har samme farge.
@@ -135,6 +139,9 @@ Bruk komplementet: alle tre har forskjellig farge.
 $$P(\text{alle forskjellige}) = \frac{5 \cdot 4 \cdot 3}{\binom{12}{3}} = \frac{60}{220} = \frac{3}{11}$$
 $$P(\text{minst to like}) = 1 - \frac{3}{11} = \frac{8}{11}$$
 
+##### Svar
+uttrykk: 8/11
+
 ### eksamen-6: Hvor mange kuler er det i boksen?
 - eksamen: S1 vår 2024
 - dato: 2024-05-24
@@ -144,6 +151,7 @@ $$P(\text{minst to like}) = 1 - \frac{3}{11} = \frac{8}{11}$$
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: trekk-for-trekk
 
 #### a)
 En boks inneholder et ukjent antall røde og hvite kuler. Du trekker tre kuler uten tilbakelegging. Hva er det minste antallet kuler boksen kan inneholde, og hvor mange er da hvite og røde, dersom sannsynligheten for at alle tre er hvite skal ligge mellom 20 % og 21 %?
@@ -167,9 +175,15 @@ Programmet gir $N = 18$ og $h = 11$:
 $$\frac{11}{18} \cdot \frac{10}{17} \cdot \frac{9}{16} = \frac{990}{4896} \approx 0{,}202$$
 Boksen må inneholde minst 18 kuler: 11 hvite og 7 røde.
 
+##### Svar
+[Kuler i alt] tall: 18
+[Hvite] tall: 11
+[Røde] tall: 7
+
 ## Øvingsoppgaver
 ### oving-5: Gruppe med gutter og jenter
 - nivå: middels
+- regel: med-kombinasjoner
 
 #### a)
 Fra 6 gutter og 4 jenter trekkes 3 personer tilfeldig. Bestem sannsynligheten for at nøyaktig 2 er gutter.
@@ -179,3 +193,91 @@ Velg 2 av 6 gutter og 1 av 4 jenter, og del på antall måter å velge 3 av 10.
 
 ##### Løsning
 $$P = \frac{\binom{6}{2} \cdot \binom{4}{1}}{\binom{10}{3}} = \frac{15 \cdot 4}{120} = \frac{1}{2}$$
+
+##### Svar
+tall: 0,5
+
+## Flervalg
+### flervalg-1
+- regel: trekk-for-trekk
+
+En pose har 6 røde og 4 blå kuler. Du trekker 2 kuler uten tilbakelegging. Hva er sannsynligheten for at begge er røde?
+
+- [x] $\frac{1}{3}$
+  Riktig. $\frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \frac{1}{3}$.
+- [ ] $\frac{9}{25}$
+  $\frac{6}{10} \cdot \frac{6}{10}$ er regningen med tilbakelegging. Uten tilbakelegging blir både teller og nevner én mindre i andre trekk.
+- [ ] $\frac{3}{10}$
+  Du har bare gjort telleren én mindre. Etter første trekk er det 9 kuler igjen, så nevneren er 9.
+- [ ] $\frac{2}{3}$
+  Du har ganget med 2 for to rekkefølger. To røde kan bare komme i én rekkefølge: rød, så rød.
+
+### flervalg-2
+- regel: trekk-for-trekk, med-kombinasjoner
+
+Samme pose: 6 røde og 4 blå. Du trekker 2 kuler uten tilbakelegging. Hva er sannsynligheten for én av hver farge?
+
+- [x] $\frac{8}{15}$
+  Riktig. Rød-blå og blå-rød: $2 \cdot \frac{6}{10} \cdot \frac{4}{9} = \frac{48}{90} = \frac{8}{15}$. Med kombinasjoner: $\frac{\binom{6}{1}\binom{4}{1}}{\binom{10}{2}} = \frac{24}{45}$.
+- [ ] $\frac{4}{15}$
+  Du har bare regnet rød-blå. Blå-rød gir like mye, så svaret er det dobbelte.
+- [ ] $\frac{6}{25}$
+  Du har regnet med tilbakelegging og bare én rekkefølge. Nevneren i andre trekk er 9, og du må ta med begge rekkefølgene.
+- [ ] $\frac{12}{25}$
+  Begge rekkefølgene er med, men du har regnet med tilbakelegging. Etter første trekk er det 9 kuler igjen.
+
+### flervalg-3
+- regel: med-kombinasjoner
+
+En eske har 8 røde og 4 blå kuler. Du trekker 4 kuler. Hvilket uttrykk gir sannsynligheten for nøyaktig 1 blå?
+
+- [x] $\frac{\binom{4}{1} \binom{8}{3}}{\binom{12}{4}}$
+  Riktig. Velg 1 av 4 blå og 3 av 8 røde, og del på antall måter å trekke 4 av 12.
+- [ ] $\frac{\binom{4}{1} \binom{8}{4}}{\binom{12}{4}}$
+  Feil tall nederst i den andre binomialkoeffisienten. Når 1 av de 4 trukne er blå, er bare 3 røde: $\binom{8}{3}$.
+- [ ] $\frac{\binom{4}{1} \binom{12}{3}}{\binom{12}{4}}$
+  Den andre binomialkoeffisienten skal ha de røde øverst, 8, ikke alle 12. Svaret blir over 1.
+- [ ] $\frac{\binom{4}{1}}{\binom{12}{4}}$
+  Du har glemt å velge de røde. Hvert utvalg består av 1 blå og 3 røde, så du ganger med $\binom{8}{3}$.
+
+### flervalg-4
+- regel: minst-to-like
+
+En skuff har 4 røde, 4 blå og 4 grønne sokker. Du tar 3 sokker. Hva er sannsynligheten for at minst to har samme farge?
+
+- [x] $\frac{39}{55}$
+  Riktig. $P(\text{alle forskjellige}) = \frac{4 \cdot 4 \cdot 4}{\binom{12}{3}} = \frac{64}{220} = \frac{16}{55}$, så svaret er $1 - \frac{16}{55}$.
+- [ ] $\frac{16}{55}$
+  Det er sannsynligheten for at alle er forskjellige. Du må trekke den fra 1.
+- [ ] $\frac{36}{55}$
+  Det er «nøyaktig to like». Du har glemt at alle tre kan ha samme farge. Komplementet tar med begge deler.
+- [ ] $\frac{157}{165}$
+  Du har regnet $\frac{4}{12} \cdot \frac{4}{11} \cdot \frac{4}{10}$ for alle forskjellige, men det er bare én rekkefølge av fargene. Det er $3! = 6$ rekkefølger.
+
+### flervalg-5
+- regel: med-kombinasjoner
+
+En pose har 5 røde og 3 blå kuler. Du trekker 2 kuler. Hva er sannsynligheten for at begge har samme farge?
+
+- [x] $\frac{13}{28}$
+  Riktig. «Samme farge» er to røde eller to blå: $\frac{\binom{5}{2} + \binom{3}{2}}{\binom{8}{2}} = \frac{10 + 3}{28}$.
+- [ ] $\frac{5}{14}$
+  Du har bare regnet med to røde. «Samme farge» betyr også to blå.
+- [ ] $\frac{17}{32}$
+  Du har regnet med tilbakelegging: $\left(\frac{5}{8}\right)^2 + \left(\frac{3}{8}\right)^2$. Uten tilbakelegging bruker du $\binom{8}{2}$ i nevneren.
+- [ ] $\frac{3}{28}$
+  Du har bare regnet med to blå. Legg til sannsynligheten for to røde.
+
+### flervalg-6
+- regel: trekk-for-trekk
+
+Samme pose: 5 røde og 3 blå. Du trekker 3 kuler uten tilbakelegging. Hva er sannsynligheten for at alle er røde?
+
+- [x] $\frac{5}{28}$
+  Riktig. $\frac{5}{8} \cdot \frac{4}{7} \cdot \frac{3}{6} = \frac{60}{336} = \frac{5}{28}$.
+- [ ] $\frac{125}{512}$
+  $\left(\frac{5}{8}\right)^3$ gjelder med tilbakelegging. Uten blir både teller og nevner én mindre for hvert trekk.
+- [ ] $\frac{15}{128}$
+  Du har bare gjort tellerne mindre. Nevneren skal også bli én mindre for hvert trekk: 8, 7, 6.
+- [ ] $\frac{15}{28}$
+  Du har ganget med 3 for rekkefølger. Tre røde kan bare komme i én rekkefølge.

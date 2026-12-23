@@ -102,6 +102,7 @@ Når parameteren er tiden, beskriver parameterframstillingen hvor et objekt er v
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: banefart, fartsvektor, mote, posisjonsvektor
 
 #### a)
 Posisjonen til en fiskebåt $t$ timer etter at den drar fra land er $\vec{r}(t) = [2 + 6t,\; 1 + 8t]$, med kilometer som enhet langs aksene. Bestem farten til båten i knop.
@@ -114,6 +115,9 @@ $$v = \sqrt{6^2 + 8^2} = 10 \text{ km per time}$$
 $$\frac{10}{1{,}852} \approx 5{,}40$$
 Båten holder omtrent 5,4 knop.
 
+##### Svar
+tall: 5,4 ± 0,05
+
 #### b)
 Et fyr står i punktet $(9, 3)$. Bestem den minste avstanden mellom båten og fyret.
 
@@ -124,6 +128,9 @@ Minimer $d(t)^2 = (6t - 7)^2 + (8t - 2)^2$.
 $$\frac{d}{dt}\left((6t - 7)^2 + (8t - 2)^2\right) = 12(6t - 7) + 16(8t - 2) = 200t - 116 = 0 \quad\Rightarrow\quad t = 0{,}58$$
 $$d(0{,}58) = \sqrt{(-3{,}52)^2 + 2{,}64^2} = \sqrt{19{,}36} = 4{,}4$$
 Den minste avstanden er 4,4 km.
+
+##### Svar
+tall: 4,4 ± 0,05
 
 #### c)
 En fiskestim er i punktet $(-1, -3)$ ved $t = 0$ og svømmer med hastigheten $[9, 13]$ km per time. Vil fiskebåten treffe stimen?
@@ -147,9 +154,13 @@ CAS gir $t = \frac{7}{4}$ og $k = \frac{75}{4}$. Båten må tilbakelegge $\frac{
 $$v = \frac{\frac{75}{4}\sqrt{2}}{\frac{7}{4}} = \frac{75\sqrt{2}}{7} \approx 15{,}2$$
 Båten må holde omtrent 15,2 km per time, det vil si omtrent 8,2 knop.
 
+##### Svar
+[fart (km per time)] tall: 15,2 ± 0,1
+
 ## Øvingsoppgaver
 ### oving-3: Minste avstand mellom to skip
 - nivå: vanskelig
+- regel: mote, posisjonsvektor
 
 #### a)
 To skip har posisjonene $\vec{r}_A(t) = [2t,\; 1 + t]$ og $\vec{r}_B(t) = [8 - t,\; 3t - 2]$, med km og timer som enheter. Avgjør om skipene kolliderer, og finn den minste avstanden mellom dem.
@@ -163,3 +174,88 @@ $$\vec{d}(t) = [8 - 3t,\; 2t - 3] \qquad |\vec{d}|^2 = (8 - 3t)^2 + (2t - 3)^2$$
 $$\frac{d}{dt}|\vec{d}|^2 = -6(8 - 3t) + 4(2t - 3) = 26t - 60 = 0 \quad\Rightarrow\quad t = \frac{30}{13}$$
 $$\vec{d}\left(\frac{30}{13}\right) = \left[\frac{14}{13}, \frac{21}{13}\right] \qquad |\vec{d}| = \frac{7\sqrt{13}}{13} \approx 1{,}94$$
 Den minste avstanden er omtrent 1,94 km.
+
+## Flervalg
+### flervalg-1
+- regel: posisjonsvektor
+
+Et objekt har posisjonsvektoren $\vec{r}(t) = \left[1 + 2t,\; t^2\right]$. Hvor er objektet ved $t = 3$?
+
+- [x] $(7, 9)$
+  Riktig. $x(3) = 1 + 6 = 7$ og $y(3) = 3^2 = 9$.
+- [ ] $(2, 6)$
+  Det er fartsvektoren $\vec{v}(3) = [2, 2t] = [2, 6]$. Posisjonen finner du ved å sette $t = 3$ inn i $\vec{r}(t)$.
+- [ ] $(6, 9)$
+  Du har glemt konstantleddet 1 i $x(t)$. $x(3) = 1 + 2 \cdot 3 = 7$.
+- [ ] $(9, 7)$
+  Du har byttet om koordinatene. $x$-koordinaten står først.
+
+### flervalg-2
+- regel: fartsvektor
+
+Hva er fartsvektoren til $\vec{r}(t) = \left[t^2,\; 3t - 1\right]$?
+
+- [x] $\vec{v}(t) = [2t,\; 3]$
+  Riktig. Deriver hver koordinat for seg: $\left(t^2\right)' = 2t$ og $(3t - 1)' = 3$.
+- [ ] $\vec{v}(t) = [2t,\; 3t - 1]$
+  Du har derivert bare førstekoordinaten. Begge koordinatene skal deriveres.
+- [ ] $\vec{v}(t) = [t^2,\; 3]$
+  Du har derivert bare andrekoordinaten. Begge koordinatene skal deriveres.
+- [ ] $\vec{v}(t) = [2,\; 0]$
+  Du har derivert to ganger. Det gir akselerasjonen. Fartsvektoren er den første deriverte.
+
+### flervalg-3
+- regel: banefart
+
+Et objekt har posisjonsvektoren $\vec{r}(t) = \left[3t,\; 2t^2\right]$. Hva er banefarten ved $t = 1$?
+
+- [x] $5$
+  Riktig. $\vec{v}(t) = [3, 4t]$, så $\vec{v}(1) = [3, 4]$ og $v(1) = \sqrt{9 + 16} = 5$.
+- [ ] $7$
+  Du har lagt sammen koordinatene, $3 + 4$. Banefarten er lengden $\sqrt{3^2 + 4^2}$.
+- [ ] $25$
+  $25 = 3^2 + 4^2$. Du har glemt kvadratroten.
+- [ ] $\sqrt{13}$
+  Det er $\left|\vec{r}(1)\right| = |[3, 2]|$, avstanden til origo. Banefarten er lengden av fartsvektoren.
+
+### flervalg-4
+- regel: mote
+
+To objekter har posisjonene $\vec{r}_1(t) = [2t,\; t + 1]$ og $\vec{r}_2(t) = [6 - t,\; 3t - 3]$. Møtes de?
+
+- [x] Ja, ved $t = 2$ i punktet $(4, 3)$.
+  Riktig. $2t = 6 - t$ gir $t = 2$. Da er $y_1 = 3$ og $y_2 = 3$, så begge koordinatene er like samtidig.
+- [ ] Nei, fordi fartsvektorene $[2, 1]$ og $[-1, 3]$ er ulike.
+  Objekter med ulik fart kan godt møtes. Det som teller, er om de er på samme sted til samme tid.
+- [ ] Ja, ved $t = 2$ i punktet $(2, 4)$.
+  Du har byttet om koordinatene. $\vec{r}_1(2) = [4, 3]$.
+- [ ] Nei, fordi $x$-likningen og $y$-likningen gir ulike $t$.
+  Sjekk utregningen: $2t = 6 - t$ gir $t = 2$, og $t + 1 = 3t - 3$ gir også $t = 2$.
+
+### flervalg-5
+- regel: mote
+
+Skip A har posisjonen $\vec{r}_A(t) = [t,\; t]$ og skip B har $\vec{r}_B(t) = [5 - t,\; 2]$. Kolliderer skipene?
+
+- [x] Nei. Banene krysser i $(2, 2)$, men A er der ved $t = 2$ og B ved $t = 3$.
+  Riktig. Et møte krever $\vec{r}_A(t) = \vec{r}_B(t)$ med samme $t$. $t = 5 - t$ og $t = 2$ kan ikke stemme samtidig.
+- [ ] Ja, fordi banene krysser hverandre i $(2, 2)$.
+  At banene krysser, er ikke nok. Skipene må være i krysningspunktet samtidig.
+- [ ] Ja, fordi $t = 2$ for A og $s = 3$ for B gir samme punkt.
+  Med ulike parametere finner du bare hvor banene krysser. Tiden er den samme for begge skipene, så du må bruke samme $t$.
+- [ ] Nei, fordi banene aldri krysser hverandre.
+  Banene krysser i $(2, 2)$: A er der ved $t = 2$ og B ved $t = 3$. Skipene kolliderer ikke fordi de kommer dit til ulik tid.
+
+### flervalg-6
+- regel: banefart
+
+En båt har banefart $18{,}52$ km per time. Hvor mange knop er det? (1 knop er $1{,}852$ km per time.)
+
+- [x] $10$ knop
+  Riktig. Fra km per time til knop deler du på $1{,}852$: $\frac{18{,}52}{1{,}852} = 10$.
+- [ ] Omtrent $34{,}3$ knop
+  Du har ganget i stedet for å dele. Svaret i knop skal være mindre enn i km per time.
+- [ ] $18{,}52$ knop
+  Knop og km per time er ulike enheter. Du må dele på $1{,}852$.
+- [ ] $1{,}852$ knop
+  $1{,}852$ er omregningsfaktoren, ikke svaret. Del farten på den: $\frac{18{,}52}{1{,}852}$.

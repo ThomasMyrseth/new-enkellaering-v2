@@ -91,6 +91,7 @@ $f$ har en omvendt funksjon $g$ når hver funksjonsverdi bare kommer fra én $x$
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: definisjon, viktig-par
 
 #### a)
 En funksjon er gitt ved $g(x) = e^{x + 2} - 1$, $x \in \mathbb{R}$.
@@ -109,6 +110,7 @@ Uttrykket stemmer. Men $e^{x + 2}$ tar alle positive verdier, så $V_g = \langle
 ## Øvingsoppgaver
 ### oving-1: Omvendt lineær funksjon
 - nivå: lett
+- regel: definisjon
 
 #### a)
 Finn den omvendte funksjonen til $f(x) = 2x + 3$.
@@ -120,8 +122,12 @@ Løs $y = 2x + 3$ for $x$.
 $$y = 2x + 3 \quad\Rightarrow\quad x = \frac{y - 3}{2}$$
 $$g(x) = \frac{x - 3}{2}$$
 
+##### Svar
+uttrykk: (x - 3)/2
+
 ### oving-2: Omvendt eksponentialfunksjon
 - nivå: middels
+- regel: definisjon, viktig-par
 
 #### a)
 Finn den omvendte funksjonen $g$ til $f(x) = e^{2x} + 1$, $x \in \mathbb{R}$, og bestem $D_g$.
@@ -133,3 +139,102 @@ Isoler $e^{2x}$ og ta $\ln$ på begge sider.
 $$y = e^{2x} + 1 \quad\Rightarrow\quad 2x = \ln(y - 1) \quad\Rightarrow\quad x = \frac{1}{2}\ln(y - 1)$$
 $$g(x) = \frac{1}{2}\ln(x - 1)$$
 $e^{2x} > 0$, så $V_f = \langle 1, \to \rangle$ og $D_g = \langle 1, \to \rangle$.
+
+## Flervalg
+### flervalg-1
+- regel: nar-finnes-en-omvendt-funksjon
+
+Hvilken funksjon har en omvendt funksjon når $D_f = \mathbb{R}$?
+
+- [x] $f(x) = x^3 + x$
+  Riktig. $f'(x) = 3x^2 + 1 > 0$ for alle $x$, så $f$ er strengt voksende og dermed én-entydig.
+- [ ] $f(x) = x^2 + 1$
+  $f(-1) = f(1) = 2$. To ulike $x$ gir samme $y$, så $f$ er ikke én-entydig på $\mathbb{R}$.
+- [ ] $f(x) = x^3 - 3x$
+  $f'(x) = 3x^2 - 3$ skifter fortegn, så $f$ er ikke monoton. For eksempel er $f(0) = f\left(\sqrt{3}\right) = 0$.
+- [ ] $f(x) = |x|$
+  $|-2| = |2|$. To ulike $x$ gir samme verdi, så $f$ har ingen omvendt funksjon på $\mathbb{R}$.
+
+### flervalg-2
+- regel: nar-finnes-en-omvendt-funksjon
+
+$f(x) = x^2 - 4x$ skal få en omvendt funksjon ved at vi begrenser definisjonsmengden til $[c, \to\rangle$. Hva er den minste mulige $c$?
+
+- [x] $c = 2$
+  Riktig. $f'(x) = 2x - 4$ er positiv for $x > 2$, så $f$ er strengt voksende på $[2, \to\rangle$. Bunnpunktet er i $x = 2$.
+- [ ] $c = 0$
+  $c = 0$ gjelder for $x^2$. Her er bunnpunktet i $x = 2$, og $f$ avtar på $[0, 2]$. For eksempel er $f(0) = f(4) = 0$.
+- [ ] $c = 4$
+  $x = 4$ er et nullpunkt. $f$ er strengt voksende allerede fra bunnpunktet $x = 2$, så du kan starte der.
+- [ ] $c = -2$
+  Fortegnsfeil. $2x - 4 = 0$ gir $x = 2$, ikke $x = -2$.
+
+### flervalg-3
+- regel: definisjon
+
+Finn den omvendte funksjonen $g$ til $f(x) = \frac{x + 1}{3}$.
+
+- [x] $g(x) = 3x - 1$
+  Riktig. $y = \frac{x + 1}{3}$ gir $x = 3y - 1$. Bytt navn: $g(x) = 3x - 1$.
+- [ ] $g(x) = \frac{3}{x + 1}$
+  Det er $\frac{1}{f(x)}$. Den omvendte funksjonen er ikke én delt på $f$. Løs $y = f(x)$ for $x$.
+- [ ] $g(x) = \frac{x - 1}{3}$
+  Du har bare byttet fortegnet på 1. Den omvendte funksjonen gjør operasjonene baklengs: gang med 3, og trekk så fra 1.
+- [ ] $g(x) = 3x + 1$
+  Fortegnsfeil. $3y = x + 1$ gir $x = 3y - 1$.
+
+### flervalg-4
+- regel: definisjon
+
+$f(x) = e^x + 3$, $x \in \mathbb{R}$, har den omvendte funksjonen $g(x) = \ln(x - 3)$. Hva er $D_g$?
+
+- [x] $\langle 3, \to\rangle$
+  Riktig. $e^x$ tar alle positive verdier, så $V_f = \langle 3, \to\rangle$. $D_g = V_f$.
+- [ ] $\mathbb{R}$
+  $\mathbb{R}$ er $D_f$. Den blir verdimengden til $g$. $D_g$ er verdimengden til $f$.
+- [ ] $\langle 0, \to\rangle$
+  Det er verdimengden til $e^x$. Med $+3$ flyttes den opp: $V_f = \langle 3, \to\rangle$.
+- [ ] $\langle -3, \to\rangle$
+  Fortegnsfeil. $e^x + 3 > 3$, så verdimengden starter i 3.
+
+### flervalg-5
+- regel: definisjon
+
+$f(x) = x^3 + 1$ har den omvendte funksjonen $g$. Hva er $g(9)$?
+
+- [x] $2$
+  Riktig. $g(9) = x$ betyr $f(x) = 9$. $x^3 + 1 = 9$ gir $x^3 = 8$, så $x = 2$.
+- [ ] $730$
+  Det er $f(9) = 9^3 + 1$. $g(9)$ er tallet $x$ som gir $f(x) = 9$.
+- [ ] $\frac{1}{730}$
+  Det er $\frac{1}{f(9)}$. Den omvendte funksjonen er ikke én delt på $f$.
+- [ ] $8$
+  $8$ er $x^3$. Du må ta tredjeroten: $x = \sqrt[3]{8} = 2$.
+
+### flervalg-6
+- regel: sammensetning
+
+$f(x) = e^x$ og $g(x) = \ln x$ er omvendte funksjoner. Hvilket utsagn er riktig?
+
+- [x] $\ln\left(e^x\right) = x$ for alle $x$, men $e^{\ln x} = x$ bare for $x > 0$.
+  Riktig. $e^x$ er definert for alle $x$. $\ln x$ er bare definert for $x > 0$, så $e^{\ln x}$ finnes bare der.
+- [ ] Begge likhetene gjelder for alle $x$.
+  Du har glemt definisjonsmengden. $e^{\ln(-1)}$ finnes ikke, fordi $\ln(-1)$ ikke er definert.
+- [ ] $\ln\left(e^x\right) = x$ bare for $x > 0$.
+  $e^x > 0$ for alle $x$, så $\ln\left(e^x\right)$ er definert for alle $x$. Det er $e^{\ln x}$ som krever $x > 0$.
+- [ ] $\ln\left(e^x\right) = e^{\ln x} = 1$
+  Funksjonene opphever hverandre og gir $x$ tilbake, ikke 1. Det er $\ln e = 1$.
+
+### flervalg-7
+- regel: viktig-par
+
+Løs likningen $e^x = -2$.
+
+- [x] Likningen har ingen løsning.
+  Riktig. $e^x > 0$ for alle $x$, så $e^x$ kan aldri bli $-2$.
+- [ ] $x = \ln(-2)$
+  $\ln$ er bare definert for positive tall, så $\ln(-2)$ finnes ikke.
+- [ ] $x = -\ln 2$
+  $e^{-\ln 2} = \frac{1}{2}$, ikke $-2$. Minustegnet foran $\ln$ gir en brøk, ikke et negativt tall.
+- [ ] $x = \ln 2$
+  $e^{\ln 2} = 2$, ikke $-2$. $e^x$ er alltid positiv.

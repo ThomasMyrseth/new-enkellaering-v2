@@ -113,6 +113,7 @@ rekkefølge: 3
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: nullpunkter, produkt-med-eksponentialfaktor, monotoni, ekstremalpunkt
 
 #### a)
 En funksjon $g$ er gitt ved $g(x) = e^x(x - 2)^2$. Bestem eventuelle nullpunkter til $g$.
@@ -122,6 +123,9 @@ $e^x$ er aldri 0.
 
 ##### Løsning
 $g(x) = 0$ bare når $(x - 2)^2 = 0$, altså $x = 2$.
+
+##### Svar
+løsninger: 2
 
 #### b)
 Vis at $g'(x) = e^x \cdot x \cdot (x - 2)$.
@@ -143,6 +147,12 @@ $g'$ er positiv for $x < 0$, negativ for $0 < x < 2$ og positiv for $x > 2$.
 $$g(0) = 1 \cdot 4 = 4, \qquad g(2) = 0$$
 Toppunkt $(0, 4)$ og bunnpunkt $(2, 0)$.
 
+##### Svar
+[Toppunkt x] tall: 0
+[Toppunkt y] tall: 4
+[Bunnpunkt x] tall: 2
+[Bunnpunkt y] tall: 0
+
 ### eksamen-7: Funksjon med e^x som byggekloss
 - eksamen: S1 vår 2026
 - dato: 2026-05-21
@@ -152,6 +162,7 @@ Toppunkt $(0, 4)$ og bunnpunkt $(2, 0)$.
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: nullpunkter, produkt-med-eksponentialfaktor, monotoni, ekstremalpunkt
 
 #### a)
 En funksjon $f$ er gitt ved $f(x) = e^x\left(4 - e^x\right)$. Bestem eventuelle nullpunkter.
@@ -161,6 +172,9 @@ $e^x \neq 0$, så se på den andre faktoren.
 
 ##### Løsning
 $$4 - e^x = 0 \quad\Rightarrow\quad e^x = 4 \quad\Rightarrow\quad x = \ln 4$$
+
+##### Svar
+løsninger: ln(4)
 
 #### b)
 Vis at $f'(x) = 2e^x\left(2 - e^x\right)$.
@@ -182,9 +196,14 @@ $2 - e^x = 0$ gir $x = \ln 2$. For $x < \ln 2$ er $e^x < 2$, så $f' > 0$. For $
 $$f(\ln 2) = 2 \cdot (4 - 2) = 4$$
 Grafen har et toppunkt i $(\ln 2, 4)$.
 
+##### Svar
+[Toppunkt x] uttrykk: ln(2)
+[Toppunkt y] tall: 4
+
 ## Øvingsoppgaver
 ### oving-5: Toppunktet til ln x delt på x
 - nivå: vanskelig
+- regel: monotoni, ekstremalpunkt
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = \frac{\ln x}{x}$, $x > 0$. Finn toppunktet på grafen.
@@ -197,3 +216,106 @@ $$f'(x) = \frac{\frac{1}{x} \cdot x - \ln x \cdot 1}{x^2} = \frac{1 - \ln x}{x^2
 $f'(x) = 0$ når $\ln x = 1$, altså $x = e$. $f'$ er positiv for $x < e$ og negativ for $x > e$.
 $$f(e) = \frac{1}{e}$$
 Toppunktet er $\left(e, \frac{1}{e}\right)$.
+
+##### Svar
+[x] uttrykk: e
+[y] uttrykk: 1/e
+
+## Flervalg
+### flervalg-1
+- regel: nullpunkter
+
+Finn nullpunktene til $f(x) = x^2 - 4x$.
+
+- [x] $x = 0$ og $x = 4$
+  Riktig. $x^2 - 4x = x(x - 4) = 0$ gir $x = 0$ eller $x = 4$.
+- [ ] $x = 2$
+  Det er nullpunktet til $f'(x) = 2x - 4$, der tangenten er vannrett. Nullpunktene til $f$ er der $f(x) = 0$.
+- [ ] $x = 4$
+  Du har delt på $x$ og mistet $x = 0$. Sett $x$ utenfor parentes i stedet: $x(x - 4) = 0$.
+- [ ] $x = 0$ og $x = -4$
+  Fortegnsfeil. Faktoren $x - 4$ er null når $x = 4$.
+
+### flervalg-2
+- regel: monotoni
+
+Om funksjonen $f$ vet vi at $f'(x) = x^2 - 4x + 3 = (x - 1)(x - 3)$. Hvor avtar $f$?
+
+- [x] For $1 < x < 3$
+  Riktig. Fortegnslinjen viser at $f'(x) < 0$ mellom nullpunktene 1 og 3, så der avtar $f$.
+- [ ] For $x < 1$ og for $x > 3$
+  Der er $f'(x) > 0$, så der vokser $f$. Funksjonen avtar der $f'$ er negativ.
+- [ ] For $x < 2$
+  Det er der $f'$ selv avtar. Om $f$ vokser eller avtar, avgjør du ut fra fortegnet til $f'$, ikke om $f'$ vokser.
+- [ ] Bare i $x = 1$ og $x = 3$
+  Der er $f'(x) = 0$, og tangenten er vannrett. $f$ avtar på hele intervallet der $f'(x) < 0$.
+
+### flervalg-3
+- regel: ekstremalpunkt
+
+$f(x) = x^3 - 3x$ har $f'(x) = 3x^2 - 3$. Hva er bunnpunktet på grafen?
+
+- [x] $(1, -2)$
+  Riktig. $f'(x) = 0$ gir $x = \pm 1$. $f'$ skifter fra minus til pluss i $x = 1$, og $f(1) = 1 - 3 = -2$.
+- [ ] $(1, 0)$
+  Du har satt $x = 1$ inn i $f'$. Det gir alltid 0. $y$-koordinaten finner du i $f$: $f(1) = -2$.
+- [ ] $(-1, 2)$
+  Det er toppunktet. I $x = -1$ skifter $f'$ fra pluss til minus, så grafen går fra å stige til å synke.
+- [ ] $(1, 2)$
+  Fortegnsfeil i $f(1)$. $1^3 - 3 \cdot 1 = 1 - 3 = -2$.
+
+### flervalg-4
+- regel: ekstremalpunkt, monotoni
+
+Om $f$ vet vi at $f'(x) = (x - 2)^2 e^x$. Har grafen til $f$ et topp- eller bunnpunkt i $x = 2$?
+
+- [x] Nei, fordi $f'$ ikke skifter fortegn i $x = 2$.
+  Riktig. $(x - 2)^2 \geq 0$ og $e^x > 0$, så $f' \geq 0$ på begge sider. Det er et terrassepunkt.
+- [ ] Ja, et toppunkt, fordi $f'(2) = 0$.
+  $f'(a) = 0$ er ikke nok. $f'$ må også skifte fortegn, og her er $f'$ positiv på begge sider.
+- [ ] Ja, et bunnpunkt, fordi $f'(2) = 0$.
+  Et kvadrat er aldri negativt, så $(x - 2)^2$ gir ikke noe fortegnsskifte. Da er det ikke et ekstremalpunkt.
+- [ ] Nei, fordi $f'(2) \neq 0$.
+  $f'(2) = 0^2 \cdot e^2 = 0$. Grunnen er at $f'$ ikke skifter fortegn.
+
+### flervalg-5
+- regel: produkt-med-eksponentialfaktor
+
+Løs likningen $e^x(x + 3) = 0$.
+
+- [x] $x = -3$
+  Riktig. $e^x$ er aldri 0, så produktet er null bare når $x + 3 = 0$.
+- [ ] $x = -3$ eller $x = 0$
+  $e^0 = 1$, ikke 0. Faktoren $e^x$ gir ingen løsning.
+- [ ] $x = -3$ eller $x = \ln 0$
+  $\ln 0$ finnes ikke. $e^x = 0$ har ingen løsning, så den faktoren gir ingenting.
+- [ ] Likningen har ingen løsning.
+  Det er bare $e^x$ som aldri blir 0. Den andre faktoren, $x + 3$, er null for $x = -3$.
+
+### flervalg-6
+- regel: produkt-med-eksponentialfaktor, monotoni
+
+Om $f$ vet vi at $f'(x) = e^x(2 - x)$. Hvor vokser $f$?
+
+- [x] For $x < 2$
+  Riktig. $e^x > 0$, så fortegnet til $f'$ er fortegnet til $2 - x$, som er positiv for $x < 2$.
+- [ ] For $x > 2$
+  For $x > 2$ er $2 - x$ negativ, så $f' < 0$ og $f$ avtar der.
+- [ ] For alle $x$, fordi $e^x > 0$
+  $e^x$ påvirker ikke fortegnet, men faktoren $2 - x$ gjør det. Den er negativ for $x > 2$.
+- [ ] For $0 < x < 2$
+  $e^x$ skifter ikke fortegn i $x = 0$. Den er positiv for alle $x$, også negative.
+
+### flervalg-7
+- regel: ekstremalpunkt, produkt-med-eksponentialfaktor
+
+$f(x) = e^{2x} - 4e^x$ har $f'(x) = 2e^{2x} - 4e^x = 2e^x\left(e^x - 2\right)$. Hvilket ekstremalpunkt har grafen?
+
+- [x] Et bunnpunkt i $x = \ln 2$
+  Riktig. $e^x - 2 = 0$ gir $x = \ln 2$. $f'$ er negativ til venstre og positiv til høyre, så det er et bunnpunkt.
+- [ ] Et toppunkt i $x = \ln 2$
+  Sjekk fortegnet: for $x < \ln 2$ er $e^x < 2$, så $f' < 0$. Grafen synker og så stiger den. Det gir et bunnpunkt.
+- [ ] Et bunnpunkt i $x = \ln 4$
+  $x = \ln 4$ er nullpunktet til $f$, der $e^x = 4$. Ekstremalpunktet finner du der $f'(x) = 0$.
+- [ ] Et bunnpunkt i $x = 2$
+  Du har stoppet ved $e^x = 2$. Ta $\ln$ på begge sider: $x = \ln 2$.

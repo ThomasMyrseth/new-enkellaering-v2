@@ -120,6 +120,7 @@ En potens $a^n$ er grunntallet $a$ ganget med seg selv $n$ ganger. Potensreglene
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V26_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/1P_2026_V%C3%A5r_LK20_L%C3%98SNING
+- regel: null-og-negative-eksponenter, produkt-med-samme-grunntall
 
 #### a)
 Gjør beregninger og sorter tallene i stigende rekkefølge:
@@ -137,6 +138,7 @@ $$10^{-2} < \frac{1}{4^2} < 2^{-2} < \sqrt{64} < 5^2 < 3 \cdot 3^2 < \sqrt{10^4}
 ## Øvingsoppgaver
 ### oving-1: Regn ut med potensreglene
 - nivå: lett
+- regel: produkt-med-samme-grunntall, brok-med-samme-grunntall
 
 #### a)
 Regn ut $2^3 \cdot 2^2$.
@@ -147,6 +149,9 @@ Grunntallet er det samme, så du kan legge sammen eksponentene.
 ##### Løsning
 $$2^3 \cdot 2^2 = 2^{3+2} = 2^5 = 32$$
 
+##### Svar
+tall: 32
+
 #### b)
 Regn ut $\frac{10^5}{10^7}$, og skriv svaret som desimaltall.
 
@@ -155,3 +160,91 @@ Trekk eksponenten i nevneren fra eksponenten i telleren.
 
 ##### Løsning
 $$\frac{10^5}{10^7} = 10^{5-7} = 10^{-2} = \frac{1}{100} = 0{,}01$$
+
+##### Svar
+tall: 0,01
+
+## Flervalg
+### flervalg-1
+- regel: produkt-med-samme-grunntall
+
+Skriv $3^2 \cdot 3^3$ som én potens.
+
+- [x] $3^5$
+  Riktig. Samme grunntall, så du legger sammen eksponentene: $3^{2+3} = 3^5 = 243$.
+- [ ] $3^6$
+  Du har ganget eksponentene. Ved ganging av potenser med samme grunntall skal eksponentene legges sammen: $2 + 3 = 5$.
+- [ ] $9^5$
+  Du har ganget grunntallene. Grunntallet 3 står fast, bare eksponentene legges sammen.
+- [ ] $9^6$
+  Du har ganget både grunntallene og eksponentene. Riktig er $3^{2+3} = 3^5$.
+
+### flervalg-2
+- regel: brok-med-samme-grunntall
+
+Regn ut $\frac{10^4}{10^6}$.
+
+- [x] $0{,}01$
+  Riktig. $\frac{10^4}{10^6} = 10^{4-6} = 10^{-2} = \frac{1}{100} = 0{,}01$.
+- [ ] $100$
+  Du har trukket fra i feil rekkefølge. Det er eksponenten i telleren minus eksponenten i nevneren: $4 - 6 = -2$.
+- [ ] $-100$
+  En negativ eksponent gir ikke et negativt tall. $10^{-2} = \frac{1}{10^2} = 0{,}01$.
+- [ ] $1$
+  Du har delt grunntallene, $\frac{10}{10} = 1$. Grunntallet står fast, og du trekker fra eksponentene.
+
+### flervalg-3
+- regel: potens-av-en-potens
+
+En kilometer er $10^3$ meter. Hvor mange kvadratmeter er en kvadratkilometer?
+
+- [x] $10^6$
+  Riktig. $1 \text{ km}^2 = \left(10^3 \text{ m}\right)^2 = 10^{3 \cdot 2} \text{ m}^2 = 10^6 \text{ m}^2$.
+- [ ] $10^5$
+  Du har lagt sammen eksponentene. For en potens av en potens ganger du eksponentene: $3 \cdot 2 = 6$.
+- [ ] $10^3$
+  Du har glemt å kvadrere. En kvadratkilometer er en kilometer ganger en kilometer, altså $10^3 \cdot 10^3$.
+- [ ] $2 \cdot 10^3$
+  Du har ganget med 2 i stedet for å opphøye i 2. $\left(10^3\right)^2 = 10^3 \cdot 10^3 = 10^6$.
+
+### flervalg-4
+- regel: potens-av-et-produkt
+
+Regn ut $\left(2 \cdot 10^3\right)^2$.
+
+- [x] $4 \cdot 10^6$
+  Riktig. Begge faktorene opphøyes: $2^2 \cdot \left(10^3\right)^2 = 4 \cdot 10^6$.
+- [ ] $2 \cdot 10^6$
+  Du har bare kvadrert tierpotensen. Også faktoren 2 skal opphøyes: $2^2 = 4$.
+- [ ] $4 \cdot 10^3$
+  Du har bare kvadrert 2. Også tierpotensen skal opphøyes: $\left(10^3\right)^2 = 10^6$.
+- [ ] $4 \cdot 10^5$
+  Du har lagt sammen eksponentene i $\left(10^3\right)^2$. Ved potens av en potens ganger du dem: $3 \cdot 2 = 6$.
+
+### flervalg-5
+- regel: null-og-negative-eksponenter
+
+Regn ut $4^0 + 4^{-1}$.
+
+- [x] $1{,}25$
+  Riktig. $4^0 = 1$ og $4^{-1} = \frac{1}{4} = 0{,}25$, så summen er $1{,}25$.
+- [ ] $0{,}25$
+  Du har regnet $4^0 = 0$. Alle tall unntatt null blir 1 når de opphøyes i null.
+- [ ] $-3$
+  Du har regnet $4^{-1} = -4$. En negativ eksponent betyr «1 delt på»: $4^{-1} = \frac{1}{4}$.
+- [ ] $-4$
+  Her er to feil: $4^0$ er 1, ikke 0, og $4^{-1}$ er $\frac{1}{4}$, ikke $-4$.
+
+### flervalg-6
+- regel: null-og-negative-eksponenter
+
+Hva er $2^{-3}$?
+
+- [x] $\frac{1}{8}$
+  Riktig. $2^{-3} = \frac{1}{2^3} = \frac{1}{8} = 0{,}125$.
+- [ ] $-8$
+  En negativ eksponent gir ikke et negativt tall. Det er $-2^3$ som er $-8$.
+- [ ] $-6$
+  Du har ganget grunntallet med eksponenten. Eksponenten teller faktorer: $2^{-3} = \frac{1}{2 \cdot 2 \cdot 2}$.
+- [ ] $\frac{1}{6}$
+  Du har regnet $2^3$ som $2 \cdot 3$. Men $2^3 = 2 \cdot 2 \cdot 2 = 8$, så svaret er $\frac{1}{8}$.

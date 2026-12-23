@@ -116,6 +116,7 @@ Når en prosentsats endrer seg, kan endringen oppgis i prosentpoeng eller i pros
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/MAT1019%20Matematikk%201P%20H26%20pdfx.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2026_h%C3%B8st_LK20_L%C3%98SNING
+- regel: endring-i-prosentpoeng, endring-i-prosent
 
 #### a)
 Tabellen viser oppslutningen og antall mandater for et parti ved to valg.
@@ -134,6 +135,9 @@ Prosentpoeng er differansen mellom de to prosenttallene.
 $$12{,}4 - 9{,}1 = 3{,}3$$
 Oppslutningen gikk ned med 3,3 prosentpoeng.
 
+##### Svar
+tall: 3,3
+
 #### b)
 Hvor mange prosent ble antallet mandater redusert med?
 
@@ -144,9 +148,13 @@ Det første valget er grunnlaget.
 $$\frac{20 - 15}{20} \cdot 100 = \frac{5}{20} \cdot 100 = 25$$
 Antallet mandater ble redusert med 25 %.
 
+##### Svar
+tall: 25
+
 ## Øvingsoppgaver
 ### oving-3: Salt i sjøvann
 - nivå: lett
+- regel: promilledel, promille
 
 #### a)
 Sjøvann inneholder omtrent 35 promille salt. Hvor mange gram salt er det i 2 kg sjøvann?
@@ -158,8 +166,12 @@ Sjøvann inneholder omtrent 35 promille salt. Hvor mange gram salt er det i 2 kg
 $$\frac{35}{1000} \cdot 2000 = 70$$
 Det er omtrent 70 gram salt.
 
+##### Svar
+tall: 70
+
 ### oving-4: Renten øker
 - nivå: middels
+- regel: endring-i-prosentpoeng, endring-i-prosent
 
 #### a)
 Renten på et lån øker fra 4,5 % til 5,4 %. Hvor mange prosentpoeng og hvor mange prosent øker renten med?
@@ -171,3 +183,92 @@ Prosentpoeng: trekk fra. Prosent: del endringen på den gamle renten.
 $$5{,}4 - 4{,}5 = 0{,}9$$
 $$\frac{0{,}9}{4{,}5} \cdot 100 = 0{,}2 \cdot 100 = 20$$
 Renten øker med 0,9 prosentpoeng, som er 20 %.
+
+##### Svar
+[prosentpoeng] tall: 0,9
+[prosent] tall: 20
+
+## Flervalg
+### flervalg-1
+- regel: endring-i-prosentpoeng
+
+Andelen elever som sykler til skolen, øker fra 24 % til 30 %. Hvor mange prosentpoeng har andelen økt med?
+
+- [x] 6 prosentpoeng
+  Riktig. Prosentpoeng er differansen: $30 - 24 = 6$.
+- [ ] 25 prosentpoeng
+  25 er endringen i prosent, $\frac{6}{24} \cdot 100$. Prosentpoeng er bare differansen mellom prosenttallene.
+- [ ] 20 prosentpoeng
+  Du har regnet $\frac{6}{30} \cdot 100$. Spørsmålet gjelder prosentpoeng, og da trekker du bare fra.
+- [ ] 54 prosentpoeng
+  Du har lagt sammen prosenttallene. Endringen er differansen, $30 - 24$.
+
+### flervalg-2
+- regel: endring-i-prosent
+
+Renten på et lån øker fra 2 % til 3 %. Hvor mange prosent har renten økt med?
+
+- [x] 50 %
+  Riktig. $\frac{3 - 2}{2} \cdot 100 = 50$. Renten har økt med 1 prosentpoeng, som er 50 %.
+- [ ] 1 %
+  Renten har økt med 1 prosentpoeng, ikke 1 %. I prosent deler du endringen på den gamle renten.
+- [ ] 33 %
+  Du har delt på den nye renten, $\frac{1}{3}$. Grunnlaget er den gamle renten, 2 %.
+- [ ] 150 %
+  Den nye renten er 150 % av den gamle. Økningen er $150 - 100 = 50$ %.
+
+### flervalg-3
+- regel: endring-i-prosent, endring-i-prosentpoeng
+
+Ledigheten i en kommune går ned fra 5 % til 4 %. Hvilken påstand er riktig?
+
+- [x] Ledigheten gikk ned med 1 prosentpoeng, som er 20 %.
+  Riktig. $5 - 4 = 1$ prosentpoeng, og $\frac{1}{5} \cdot 100 = 20$ %.
+- [ ] Ledigheten gikk ned med 1 %.
+  Nedgangen er 1 prosentpoeng. I prosent er den $\frac{1}{5} \cdot 100 = 20$ %.
+- [ ] Ledigheten gikk ned med 25 %.
+  Du har delt på den nye verdien, $\frac{1}{4}$. Grunnlaget er den gamle verdien, 5 %.
+- [ ] Ledigheten gikk ned med 20 prosentpoeng.
+  20 er endringen i prosent. Endringen i prosentpoeng er differansen, $5 - 4 = 1$.
+
+### flervalg-4
+- regel: promille
+
+Hvor mange prosent er 35 promille?
+
+- [x] $3{,}5$ %
+  Riktig. 1 promille er $0{,}1$ %, så 35 promille er $35 \cdot 0{,}1 = 3{,}5$ %.
+- [ ] 35 %
+  Du har blandet promille og prosent. Promille er tusendeler, så tallet blir ti ganger mindre i prosent.
+- [ ] 350 %
+  Du har ganget med 10. Prosent er hundredeler og promille tusendeler, så du skal dele på 10.
+- [ ] $0{,}35$ %
+  Du har delt på 100. 1 promille er $0{,}1$ %, så du skal dele på 10.
+
+### flervalg-5
+- regel: promilledel
+
+En sandhaug på 2500 kg inneholder 4 promille leire. Hvor mye leire er det i haugen?
+
+- [x] 10 kg
+  Riktig. $\frac{4}{1000} \cdot 2500 = 10$.
+- [ ] 100 kg
+  Du har delt på 100 i stedet for 1000. Da blir svaret ti ganger for stort.
+- [ ] 625 kg
+  Du har delt 2500 på 4. Promille betyr tusendeler, så du skal gange med $\frac{4}{1000}$.
+- [ ] 1 kg
+  Du har delt på 10 000. Promille er tusendeler: $\frac{4}{1000} \cdot 2500 = 10$.
+
+### flervalg-6
+- regel: promilledel, promille
+
+En ring veier 6 gram og består av 750 promille gull. Hvor mange gram gull er det i ringen?
+
+- [x] $4{,}5$ gram
+  Riktig. $\frac{750}{1000} \cdot 6 = 0{,}75 \cdot 6 = 4{,}5$.
+- [ ] 45 gram
+  Du har delt på 100 i stedet for 1000. Ringen veier bare 6 gram, så det kan ikke stemme.
+- [ ] 4500 gram
+  Du har ganget med 750 uten å dele på 1000.
+- [ ] 8 gram
+  Du har delt 6 på $0{,}75$. Delen finner du ved å gange: $0{,}75 \cdot 6$.

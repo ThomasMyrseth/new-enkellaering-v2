@@ -118,6 +118,7 @@ Kvadratroten av $a$ er det positive tallet som ganget med seg selv gir $a$. Røt
 ## Øvingsoppgaver
 ### oving-4: Regn ut uten hjelpemidler
 - nivå: lett
+- regel: kvadratrot
 
 #### a)
 Regn ut $\sqrt{144} - \sqrt{9} \cdot \sqrt{4}$.
@@ -128,8 +129,12 @@ Regn ut hver rot først, og husk at ganging kommer før minus.
 ##### Løsning
 $$\sqrt{144} - \sqrt{9} \cdot \sqrt{4} = 12 - 3 \cdot 2 = 12 - 6 = 6$$
 
+##### Svar
+tall: 6
+
 ### oving-5: Kvadratisk tomt og kubisk kasse
 - nivå: middels
+- regel: kvadratrot, kubikkrot
 
 #### a)
 En kvadratisk tomt har arealet 2025 m². Hvor mange meter gjerde trengs rundt hele tomta?
@@ -141,6 +146,9 @@ Finn sidelengden med kvadratrot. Omkretsen er fire sider.
 $$s = \sqrt{2025} = 45$$
 Sidene er 45 m, og gjerdet blir $4 \cdot 45 = 180$ m.
 
+##### Svar
+tall: 180
+
 #### b)
 En kubeformet kasse rommer 64 liter. Hvor lang er hver kant i centimeter?
 
@@ -150,3 +158,91 @@ En kubeformet kasse rommer 64 liter. Hvor lang er hver kant i centimeter?
 ##### Løsning
 $$V = 64 \text{ dm}^3 \qquad k = \sqrt[3]{64} = 4$$
 Kanten er 4 dm, altså 40 cm.
+
+##### Svar
+tall: 40
+
+## Flervalg
+### flervalg-1
+- regel: kvadratrot
+
+En kvadratisk plen har arealet $81 \text{ m}^2$. Hvor lang er hver side?
+
+- [x] $9$ m
+  Riktig. Arealet er $s^2$, så $s = \sqrt{81} = 9$. Sjekk: $9 \cdot 9 = 81$.
+- [ ] $40{,}5$ m
+  Du har delt arealet på 2. Kvadratroten er ikke en halvering: $40{,}5 \cdot 40{,}5 \neq 81$.
+- [ ] $20{,}25$ m
+  Du har delt arealet på 4. Det er omkretsen som er $4s$. Arealet er $s^2$, så $s = \sqrt{81}$.
+- [ ] $36$ m
+  $36$ m er omkretsen, $4 \cdot 9$. Spørsmålet gjelder lengden av én side.
+
+### flervalg-2
+- regel: rot-av-et-produkt
+
+Regn ut $\sqrt{4 \cdot 49}$.
+
+- [x] $14$
+  Riktig. $\sqrt{4 \cdot 49} = \sqrt{4} \cdot \sqrt{49} = 2 \cdot 7 = 14$.
+- [ ] $9$
+  Du har lagt sammen røttene, $2 + 7$. Roten av et produkt er produktet av røttene: $2 \cdot 7$.
+- [ ] $98$
+  Du har delt $196$ på 2. Kvadratroten av $196$ er $14$, fordi $14 \cdot 14 = 196$.
+- [ ] $196$
+  Du har regnet ut $4 \cdot 49$, men glemt å ta roten.
+
+### flervalg-3
+- regel: rot-av-et-produkt
+
+Regn ut $\sqrt{36 + 64}$.
+
+- [x] $10$
+  Riktig. Legg sammen først: $\sqrt{36 + 64} = \sqrt{100} = 10$.
+- [ ] $14$
+  Du har tatt roten av hvert ledd, $6 + 8$. Regelen for røtter gjelder bare ganging, ikke sum.
+- [ ] $50$
+  Du har delt $100$ på 2. Kvadratroten av $100$ er $10$.
+- [ ] $100$
+  Du har lagt sammen riktig, men glemt å ta roten av $100$.
+
+### flervalg-4
+- regel: rot-av-en-brok
+
+Regn ut $\sqrt{\frac{9}{25}}$.
+
+- [x] $\frac{3}{5}$
+  Riktig. $\sqrt{\frac{9}{25}} = \frac{\sqrt{9}}{\sqrt{25}} = \frac{3}{5}$.
+- [ ] $\frac{3}{25}$
+  Du har tatt roten av telleren og glemt nevneren. Også $\sqrt{25} = 5$.
+- [ ] $\frac{9}{5}$
+  Du har tatt roten av nevneren og glemt telleren. Også $\sqrt{9} = 3$.
+- [ ] $\frac{81}{625}$
+  Du har kvadrert teller og nevner i stedet for å ta roten.
+
+### flervalg-5
+- regel: rot-som-potens
+
+Hva er $16^{\frac{1}{2}}$?
+
+- [x] $4$
+  Riktig. Eksponenten $\frac{1}{2}$ betyr kvadratrot: $16^{\frac{1}{2}} = \sqrt{16} = 4$.
+- [ ] $8$
+  Du har delt 16 på 2. $a^{\frac{1}{2}}$ er $\sqrt{a}$, ikke $\frac{a}{2}$.
+- [ ] $256$
+  Du har kvadrert 16. Eksponenten $\frac{1}{2}$ betyr roten, $2$ ville betydd kvadratet.
+- [ ] $\frac{1}{4}$
+  Det er $16^{-\frac{1}{2}}$. Eksponenten her er positiv, så svaret er $\sqrt{16} = 4$.
+
+### flervalg-6
+- regel: kubikkrot
+
+En kubeformet boks rommer 8 liter. Hvor lang er hver kant?
+
+- [x] $20$ cm
+  Riktig. $8$ liter er $8 \text{ dm}^3$, og $\sqrt[3]{8} = 2$, fordi $2 \cdot 2 \cdot 2 = 8$. Kanten er $2$ dm, altså $20$ cm.
+- [ ] $2$ cm
+  Du har glemt enheten. $1$ liter er $1 \text{ dm}^3$, så kanten er $2$ dm, som er $20$ cm.
+- [ ] Omtrent $2{,}7$ dm
+  Du har delt volumet på 3. Kanten er kubikkroten av volumet: $\sqrt[3]{8} = 2$.
+- [ ] Omtrent $2{,}8$ dm
+  Du har tatt kvadratroten, $\sqrt{8} \approx 2{,}83$. For en kube trenger du kubikkroten, $\sqrt[3]{8} = 2$.
