@@ -19,7 +19,6 @@ export function KursShell({ children, narrow = false }: { children: React.ReactN
     return (
         <main className="min-h-screen w-full min-w-0 bg-slate-200 dark:bg-slate-900">
             <div className="flex flex-col">
-                <KursTopBar />
                 <div
                     className={cn(
                         "mx-auto flex w-full flex-col gap-4 px-4 pb-12 pt-4 sm:px-6 xl:gap-6 xl:px-[clamp(32px,5vw,96px)] xl:pb-[72px] xl:pt-10",
@@ -30,37 +29,6 @@ export function KursShell({ children, narrow = false }: { children: React.ReactN
                 </div>
             </div>
         </main>
-    );
-}
-
-function KursTopBar() {
-    const [state, setState] = useState<"unknown" | "learner" | "out">("unknown");
-    useEffect(() => onSessionChange(() => setState(kursToken() ? "learner" : "out")), []);
-    return (
-        <div className="flex min-h-14 items-center gap-3 border-b border-stone-300 bg-white/70 px-4 py-2 dark:border-stone-800 dark:bg-stone-950/70 sm:px-6 xl:px-[clamp(32px,5vw,96px)]">
-            <Link href="/kurs" className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-stone-900 dark:text-stone-50">
-                Enkel Læring Kurs
-            </Link>
-            <span className="flex-1" />
-            {state === "learner" && (
-                <Button asChild variant="outline" size="sm" className="h-11">
-                    <Link href="/kurs/min-side">Min side</Link>
-                </Button>
-            )}
-            {state === "out" && (
-                <>
-                    <Button asChild variant="ghost" size="sm" className="h-11">
-                        <Link href="/login">Logg inn</Link>
-                    </Button>
-                    <Button asChild variant="secondary" size="sm" className={cn("h-11 rounded-full", DARK)}>
-                        <Link href="/kurs/registrer">
-                            <span className="max-sm:hidden">Lag gratis konto</span>
-                            <span className="sm:hidden">Ny konto</span>
-                        </Link>
-                    </Button>
-                </>
-            )}
-        </div>
     );
 }
 
