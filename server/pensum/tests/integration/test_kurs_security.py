@@ -311,3 +311,53 @@ def test_send_kurs_email_with_key_sends_exactly_the_message(monkeypatch, caplog)
         email_module.send_kurs_email("kari@example.test", "Emne", "<p>body</p>", link)
     assert sent == [{"from": email_module.FROM_EMAIL, "to": ["kari@example.test"], "subject": "Emne", "html": "<p>body</p>"}]
     assert link not in caplog.text and "kari@example.test" not in caplog.text
+
+
+def test_own_address_link_emails_are_capped_per_inbox_silently(env, monkeypatch):
+    """Throwaway Firebase logins with a family's address must not flood that family with link emails. Over the
+    cap the email is dropped, but the answer is the same 201."""
+    monkeypatch.setattr(kurs, "SIGNUP_EMAILS_PER_RECIPIENT_DAILY", 2)
+    family_email = _email(_family(env))
+    codes = [env.client.post("/kurs/signup", json=_own_payload(env.new_id(), family_email),
+                             headers={"X-Forwarded-For": f"203.0.113.{i}"}).status_code for i in range(3)]
+    assert codes == [201, 201, 201]
+    assert len([m for m in env.sent if m["to"] == family_email]) == 2
+
+
+@pytest.mark.parametrize("bad", ["Kari <kari@example.test>", "a@example.test,b@example.test", '"a"@example.test',
+                                 "a b@example.test", "a@example", "a@example..test"])
+def test_parent_email_must_be_a_bare_address(env, bad):
+    from pensum.tests.integration.test_kurs_routes import _signup
+
+    r = _signup(env, env.new_id(), 15, email_parent=bad)
+    assert r.status_code == 400 and r.json["field"] == "email_parent" and env.sent == []
+
+
+def test_plus_tags_share_the_per_recipient_cap(env, monkeypatch):
+    from pensum.tests.integration.test_kurs_routes import _signup
+
+    monkeypatch.setattr(kurs, "SIGNUP_EMAILS_PER_RECIPIENT_DAILY", 1)
+    base = f"inbox-{uuid.uuid4().hex[:8]}"
+    assert _signup(env, env.new_id(), 15, email_parent=f"{base}@example.test").status_code == 201
+    assert _signup(env, env.new_id(), 15, email_parent=f"{base}+2@example.test").status_code == 429
+
+
+def test_parallel_signups_respect_the_ip_cap(env, monkeypatch):
+    """The advisory lock serialises count-then-insert, so 6 parallel signups from one IP send at most the cap."""
+    from pensum.tests.integration.test_kurs_routes import _payload
+
+    monkeypatch.setattr(kurs, "SIGNUP_EMAILS_PER_IP_HOURLY", 2)
+    ip = f"192.0.2.{uuid.uuid4().int % 250}"
+    ids, codes = [env.new_id() for _ in range(6)], []
+    app = env.client.application
+
+    def go(uid):
+        with app.test_client() as c:
+            codes.append(c.post("/kurs/signup", json=_payload(uid, 15), headers={"X-Forwarded-For": ip}).status_code)
+
+    threads = [threading.Thread(target=go, args=(uid,)) for uid in ids]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert sorted(codes) == [201, 201, 429, 429, 429, 429], codes

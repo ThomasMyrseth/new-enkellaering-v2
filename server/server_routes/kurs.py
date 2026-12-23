@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 from firebase_admin import auth
 from flask import Blueprint, jsonify, request
-from sqlalchemy import exists, func, or_, select, update
+from sqlalchemy import bindparam, exists, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from db.gets import is_admin
@@ -42,7 +42,9 @@ SIGNUP_EMAILS_PER_RECIPIENT_DAILY = 3
 SITE_URL = "https://enkellaering.no"
 
 _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{20,100}\Z")
-_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+\Z")
+# A bare address only: no display names, <>, commas or quotes, so what we hash and cap is what Resend sends to.
+_EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\Z")
+KURS_EMAIL_LOCK = 0x6B757273  # pg advisory lock key («kurs») that serialises the email-cap check and insert
 _SUBJECT_RE = re.compile(r"^[a-z0-9-]{1,20}\Z")
 PATCHABLE = {"firstname_student", "lastname_student", "phone_student", "school_year", "subjects", "phone_parent"}
 
@@ -76,7 +78,9 @@ def _client_ip() -> str:
 
 
 def _recipient_hash(email: str) -> str:
-    return hmac.new(config.SECRET_KEY.encode(), email.strip().lower().encode(), hashlib.sha256).hexdigest()
+    """One inbox, one hash: lowercase, and `name+tag@` counts as `name@`."""
+    local, _, domain = email.strip().lower().rpartition("@")
+    return hmac.new(config.SECRET_KEY.encode(), f"{local.split('+', 1)[0]}@{domain}".encode(), hashlib.sha256).hexdigest()
 
 
 def _ip_hash() -> str:
@@ -300,6 +304,8 @@ def signup():
     if emails:
         ip_hash = _ip_hash()
         since = now - timedelta(hours=1)
+        # Without this, parallel signups could all pass the counts before any of them inserts its log row.
+        session.execute(select(func.pg_advisory_xact_lock(KURS_EMAIL_LOCK)))
         # Only emails sent whatever the family match counts (own-address link tokens are stored without an IP hash),
         # so neither the status code nor a later signup's quota can reveal that an address belongs to a family.
         recent = select(func.count()).select_from(KursEmailLog).where(
@@ -318,6 +324,14 @@ def signup():
             if any(not own for *_, own in emails):
                 return jsonify({"error": "For mange registreringer akkurat nå. Prøv igjen om en time."}), 429
             emails = []  # self-managed: drop the own-address link email silently; same 201 with or without a match
+        # Own-address emails (only sent when the login email is a family's) are capped per inbox too, silently, so a
+        # throwaway Firebase account with someone else's address can't be used to flood that family.
+        own_count = select(func.count()).select_from(KursEmailLog).where(
+            KursEmailLog.created_at >= now - timedelta(days=1), KursEmailLog.recipient_hash == bindparam("h"))
+        emails = [
+            e for e in emails
+            if not e[3] or session.scalar(own_count, {"h": _recipient_hash(e[1])}) < SIGNUP_EMAILS_PER_RECIPIENT_DAILY
+        ]
 
     session.add(learner)
     outbox = []
