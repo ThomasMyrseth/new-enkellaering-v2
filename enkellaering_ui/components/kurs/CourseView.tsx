@@ -103,6 +103,8 @@ export function CourseView({ course }: { course: CourseOutline }) {
                             <span className={cn("inline-flex h-9 items-center rounded-md px-3 text-sm font-medium", YELLOW)}>Fortsett</span>
                         </Link>
                     )}
+                    {/* AccordionTrigger renders h3s: keep the outline h1 > h2 > h3 */}
+                    <h2 className="sr-only">Kapitler</h2>
                     <Accordion type="multiple" value={open} onValueChange={setOpen} className="flex flex-col gap-2">
                         {course.chapters.map((ch, ci) => {
                             const started = ch.topics.filter((t) => mastery(ch.id, t.id) !== null).length;

@@ -58,6 +58,7 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 ## Enkel Læring Kurs: accounts (`server/server_routes/kurs.py`)
 
 - [ ] `DELETE /kurs/me` returns 200 `{"message": …}`; `docs/kurs-api-contract.md:109` says 204 with no body. The frontend (`apiFetch`) handles both, so pick one and align the doc or the route (`server/server_routes/kurs.py` `delete_me`).
+- [ ] `GET /kurs/progress` lists all 13 subjects, also those the learner never chose or started. Min side now filters them to the chosen subjects plus any with `topics_started > 0`. Decide whether the route should filter instead, and say so in the contract.
 
 Launch gates (spec `docs/superpowers/specs/2026-12-23-kurs-design.md`, build order G):
 - [ ] **Deploy order:** run `alembic upgrade head` on production before deploying the backend: migrations `d1e2f3a4b5c6` (`learners`, `kurs_attempts`, `kurs_tokens`) and `e2f3a4b5c6d7` (`kurs_email_log`). The new `/login` queries `learners`, so without the table every parent login fails with 500.
@@ -99,6 +100,11 @@ Follow-ups:
 
 - [ ] The lesson Video tab has no chapter list: the prototype showed chapter chips («0:38 Hvorfor den virker»). Needs chapter starts (from `video/media/chapters/*.json`) in the lesson data; then render them as buttons that restart the embed at that second.
 - [ ] Practice state is per page visit: after a reload, Flervalg starts at question 1, tries reset and the tab counts show 0. If that annoys learners, add the learner's latest result per question/part to `GET /kurs/<fag>/<kap>/<tema>` and seed the panels from it.
+- [ ] «Lever» in exam training (`components/kurs/ExamView.tsx`) submits right away, even with unanswered tasks. Consider an AlertDialog («2 oppgaver er ikke besvart. Levere likevel?») when any are empty.
+- [ ] The Video tab and the «Se video» buttons are untested in the browser: no KB rule has a `video_url` yet. Check them at 390 px and desktop once the first video links are in the KB.
+- [ ] The mastery dots in the lesson header (`LessonView.tsx`, `lesson.mastery`) only update after a reload, not after a right answer.
+- [ ] A `pending_parent` learner only learns that practice is closed after pressing «Sjekk» (403). Show «Venter på samtykke fra foresatt» on the Flervalg/Oppgaver tabs up front (needs `status` from `/kurs/me` or the lesson JSON).
+- [ ] `Card` in `components/kurs/ui.tsx` is a hand-rolled copy of `components/ui/card.tsx`. Build it on the shadcn Card when the kurs styles settle.
 - [ ] Self-rating values differ: the API contract (`docs/kurs-api-contract.md`) uses `ok|partly|no`, `server/db/models/learner.py` stores `fikk-det-til|delvis|ikke`. Map them in the route, or switch the frontend to the DB values in one change.
 
 ## UI (older pages)

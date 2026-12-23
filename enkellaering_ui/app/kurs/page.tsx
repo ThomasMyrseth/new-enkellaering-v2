@@ -30,7 +30,7 @@ export default async function KursPage() {
                         <Card key={title} className="flex-row items-start">
                             <Icon className="size-7 shrink-0 text-amber-800 dark:text-amber-300" aria-hidden />
                             <div className="flex flex-col gap-1">
-                                <h3 className="text-lg font-semibold">{title}</h3>
+                                <h2 className="text-lg font-semibold">{title}</h2>
                                 <p className="text-sm text-stone-600 dark:text-stone-400">{text}</p>
                             </div>
                         </Card>
