@@ -102,6 +102,7 @@ En ligning sier at to uttrykk er like store. Å løse ligningen er å finne den 
 ## Øvingsoppgaver
 ### oving-1: Enkle ligninger
 - nivå: lett
+- regel: gjor-det-samme-pa-begge-sider, del-pa-tallet-foran-x
 
 #### a)
 Løs ligningene $x + 12 = 30$, $x - 5 = 9$ og $6x = 42$.
@@ -114,8 +115,14 @@ $$x + 12 = 30 \;\Rightarrow\; x = 18$$
 $$x - 5 = 9 \;\Rightarrow\; x = 14$$
 $$6x = 42 \;\Rightarrow\; x = 7$$
 
+##### Svar
+[x + 12 = 30] løsninger: 18
+[x − 5 = 9] løsninger: 14
+[6x = 42] løsninger: 7
+
 ### oving-2: Ligninger i to steg
 - nivå: middels
+- regel: gjor-det-samme-pa-begge-sider, del-pa-tallet-foran-x, sett-prove
 
 #### a)
 Løs $3x + 5 = 26$ og sett prøve.
@@ -127,6 +134,9 @@ Trekk først fra 5 på begge sider. Del så på 3.
 $$3x + 5 = 26 \;\Rightarrow\; 3x = 21 \;\Rightarrow\; x = 7$$
 Prøve: $3 \cdot 7 + 5 = 21 + 5 = 26$. Det stemmer.
 
+##### Svar
+løsninger: 7
+
 #### b)
 Løs $\frac{x}{4} - 2 = 3$.
 
@@ -135,3 +145,105 @@ Legg til 2 på begge sider. Hvilket tall delt på 4 gir 5?
 
 ##### Løsning
 $$\frac{x}{4} - 2 = 3 \;\Rightarrow\; \frac{x}{4} = 5 \;\Rightarrow\; x = 20$$
+
+##### Svar
+løsninger: 20
+
+## Flervalg
+### flervalg-1
+- regel: gjor-det-samme-pa-begge-sider
+
+Løs $x - 5 = 9$.
+
+- [x] $x = 14$
+  Riktig. Legg til $5$ på begge sider: $x = 9 + 5 = 14$. Prøve: $14 - 5 = 9$.
+- [ ] $x = 4$
+  Du har trukket fra $5$. Det står $-5$ sammen med $x$, så du gjør det motsatte og legger til $5$.
+- [ ] $x = -4$
+  Du har regnet $5 - 9$. Legg til $5$ på begge sider: $x = 9 + 5 = 14$.
+- [ ] $x = 9$
+  Du har lagt til $5$ bare på venstre side. Gjør det samme på begge sider: $x = 9 + 5 = 14$.
+
+### flervalg-2
+- regel: gjor-det-samme-pa-begge-sider
+
+Løs $x + 12 = 30$.
+
+- [x] $x = 18$
+  Riktig. Trekk fra $12$ på begge sider: $x = 30 - 12 = 18$.
+- [ ] $x = 42$
+  Du har lagt til $12$. Det står $+12$ sammen med $x$, så du trekker fra $12$ på begge sider.
+- [ ] $x = 30$
+  Du har tatt bort $12$ bare på venstre side. Da tipper vekten. Trekk fra $12$ på begge sider: $x = 18$.
+- [ ] $x = 2{,}5$
+  Du har delt $30$ på $12$. Det står $x + 12$, ikke $12x$. Trekk fra $12$: $x = 18$.
+
+### flervalg-3
+- regel: del-pa-tallet-foran-x
+
+Løs $4x = 28$.
+
+- [x] $x = 7$
+  Riktig. Del begge sider på $4$: $x = \frac{28}{4} = 7$. Prøve: $4 \cdot 7 = 28$.
+- [ ] $x = 24$
+  Du har trukket fra $4$. Men $4x$ betyr $4 \cdot x$, så du må dele på $4$.
+- [ ] $x = 112$
+  Du har ganget med $4$. Det motsatte av å gange med $4$ er å dele på $4$.
+- [ ] $x = 32$
+  Du har lagt til $4$. $4x$ betyr $4 \cdot x$, så du deler begge sider på $4$.
+
+### flervalg-4
+- regel: del-pa-tallet-foran-x
+
+Løs $3x + 5 = 26$.
+
+- [x] $x = 7$
+  Riktig. Trekk fra $5$: $3x = 21$. Del på $3$: $x = 7$.
+- [ ] $x = 18$
+  Du har trukket fra $3$ i stedet for å dele på $3$. Fra $3x = 21$ får du $x = \frac{21}{3} = 7$.
+- [ ] $x = 63$
+  Du har ganget $21$ med $3$. Fra $3x = 21$ deler du på $3$: $x = 7$.
+- [ ] $x = \frac{31}{3}$
+  Du har lagt til $5$ i stedet for å trekke fra. Det står $+5$, så du trekker fra $5$ på begge sider: $3x = 21$.
+
+### flervalg-5
+- regel: del-pa-tallet-foran-x
+
+Løs $\frac{x}{4} - 2 = 3$.
+
+- [x] $x = 20$
+  Riktig. Legg til $2$: $\frac{x}{4} = 5$. Gang med $4$: $x = 20$.
+- [ ] $x = \frac{5}{4}$
+  Du har delt $5$ på $4$. Her er $x$ delt på $4$, så du ganger med $4$: $x = 5 \cdot 4 = 20$.
+- [ ] $x = 4$
+  Du har trukket fra $2$ i stedet for å legge til. Fra $\frac{x}{4} - 2 = 3$ får du $\frac{x}{4} = 5$.
+- [ ] $x = 12$
+  Du har glemt $-2$ og regnet $3 \cdot 4$. Legg først til $2$: $\frac{x}{4} = 5$, så $x = 20$.
+
+### flervalg-6
+- regel: sett-prove
+
+Hvilket tall er løsningen av $5x - 4 = 21$? Sett prøve.
+
+- [x] $x = 5$
+  Riktig. Prøve: $5 \cdot 5 - 4 = 25 - 4 = 21$. Begge sider er $21$.
+- [ ] $x = 3{,}4$
+  Prøve: $5 \cdot 3{,}4 - 4 = 13$, ikke $21$. Du har trukket fra $4$ i stedet for å legge til.
+- [ ] $x = 25$
+  Prøve: $5 \cdot 25 - 4 = 121$, ikke $21$. Du har funnet $5x = 25$, men glemt å dele på $5$.
+- [ ] $x = 125$
+  Prøve: $5 \cdot 125 - 4 = 621$, ikke $21$. Fra $5x = 25$ deler du på $5$.
+
+### flervalg-7
+- regel: sett-prove
+
+Ole løste $6x = 42$ og fikk $x = 36$. Han setter prøve. Hva viser prøven?
+
+- [x] $6 \cdot 36 = 216$, så svaret er feil.
+  Riktig. Venstre side blir $216$, men høyre side er $42$. Riktig svar er $x = 7$, for $6 \cdot 7 = 42$.
+- [ ] $36 + 6 = 42$, så svaret er riktig.
+  $6x$ betyr $6 \cdot x$, ikke $x + 6$. Sett inn i ligningen slik den står: $6 \cdot 36 = 216$.
+- [ ] $42 - 36 = 6$, så svaret er riktig.
+  Dette er ingen prøve. Sett løsningen inn for $x$ i ligningen: $6 \cdot 36 = 216$, og det er ikke $42$.
+- [ ] $6 \cdot 36 = 42$, så svaret er riktig.
+  Regn ut venstre side nøye: $6 \cdot 36 = 216$. Det er ikke $42$, så svaret er feil.

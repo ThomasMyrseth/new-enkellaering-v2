@@ -102,6 +102,7 @@ Et budsjett er en plan for inntekter og utgifter, og et regnskap viser hva som f
 ## Øvingsoppgaver
 ### oving-3: Budsjett for klassetur
 - nivå: middels
+- regel: budsjett
 
 #### a)
 7B lager budsjett for en klassetur med 25 elever.
@@ -128,8 +129,12 @@ $$\text{utgifter} = 4800 + 25 \cdot 120 = 4800 + 3000 = 7800$$
 $$9300 - 7800 = 1500$$
 Klassen får et overskudd på 1 500 kr.
 
+##### Svar
+[resultat (kr), minus = underskudd] tall: 1500
+
 ### oving-4: Hvilket tilbud er best?
 - nivå: vanskelig
+- regel: pris-etter-rabatt, 3-for-2
 
 #### a)
 Butikk A selger brus til 24 kr per flaske med tilbudet «3 for 2». Butikk B selger den samme brusen til 22 kr per flaske med $25\,\%$ rabatt. Du skal kjøpe 6 flasker. Hvor er det billigst?
@@ -141,6 +146,10 @@ I butikk A betaler du for 4 av 6 flasker. I butikk B koster én flaske $75\,\%$ 
 $$\text{A}: \; 4 \cdot 24 = 96 \qquad \text{B}: \; 6 \cdot 0{,}75 \cdot 22 = 6 \cdot 16{,}50 = 99$$
 Butikk A er billigst for 6 flasker, med 96 kr mot 99 kr.
 
+##### Svar
+[butikk A (kr)] tall: 96
+[butikk B (kr)] tall: 99
+
 #### b)
 Hva hvis du bare skal ha 4 flasker? Vurder om svaret i a) gjelder alltid.
 
@@ -151,3 +160,106 @@ Hva hvis du bare skal ha 4 flasker? Vurder om svaret i a) gjelder alltid.
 I A betaler du for 2 av de første 3 og full pris for den fjerde:
 $$\text{A}: \; 2 \cdot 24 + 24 = 72 \qquad \text{B}: \; 4 \cdot 16{,}50 = 66$$
 Nå er butikk B billigst. Hvilket tilbud som er best, avhenger av hvor mange flasker du kjøper.
+
+##### Svar
+[butikk A (kr)] tall: 72
+[butikk B (kr)] tall: 66
+
+## Flervalg
+### flervalg-1
+- regel: budsjett
+
+En klasse har $9\,300$ kr i inntekter og $7\,800$ kr i utgifter. Hva blir resultatet?
+
+- [x] $1\,500$ kr i overskudd
+  Riktig. $9\,300 - 7\,800 = 1\,500$. Resultatet er positivt, så det er et overskudd.
+- [ ] $-1\,500$ kr, altså underskudd
+  Du har trukket inntektene fra utgiftene. Det er utgiftene som trekkes fra inntektene: $9\,300 - 7\,800 = 1\,500$.
+- [ ] $17\,100$ kr i overskudd
+  Du har lagt sammen inntekter og utgifter. Utgiftene skal trekkes fra.
+- [ ] $2\,500$ kr i overskudd
+  Du har regnet feil i subtraksjonen. $9\,300 - 7\,800 = 1\,500$. Kontroll: $7\,800 + 1\,500 = 9\,300$.
+
+### flervalg-2
+- regel: budsjett
+
+Du får $300$ kr og bruker $350$ kr. Hva er resultatet?
+
+- [x] $-50$ kr
+  Riktig. $300 - 350 = -50$. Resultatet er negativt, så du har et underskudd på $50$ kr.
+- [ ] $50$ kr
+  Du har trukket inntektene fra utgiftene. Da ser underskuddet ut som et overskudd. $300 - 350 = -50$.
+- [ ] $650$ kr
+  Du har lagt sammen. Utgiftene skal trekkes fra inntektene.
+- [ ] $-350$ kr
+  Du har bare tatt med utgiftene. Inntektene skal også med: $300 - 350 = -50$.
+
+### flervalg-3
+- regel: pris-etter-rabatt
+
+En flaske brus koster $22$ kr. Butikken gir $25\,\%$ rabatt. Hva er den nye prisen?
+
+- [x] $16{,}50$ kr
+  Riktig. Rabatten er $\frac{25}{100} \cdot 22 = 5{,}50$ kr, og $22 - 5{,}50 = 16{,}50$.
+- [ ] $5{,}50$ kr
+  Det er rabatten. Den nye prisen er den gamle prisen minus rabatten: $22 - 5{,}50 = 16{,}50$.
+- [ ] $-3$ kr
+  Du har trukket prosenttallet rett fra prisen. Finn først hvor mange kroner $25\,\%$ er: $5{,}50$ kr.
+- [ ] $21{,}75$ kr
+  Du har trukket fra $0{,}25$ kr. $25\,\%$ av $22$ kr er $5{,}50$ kr, ikke $0{,}25$ kr.
+
+### flervalg-4
+- regel: pris-etter-rabatt
+
+En jakke koster $400$ kr. Du får $25\,\%$ rabatt. Hvor mye betaler du?
+
+- [x] $300$ kr
+  Riktig. Rabatten er $\frac{25}{100} \cdot 400 = 100$ kr, og $400 - 100 = 300$.
+- [ ] $100$ kr
+  Det er rabatten. Du betaler resten: $400 - 100 = 300$ kr.
+- [ ] $375$ kr
+  Du har trukket fra $25$ kr. Rabatten er $25\,\%$ av $400$ kr, altså $100$ kr.
+- [ ] $16$ kr
+  Du har regnet $400 : 25$. Rabatten er $\frac{25}{100} \cdot 400 = 100$ kr.
+
+### flervalg-5
+- regel: pris-etter-rabatt
+
+Med $25\,\%$ rabatt, hvor mange prosent av den gamle prisen betaler du?
+
+- [x] $75\,\%$
+  Riktig. $100\,\% - 25\,\% = 75\,\%$. Du kan regne den nye prisen som $0{,}75$ ganger den gamle.
+- [ ] $25\,\%$
+  Det er rabatten, delen du slipper å betale. Du betaler resten: $75\,\%$.
+- [ ] $125\,\%$
+  Du har lagt til rabatten. En rabatt gjør prisen lavere: $100\,\% - 25\,\% = 75\,\%$.
+- [ ] $100\,\%$
+  Uten rabatt betaler du $100\,\%$. Med $25\,\%$ rabatt betaler du $75\,\%$.
+
+### flervalg-6
+- regel: 3-for-2
+
+Brus koster $24$ kr per flaske. Butikken har «3 for 2». Hva koster hver flaske når du kjøper tre?
+
+- [x] $16$ kr
+  Riktig. Du betaler $2 \cdot 24 = 48$ kr for tre flasker, og $\frac{48}{3} = 16$.
+- [ ] $8$ kr
+  Du har delt $24$ på $3$. Du betaler for to flasker: $\frac{2 \cdot 24}{3} = 16$.
+- [ ] $48$ kr
+  Det er det du betaler for alle tre. Del på $3$ for å finne prisen per flaske: $16$ kr.
+- [ ] $12$ kr
+  Du har delt $24$ på $2$. Du betaler $48$ kr for tre flasker: $\frac{48}{3} = 16$.
+
+### flervalg-7
+- regel: 3-for-2
+
+Brus koster $24$ kr per flaske med «3 for 2». Du kjøper $4$ flasker. Hva betaler du?
+
+- [x] $72$ kr
+  Riktig. Tilbudet gjelder de første tre: $2 \cdot 24 = 48$. Den fjerde koster full pris: $48 + 24 = 72$.
+- [ ] $64$ kr
+  Du har brukt tilbudsprisen $16$ kr på alle fire. Den fjerde flasken er ikke med i en hel gruppe på tre.
+- [ ] $48$ kr
+  Da har du betalt for bare to flasker og fått fire. Den fjerde koster full pris: $48 + 24 = 72$.
+- [ ] $96$ kr
+  Det er full pris for fire flasker. Tilbudet gjelder for de første tre: $48 + 24 = 72$.

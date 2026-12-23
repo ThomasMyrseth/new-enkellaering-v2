@@ -98,6 +98,7 @@ Det samme tallet kan skrives som brøk, desimaltall og prosent. Eleven bør kunn
 ## Øvingsoppgaver
 ### oving-5: Fyll ut tabellen
 - nivå: middels
+- regel: brok-til-desimaltall, desimaltall-til-prosent, prosent-til-brok
 
 #### a)
 Fyll ut tabellen.
@@ -120,8 +121,19 @@ Gjør brøkene om til hundredeler. Prosent til desimaltall: del på 100.
 | $\frac{2}{25}$ | $0{,}08$ | $8\,\%$ |
 | $\frac{7}{20}$ | $0{,}35$ | $35\,\%$ |
 
+##### Svar
+[1/4 som desimaltall] tall: 0,25
+[1/4 i prosent (%)] tall: 25
+[0,6 som brøk] uttrykk: 3/5
+[0,6 i prosent (%)] tall: 60
+[8 % som brøk] uttrykk: 2/25
+[8 % som desimaltall] tall: 0,08
+[7/20 som desimaltall] tall: 0,35
+[7/20 i prosent (%)] tall: 35
+
 ### oving-6: Hvem fikk best resultat?
 - nivå: vanskelig
+- regel: brok-til-desimaltall, desimaltall-til-prosent
 
 #### a)
 Ida fikk 17 av 20 poeng på en prøve. Jonas fikk 21 av 25 poeng på en annen prøve. Sara fikk $84\,\%$ riktig. Hvem gjorde det best? Forklar hvordan du tenkte.
@@ -132,3 +144,106 @@ Gjør resultatene om til samme form, for eksempel prosent.
 ##### Løsning
 $$\frac{17}{20} = \frac{85}{100} = 85\,\% \qquad \frac{21}{25} = \frac{84}{100} = 84\,\%$$
 Ida gjorde det best med $85\,\%$. Jonas og Sara fikk like godt resultat, $84\,\%$. Vi kan ikke sammenligne antall poeng direkte, fordi prøvene hadde ulikt antall poeng.
+
+##### Svar
+[Ida (%)] tall: 85
+[Jonas (%)] tall: 84
+
+## Flervalg
+### flervalg-1
+- regel: brok-til-desimaltall
+
+Hva er $\frac{2}{5}$ som desimaltall?
+
+- [x] $0{,}4$
+  Riktig. Del telleren på nevneren: $2 : 5 = 0{,}4$. Du kan også utvide: $\frac{2}{5} = \frac{4}{10} = 0{,}4$.
+- [ ] $2{,}5$
+  Du har regnet $5 : 2$. Telleren er mindre enn nevneren, så svaret må være mindre enn $1$.
+- [ ] $0{,}25$
+  Du har skrevet tallene etter hverandre etter komma. En brøk er en deling: $2 : 5 = 0{,}4$.
+- [ ] $0{,}2$
+  Du har lest $2$ som tideler. Det gjelder bare når nevneren er $10$. Utvid først: $\frac{2}{5} = \frac{4}{10} = 0{,}4$.
+
+### flervalg-2
+- regel: brok-til-desimaltall
+
+Hva er $\frac{7}{20}$ som desimaltall?
+
+- [x] $0{,}35$
+  Riktig. Gang teller og nevner med $5$: $\frac{7}{20} = \frac{35}{100} = 0{,}35$.
+- [ ] $2{,}86$
+  Du har regnet $20 : 7$. Det er telleren, $7$, som skal deles på nevneren, $20$.
+- [ ] $0{,}07$
+  Du har ganget bare nevneren med $5$ og fått $\frac{7}{100}$. Telleren må også ganges med $5$: $\frac{35}{100}$.
+- [ ] $0{,}7$
+  Det er $\frac{7}{10}$. Nevneren er $20$, så hver del er halvparten så stor: $\frac{7}{20} = 0{,}35$.
+
+### flervalg-3
+- regel: desimaltall-til-prosent
+
+Skriv $0{,}6$ i prosent.
+
+- [x] $60\,\%$
+  Riktig. Gang med $100$: $0{,}6 = 0{,}60 = 60\,\%$.
+- [ ] $6\,\%$
+  Du har flyttet kommaet bare én plass. Fyll på med en null: $0{,}6 = 0{,}60 = 60\,\%$.
+- [ ] $0{,}6\,\%$
+  Du har satt prosenttegnet bak uten å gange med $100$. $0{,}6\,\%$ er mye mindre enn $0{,}6$.
+- [ ] $600\,\%$
+  Du har flyttet kommaet tre plasser. Prosent er hundredeler, så du flytter to plasser: $60\,\%$.
+
+### flervalg-4
+- regel: desimaltall-til-prosent
+
+Skriv $0{,}375$ i prosent.
+
+- [x] $37{,}5\,\%$
+  Riktig. $0{,}375 \cdot 100 = 37{,}5$, så $0{,}375 = 37{,}5\,\%$.
+- [ ] $3{,}75\,\%$
+  Du har flyttet kommaet bare én plass. Ganger du med $100$, flytter kommaet to plasser til høyre.
+- [ ] $375\,\%$
+  Du har flyttet kommaet tre plasser. $375\,\%$ er mer enn det hele, men $0{,}375$ er mindre enn $1$.
+- [ ] $0{,}375\,\%$
+  Du har satt prosenttegnet bak uten å gange med $100$. Riktig er $37{,}5\,\%$.
+
+### flervalg-5
+- regel: prosent-til-brok
+
+Skriv $40\,\%$ som en brøk, forkortet så mye som mulig.
+
+- [x] $\frac{2}{5}$
+  Riktig. $40\,\% = \frac{40}{100}$. Del teller og nevner på $20$: $\frac{2}{5}$.
+- [ ] $\frac{4}{10}$
+  Brøken er riktig, men den kan forkortes mer. Del på $2$ en gang til: $\frac{2}{5}$.
+- [ ] $\frac{40}{10}$
+  Prosent er hundredeler, så nevneren skal være $100$. $\frac{40}{10} = 4$, og det er $400\,\%$.
+- [ ] $\frac{1}{4}$
+  $\frac{1}{4}$ er $25\,\%$. For $40\,\%$ skriver du $\frac{40}{100}$ og forkorter til $\frac{2}{5}$.
+
+### flervalg-6
+- regel: prosent-til-brok
+
+Skriv $8\,\%$ som en brøk, forkortet så mye som mulig.
+
+- [x] $\frac{2}{25}$
+  Riktig. $8\,\% = \frac{8}{100}$. Del teller og nevner på $4$: $\frac{2}{25}$.
+- [ ] $\frac{4}{50}$
+  Du har delt på $2$. Brøken kan forkortes mer: del på $2$ en gang til, så får du $\frac{2}{25}$.
+- [ ] $\frac{4}{5}$
+  Du har brukt $10$ som nevner: $\frac{8}{10} = \frac{4}{5}$. Prosent er hundredeler, så start med $\frac{8}{100}$.
+- [ ] $\frac{1}{8}$
+  $\frac{1}{8}$ er $12{,}5\,\%$. Prosent betyr «av hundre», så $8\,\% = \frac{8}{100} = \frac{2}{25}$.
+
+### flervalg-7
+- regel: brok-til-desimaltall, desimaltall-til-prosent
+
+Hva er $\frac{2}{3}$ i prosent, avrundet til én desimal?
+
+- [x] $66{,}7\,\%$
+  Riktig. $2 : 3 = 0{,}666\ldots \approx 66{,}7\,\%$. Sifferet etter er $6$, så du runder opp.
+- [ ] $66{,}6\,\%$
+  Du har kuttet av i stedet for å runde av. Neste siffer er $6$, så du runder opp til $66{,}7\,\%$.
+- [ ] $150\,\%$
+  Du har regnet $3 : 2$. Det er telleren som skal deles på nevneren: $2 : 3 \approx 0{,}667$.
+- [ ] $0{,}67\,\%$
+  Du har glemt å gange med $100$. $0{,}67$ er det samme som $67\,\%$, ikke $0{,}67\,\%$.

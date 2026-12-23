@@ -98,6 +98,7 @@ Et overslag er en rask, omtrentlig utregning med avrundede tall. Det brukes til 
 ## Øvingsoppgaver
 ### oving-1: Har du nok penger?
 - nivå: lett
+- regel: rund-av-til-tall-som-er-lette-a-regne-med
 
 #### a)
 Du vil kjøpe 4 bøker som koster 189 kr per bok, og en penn til 29 kr. Du har 800 kr. Gjør et overslag: har du nok penger? Regn så ut nøyaktig.
@@ -110,8 +111,12 @@ Overslag: $4 \cdot 190 + 30 = 790$. Siden vi rundet opp, er den riktige prisen l
 $$4 \cdot 189 + 29 = 756 + 29 = 785$$
 Det koster 785 kr.
 
+##### Svar
+[nøyaktig pris (kr)] tall: 785
+
 ### oving-2: Liten eller stor pakke?
 - nivå: middels
+- regel: pris-per-enhet
 
 #### a)
 En pakke med 400 g kaffe koster 32 kr. En pakke med 1,5 kg koster 105 kr. Hvilken pakke er billigst per kilogram?
@@ -122,3 +127,106 @@ Gjør gram om til kilogram: $400$ g $= 0{,}4$ kg.
 ##### Løsning
 $$\frac{32}{0{,}4} = 80 \qquad \frac{105}{1{,}5} = 70$$
 Den lille pakken koster 80 kr per kg, og den store koster 70 kr per kg. Den store pakken er billigst per kilogram, men bare hvis du får brukt opp kaffen.
+
+##### Svar
+[liten pakke (kr per kg)] tall: 80
+[stor pakke (kr per kg)] tall: 70
+
+## Flervalg
+### flervalg-1
+- regel: rund-av-til-tall-som-er-lette-a-regne-med
+
+Seks pakker kjeks koster $49{,}90$ kr per pakke. Hvilket overslag er best?
+
+- [x] $50 \cdot 6 = 300$
+  Riktig. $49{,}90$ er bare $10$ øre fra $50$, så overslaget blir nær det nøyaktige svaret, $299{,}40$ kr.
+- [ ] $40 \cdot 6 = 240$
+  Du har rundet $49{,}90$ ned til $40$. Det er nesten $10$ kr feil per pakke. Rund til nærmeste tall som er lett, $50$.
+- [ ] $100 \cdot 6 = 600$
+  Du har rundet av for mye. Overslaget blir dobbelt så stort som det riktige svaret. Rund til $50$.
+- [ ] $50 + 6 = 56$
+  Du har lagt sammen. Seks pakker betyr seks ganger prisen: $50 \cdot 6 = 300$.
+
+### flervalg-2
+- regel: rund-av-til-tall-som-er-lette-a-regne-med
+
+Du kjøper $4$ bøker som koster $189$ kr per bok. Hvilket overslag er best?
+
+- [x] $760$ kr
+  Riktig. Rund $189$ av til $190$: $4 \cdot 190 = 760$. Nøyaktig er det $756$ kr.
+- [ ] $400$ kr
+  Du har rundet $189$ ned til $100$. Det er altfor langt unna. Rund til $190$.
+- [ ] $193$ kr
+  Du har lagt sammen $189$ og $4$. Fire bøker betyr fire ganger prisen: $4 \cdot 190 = 760$.
+- [ ] $7\,600$ kr
+  Du har fått en null for mye. $4 \cdot 190 = 760$. Et svar ti ganger for stort betyr ofte en ekstra null.
+
+### flervalg-3
+- regel: rund-av-i-hver-sin-retning-nar-du-legger-sammen
+
+Gjør et overslag over $198 + 403$.
+
+- [x] $600$
+  Riktig. Rund $198$ opp til $200$ og $403$ ned til $400$: $200 + 400 = 600$. Nøyaktig er det $601$.
+- [ ] $700$
+  Du har rundet $403$ opp til $500$. Det er nesten $100$ for mye. Rund til nærmeste hundre: $400$.
+- [ ] $500$
+  Du har rundet $198$ ned til $100$. Det er nesten $100$ for lite. Rund til nærmeste hundre: $200$.
+- [ ] $6\,000$
+  Du har fått en null for mye. $200 + 400 = 600$.
+
+### flervalg-4
+- regel: rund-av-i-hver-sin-retning-nar-du-legger-sammen
+
+Du skal betale $312$ kr og $489$ kr. Hvilket overslag ligger nærmest det riktige svaret?
+
+- [x] $300 + 500 = 800$
+  Riktig. $312$ rundes ned og $489$ rundes opp. Feilene jevner seg nesten ut. Nøyaktig er det $801$ kr.
+- [ ] $400 + 500 = 900$
+  Du har rundet begge opp. Da blir overslaget nesten $100$ kr for høyt.
+- [ ] $300 + 400 = 700$
+  Du har rundet begge ned. Da blir overslaget omtrent $100$ kr for lavt.
+- [ ] $500 + 500 = 1\,000$
+  Du har rundet $312$ opp til $500$. Det er nesten $200$ for mye. Rund til nærmeste hundre.
+
+### flervalg-5
+- regel: pris-per-enhet
+
+En pakke med $400$ g kaffe koster $32$ kr. Hva er prisen per kilogram?
+
+- [x] $80$ kr per kg
+  Riktig. $400$ g er $0{,}4$ kg, og $\frac{32}{0{,}4} = 80$.
+- [ ] $0{,}08$ kr per kg
+  Du har delt på $400$ gram. Det er prisen per gram. Gjør om til kilogram først: $\frac{32}{0{,}4} = 80$.
+- [ ] $12{,}8$ kr per kg
+  Du har ganget $32$ med $0{,}4$. Pris per kg er prisen delt på antall kg: $\frac{32}{0{,}4} = 80$.
+- [ ] $8$ kr per kg
+  Du har delt på $4$ i stedet for $0{,}4$. $400$ g er $0{,}4$ kg: $\frac{32}{0{,}4} = 80$.
+
+### flervalg-6
+- regel: pris-per-enhet
+
+Hvilken pakke ris er billigst per kilogram?
+
+- [x] $3$ kg for $120$ kr
+  Riktig. $\frac{120}{3} = 40$ kr per kg. De andre koster $45$, $50$ og $50$ kr per kg.
+- [ ] $2$ kg for $90$ kr
+  $\frac{90}{2} = 45$ kr per kg. Det er dyrere enn $\frac{120}{3} = 40$ kr per kg.
+- [ ] $0{,}5$ kg for $25$ kr
+  Denne har lavest pris, men du får lite ris. $\frac{25}{0{,}5} = 50$ kr per kg.
+- [ ] $1{,}5$ kg for $75$ kr
+  $\frac{75}{1{,}5} = 50$ kr per kg. Det er dyrere enn $40$ kr per kg.
+
+### flervalg-7
+- regel: rund-av-til-tall-som-er-lette-a-regne-med
+
+Du har $800$ kr. Du vil kjøpe $4$ bøker til $189$ kr og en penn til $29$ kr. Hvilket overslag viser at pengene holder?
+
+- [x] $4 \cdot 190 + 30 = 790$
+  Riktig. Du har rundet opp, så den riktige prisen er enda lavere enn $790$ kr. Pengene holder.
+- [ ] $4 \cdot 180 + 20 = 740$
+  Du har rundet ned. Da er den riktige prisen høyere enn $740$ kr, så du vet ikke sikkert om pengene holder.
+- [ ] $4 \cdot 200 + 30 = 830$
+  Du har rundet opp, men så mye at overslaget blir over $800$ kr. Da vet du ikke om pengene holder. Rund til $190$.
+- [ ] $4 + 190 + 30 = 224$
+  Du har lagt til $4$ i stedet for å gange. Fire bøker koster $4 \cdot 190$.

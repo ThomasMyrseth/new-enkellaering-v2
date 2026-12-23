@@ -96,6 +96,7 @@ Med noen få linjer kode kan et program finne gjennomsnitt, median og største v
 ## Øvingsoppgaver
 ### oving-3: Les programmet
 - nivå: middels
+- regel: gjennomsnitt-i-python, plassen-til-medianen
 
 #### a)
 Hva skriver programmet ut?
@@ -114,8 +115,13 @@ Summen er 42, og antallet er 7, så første linje gir gjennomsnittet:
 $$\frac{42}{7} = 6$$
 Python skriver `6.0`. Sortert liste: `[2, 4, 5, 6, 7, 9, 9]`. Plass 3 (fra 0) er `6`, som er medianen.
 
+##### Svar
+[første linje] tall: 6
+[andre linje] tall: 6
+
 ### oving-4: Finn feilen i programmet
 - nivå: vanskelig
+- regel: gjennomsnitt-i-python
 
 #### a)
 En elev vil finne den største verdien i en liste med temperaturer:
@@ -142,3 +148,102 @@ storst = data[0]
 ```
 
 Da skriver programmet ut `-1`. Testen viser at et program bør prøves med negative tall også.
+
+##### Svar
+[programmet skriver ut] tall: 0
+[riktig største verdi] tall: -1
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnitt-i-python
+
+Hva skriver programmet ut?
+
+```python
+data = [3, 8, 5, 6, 3]
+print(sum(data) / len(data))
+```
+
+- [x] $5{,}0$
+  Riktig. Summen er $25$ og antallet er $5$, så $\frac{25}{5} = 5$. Python skriver `5.0`.
+- [ ] $25$
+  Det er bare summen. Programmet deler summen på `len(data)`, som er $5$.
+- [ ] $6{,}25$
+  Du har delt på $4$. Listen har fem verdier, så `len(data)` er $5$.
+- [ ] $0{,}2$
+  Du har delt antallet på summen: $\frac{5}{25}$. Det er summen som deles på antallet.
+
+### flervalg-2
+- regel: gjennomsnitt-i-python
+
+Hva skriver programmet ut?
+
+```python
+data = [4, 6, 8, 10]
+print(sum(data) / 5)
+```
+
+- [x] $5{,}6$
+  Riktig. Summen er $28$, og programmet deler på $5$: $\frac{28}{5} = 5{,}6$. Programmet har en feil: det skulle delt på `len(data)`.
+- [ ] $7{,}0$
+  Det er det riktige gjennomsnittet, $\frac{28}{4}$. Men programmet deler på $5$, ikke på `len(data)`.
+- [ ] $28$
+  Det er bare summen. Programmet deler summen på $5$.
+- [ ] $140$
+  Du har ganget med $5$. I Python betyr `/` delt på: $\frac{28}{5} = 5{,}6$.
+
+### flervalg-3
+- regel: plassen-til-medianen
+
+En sortert liste har $9$ verdier. På hvilken plass står medianen når du teller fra $1$?
+
+- [x] $5$
+  Riktig. $\frac{9 + 1}{2} = 5$. Da er det fire verdier på hver side.
+- [ ] $4{,}5$
+  Du har regnet $\frac{9}{2}$. Med et oddetall antall verdier bruker du $\frac{n + 1}{2} = 5$.
+- [ ] $4$
+  Det er plassen i Python, som teller fra $0$. Teller du fra $1$, er det plass $5$.
+- [ ] $10$
+  Du har glemt å dele på $2$. $\frac{9 + 1}{2} = 5$.
+
+### flervalg-4
+- regel: plassen-til-medianen
+
+Hva er medianen av `data = [8, 3, 9, 1, 6]`?
+
+- [x] $6$
+  Riktig. Sortert blir listen `[1, 3, 6, 8, 9]`. Plassen er $\frac{5 + 1}{2} = 3$, og den tredje verdien er $6$.
+- [ ] $9$
+  $9$ står i midten av den usorterte listen. Du må sortere først: `[1, 3, 6, 8, 9]`.
+- [ ] $8$
+  Du har brukt plass $3$ og telt fra $0$, slik Python gjør. Plass $3$ fra $1$ er `sorted(data)[2]`, som er $6$.
+- [ ] $5{,}4$
+  Det er gjennomsnittet, $\frac{27}{5}$. Medianen er den midterste verdien i den sorterte listen.
+
+### flervalg-5
+- regel: plassen-til-medianen
+
+Listen `data` har $7$ verdier. Hvilken kode gir medianen?
+
+- [x] `sorted(data)[3]`
+  Riktig. Medianen er verdi nummer $\frac{7 + 1}{2} = 4$ fra $1$. Python teller fra $0$, så det er plass $3$.
+- [ ] `sorted(data)[4]`
+  Du har telt fra $1$. Python teller fra $0$, så verdi nummer $4$ står på plass $3$.
+- [ ] `data[3]`
+  Listen er ikke sortert. Den midterste verdien i en usortert liste er ikke medianen.
+- [ ] `sum(data) / len(data)`
+  Det er gjennomsnittet, ikke medianen.
+
+### flervalg-6
+- regel: plassen-til-medianen
+
+$351$ elever svarte på en undersøkelse. Hvilken plass har medianen når du teller fra $1$?
+
+- [x] $176$
+  Riktig. $\frac{351 + 1}{2} = 176$. I Python blir det `sorted(data)[175]`.
+- [ ] $175{,}5$
+  Du har regnet $\frac{351}{2}$. Med et oddetall antall verdier bruker du $\frac{n + 1}{2} = 176$.
+- [ ] $175$
+  Det er plassen i Python, som teller fra $0$. Teller du fra $1$, er det plass $176$.
+- [ ] $352$
+  Du har glemt å dele på $2$. $\frac{351 + 1}{2} = 176$.

@@ -129,6 +129,7 @@ Et program kan lagre et datasett i en liste og gå gjennom verdiene én etter é
 ## Øvingsoppgaver
 ### oving-1: Hva skriver programmet ut?
 - nivå: lett
+- regel: summen-med-en-lokke
 
 #### a)
 Hva skriver dette programmet ut?
@@ -148,8 +149,12 @@ Følg variabelen `total` runde for runde: 0, så 12, så …
 `total` blir 12, 19, 34, 43 og til slutt 54. Programmet skriver ut `54`, som er summen av salget:
 $$12 + 7 + 15 + 9 + 11 = 54$$
 
+##### Svar
+tall: 54
+
 ### oving-2: Tell kalde dager
 - nivå: middels
+- regel: telle-med-en-betingelse
 
 #### a)
 Temperaturen klokken 7 en uke var `[3, -2, 5, -4, 0, -1, 6]`. Skriv et program som teller hvor mange dager temperaturen var under 0 grader. Hva blir svaret?
@@ -167,3 +172,139 @@ for t in temperaturer:
 print(antall)
 ```
 Programmet skriver ut `3` (dagene med $-2$, $-4$ og $-1$ grader). Dagen med $0$ grader telles ikke, fordi $0$ ikke er under 0.
+
+##### Svar
+[programmet skriver ut] tall: 3
+
+## Flervalg
+### flervalg-1
+- regel: summen-med-en-lokke
+
+Hva skriver programmet ut?
+
+```python
+tall = [4, 7, 2, 6]
+total = 0
+for x in tall:
+    total = total + x
+print(total)
+```
+
+- [x] $19$
+  Riktig. `total` blir $4$, $11$, $13$ og til slutt $19$. Det er summen $4 + 7 + 2 + 6$.
+- [ ] $6$
+  Det er bare den siste verdien. Det ville skjedd hvis `total = 0` stod inne i løkken. Her står den før løkken, så summen vokser.
+- [ ] $4$
+  Det er bare den første verdien. Løkken går gjennom alle fire tallene og legger hvert av dem til `total`.
+- [ ] $0$
+  `total` starter på $0$, men linjen `total = total + x` gjør den større i hver runde.
+
+### flervalg-2
+- regel: summen-med-en-lokke
+
+Programmet skal finne summen av tallene i listen. Hva skriver det ut?
+
+```python
+tall = [5, 8, 3, 10]
+for x in tall:
+    total = 0
+    total = total + x
+print(total)
+```
+
+- [x] $10$
+  Riktig. `total = 0` står inne i løkken, så summen starter på nytt i hver runde. Bare den siste verdien, $10$, blir igjen.
+- [ ] $26$
+  Det er summen programmet skulle finne. Men `total = 0` står inne i løkken, så `total` blir nullstilt i hver runde.
+- [ ] $0$
+  Etter `total = 0` kommer `total = total + x`. I siste runde blir `total` lik $0 + 10 = 10$.
+- [ ] $5$
+  Det er den første verdien. Løkken fortsetter, og i siste runde blir `total` lik $10$.
+
+### flervalg-3
+- regel: summen-med-en-lokke
+
+Listen er `[3, -2, 5]`, og løkken har linjen `total = total + t`. `total` starter på $0$. Hva er `total` etter to runder?
+
+- [x] $1$
+  Riktig. Etter første runde er `total` lik $0 + 3 = 3$. Etter andre runde er den $3 + (-2) = 1$.
+- [ ] $5$
+  Du har regnet $3 + 2$. Den andre verdien er $-2$, så `total` blir mindre: $3 + (-2) = 1$.
+- [ ] $6$
+  Det er `total` etter alle tre rundene. Etter to runder er den $3 + (-2) = 1$.
+- [ ] $-2$
+  Det er verdien i andre runde, ikke summen. `total` husker summen fra før: $3 + (-2) = 1$.
+
+### flervalg-4
+- regel: telle-med-en-betingelse
+
+Hva skriver programmet ut?
+
+```python
+regn = [0, 12, 4, 15, 11, 0, 9]
+antall = 0
+for r in regn:
+    if r > 10:
+        antall = antall + 1
+print(antall)
+```
+
+- [x] $3$
+  Riktig. Tre dager har mer enn $10$ mm: $12$, $15$ og $11$. For hver av dem legges $1$ til `antall`.
+- [ ] $38$
+  Det er summen $12 + 15 + 11$. Programmet legger til $1$, ikke `r`, så det teller dagene.
+- [ ] $7$
+  Det er antall dager i listen. Bare dagene der `r > 10` er sant, blir telt.
+- [ ] $2$
+  Du har glemt $11$. $11 > 10$ er sant, så den dagen telles med.
+
+### flervalg-5
+- regel: telle-med-en-betingelse
+
+Programmet skal telle dager med temperatur under $0$ grader. Med listen `[2, -1, 0, -3]` skriver det ut $3$, men riktig svar er $2$. Hvilken linje er feil?
+
+- [x] `if t <= 0:`
+  Riktig. `<=` betyr «mindre enn eller lik», så $0$ blir også telt. Skriv `if t < 0:`.
+- [ ] `antall = 0`
+  Tellingen skal starte på $0$, så denne linjen er riktig.
+- [ ] `antall = antall + 1`
+  Når du teller, legger du til $1$ hver gang. Denne linjen er riktig.
+- [ ] `for t in temperaturer:`
+  Løkken skal gå gjennom alle verdiene. Feilen er i betingelsen: `<=` teller også med $0$.
+
+### flervalg-6
+- regel: storste-verdi
+
+Hva skriver programmet ut?
+
+```python
+data = [-6, -2, -9, -4]
+storst = 0
+for x in data:
+    if x > storst:
+        storst = x
+print(storst)
+```
+
+- [x] $0$
+  Riktig. Ingen av tallene er større enn $0$, så `storst` blir aldri endret. Programmet har en feil: $0$ er ikke engang med i listen.
+- [ ] $-2$
+  Det er det største tallet i listen, men programmet finner det ikke. `storst` starter på $0$, og alle tallene er mindre enn $0$.
+- [ ] $-9$
+  Det er det minste tallet. Programmet bytter bare når `x > storst`, og det skjer aldri her.
+- [ ] $-6$
+  Det er den første verdien. `storst` starter på $0$, ikke på `data[0]`.
+
+### flervalg-7
+- regel: storste-verdi
+
+Et program skal finne den største verdien i `data = [-6, -2, -9, -4]`. Hvilken startverdi for `storst` gir riktig svar?
+
+- [x] `storst = data[0]`
+  Riktig. Da starter `storst` på $-6$, som er med i listen. Løkken bytter til $-2$, og programmet skriver ut $-2$.
+- [ ] `storst = 0`
+  $0$ er større enn alle tallene i listen. Da blir `storst` aldri byttet, og programmet skriver ut $0$.
+- [ ] `storst = len(data)`
+  `len(data)` er $4$, som er større enn alle tallene. Programmet skriver ut $4$.
+- [ ] `storst = -1`
+  $-1$ er større enn alle tallene i listen. Programmet skriver ut $-1$, som ikke er med i listen.

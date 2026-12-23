@@ -93,6 +93,7 @@ På tallinjen betyr pluss å gå mot høyre og minus å gå mot venstre. Et nega
 ## Øvingsoppgaver
 ### oving-3: Regn ut
 - nivå: lett
+- regel: legge-til-et-negativt-tall, trekke-fra-et-negativt-tall
 
 #### a)
 Regn ut $-4 + 9$, $3 - 8$, $-2 - 6$ og $7 - (-3)$.
@@ -103,8 +104,15 @@ Bruk tallinjen. Å trekke fra et negativt tall er det samme som å legge til.
 ##### Løsning
 $$-4 + 9 = 5 \qquad 3 - 8 = -5 \qquad -2 - 6 = -8 \qquad 7 - (-3) = 10$$
 
+##### Svar
+[−4 + 9] tall: 5
+[3 − 8] tall: -5
+[−2 − 6] tall: -8
+[7 − (−3)] tall: 10
+
 ### oving-4: Bankkonto i minus
 - nivå: middels
+- regel: legge-til-et-negativt-tall
 
 #### a)
 Ole har 250 kr på kontoen. Han kjøper et spill til 400 kr, og kontoen går i minus. Så får han 120 kr i lommepenger. Hvor mye har han på kontoen nå?
@@ -116,8 +124,12 @@ Skriv ett regneuttrykk med pluss for penger inn og minus for penger ut.
 $$250 - 400 + 120 = -150 + 120 = -30$$
 Kontoen står i $-30$ kr. Ole skylder fortsatt 30 kr.
 
+##### Svar
+[kontoen (kr)] tall: -30
+
 ### oving-5: Mønster og fortegn
 - nivå: vanskelig
+- regel: gange-med-negative-tall
 
 #### a)
 Regn ut $(-5) \cdot 3$, $(-5) \cdot 2$, $(-5) \cdot 1$ og $(-5) \cdot 0$. Bruk mønsteret til å finne $(-5) \cdot (-2)$.
@@ -130,6 +142,13 @@ $$(-5) \cdot 3 = -15 \quad (-5) \cdot 2 = -10 \quad (-5) \cdot 1 = -5 \quad (-5)
 Svaret øker med 5 for hvert steg. Fortsetter vi mønsteret, får vi $(-5) \cdot (-1) = 5$ og
 $$(-5) \cdot (-2) = 10$$
 
+##### Svar
+[(−5) · 3] tall: -15
+[(−5) · 2] tall: -10
+[(−5) · 1] tall: -5
+[(−5) · 0] tall: 0
+[(−5) · (−2)] tall: 10
+
 #### b)
 Regn ut $(-2) \cdot (-3) \cdot (-1)$.
 
@@ -138,3 +157,105 @@ Regn fra venstre: først $(-2) \cdot (-3)$.
 
 ##### Løsning
 $$(-2) \cdot (-3) \cdot (-1) = 6 \cdot (-1) = -6$$
+
+##### Svar
+tall: -6
+
+## Flervalg
+### flervalg-1
+- regel: legge-til-et-negativt-tall
+
+Regn ut $5 + (-8)$.
+
+- [x] $-3$
+  Riktig. $5 + (-8) = 5 - 8 = -3$. Start på $5$ og gå $8$ skritt mot venstre.
+- [ ] $13$
+  Du har regnet $5 + 8$. Å legge til et negativt tall er å gå mot venstre: $5 - 8 = -3$.
+- [ ] $3$
+  Du har regnet $8 - 5$. Start på $5$ og gå $8$ skritt mot venstre. Du passerer null og havner på $-3$.
+- [ ] $-13$
+  Du har regnet $-5 - 8$. Du starter på $+5$, ikke på $-5$: $5 - 8 = -3$.
+
+### flervalg-2
+- regel: legge-til-et-negativt-tall
+
+Regn ut $-2 + (-4)$.
+
+- [x] $-6$
+  Riktig. $-2 + (-4) = -2 - 4 = -6$. Start på $-2$ og gå $4$ skritt mot venstre.
+- [ ] $6$
+  Du har mistet minustegnene. Du starter under null og går enda lenger ned: $-6$.
+- [ ] $2$
+  Du har regnet $-2 + 4$. Å legge til $-4$ er å gå $4$ skritt mot venstre, ikke mot høyre.
+- [ ] $8$
+  Du har ganget og brukt «minus ganger minus blir pluss». Her skal du legge sammen: $-2 - 4 = -6$.
+
+### flervalg-3
+- regel: trekke-fra-et-negativt-tall
+
+Regn ut $7 - (-3)$.
+
+- [x] $10$
+  Riktig. Å trekke fra et negativt tall er å legge til: $7 - (-3) = 7 + 3 = 10$.
+- [ ] $4$
+  Du har lest $7 - (-3)$ som $7 - 3$. To minustegn etter hverandre blir pluss: $7 + 3 = 10$.
+- [ ] $-10$
+  Du har regnet $-7 - 3$. Du starter på $7$ og går $3$ skritt mot høyre: $10$.
+- [ ] $-4$
+  Du har regnet $3 - 7$. Å trekke fra $-3$ betyr å gå mot høyre: $7 + 3 = 10$.
+
+### flervalg-4
+- regel: trekke-fra-et-negativt-tall
+
+Regn ut $-2 - (-5)$.
+
+- [x] $3$
+  Riktig. $-2 - (-5) = -2 + 5 = 3$. Start på $-2$ og gå $5$ skritt mot høyre.
+- [ ] $-7$
+  Du har regnet $-2 - 5$. To minustegn etter hverandre blir pluss: $-2 + 5 = 3$.
+- [ ] $-3$
+  Du har fått riktig tall, men feil fortegn. Du går $5$ skritt mot høyre fra $-2$ og havner på $3$.
+- [ ] $7$
+  Du har regnet $2 + 5$ og mistet minustegnet foran $2$. Du starter på $-2$: $-2 + 5 = 3$.
+
+### flervalg-5
+- regel: trekke-fra-et-negativt-tall
+
+Nå er det $4$ grader. I morges var det $-6$ grader. Hvor mange grader har temperaturen steget?
+
+- [x] $10$ grader
+  Riktig. $4 - (-6) = 4 + 6 = 10$. Fra $-6$ til $0$ er $6$ grader, og fra $0$ til $4$ er $4$ grader til.
+- [ ] $2$ grader
+  Du har regnet $6 - 4$ og sett bort fra minustegnet. Temperaturen har steget forbi null, så du legger sammen: $6 + 4$.
+- [ ] $-2$ grader
+  Du har regnet $4 - 6$. Morgentemperaturen er $-6$, så du regner $4 - (-6) = 10$.
+- [ ] $-10$ grader
+  Temperaturen har steget, så svaret er positivt: $4 - (-6) = 10$.
+
+### flervalg-6
+- regel: gange-med-negative-tall
+
+Regn ut $(-3) \cdot 4$.
+
+- [x] $-12$
+  Riktig. $3 \cdot 4 = 12$. Fortegnene er ulike, så svaret er negativt: $-12$.
+- [ ] $12$
+  Du har glemt fortegnet. Ett minus og ett pluss gir minus: $-12$.
+- [ ] $1$
+  Du har lagt sammen: $-3 + 4 = 1$. Her skal du gange.
+- [ ] $-7$
+  Du har regnet $-3 - 4$. Det står gangetegn: $(-3) \cdot 4 = -12$.
+
+### flervalg-7
+- regel: gange-med-negative-tall
+
+Se på mønsteret: $(-4) \cdot 2 = -8$, $(-4) \cdot 1 = -4$ og $(-4) \cdot 0 = 0$. Hva er $(-4) \cdot (-1)$?
+
+- [x] $4$
+  Riktig. Svaret øker med $4$ for hvert steg: $-8$, $-4$, $0$ og så $4$. Minus ganger minus gir pluss.
+- [ ] $-4$
+  Mønsteret går oppover med $4$ for hvert steg. Etter $0$ kommer $4$, ikke $-4$.
+- [ ] $-5$
+  Du har lagt sammen: $-4 + (-1) = -5$. Her skal du gange, og to minus gir pluss.
+- [ ] $-3$
+  Du har regnet $-4 - (-1)$. Her skal du gange: $(-4) \cdot (-1) = 4$.

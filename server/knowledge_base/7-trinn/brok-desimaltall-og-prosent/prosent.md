@@ -104,6 +104,7 @@ Prosent betyr hundredeler. $1\,\%$ er $\frac{1}{100}$ av en helhet, og hele helh
 ## Øvingsoppgaver
 ### oving-3: Fargelagte ruter
 - nivå: lett
+- regel: prosent-er-hundredeler, hele-mengden
 
 #### a)
 I et hundrerutenett er 37 ruter fargelagt. Hvor mange prosent er fargelagt, og hvor mange prosent er ikke fargelagt?
@@ -114,8 +115,13 @@ Hele rutenettet er 100 ruter, altså $100\,\%$.
 ##### Løsning
 $\frac{37}{100} = 37\,\%$ er fargelagt. Resten er $100\,\% - 37\,\% = 63\,\%$.
 
+##### Svar
+[fargelagt (%)] tall: 37
+[ikke fargelagt (%)] tall: 63
+
 ### oving-4: Prosent fra en tabell
 - nivå: middels
+- regel: prosent-er-hundredeler, hele-mengden
 
 #### a)
 25 elever svarte på hvilken aktivitet de liker best.
@@ -137,3 +143,108 @@ Vi ganger teller og nevner med 4:
 $$\frac{10}{25} = \frac{40}{100} = 40\,\% \qquad \frac{5}{25} = \frac{20}{100} = 20\,\%$$
 $$\frac{6}{25} = \frac{24}{100} = 24\,\% \qquad \frac{4}{25} = \frac{16}{100} = 16\,\%$$
 Kontroll: $40 + 20 + 24 + 16 = 100$.
+
+##### Svar
+[Fotball (%)] tall: 40
+[Håndball (%)] tall: 20
+[Dans (%)] tall: 24
+[Annet (%)] tall: 16
+
+## Flervalg
+### flervalg-1
+- regel: prosent-er-hundredeler
+
+Hvilken brøk er det samme som $7\,\%$?
+
+- [x] $\frac{7}{100}$
+  Riktig. Prosent betyr «av hundre», så $7\,\% = \frac{7}{100}$.
+- [ ] $\frac{7}{10}$
+  Det er sju tideler, altså $70\,\%$. Prosent er hundredeler: $\frac{7}{100}$.
+- [ ] $\frac{1}{7}$
+  $\frac{1}{7}$ er én av sju deler. $7\,\%$ er sju av hundre deler: $\frac{7}{100}$.
+- [ ] $\frac{100}{7}$
+  Du har byttet om teller og nevner. Prosenttallet står i telleren: $\frac{7}{100}$.
+
+### flervalg-2
+- regel: prosent-er-hundredeler
+
+En klasse har $24$ elever. $50\,\%$ av dem går til skolen. Hvor mange elever er det?
+
+- [x] $12$ elever
+  Riktig. $50\,\%$ er halvparten, og halvparten av $24$ er $12$.
+- [ ] $50$ elever
+  Prosent er ikke et antall. $50\,\%$ betyr $50$ av $100$ like deler av klassen, altså halvparten.
+- [ ] $48$ elever
+  Du har ganget med $2$. $50\,\%$ er halvparten, så du skal dele på $2$.
+- [ ] $6$ elever
+  Du har funnet en firedel. Det er $25\,\%$. $50\,\%$ er halvparten: $24 : 2 = 12$.
+
+### flervalg-3
+- regel: hele-mengden
+
+$40\,\%$ av elevene i en klasse er gutter. Hvor mange prosent er jenter?
+
+- [x] $60\,\%$
+  Riktig. Hele klassen er $100\,\%$, så jentene er $100\,\% - 40\,\% = 60\,\%$.
+- [ ] $0{,}6\,\%$
+  Du har regnet $1 - 0{,}4 = 0{,}6$ og satt prosenttegn bak. $0{,}6$ er $60\,\%$.
+- [ ] $140\,\%$
+  Du har lagt sammen. Resten finner du ved å trekke fra: $100\,\% - 40\,\% = 60\,\%$.
+- [ ] $40\,\%$
+  Gutter og jenter er ikke like mange her. Hele klassen er $100\,\%$, så jentene er $60\,\%$.
+
+### flervalg-4
+- regel: hele-mengden
+
+I en klasse spiller $35\,\%$ fotball og $25\,\%$ håndball. Resten spiller ingen av delene. Hvor mange prosent spiller ingen av delene?
+
+- [x] $40\,\%$
+  Riktig. $100\,\% - 35\,\% - 25\,\% = 40\,\%$.
+- [ ] $60\,\%$
+  Det er de som spiller fotball eller håndball: $35\,\% + 25\,\%$. Resten er $100\,\% - 60\,\% = 40\,\%$.
+- [ ] $65\,\%$
+  Du har trukket fra bare fotball. Trekk fra håndball også: $65\,\% - 25\,\% = 40\,\%$.
+- [ ] $75\,\%$
+  Du har trukket fra bare håndball. Trekk fra fotball også: $75\,\% - 35\,\% = 40\,\%$.
+
+### flervalg-5
+- regel: fra-prosent-til-desimaltall
+
+Skriv $8\,\%$ som desimaltall.
+
+- [x] $0{,}08$
+  Riktig. $8\,\% = \frac{8}{100} = 0{,}08$.
+- [ ] $0{,}8$
+  Du har flyttet kommaet bare én plass. $0{,}8$ er $80\,\%$. Riktig er $0{,}08$.
+- [ ] $0{,}008$
+  Du har flyttet kommaet tre plasser. Del på $100$ flytter kommaet to plasser: $0{,}08$.
+- [ ] $800$
+  Du har ganget med $100$. Fra prosent til desimaltall deler du på $100$.
+
+### flervalg-6
+- regel: fra-prosent-til-desimaltall
+
+Hva er $5\,\%$ av $200$ kr?
+
+- [x] $10$ kr
+  Riktig. $5\,\% = 0{,}05$, og $0{,}05 \cdot 200 = 10$.
+- [ ] $100$ kr
+  Du har brukt $5\,\% = 0{,}5$. Det er $50\,\%$, halvparten. Riktig er $0{,}05 \cdot 200 = 10$.
+- [ ] $1$ kr
+  Du har brukt $0{,}005$. Det er en halv prosent. Riktig er $0{,}05 \cdot 200 = 10$.
+- [ ] $40$ kr
+  Du har regnet $200 : 5$. Det er en femdel, altså $20\,\%$. Riktig er $0{,}05 \cdot 200 = 10$.
+
+### flervalg-7
+- regel: fra-prosent-til-desimaltall
+
+En plante er nå $150\,\%$ av det den var. Skriv $150\,\%$ som desimaltall.
+
+- [x] $1{,}5$
+  Riktig. $150\,\% = \frac{150}{100} = 1{,}5$. Planten er halvannen gang så høy som før.
+- [ ] $15$
+  Du har flyttet kommaet bare én plass. Del på $100$: $150 : 100 = 1{,}5$.
+- [ ] $0{,}15$
+  Det er $15\,\%$. Prosent kan være over $100$ når noe har vokst: $150\,\% = 1{,}5$.
+- [ ] $0{,}015$
+  Du har flyttet kommaet fire plasser. Del på $100$ flytter kommaet to plasser: $1{,}5$.
