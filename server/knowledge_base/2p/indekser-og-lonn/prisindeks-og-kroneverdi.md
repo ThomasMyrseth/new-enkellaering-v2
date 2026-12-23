@@ -131,6 +131,7 @@ En prisindeks er 100 i basisåret. Konsumprisindeksen (KPI) måler hvordan prise
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: pris-i-et-annet-ar
 
 #### a)
 KPI var 100 i 2015 og 132 i 2024. En vare kostet 250 kroner i 2015. Hva kostet varen i 2024 hvis prisen har fulgt KPI?
@@ -142,6 +143,9 @@ Prisen skal øke like mye i prosent som indeksen.
 $$250 \cdot \frac{132}{100} = 330$$
 Varen kostet 330 kroner i 2024.
 
+##### Svar
+tall: 330
+
 ### eksamen-2: Pris fra en indeks
 - eksamen: 2P vår 2026
 - dato: 2026-05-21
@@ -151,6 +155,7 @@ Varen kostet 330 kroner i 2024.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: pris-i-et-annet-ar
 
 #### a)
 En vare kostet 240 kroner i basisåret. I dag er indeksen for varen 115. Hva koster varen i dag hvis prisen har fulgt indeksen?
@@ -162,6 +167,9 @@ I basisåret er indeksen 100.
 $$240 \cdot \frac{115}{100} = 276$$
 Varen koster 276 kroner.
 
+##### Svar
+tall: 276
+
 ### eksamen-3: Melkeprisen og prisindeksen
 - eksamen: 2P vår 2023
 - dato: 2023-05-23
@@ -170,6 +178,7 @@ Varen koster 276 kroner.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V23_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/2P_2023_V%C3%A5r_L%C3%98SNING
+- regel: prosentvis-prisstigning-mellom-to-ar, pris-i-et-annet-ar
 
 #### a)
 Tabellen viser en prisindeks for melk.
@@ -186,6 +195,9 @@ Hvor mange prosent steg melkeprisen fra 2016 til 2022?
 ##### Løsning
 Indeksen gikk fra 100,0 til 116,0, så prisen steg med 16 %.
 
+##### Svar
+tall: 16
+
 #### b)
 En bestemt melkekartong steg fra 30 kroner i 2018 til 33 kroner i 2020. Steg prisen på denne kartongen mer enn prisindeksen?
 
@@ -200,6 +212,7 @@ Kartongen kostet 33 kroner, altså mer enn 32. Prisen steg med $\frac{3}{30} \cd
 ## Øvingsoppgaver
 ### oving-1: Kroneverdi
 - nivå: lett
+- regel: kroneverdi
 
 #### a)
 KPI er 125. Hva er kroneverdien sammenlignet med basisåret? Forklar hva svaret betyr.
@@ -210,3 +223,102 @@ Bruk $\text{kroneverdi} = \frac{100}{\text{KPI}}$.
 ##### Løsning
 $$\frac{100}{125} = 0{,}80$$
 En krone i dag er verdt 80 øre i basisårets kroner. Du får 20 % mindre for pengene enn i basisåret.
+
+## Flervalg
+### flervalg-1
+- regel: pris-og-indeks-er-proporsjonale
+
+En vare kostet 60 kroner da indeksen var 120. Nå er indeksen 140. Hva koster varen nå hvis prisen har fulgt indeksen?
+
+- [x] 70 kroner
+  Riktig. $\frac{60}{120} = \frac{\text{pris}_2}{140}$ gir $\text{pris}_2 = \frac{60 \cdot 140}{120} = 70$.
+- [ ] Omtrent 51 kroner
+  Du har snudd brøken, $60 \cdot \frac{120}{140}$. Indeksen har økt, så prisen må også øke.
+- [ ] 80 kroner
+  Du har lagt de 20 indekspoengene til prisen som kroner. Indeksen er et forholdstall, ikke en pris.
+- [ ] 84 kroner
+  Du har regnet $60 \cdot 1{,}40$, som om varen kostet 60 kroner i basisåret. Bruk indeksen fra samme år som prisen: $60 \cdot \frac{140}{120}$.
+
+### flervalg-2
+- regel: pris-i-et-annet-ar
+
+En vare kostet 400 kroner i 2015, da KPI var 100. I 2024 var KPI 132. Hva kostet varen i 2024 hvis prisen har fulgt KPI?
+
+- [x] 528 kroner
+  Riktig. $400 \cdot \frac{132}{100} = 400 \cdot 1{,}32 = 528$.
+- [ ] 432 kroner
+  Du har lagt til 32 kroner. KPI 132 betyr 32 % høyere priser, og 32 % av 400 er 128 kroner.
+- [ ] Omtrent 303 kroner
+  Du har snudd brøken, $400 \cdot \frac{100}{132}$. Indeksen for året du skal finne prisen for, står i telleren.
+- [ ] 532 kroner
+  Du har lagt indeksen til prisen som kroner. Gang prisen med $\frac{132}{100}$.
+
+### flervalg-3
+- regel: pris-i-et-annet-ar
+
+En sykkel koster 5 000 kroner i dag, når KPI er 125. Hva kostet en like dyr sykkel i basisåret, når KPI var 100?
+
+- [x] 4 000 kroner
+  Riktig. $5000 \cdot \frac{100}{125} = 5000 \cdot 0{,}8 = 4000$.
+- [ ] 6 250 kroner
+  Du har snudd brøken, $5000 \cdot \frac{125}{100}$. Prisene var lavere i basisåret, så svaret må være mindre enn 5 000.
+- [ ] 3 750 kroner
+  Du har trukket 25 % av 5 000 fra. Økningen på 25 % ble regnet av prisen i basisåret, så du må dele på $1{,}25$.
+- [ ] 4 975 kroner
+  Du har trukket fra 25 kroner. Indekspoeng er ikke kroner. Gang med $\frac{100}{125}$.
+
+### flervalg-4
+- regel: kroneverdi
+
+KPI er 125. Hva er kroneverdien sammenlignet med basisåret?
+
+- [x] $0{,}80$
+  Riktig. $\frac{100}{125} = 0{,}80$. En krone i dag er verdt 80 øre i basisårets kroner.
+- [ ] $1{,}25$
+  $\frac{125}{100} = 1{,}25$ er prisnivået. Kroneverdien er den omvendte brøken, $\frac{100}{\text{KPI}}$.
+- [ ] $0{,}25$
+  $0{,}25$ er prisstigningen som desimaltall. Kroneverdien er $\frac{100}{125}$.
+- [ ] $0{,}75$
+  Du har trukket 25 % fra 1. Men prisstigningen er regnet av basisåret, så kroneverdien blir $\frac{100}{125} = 0{,}80$.
+
+### flervalg-5
+- regel: kroneverdi
+
+KPI er 160. En lønn er 30 000 kroner i dag. Hvor mye er det i basisårets kroner?
+
+- [x] 18 750 kroner
+  Riktig. Kroneverdien er $\frac{100}{160} = 0{,}625$, og $30\,000 \cdot 0{,}625 = 18\,750$.
+- [ ] 48 000 kroner
+  Du har ganget med $1{,}60$. Prisene har steget, så lønnen kjøper mindre enn i basisåret. Gang med $\frac{100}{160}$.
+- [ ] 11 250 kroner
+  Du har ganget med $0{,}375$, som er hvor mye kroneverdien har sunket. Gang med kroneverdien $0{,}625$.
+- [ ] 12 000 kroner
+  Du har trukket 60 % fra, $30\,000 \cdot 0{,}40$. Prisøkningen er regnet av basisåret, så du må dele på $1{,}60$.
+
+### flervalg-6
+- regel: prosentvis-prisstigning-mellom-to-ar
+
+KPI steg fra 120 til 126. Hvor mange prosent steg prisene?
+
+- [x] 5 %
+  Riktig. $\frac{126 - 120}{120} \cdot 100\,\% = \frac{6}{120} \cdot 100\,\% = 5\,\%$.
+- [ ] 6 %
+  6 er endringen i indekspoeng. Den er bare lik prosenten når du starter i basisåret, der indeksen er 100.
+- [ ] Omtrent 4,8 %
+  Du har delt på 126. Del på indeksen det første året, 120.
+- [ ] 26 %
+  26 % er prisstigningen fra basisåret til året med KPI 126. Spørsmålet gjelder fra 120 til 126.
+
+### flervalg-7
+- regel: prosentvis-prisstigning-mellom-to-ar
+
+KPI steg fra 125 til 150. Hvor mange prosent steg prisene?
+
+- [x] 20 %
+  Riktig. $\frac{150 - 125}{125} \cdot 100\,\% = \frac{25}{125} \cdot 100\,\% = 20\,\%$.
+- [ ] 25 %
+  25 er endringen i indekspoeng. Del på den første indeksen, 125, for å få prosent.
+- [ ] Omtrent 16,7 %
+  Du har delt på 150. Del på indeksen det første året, 125.
+- [ ] 50 %
+  50 % er prisstigningen fra basisåret. Spørsmålet gjelder fra 125 til 150.

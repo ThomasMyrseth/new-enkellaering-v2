@@ -132,6 +132,7 @@ Når du presenterer et datasett, velger du beregninger og diagrammer som får fr
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: prosentvis-endring
 
 #### a)
 Tabellen viser antall fødte og døde i en kommune noen år.
@@ -161,6 +162,7 @@ Et linjediagram med to linjer, én for fødte og én for døde, viser at linjene
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V23_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2023_V%C3%A5r_L%C3%98SNING
+- regel: andel, sektordiagram
 
 #### a)
 Johanne telte syklister og syklister med hjelm hver morgen en uke.
@@ -188,6 +190,7 @@ Et søylediagram med andelen med hjelm for hver dag viser variasjonen best, ford
 ## Øvingsoppgaver
 ### oving-2: Sektordiagram
 - nivå: lett
+- regel: sektordiagram
 
 #### a)
 30 elever svarte på hvordan de kommer til skolen: 12 med buss, 6 med sykkel, 9 går og 3 blir kjørt. Hvor mange grader får hver sektor i et sektordiagram?
@@ -199,8 +202,15 @@ Hele sirkelen er $360^\circ$. Gang andelen med 360.
 $$\text{buss: } \frac{12}{30} \cdot 360^\circ = 144^\circ \qquad \text{sykkel: } \frac{6}{30} \cdot 360^\circ = 72^\circ$$
 $$\text{gå: } \frac{9}{30} \cdot 360^\circ = 108^\circ \qquad \text{kjørt: } \frac{3}{30} \cdot 360^\circ = 36^\circ$$
 
+##### Svar
+[buss (grader)] tall: 144
+[sykkel (grader)] tall: 72
+[gå (grader)] tall: 108
+[kjørt (grader)] tall: 36
+
 ### oving-3: Et villedende diagram
 - nivå: middels
+- regel: prosentvis-endring
 
 #### a)
 En avis viser et søylediagram der oppslutningen om et parti har gått fra 20 % til 22 %. $y$-aksen starter på 19 %, så den siste søylen ser tre ganger så høy ut som den første. Forklar hvorfor diagrammet er villedende, og beskriv endringen riktig.
@@ -210,3 +220,102 @@ Sammenlign høyden over 19 % med den virkelige verdien. Bruk både prosentpoeng 
 
 ##### Løsning
 Søylene viser bare delen over 19 %: 1 og 3 prosentpoeng. Derfor ser økningen ut som en tredobling. Riktig beskrivelse: oppslutningen økte med 2 prosentpoeng, som er $\frac{2}{20} \cdot 100\,\% = 10\,\%$. En $y$-akse som starter på 0, viser endringen ærlig.
+
+## Flervalg
+### flervalg-1
+- regel: prosentvis-endring
+
+En kommune hadde 4 200 elever i 2015 og 3 780 elever i 2025. Hvor stor er den prosentvise endringen?
+
+- [x] En nedgang på 10 %
+  Riktig. $\frac{3780 - 4200}{4200} \cdot 100\,\% = \frac{-420}{4200} \cdot 100\,\% = -10\,\%$.
+- [ ] En nedgang på omtrent 11,1 %
+  Du har delt på verdien i 2025. Del alltid på verdien fra det første året.
+- [ ] En nedgang på 420 %
+  420 er nedgangen i antall elever. Del på 4 200 for å få prosent.
+- [ ] En nedgang på 90 %
+  90 % er det som er igjen, $\frac{3780}{4200}$. Nedgangen er $100\,\% - 90\,\% = 10\,\%$.
+
+### flervalg-2
+- regel: prosentvis-endring
+
+En butikk solgte 480 varer i januar og 500 i februar. I et søylediagram starter $y$-aksen på 470, så søylen for februar ser tre ganger så høy ut. Hvor stor er den virkelige økningen?
+
+- [x] Omtrent 4,2 %
+  Riktig. $\frac{500 - 480}{480} \cdot 100\,\% \approx 4{,}2\,\%$.
+- [ ] 4 %
+  Du har delt på verdien i februar, $\frac{20}{500}$. Del på verdien i januar.
+- [ ] 20 %
+  20 er økningen i antall varer. Del på 480 for å få prosent.
+- [ ] 200 %
+  Du har sammenlignet søylehøydene, 10 og 30. $y$-aksen starter på 470, så søylene viser bare delen over 470.
+
+### flervalg-3
+- regel: andel
+
+280 personer kjøpte ny bil i en kommune i fjor, og 70 av dem kjøpte elbil. Hvor stor andel av de nye bilene var elbiler?
+
+- [x] 25 %
+  Riktig. $\frac{70}{280} \cdot 100\,\% = 25\,\%$.
+- [ ] 400 %
+  Du har snudd brøken. Delen står over brøkstreken og helheten under.
+- [ ] 70 %
+  70 er antallet elbiler. Del på helheten, 280.
+- [ ] Omtrent 33,3 %
+  Du har delt på de 210 som ikke kjøpte elbil. Helheten er alle de 280 nye bilene.
+
+### flervalg-4
+- regel: andel
+
+Skole A har 800 elever, og 120 av dem sykler til skolen. Skole B har 450 elever, og 90 av dem sykler. Hvilken skole har størst andel syklister?
+
+- [x] Skole B, med 20 %
+  Riktig. A: $\frac{120}{800} = 15\,\%$. B: $\frac{90}{450} = 20\,\%$.
+- [ ] Skole A, fordi 120 er flere enn 90
+  Skole A har flest syklister, men den har også flest elever. Sammenlign andelene.
+- [ ] Skole A, med 15 %
+  15 % er riktig andel for skole A, men 15 % er mindre enn skole Bs 20 %.
+- [ ] Andelene er like store
+  A har $\frac{120}{800} = 15\,\%$, og B har $\frac{90}{450} = 20\,\%$. Andelene er ulike.
+
+### flervalg-5
+- regel: sektordiagram
+
+40 personer velger drikke, og 18 av dem velger te. Hvor stor vinkel får te i et sektordiagram?
+
+- [x] $162^\circ$
+  Riktig. $\frac{18}{40} \cdot 360^\circ = 162^\circ$.
+- [ ] $45^\circ$
+  Du har ganget med 100 i stedet for 360. Da får du prosenten, 45 %, ikke vinkelen.
+- [ ] $18^\circ$
+  18 er frekvensen. Vinkelen er andelen ganget med $360^\circ$.
+- [ ] $9^\circ$
+  $9^\circ$ er vinkelen for én person, $\frac{360^\circ}{40}$. Gang med de 18 som valgte te.
+
+### flervalg-6
+- regel: sektordiagram
+
+En kategori utgjør 25 % av helheten. Hvor stor vinkel får den i et sektordiagram?
+
+- [x] $90^\circ$
+  Riktig. $0{,}25 \cdot 360^\circ = 90^\circ$.
+- [ ] $25^\circ$
+  Du har brukt prosenten som vinkel. Hele sirkelen er $360^\circ$, ikke $100^\circ$.
+- [ ] $14{,}4^\circ$
+  Du har delt 360 på 25. Gang andelen med 360: $0{,}25 \cdot 360^\circ$.
+- [ ] $0{,}25^\circ$
+  $0{,}25$ er andelen som desimaltall. Gang med $360^\circ$ for å få vinkelen.
+
+### flervalg-7
+- regel: prosentvis-endring
+
+Andelen syklister med hjelm økte fra 60 % til 75 %. Hvilken beskrivelse er riktig?
+
+- [x] Andelen økte med 15 prosentpoeng, som er 25 %.
+  Riktig. $75 - 60 = 15$ prosentpoeng, og $\frac{15}{60} \cdot 100\,\% = 25\,\%$.
+- [ ] Andelen økte med 15 %.
+  15 er differansen mellom prosenttallene, altså 15 prosentpoeng. I prosent er økningen 25 %.
+- [ ] Andelen økte med 25 prosentpoeng.
+  25 er økningen i prosent. Prosentpoeng er bare differansen, $75 - 60 = 15$.
+- [ ] Andelen økte med 15 prosentpoeng, som er 20 %.
+  Du har delt på den nye andelen, $\frac{15}{75}$. Del på den gamle andelen, 60 %.

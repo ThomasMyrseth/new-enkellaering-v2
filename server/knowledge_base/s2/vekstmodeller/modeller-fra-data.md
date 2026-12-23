@@ -131,6 +131,7 @@ På del 2 lager eleven modeller fra tabeller med regresjon i CAS eller regneark.
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H26.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/S2_2026_h%C3%B8st_L%C3%98SNING
+- regel: eksponentiell-regresjon, gjennomsnittsverdi
 
 #### a)
 Tabellen viser hvor mange tonn plast en kommune samlet inn per år.
@@ -169,9 +170,13 @@ Perioden er 10 år, altså fra $t = 0$ til $t = 10$. Del integralet på lengden 
 $$\frac{1}{10}\int_0^{10} 120 \cdot 1{,}06^t\,dt \approx 162{,}9$$
 I gjennomsnitt samlet kommunen inn omtrent 163 tonn plast per år.
 
+##### Svar
+tall: 162,9 ± 0,5
+
 ## Øvingsoppgaver
 ### oving-4: Eksponentiell modell gjennom to punkter
 - nivå: middels
+- regel: modell-gjennom-to-punkter
 
 #### a)
 En by hadde 2400 elbiler i 2020 og 3100 elbiler i 2025. Lag en eksponentiell modell $N(t) = a \cdot b^t$, der $t$ er antall år etter 2020. Hva sier modellen om antallet i 2032, og hvor mye stoler du på svaret?
@@ -183,3 +188,88 @@ $a = 2400$. Bruk $N(5) = 3100$ til å finne $b$.
 $$2400 \cdot b^5 = 3100 \quad\Rightarrow\quad b = \left(\frac{3100}{2400}\right)^{\frac{1}{5}} \approx 1{,}0525$$
 $$N(t) = 2400 \cdot 1{,}0525^t \qquad N(12) \approx 4436$$
 Modellen gir omtrent 4400 elbiler i 2032, en vekst på omtrent 5,3 % per år. Svaret bygger på bare to datapunkter og en framskriving på 7 år. Politikk og priser kan endre veksten, så svaret er usikkert.
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-regresjon
+
+Eksponentiell regresjon gir modellen $f(t) = 50 \cdot 1{,}113^t$ for antall utlån, i tusen, $t$ år etter start. Hva betyr tallet $1{,}113$?
+
+- [x] Utlånet øker med om lag $11{,}3\,\%$ per år.
+  Riktig. Vekstfaktoren $1{,}113$ gir $(1{,}113 - 1) \cdot 100 = 11{,}3\,\%$ vekst per år.
+- [ ] Utlånet øker med om lag $1{,}113\,\%$ per år.
+  Du har lest vekstfaktoren som en prosent. Veksten er den delen som er over $1$: $0{,}113 = 11{,}3\,\%$.
+- [ ] Utlånet øker med om lag $111{,}3\,\%$ per år.
+  $1{,}113$ betyr at utlånet hvert år er $111{,}3\,\%$ av året før. Økningen er $11{,}3\,\%$.
+- [ ] Utlånet øker med om lag $1113$ per år.
+  $b$ er en faktor du ganger med, ikke et antall som legges til. Økningen er $11{,}3\,\%$ per år.
+
+### flervalg-2
+- regel: eksponentiell-regresjon
+
+En størrelse måles hvert år og er $40$, $48$, $57{,}6$ og $69{,}12$. Hvilken modell passer best, og hvorfor?
+
+- [x] Eksponentiell, fordi forholdet mellom to påfølgende verdier er $1{,}2$ hver gang.
+  Riktig. $\frac{48}{40} = \frac{57{,}6}{48} = \frac{69{,}12}{57{,}6} = 1{,}2$. Fast forhold betyr fast prosentvis vekst, her $20\,\%$ per år.
+- [ ] Lineær, fordi verdiene øker hvert år.
+  En lineær modell krever at differansene er like. Her er de $8$, $9{,}6$ og $11{,}52$, så de vokser.
+- [ ] Logistisk, fordi verdiene øker raskt.
+  En logistisk modell krever at økningene først blir større og så mindre mot et tak. Her blir økningene stadig større.
+- [ ] Eksponentiell, fordi differansene er like.
+  Modellen er riktig, men grunnen er feil. Differansene er $8$, $9{,}6$ og $11{,}52$. Det er forholdene som er like.
+
+### flervalg-3
+- regel: logistisk-regresjon
+
+Andelen husstander med en tjeneste, i prosent, er $5$, $12$, $26$, $45$, $60$ og $68$ ved $t = 0, 1, 2, 3, 4, 5$. Hvilken modell passer best?
+
+- [x] Logistisk, fordi økningene først blir større og så mindre.
+  Riktig. Økningene er $7$, $14$, $19$, $15$ og $8$. De vokser og avtar så, og en andel har et naturlig tak.
+- [ ] Eksponentiell, fordi verdiene vokser raskt i starten.
+  Se på hele datasettet. De siste økningene avtar, og en eksponentiell modell ville gitt over $100\,\%$ etter hvert.
+- [ ] Lineær, fordi verdiene øker hvert år.
+  En lineær modell krever like økninger. Her varierer økningene fra $7$ til $19$.
+- [ ] Eksponentiell, fordi andelen ikke kan bli større enn $100\,\%$.
+  Et tak er nettopp grunnen til å velge en logistisk modell. En eksponentiell modell vokser uten grense.
+
+### flervalg-4
+- regel: modell-gjennom-to-punkter
+
+En størrelse er $500$ i 2020 og $800$ i 2028. Du lager modellen $f(t) = 500 \cdot b^t$ med $t$ = antall år etter 2020. Hva er $b$?
+
+- [x] $b = \left(\frac{800}{500}\right)^{\frac{1}{8}} \approx 1{,}061$
+  Riktig. $500 \cdot b^8 = 800$ gir $b^8 = 1{,}6$, og åttende rot gir $b = 1{,}6^{\frac{1}{8}} \approx 1{,}061$.
+- [ ] $b = \frac{1{,}6}{8} = 0{,}2$
+  Du har delt på $8$ i stedet for å ta åttende rot. $b = 0{,}2$ ville betydd at størrelsen synker kraftig.
+- [ ] $b = 1{,}6^8 \approx 42{,}9$
+  Du har opphøyd i $8$. Du skal opphøye i $\frac{1}{8}$, altså ta åttende rot.
+- [ ] $b = 1{,}075$
+  Du har delt den samlede økningen på $60\,\%$ jevnt på 8 år. Det er lineær tenkning. Ved eksponentiell vekst er $b = 1{,}6^{\frac{1}{8}} \approx 1{,}061$.
+
+### flervalg-5
+- regel: gjennomsnittsverdi
+
+Hva er gjennomsnittsverdien til $f(t) = 3t^2 + 2$ på intervallet $[0, 4]$?
+
+- [x] $18$
+  Riktig. $\int_0^4 \left(3t^2 + 2\right)dt = \Big[t^3 + 2t\Big]_0^4 = 72$, og $\frac{72}{4} = 18$.
+- [ ] $72$
+  Det er integralet. Du må dele på lengden av intervallet, $4 - 0 = 4$.
+- [ ] $26$
+  Det er gjennomsnittet av endepunktene, $\frac{f(0) + f(4)}{2} = \frac{2 + 50}{2}$. Grafen krummer, så du må bruke integralet.
+- [ ] $14$
+  Det er verdien i midtpunktet, $f(2)$. Grafen krummer, så den er ikke lik gjennomsnittsverdien. Bruk integralet.
+
+### flervalg-6
+- regel: gjennomsnittsverdi
+
+En temperatur er $f(t) = 200e^{0{,}05t}$ grader. Omtrent hva er gjennomsnittsverdien på $[0, 10]$?
+
+- [x] Omtrent $259{,}5$
+  Riktig. $\frac{1}{10}\int_0^{10} 200e^{0{,}05t}\,dt = \frac{1}{10}\Big[4000e^{0{,}05t}\Big]_0^{10} = 400\left(e^{0{,}5} - 1\right) \approx 259{,}5$.
+- [ ] Omtrent $2595$
+  Det er integralet. Du har glemt å dele på lengden av intervallet, $10$.
+- [ ] Omtrent $264{,}9$
+  Det er gjennomsnittet av endepunktene, $\frac{f(0) + f(10)}{2}$. Grafen krummer, så det blir for høyt.
+- [ ] Omtrent $256{,}8$
+  Det er verdien i midtpunktet, $f(5)$. Grafen krummer, så det er ikke gjennomsnittsverdien.

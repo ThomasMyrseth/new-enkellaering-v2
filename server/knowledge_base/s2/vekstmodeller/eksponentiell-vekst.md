@@ -118,6 +118,7 @@ Ved eksponentiell vekst øker størrelsen med den samme prosenten hver tidsenhet
 ## Øvingsoppgaver
 ### oving-1: Doblingstid for bakterier
 - nivå: lett
+- regel: eksponentiell-modell, doblingstid
 
 #### a)
 Antallet bakterier i en kultur er $N(t) = 500 \cdot 1{,}2^t$, der $t$ er antall timer. Hvor mange prosent vokser kulturen med per time, og hva er doblingstiden?
@@ -129,3 +130,106 @@ Vekstfaktoren er $1{,}2$. Løs $1{,}2^t = 2$ med logaritmer.
 Vekstfaktoren $1{,}2$ betyr at kulturen vokser med 20 % per time.
 $$1{,}2^t = 2 \quad\Rightarrow\quad t = \frac{\ln 2}{\ln 1{,}2} \approx 3{,}8$$
 Doblingstiden er omtrent 3,8 timer.
+
+##### Svar
+[vekst per time (%)] tall: 20
+[doblingstid (timer)] tall: 3,8 ± 0,05
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-modell
+
+En kommune har 8000 innbyggere i 2020, og folketallet øker med $2\,\%$ per år. Hvilken modell gir folketallet $t$ år etter 2020?
+
+- [x] $f(t) = 8000 \cdot 1{,}02^t$
+  Riktig. $2\,\%$ vekst gir vekstfaktoren $b = 1 + \frac{2}{100} = 1{,}02$, og startverdien er $a = 8000$.
+- [ ] $f(t) = 8000 \cdot 1{,}2^t$
+  $1{,}2$ betyr $20\,\%$ vekst. $2\,\%$ vekst gir $b = 1 + \frac{2}{100} = 1{,}02$.
+- [ ] $f(t) = 8000 \cdot 0{,}02^t$
+  $0{,}02$ er bare veksten. Vekstfaktoren er $1 + 0{,}02 = 1{,}02$. Med $0{,}02^t$ ville folketallet nesten forsvunnet etter ett år.
+- [ ] $f(t) = 8000 \cdot 1{,}02 \cdot t$
+  Du har ganget med $t$. I en eksponentiell modell står $t$ i eksponenten, fordi du ganger med $1{,}02$ én gang for hvert år.
+
+### flervalg-2
+- regel: eksponentiell-modell
+
+Folketallet er $f(t) = 12\,000 \cdot 1{,}015^t$, der $t$ er antall år etter 2020. Hvilket uttrykk gir folketallet i 2035?
+
+- [x] $12\,000 \cdot 1{,}015^{15}$
+  Riktig. 2035 er 15 år etter 2020, så $t = 15$.
+- [ ] $12\,000 \cdot 1{,}015^{2035}$
+  $t$ er antall år etter 2020, ikke årstallet. For 2035 er $t = 2035 - 2020 = 15$.
+- [ ] $12\,000 \cdot 1{,}15^{15}$
+  Vekstfaktoren er $1{,}015$, altså $1{,}5\,\%$ vekst. $1{,}15$ ville vært $15\,\%$ vekst per år.
+- [ ] $12\,000 + 1{,}015^{15}$
+  Startverdien skal ganges med vekstfaktoren, ikke legges til.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+En bil er verdt $V(t) = 400\,000 \cdot 0{,}88^t$ kroner etter $t$ år. Hva betyr vekstfaktoren $0{,}88$?
+
+- [x] Verdien synker med $12\,\%$ per år.
+  Riktig. $(0{,}88 - 1) \cdot 100 = -12$. Hvert år er $88\,\%$ av verdien igjen, og $12\,\%$ forsvinner.
+- [ ] Verdien synker med $88\,\%$ per år.
+  $0{,}88$ betyr at $88\,\%$ er igjen. Nedgangen er $100\,\% - 88\,\% = 12\,\%$.
+- [ ] Verdien synker med $0{,}88\,\%$ per år.
+  Du har lest vekstfaktoren som en prosent. Nedgangen er $(1 - 0{,}88) \cdot 100 = 12\,\%$.
+- [ ] Verdien øker med $12\,\%$ per år.
+  $b < 1$ gir nedgang. Bare en vekstfaktor over $1$ gir vekst.
+
+### flervalg-4
+- regel: med-tallet-e
+
+Modellen $f(t) = 5000 \cdot 1{,}04^t$ skal skrives som $f(t) = 5000 \cdot e^{kt}$. Hva er $k$?
+
+- [x] $k = \ln 1{,}04 \approx 0{,}0392$
+  Riktig. $1{,}04 = e^{\ln 1{,}04}$, så $1{,}04^t = e^{t \ln 1{,}04}$.
+- [ ] $k = 0{,}04$
+  $k$ og vekstraten er ikke det samme. $e^{0{,}04} \approx 1{,}0408$, ikke $1{,}04$. Riktig er $k = \ln 1{,}04$.
+- [ ] $k = \ln 0{,}04 \approx -3{,}22$
+  Du har tatt logaritmen av vekstraten. Du skal ta logaritmen av vekstfaktoren: $k = \ln b = \ln 1{,}04$.
+- [ ] $k = 1{,}04$
+  Da ville vekstfaktoren vært $e^{1{,}04} \approx 2{,}83$. Riktig er $k = \ln 1{,}04$.
+
+### flervalg-5
+- regel: vekstfart
+
+Folketallet er $f(t) = 12\,000 \cdot 1{,}015^t$. Omtrent hvor fort vokser det når $t = 0$?
+
+- [x] Omtrent $179$ innbyggere per år
+  Riktig. $f'(t) = 12\,000 \cdot 1{,}015^t \cdot \ln 1{,}015$, så $f'(0) = 12\,000 \cdot \ln 1{,}015 \approx 179$.
+- [ ] $180$ innbyggere per år
+  Du har ganget med vekstraten $0{,}015$. Den deriverte har faktoren $\ln 1{,}015 \approx 0{,}01489$.
+- [ ] $0$ innbyggere per år
+  Du har brukt potensregelen og fått $12\,000 \cdot t \cdot 1{,}015^{t - 1}$. Her står $t$ i eksponenten, så du må bruke $\left(b^t\right)' = b^t \ln b$.
+- [ ] $12\,180$ innbyggere per år
+  $12\,180$ er folketallet etter ett år, $f(1)$. Vekstfarten er $f'(0)$.
+
+### flervalg-6
+- regel: doblingstid
+
+En størrelse vokser med $5\,\%$ per år. Hva er doblingstiden?
+
+- [x] Omtrent $14{,}2$ år
+  Riktig. $T_2 = \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2$. Kontroll: $\frac{70}{5} = 14$.
+- [ ] Omtrent $0{,}64$ år
+  Du har regnet $\ln\left(\frac{2}{1{,}05}\right)$. Riktig er to logaritmer delt på hverandre: $\frac{\ln 2}{\ln 1{,}05}$.
+- [ ] Omtrent $0{,}66$ år
+  Du har delt $\ln 2$ på $1{,}05$. Du skal dele på $\ln 1{,}05$.
+- [ ] $20$ år
+  Det er lineær tenkning: $5\,\%$ av startverdien hvert år i 20 år. Ved eksponentiell vekst får du rente på renten, så doblingen går raskere.
+
+### flervalg-7
+- regel: doblingstid
+
+En størrelse vokser eksponentielt og går fra 100 til 200 på 8 år. Hvor lang tid tar det å gå fra 200 til 800?
+
+- [x] $16$ år
+  Riktig. Fra 200 til 800 er to doblinger, $200 \to 400 \to 800$. Doblingstiden er den samme hele tiden, så det tar $2 \cdot 8 = 16$ år.
+- [ ] $8$ år
+  8 år gir bare én dobling, fra 200 til 400. For å nå 800 trengs én dobling til.
+- [ ] $32$ år
+  800 er 4 ganger så mye som 200, men det er bare to doblinger: $2^2 = 4$. Fire doblinger ville gitt 16 ganger så mye.
+- [ ] $48$ år
+  Du har regnet med lineær vekst, 100 per 8 år. Ved eksponentiell vekst er doblingstiden fast, så økningen går raskere og raskere.

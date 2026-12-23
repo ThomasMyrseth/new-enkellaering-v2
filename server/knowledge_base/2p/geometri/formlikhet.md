@@ -116,6 +116,7 @@ To figurer er formlike når de har samme form, men kanskje ulik størrelse. Da e
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: formlike-trekanter, parallelle-linjer
 
 #### a)
 Sondre vil finne bredden $BD$ av en elv. Punktene $A$, $D$ og $B$ ligger på en rett linje. $DE$ og $BC$ står begge vinkelrett på $AB$, så $DE \parallel BC$. Han måler $AD = 6$ m, $DE = 9$ m og $BC = 30$ m. Forklar at $\triangle ABC$ og $\triangle ADE$ er formlike.
@@ -137,6 +138,9 @@ $$\frac{AB}{AD} = \frac{BC}{DE} \quad\Rightarrow\quad \frac{AB}{6} = \frac{30}{9
 $$BD = AB - AD = 20 - 6 = 14$$
 Elva er 14 m bred.
 
+##### Svar
+tall: 14
+
 ### eksamen-4: Formlike trekanter med ni ganger så stort areal
 - eksamen: 2P vår 2023
 - dato: 2023-05-23
@@ -145,6 +149,7 @@ Elva er 14 m bred.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V23_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/2P_2023_V%C3%A5r_L%C3%98SNING
+- regel: areal-i-formlike-figurer, formlike-trekanter
 
 #### a)
 $\triangle ABC$ er rettvinklet. $\triangle DEF$ er formlik med $\triangle ABC$, og arealet av $\triangle DEF$ er 9 ganger så stort som arealet av $\triangle ABC$. Lag en skisse som viser hvordan trekantene kan se ut, og argumenter for at skissen er riktig.
@@ -159,6 +164,7 @@ $$\frac{2 \cdot 4}{2} = 4 \qquad \frac{6 \cdot 12}{2} = 36 = 9 \cdot 4$$
 ## Øvingsoppgaver
 ### oving-2: Høyden til et tre
 - nivå: middels
+- regel: formlike-trekanter
 
 #### a)
 En pinne på 1,5 m kaster en skygge på 2,0 m. Samtidig kaster et tre en skygge på 14 m. Hvor høyt er treet?
@@ -169,3 +175,105 @@ Solstrålene er parallelle, så trekantene pinne–skygge og tre–skygge er for
 ##### Løsning
 $$\frac{h}{1{,}5} = \frac{14}{2{,}0} \quad\Rightarrow\quad h = 1{,}5 \cdot 7 = 10{,}5$$
 Treet er 10,5 m høyt.
+
+##### Svar
+tall: 10,5
+
+## Flervalg
+### flervalg-1
+- regel: formlike-trekanter
+
+En trekant har sidene 4 cm, 6 cm og 8 cm. En formlik trekant har siden 10 cm der den første har 4 cm. Hvor lang er siden som svarer til 6 cm?
+
+- [x] 15 cm
+  Riktig. $k = \frac{10}{4} = 2{,}5$, og $6 \cdot 2{,}5 = 15$.
+- [ ] $2{,}4$ cm
+  Du har snudd forholdet, $k = \frac{4}{10}$. Sett den nye trekanten over brøkstreken: $k = \frac{10}{4}$.
+- [ ] 12 cm
+  Du har lagt til forskjellen, $10 - 4 = 6$. I formlike figurer ganges alle sidene med det samme tallet.
+- [ ] 20 cm
+  Du har brukt siden 8 cm. Siden som svarer til 6 cm, er $6 \cdot 2{,}5$.
+
+### flervalg-2
+- regel: formlike-trekanter
+
+En pinne på 1 m kaster en skygge på 1,5 m. Samtidig kaster et tre en skygge på 12 m. Hvor høyt er treet?
+
+- [x] 8 m
+  Riktig. $\frac{h}{1} = \frac{12}{1{,}5}$, så $h = 8$.
+- [ ] 18 m
+  Du har snudd forholdet. Skyggen er lengre enn pinnen, så treet må være lavere enn skyggen sin.
+- [ ] $11{,}5$ m
+  Du har trukket fra forskjellen mellom skygge og pinne, $12 - 0{,}5$. Bruk forholdet mellom sidene, ikke forskjellen.
+- [ ] 12 m
+  Du har antatt at treet er like høyt som skyggen. Pinnen viser at skyggen er 1,5 ganger så lang som høyden.
+
+### flervalg-3
+- regel: formlike-trekanter
+
+Ei jente som er 1,6 m høy, står 3 m fra en lyktestolpe. Skyggen hennes er 2 m lang. Hvor høy er lyktestolpen?
+
+- [x] 4 m
+  Riktig. Den store trekanten har grunnlinje $3 + 2 = 5$ m. $\frac{h}{1{,}6} = \frac{5}{2}$ gir $h = 1{,}6 \cdot 2{,}5 = 4$.
+- [ ] $2{,}4$ m
+  Du har brukt 3 m som grunnlinje i den store trekanten. Skyggen hører med, så grunnlinjen er $3 + 2 = 5$ m.
+- [ ] $0{,}64$ m
+  Du har snudd forholdet. Stolpen må være høyere enn jenta.
+- [ ] 8 m
+  Du har ganget med 5 uten å dele på 2. Forholdet er $\frac{5}{2} = 2{,}5$.
+
+### flervalg-4
+- regel: areal-i-formlike-figurer
+
+En trekant har areal $6 \text{ cm}^2$. Alle sidene blir dobbelt så lange. Hva blir det nye arealet?
+
+- [x] $24 \text{ cm}^2$
+  Riktig. $k = 2$, så arealet blir $k^2 = 4$ ganger så stort: $6 \cdot 4 = 24$.
+- [ ] $12 \text{ cm}^2$
+  Du har ganget arealet med $k$. Både grunnlinjen og høyden dobles, så arealet blir $k^2$ ganger så stort.
+- [ ] $36 \text{ cm}^2$
+  Du har kvadrert arealet, $6^2$. Det er forholdet $k$ som skal kvadreres: $6 \cdot 2^2$.
+- [ ] $8 \text{ cm}^2$
+  Du har lagt til 2. Arealet skal ganges med $k^2 = 4$.
+
+### flervalg-5
+- regel: areal-i-formlike-figurer
+
+En plakat skal forstørres slik at arealet blir 9 ganger så stort. Hvor mange ganger så lange blir sidene?
+
+- [x] 3 ganger
+  Riktig. $k^2 = 9$ gir $k = \sqrt{9} = 3$.
+- [ ] 9 ganger
+  Blir sidene 9 ganger så lange, blir arealet $9^2 = 81$ ganger så stort. Ta kvadratroten av arealforholdet.
+- [ ] $4{,}5$ ganger
+  Du har delt 9 på 2. Sidene finner du med kvadratroten, $\sqrt{9}$.
+- [ ] 81 ganger
+  Du har kvadrert arealforholdet. Du skal gå motsatt vei og ta kvadratroten.
+
+### flervalg-6
+- regel: parallelle-linjer
+
+I $\triangle ABC$ ligger $D$ på $AB$ og $E$ på $AC$, og $DE \parallel BC$. $AD = 3$, $AB = 12$ og $BC = 16$. Hvor lang er $DE$?
+
+- [x] 4
+  Riktig. $\triangle ADE \sim \triangle ABC$, så $DE = 16 \cdot \frac{3}{12} = 4$.
+- [ ] $5{,}3$
+  Du har brukt stykket $DB = 9$ i stedet for hele siden $AB$. Den store trekanten har hele siden $AB = 12$.
+- [ ] 64
+  Du har snudd forholdet, $16 \cdot \frac{12}{3}$. $DE$ ligger i den lille trekanten og må være kortere enn $BC$.
+- [ ] 7
+  Du har trukket fra, $16 - 9$. Bruk forholdet mellom sidene, ikke forskjellen.
+
+### flervalg-7
+- regel: parallelle-linjer, formlike-trekanter
+
+Punktene $A$, $D$ og $B$ ligger på en rett linje. $DE$ og $BC$ står vinkelrett på $AB$. $AD = 4$ m, $DE = 6$ m og $BC = 15$ m. Hvor lang er $BD$?
+
+- [x] 6 m
+  Riktig. $\frac{AB}{4} = \frac{15}{6}$ gir $AB = 10$, og $BD = 10 - 4 = 6$.
+- [ ] 10 m
+  10 m er hele $AB$. Du må trekke fra $AD$ for å finne $BD$.
+- [ ] $1{,}6$ m
+  Du har snudd forholdet, $AB = 4 \cdot \frac{6}{15}$. $AB$ hører til den store trekanten og må være lengre enn $AD$.
+- [ ] 9 m
+  Du har trukket fra, $15 - 6$. Bruk forholdet mellom sidene, ikke forskjellen.

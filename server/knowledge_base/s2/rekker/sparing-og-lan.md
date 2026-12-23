@@ -137,6 +137,7 @@ Faste innskudd på en konto med rente og faste terminbeløp på et lån gir geom
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V24_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S2_2024_v%C3%A5r_L%C3%98SNING
+- regel: annuitetslan, restlan
 
 #### a)
 Siri tar opp et annuitetslån på 3 000 000 kroner med årlige terminer og 20 års nedbetalingstid. Første terminbeløp betales om ett år, og renten er 4,8 % per år. Hvor store blir terminbeløpene?
@@ -147,6 +148,9 @@ Lånet er lik summen av nåverdiene av de 20 terminbeløpene. Bruk $k = 1{,}048$
 ##### Løsning
 $$3\,000\,000 = \frac{T}{1{,}048} + \frac{T}{1{,}048^2} + \dots + \frac{T}{1{,}048^{20}} = T \cdot \frac{1 - 1{,}048^{-20}}{0{,}048}$$
 CAS gir $T \approx 236\,662$. Terminbeløpene blir omtrent 236 662 kroner.
+
+##### Svar
+tall: 236662 ± 1
 
 #### b)
 Rett etter at Siri har betalt termin nummer 4, låner hun 400 000 kroner ekstra til samme rente. Lånet skal fortsatt være nedbetalt etter de opprinnelige 20 årene. Hvor store blir de nye terminbeløpene?
@@ -159,6 +163,9 @@ $$R_4 = 236\,662 \cdot \frac{1 - 1{,}048^{-16}}{0{,}048} \approx 2\,601\,799$$
 Nytt lån: $2\,601\,799 + 400\,000 = 3\,001\,799$ kroner.
 $$3\,001\,799 = T_2 \cdot \frac{1 - 1{,}048^{-16}}{0{,}048} \quad\Rightarrow\quad T_2 \approx 273\,047$$
 De nye terminbeløpene blir omtrent 273 047 kroner.
+
+##### Svar
+tall: 273047 ± 5
 
 #### c)
 Siri vil heller betale 250 000 kroner per termin etter utvidelsen. Hvor lang blir nedbetalingstiden da?
@@ -178,6 +185,7 @@ Hun trenger 18 fulle terminer og en mindre siste termin etter utvidelsen. Samlet
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H23_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/S2_2023_h%C3%B8st_L%C3%98SNING
+- regel: sparing
 
 #### a)
 Jonas setter inn 25 000 kroner på en konto i begynnelsen av hvert år. Den årlige renten er fast 4 %. Vis at han har omtrent 500 590 kroner på kontoen like etter innskudd nummer 15.
@@ -198,6 +206,9 @@ Sett opp samme rekke med et ukjent beløp $B$ og løs likningen.
 $$B \cdot \frac{1{,}04^{15} - 1}{0{,}04} = 700\,826 \quad\Rightarrow\quad B \approx 35\,000$$
 Lina setter inn 35 000 kroner hvert år.
 
+##### Svar
+tall: 35000 ± 1
+
 #### c)
 Jonas vil heller ha 600 000 kroner på kontoen like etter innskudd nummer 15. Det første innskuddet skal fortsatt være 25 000 kroner, men han øker innskuddet med et fast beløp $h$ hvert år. Bestem $h$.
 
@@ -208,9 +219,13 @@ Innskudd nummer $i$ er $25\,000 + (i - 1)h$ og får rente i $15 - i$ år. Summer
 $$\sum_{i=1}^{15} \big(25\,000 + (i - 1)h\big) \cdot 1{,}04^{15 - i} = 600\,000$$
 CAS gir $h \approx 791{,}5$. Han må øke innskuddet med omtrent 792 kroner hvert år.
 
+##### Svar
+tall: 791,5 ± 1
+
 ## Øvingsoppgaver
 ### oving-5: Sparing i ti år
 - nivå: middels
+- regel: sparing
 
 #### a)
 Mia setter inn 10 000 kroner i begynnelsen av hvert år i 10 år. Renten er 3 % per år. Hvor mye har hun på kontoen like etter det tiende innskuddet, og hvor mye har hun ett år senere?
@@ -221,3 +236,92 @@ Bruk sparingsformelen med $B = 10\,000$, $k = 1{,}03$ og $n = 10$. Ett år sener
 ##### Løsning
 $$S_{10} = 10\,000 \cdot \frac{1{,}03^{10} - 1}{0{,}03} \approx 114\,639$$
 Ett år senere: $114\,639 \cdot 1{,}03 \approx 118\,078$ kroner.
+
+##### Svar
+[like etter innskudd 10] tall: 114639 ± 1
+[ett år senere] tall: 118078 ± 1
+
+## Flervalg
+### flervalg-1
+- regel: sparing
+
+Du setter inn $10\,000$ kroner i begynnelsen av hvert år, og renten er $4\,\%$. Omtrent hvor mye står på kontoen like etter det fjerde innskuddet?
+
+- [x] Omtrent $42\,465$ kroner
+  Riktig. $S_4 = 10\,000 \cdot \frac{1{,}04^4 - 1}{0{,}04} \approx 42\,465$. Det siste innskuddet har ikke fått rente ennå.
+- [ ] Omtrent $44\,163$ kroner
+  Du har gitt det siste innskuddet rente, altså ganget med $1{,}04$ én gang for mye. Like etter innskuddet har det ikke fått rente.
+- [ ] $40\,000$ kroner
+  Du har bare lagt sammen innskuddene. De tre første har fått rente i ett, to og tre år.
+- [ ] Omtrent $54\,163$ kroner
+  Du har brukt $n = 5$. Det er fire innskudd, så $n = 4$.
+
+### flervalg-2
+- regel: sparing
+
+Like etter det åttende innskuddet har Ole $190\,982$ kroner på en konto med $5\,\%$ rente. Han setter ikke inn mer. Omtrent hvor mye har han ett år etter det siste innskuddet?
+
+- [x] Omtrent $200\,531$ kroner
+  Riktig. Alt beløpet får ett år ekstra rente: $190\,982 \cdot 1{,}05 \approx 200\,531$.
+- [ ] $190\,982$ kroner
+  Det er verdien like etter siste innskudd. Ett år senere har hele beløpet fått ett år rente til.
+- [ ] Omtrent $220\,531$ kroner
+  Du har lagt til et nytt innskudd på $20\,000$ kroner. Ole setter ikke inn mer.
+- [ ] $191\,982$ kroner
+  Du har bare gitt rente til det siste innskuddet. Hele beløpet på kontoen får $5\,\%$ rente.
+
+### flervalg-3
+- regel: annuitetslan
+
+Et lån på $200\,000$ kroner med $5\,\%$ rente skal betales med 3 like årlige terminbeløp $T$. Første termin betales om ett år. Hvilken likning gir $T$?
+
+- [x] $200\,000 = \frac{T}{1{,}05} + \frac{T}{1{,}05^2} + \frac{T}{1{,}05^3}$
+  Riktig. Lånet er lik nåverdien av de tre terminbeløpene. Hver termin diskonteres tilbake til lånedatoen.
+- [ ] $200\,000 = T + T \cdot 1{,}05 + T \cdot 1{,}05^2$
+  Du har ganget med $k$ i stedet for å dele. Det regner verdien fram i tid, slik som ved sparing.
+- [ ] $200\,000 = \frac{T}{1{,}05} + \frac{T}{1{,}05^2}$
+  Det er bare to terminer. Lånet skal betales med tre.
+- [ ] $200\,000 = 3T$
+  Da har du sett bort fra renten. Banken vil ha rente, så terminbeløpene må til sammen være mer enn lånet.
+
+### flervalg-4
+- regel: annuitetslan
+
+Et lån på $100\,000$ kroner med $5\,\%$ rente skal betales med 2 like årlige terminer. Første termin betales om ett år. Omtrent hvor stort blir terminbeløpet?
+
+- [x] Omtrent $53\,780$ kroner
+  Riktig. $100\,000 = \frac{T}{1{,}05} + \frac{T}{1{,}05^2}$ gir $T \approx 53\,780$.
+- [ ] $50\,000$ kroner
+  Da har du sett bort fra renten. Hvert terminbeløp må også dekke renter.
+- [ ] Omtrent $48\,780$ kroner
+  Du har brukt sparingsformelen, $100\,000 = T + T \cdot 1{,}05$. Ved lån diskonterer du terminene tilbake til lånedatoen.
+- [ ] $55\,125$ kroner
+  Du har lagt rente på hele lånet i to år og delt på $2$. Etter første termin er lånet mindre, så det blir mindre rente det andre året.
+
+### flervalg-5
+- regel: restlan
+
+Et lån på $200\,000$ kroner med $5\,\%$ rente betales med 5 årlige terminer på $46\,195$ kroner. Omtrent hvor stort er restlånet rett etter at 2 terminer er betalt?
+
+- [x] Omtrent $125\,800$ kroner
+  Riktig. Det er nåverdien av de 3 terminene som er igjen: $46\,195 \cdot \frac{1 - 1{,}05^{-3}}{0{,}05} \approx 125\,800$.
+- [ ] $107\,610$ kroner
+  Du har regnet $200\,000 - 2 \cdot 46\,195$. Det overser at en del av hver termin går til renter, ikke til avdrag.
+- [ ] Omtrent $85\,895$ kroner
+  Det er nåverdien av de 2 terminene som er betalt. Restlånet er nåverdien av de $5 - 2 = 3$ terminene som er igjen.
+- [ ] $138\,585$ kroner
+  Du har lagt sammen de 3 terminene som er igjen uten å diskontere dem. De skal betales i framtiden, så de må deles på $1{,}05$, $1{,}05^2$ og $1{,}05^3$.
+
+### flervalg-6
+- regel: restlan
+
+Etter 2 av 5 terminer på et annuitetslån er restlånet større enn lånet minus to terminbeløp. Hvorfor?
+
+- [x] En del av hvert terminbeløp går til renter, så avdraget er mindre enn terminbeløpet.
+  Riktig. Bare avdragsdelen av terminen reduserer lånet. Renten er betaling for å låne pengene.
+- [ ] Banken legger et gebyr på restlånet.
+  Formlene har ingen gebyrer. Forskjellen kommer av at en del av hver termin går til renter.
+- [ ] Terminbeløpene blir større for hvert år.
+  I et annuitetslån er alle terminbeløpene like store. Det er fordelingen mellom renter og avdrag som endrer seg.
+- [ ] Restlånet er alltid lik lånet minus terminbeløpene som er betalt.
+  Det ville bare stemt uten rente. Med rente går en del av hver termin til renter, så lånet synker mindre.

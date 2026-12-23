@@ -132,6 +132,7 @@ En rekursiv formel sier hvordan vi kommer fra $a_{n-1}$ til $a_n$, og trenger et
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H23_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/S2_2023_h%C3%B8st_L%C3%98SNING
+- regel: tillegg-som-avhenger-av-n, nyttig-sum
 
 #### a)
 Kuler legges i sekskanter rundt én midtkule. Antall kuler $H_n$ i figur $n$ er 1, 7, 19, 37, 61, … Hver ny figur får en ny ytre sekskant der hver side har én kule mer enn i figuren før. Beskriv en rekursiv sammenheng mellom $H_n$ og $H_{n-1}$.
@@ -160,9 +161,13 @@ Programmet skriver ut 29701, så $H_{100} = 29\,701$.
 
 Kontroll med eksplisitt formel: $H_n = 1 + 6 \cdot \frac{(n - 1)n}{2} = 3n(n - 1) + 1$, og $3 \cdot 100 \cdot 99 + 1 = 29\,701$.
 
+##### Svar
+tall: 29701
+
 ## Øvingsoppgaver
 ### oving-1: Fra rekursiv til eksplisitt formel
 - nivå: lett
+- regel: aritmetisk
 
 #### a)
 En tallfølge er gitt ved $a_1 = 4$ og $a_n = a_{n-1} + 3$. Skriv opp de fem første leddene, og finn en eksplisitt formel for $a_n$.
@@ -173,3 +178,105 @@ Legg til 3 hver gang. Følgen er aritmetisk med $d = 3$.
 ##### Løsning
 De fem første leddene er $4, 7, 10, 13, 16$.
 $$a_n = 4 + (n - 1) \cdot 3 = 3n + 1$$
+
+##### Svar
+[a_n] uttrykk: 3n + 1
+
+## Flervalg
+### flervalg-1
+- regel: aritmetisk
+
+Et treningssenter har 120 medlemmer den første måneden og får 15 nye hver måned. Hvilken eksplisitt formel gir antall medlemmer i måned $n$?
+
+- [x] $a_n = 15n + 105$
+  Riktig. $a_n = 120 + 15(n - 1) = 15n + 105$. Kontroll: $a_1 = 120$ og $a_2 = 135$.
+- [ ] $a_n = 15n + 120$
+  Du har lagt til $15$ i alt $n$ ganger. Fra $a_1$ til $a_n$ legger du til $15$ bare $n - 1$ ganger. Kontroll: formelen gir $a_1 = 135$.
+- [ ] $a_n = a_{n-1} + 15$
+  Det er den rekursive formelen, og den mangler startleddet $a_1 = 120$. Den eksplisitte formelen gir $a_n$ direkte.
+- [ ] $a_n = 120 \cdot 15^{n - 1}$
+  Det er en geometrisk følge. Her legger du til $15$ hver måned, du ganger ikke med $15$.
+
+### flervalg-2
+- regel: geometrisk
+
+En bestand på 2000 dyr vokser med $4\,\%$ per år. Hvilken rekursiv formel beskriver bestanden?
+
+- [x] $a_n = 1{,}04 \cdot a_{n-1}$, $a_1 = 2000$
+  Riktig. $4\,\%$ vekst betyr at du ganger med $1{,}04$ hvert år.
+- [ ] $a_n = a_{n-1} + 0{,}04$, $a_1 = 2000$
+  Da legger du til det faste tallet $0{,}04$ hvert år. $4\,\%$ av bestanden er $0{,}04 \cdot a_{n-1}$, så du ganger med $1{,}04$.
+- [ ] $a_n = 0{,}04 \cdot a_{n-1}$, $a_1 = 2000$
+  Da blir bare $4\,\%$ av bestanden igjen hvert år. Vekst på $4\,\%$ gir faktoren $1 + 0{,}04 = 1{,}04$.
+- [ ] $a_n = 1{,}04 \cdot a_{n-1}$
+  Formelen er riktig, men startleddet mangler. Uten $a_1 = 2000$ kan den samme formelen gi uendelig mange følger.
+
+### flervalg-3
+- regel: geometrisk
+
+En følge er gitt ved $a_1 = 2000$ og $a_n = 1{,}04 \cdot a_{n-1}$. Hvilket uttrykk gir $a_6$?
+
+- [x] $2000 \cdot 1{,}04^5$
+  Riktig. Fra $a_1$ til $a_6$ ganger du med $1{,}04$ fem ganger, så $a_6 = 2000 \cdot 1{,}04^{6 - 1}$.
+- [ ] $2000 \cdot 1{,}04^6$
+  Du har ganget med $1{,}04$ én gang for mye. Eksponenten er $n - 1 = 5$.
+- [ ] $2000 + 5 \cdot 0{,}04$
+  Du har lagt til i stedet for å gange. En geometrisk følge ganges med $k$ for hvert ledd.
+- [ ] $2000 \cdot 1{,}04 \cdot 5$
+  Du har ganget med $5$. Du skal gange med $1{,}04$ fem ganger, altså $1{,}04^5$.
+
+### flervalg-4
+- regel: tillegg-som-avhenger-av-n
+
+Figurtallene er $2, 6, 12, 20, 30, \dots$ Hvilken rekursiv formel passer?
+
+- [x] $a_n = a_{n-1} + 2n$, $a_1 = 2$
+  Riktig. Differansene er $4, 6, 8, 10$. Fra figur $n - 1$ til figur $n$ kommer det $2n$ nye, og $n = 2$ gir $4$.
+- [ ] $a_n = a_{n-1} + 2(n - 1)$, $a_1 = 2$
+  Du har knyttet differansen til feil $n$. Med denne formelen er $a_2 = 2 + 2 = 4$, men det skal være $6$.
+- [ ] $a_n = a_{n-1} + 4$, $a_1 = 2$
+  Det gir $2, 6, 10, 14$. Differansene øker med $2$ hver gang, så tillegget er ikke fast.
+- [ ] $a_n = 3 \cdot a_{n-1}$, $a_1 = 2$
+  Det gir $2, 6, 18$. Forholdet mellom leddene er ikke fast, så følgen er ikke geometrisk.
+
+### flervalg-5
+- regel: tillegg-som-avhenger-av-n
+
+En følge er gitt ved $a_1 = 1$ og $a_n = a_{n-1} + 2n - 1$. Hvilken eksplisitt formel stemmer?
+
+- [x] $a_n = n^2$
+  Riktig. Følgen er $1, 4, 9, 16, \dots$, og $a_n = 1 + \sum_{i=2}^{n} (2i - 1) = n^2$.
+- [ ] $a_n = n^2 + 1$
+  Du har startet summen på $i = 1$ og fått med $g(1) = 1$ én gang for mye. $a_1$ er allerede gitt, så summen starter på $i = 2$.
+- [ ] $a_n = 2n - 1$
+  Det er bare tillegget for ledd nummer $n$. $a_n$ er startleddet pluss alle tilleggene fram til $n$.
+- [ ] $a_n = 2n^2 - 1$
+  Sjekk med $n = 2$: formelen gir $7$, men $a_2 = 1 + 3 = 4$.
+
+### flervalg-6
+- regel: nyttig-sum
+
+Trekanttallene er gitt ved $T_1 = 1$ og $T_n = T_{n-1} + n$. Hva er $T_{10}$?
+
+- [x] $55$
+  Riktig. $T_{10} = 1 + 2 + \dots + 10 = \frac{10 \cdot 11}{2} = 55$.
+- [ ] $45$
+  Du har brukt $m = n - 1 = 9$. Summen går helt til $10$, så $T_{10} = \frac{10 \cdot 11}{2}$.
+- [ ] $110$
+  Du har glemt å dele på $2$ i formelen $\frac{m(m + 1)}{2}$.
+- [ ] $100$
+  Du har regnet $10^2$. Summen av de ti første heltallene er $\frac{10 \cdot 11}{2} = 55$.
+
+### flervalg-7
+- regel: tillegg-som-avhenger-av-n
+
+En elev foreslår $a_n = 2n^2$ for figurtallene $2, 6, 12, 20, \dots$ Er formelen riktig?
+
+- [x] Nei, for $n = 2$ gir den $8$, men $a_2 = 6$.
+  Riktig. Sjekk alltid flere ledd. $a_n = n(n + 1)$ gir $2$, $6$ og $12$ og passer.
+- [ ] Ja, for $n = 1$ gir den $2$.
+  Mange gale formler gir riktig første ledd. Sjekk også $n = 2$ og $n = 3$.
+- [ ] Ja, fordi differansene øker med et fast tall.
+  Det viser at formelen er av andre grad, men ikke hvilken. Sett inn $n = 2$: $2 \cdot 4 = 8$, ikke $6$.
+- [ ] Nei, for $n = 1$ gir den $1$.
+  $2 \cdot 1^2 = 2$, så første ledd stemmer. Feilen viser seg først for $n = 2$.

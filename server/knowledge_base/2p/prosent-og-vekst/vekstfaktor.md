@@ -159,6 +159,7 @@ Vekstfaktoren er tallet du ganger med for å få den nye verdien etter en prosen
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: vekstfaktor-ved-okning, vekstfaktor-ved-nedgang
 
 #### a)
 Fyll inn verdiene som mangler.
@@ -187,6 +188,13 @@ Bruk $V = 1 + \frac{p}{100}$ ved økning og $V = 1 - \frac{p}{100}$ ved nedgang.
 
 For eksempel er $V = 3$ en endring på $(3 - 1) \cdot 100\,\% = 200\,\%$.
 
+##### Svar
+[% ved V = 1,3] tall: 30
+[V ved +12,5 %] tall: 1,125
+[V ved −35 %] tall: 0,65
+[% ved V = 0,72] tall: -28
+[% ved V = 3] tall: 200
+
 ### eksamen-4: Opp og ned med samme prosent
 - eksamen: 2P vår 2026
 - dato: 2026-05-21
@@ -196,6 +204,7 @@ For eksempel er $V = 3$ en endring på $(3 - 1) \cdot 100\,\% = 200\,\%$.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: flere-endringer-etter-hverandre
 
 #### a)
 Prisen for en vare settes opp med 25 %. Senere settes den ned med 25 %. Koster varen nå mer enn, mindre enn eller det samme som før de to endringene? Begrunn svaret.
@@ -216,6 +225,7 @@ Varen koster nå 93,75 % av den opprinnelige prisen, altså mindre enn før. Ned
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: verdien-for-endringen, flere-endringer-etter-hverandre
 
 #### a)
 Prisen for en vare har endret seg tre ganger det siste året. Uttrykket nedenfor viser prisen før de tre endringene.
@@ -232,6 +242,7 @@ $$\frac{24\,000}{1{,}10 \cdot 0{,}81} \approx 26\,936 \text{ kroner}$$
 ## Øvingsoppgaver
 ### oving-3: Tre økninger på rad
 - nivå: middels
+- regel: flere-endringer-etter-hverandre
 
 #### a)
 Prisen for et månedskort økte med 4 % tre år på rad. Hvor mange prosent økte prisen med til sammen?
@@ -243,8 +254,12 @@ Bruk vekstfaktoren tre ganger. Tre økninger på 4 % er ikke det samme som 12 %.
 $$1{,}04^3 = 1{,}124864$$
 Prisen økte med omtrent 12,5 % til sammen.
 
+##### Svar
+tall: 12,5 ± 0,1
+
 ### oving-4: Finn prisen før salget
 - nivå: lett
+- regel: verdien-for-endringen, vekstfaktor-ved-nedgang
 
 #### a)
 En jakke koster 1 360 kroner etter at prisen er satt ned med 15 %. Hva kostet jakka før salget?
@@ -255,3 +270,119 @@ Vekstfaktoren er $0{,}85$. Del den nye prisen på vekstfaktoren.
 ##### Løsning
 $$\frac{1\,360}{0{,}85} = 1\,600$$
 Jakka kostet 1 600 kroner før salget.
+
+##### Svar
+tall: 1600
+
+## Flervalg
+### flervalg-1
+- regel: vekstfaktor-ved-okning
+
+Hva er vekstfaktoren ved en økning på 4 %?
+
+- [x] $1{,}04$
+  Riktig. $V = 1 + \frac{4}{100} = 1{,}04$.
+- [ ] $1{,}4$
+  $1{,}4$ er vekstfaktoren ved en økning på 40 %. Ved 4 % er $\frac{4}{100} = 0{,}04$.
+- [ ] $0{,}04$
+  $0{,}04$ er bare økningen. Vekstfaktoren tar med den gamle verdien også: $1 + 0{,}04$.
+- [ ] $0{,}96$
+  $0{,}96$ er vekstfaktoren ved en nedgang på 4 %. Ved økning legger du til, $1 + 0{,}04$.
+
+### flervalg-2
+- regel: vekstfaktor-ved-nedgang
+
+En bil taper 30 % av verdien. Hva er vekstfaktoren?
+
+- [x] $0{,}70$
+  Riktig. $V = 1 - \frac{30}{100} = 0{,}70$. Bilen har 70 % av verdien igjen.
+- [ ] $0{,}30$
+  $0{,}30$ er den delen bilen har tapt. Vekstfaktoren er det som er igjen, $1 - 0{,}30$.
+- [ ] $1{,}30$
+  $1{,}30$ er vekstfaktoren ved en økning på 30 %. Ved nedgang trekker du fra.
+- [ ] $0{,}97$
+  $0{,}97$ er vekstfaktoren ved en nedgang på 3 %. 30 % er $0{,}30$, så $V = 1 - 0{,}30$.
+
+### flervalg-3
+- regel: vekstfaktor-ved-nedgang
+
+Hva betyr vekstfaktoren $V = 0{,}85$?
+
+- [x] En nedgang på 15 %
+  Riktig. $(0{,}85 - 1) \cdot 100\,\% = -15\,\%$. Verdien har 85 % igjen og har mistet 15 %.
+- [ ] En nedgang på 85 %
+  85 % er det som er igjen, ikke det som forsvant. Nedgangen er $100\,\% - 85\,\% = 15\,\%$.
+- [ ] En økning på 15 %
+  En økning på 15 % gir $V = 1{,}15$. Når $V < 1$, er det en nedgang.
+- [ ] En økning på $0{,}85$ %
+  Du har lest vekstfaktoren som en prosent. $V < 1$ betyr nedgang, og nedgangen er $(1 - 0{,}85) \cdot 100\,\%$.
+
+### flervalg-4
+- regel: ny-verdi, vekstfaktor-ved-okning
+
+En lønn på 400 000 kroner øker med 2,5 %. Hva blir den nye lønnen?
+
+- [x] 410 000 kroner
+  Riktig. $V = 1{,}025$, og $400\,000 \cdot 1{,}025 = 410\,000$.
+- [ ] 500 000 kroner
+  Du har brukt $V = 1{,}25$, som er 25 %. Ved 2,5 % er $V = 1 + \frac{2{,}5}{100} = 1{,}025$.
+- [ ] 10 000 kroner
+  10 000 kroner er bare økningen. Gang med hele vekstfaktoren $1{,}025$ for å få den nye lønnen.
+- [ ] 390 000 kroner
+  Du har brukt vekstfaktoren for nedgang, $0{,}975$. Lønnen øker, så $V = 1{,}025$.
+
+### flervalg-5
+- regel: verdien-for-endringen
+
+En vare koster 600 kroner etter at prisen økte med 20 %. Hva kostet varen før økningen?
+
+- [x] 500 kroner
+  Riktig. $\frac{600}{1{,}20} = 500$. Kontroll: $500 \cdot 1{,}20 = 600$.
+- [ ] 480 kroner
+  Du har trukket 20 % av 600 fra, $600 \cdot 0{,}80$. Økningen ble regnet av den gamle prisen, så du må dele på $1{,}20$.
+- [ ] 720 kroner
+  Du har økt prisen en gang til, $600 \cdot 1{,}20$. For å gå baklengs deler du på vekstfaktoren.
+- [ ] 580 kroner
+  Du har trukket fra 20 kroner. Prosent er ikke kroner. Del den nye prisen på $1{,}20$.
+
+### flervalg-6
+- regel: verdien-for-endringen, vekstfaktor-ved-nedgang
+
+En jakke koster 450 kroner etter at prisen er satt ned med 25 %. Hva kostet jakka før salget?
+
+- [x] 600 kroner
+  Riktig. Vekstfaktoren er $0{,}75$, og $\frac{450}{0{,}75} = 600$.
+- [ ] $562{,}50$ kroner
+  Du har lagt til 25 % av 450, $450 \cdot 1{,}25$. Rabatten ble regnet av den gamle prisen, så del på $0{,}75$.
+- [ ] $337{,}50$ kroner
+  Du har satt ned prisen en gang til, $450 \cdot 0{,}75$. For å gå baklengs deler du på vekstfaktoren.
+- [ ] 1800 kroner
+  Du har delt på $0{,}25$, som er rabatten. Del på det som er igjen, $0{,}75$.
+
+### flervalg-7
+- regel: flere-endringer-etter-hverandre
+
+Prisen på en vare øker med 20 % og settes deretter ned med 20 %. Hva er den samlede endringen?
+
+- [x] En nedgang på 4 %
+  Riktig. $1{,}20 \cdot 0{,}80 = 0{,}96$, og $(0{,}96 - 1) \cdot 100\,\% = -4\,\%$.
+- [ ] Ingen endring
+  Du har lagt sammen prosentene, $20 - 20 = 0$. Nedgangen regnes av en høyere pris, så den er større i kroner.
+- [ ] En nedgang på 96 %
+  $0{,}96$ betyr at 96 % er igjen. Nedgangen er $100\,\% - 96\,\% = 4\,\%$.
+- [ ] En økning på 4 %
+  Størrelsen er riktig, men retningen er feil. Den samlede vekstfaktoren $0{,}96$ er mindre enn 1, så det er en nedgang.
+
+### flervalg-8
+- regel: flere-endringer-etter-hverandre, ny-verdi
+
+Du setter inn 1000 kroner på en konto med 5 % rente per år. Hvor mye står på kontoen etter 3 år?
+
+- [x] Omtrent 1158 kroner
+  Riktig. $1000 \cdot 1{,}05^3 = 1157{,}625 \approx 1158$.
+- [ ] 1150 kroner
+  Du har lagt sammen prosentene til 15 %. Renten regnes hvert år av et større beløp, så bruk $1{,}05^3$.
+- [ ] 3150 kroner
+  Du har ganget med 3 i stedet for å opphøye i 3. Tre like økninger gir $1{,}05 \cdot 1{,}05 \cdot 1{,}05$.
+- [ ] 1050 kroner
+  Det er beløpet etter bare ett år. Etter tre år må du gange med $1{,}05$ tre ganger.

@@ -128,6 +128,7 @@ Periodiske fenomener som dagslengde, tidevann og temperatur over døgnet kan mod
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R2_2024_v%C3%A5r_L%C3%98SNING
+- regel: sinusmodell, med-kjerne
 
 #### a)
 Antall timer med dagslys på et sted er gitt ved
@@ -169,6 +170,7 @@ Dagslengden endrer seg raskest rundt 22. mars (øker) og rundt 21. september (mi
 ## Øvingsoppgaver
 ### oving-5: Derivasjon av en sinusmodell
 - nivå: lett
+- regel: derivasjon, med-kjerne
 
 #### a)
 Deriver $f(x) = 3\sin(2x) - \cos x$.
@@ -178,3 +180,119 @@ Bruk kjerneregelen på $\sin(2x)$.
 
 ##### Løsning
 $$f'(x) = 3 \cdot 2\cos(2x) + \sin x = 6\cos(2x) + \sin x$$
+
+##### Svar
+uttrykk: 6cos(2x) + sin(x)
+
+## Flervalg
+### flervalg-1
+- regel: sinusmodell
+
+Hva er perioden til $f(x) = 5\sin\left(\frac{\pi}{4}x\right) + 2$?
+
+- [x] $8$
+  Riktig. $p = \frac{2\pi}{c} = \frac{2\pi}{\frac{\pi}{4}} = 8$.
+- [ ] $\frac{\pi}{4}$
+  Det er $c$, ikke perioden. Perioden er $\frac{2\pi}{c}$.
+- [ ] $4$
+  Du har glemt 2-tallet: $\frac{\pi}{\frac{\pi}{4}} = 4$. Perioden er $\frac{2\pi}{c}$.
+- [ ] $\frac{\pi^2}{2}$
+  Du har ganget $2\pi$ med $c$. Del i stedet: $\frac{2\pi}{c}$.
+
+### flervalg-2
+- regel: sinusmodell
+
+En sinusmodell har største verdi 18 og minste verdi 6. Hva er amplituden $A$ og likevektslinja $d$?
+
+- [x] $A = 6$ og $d = 12$
+  Riktig. $A = \frac{18 - 6}{2} = 6$ og $d = \frac{18 + 6}{2} = 12$.
+- [ ] $A = 12$ og $d = 12$
+  Du har brukt hele forskjellen $18 - 6$ som amplitude. Amplituden er halvparten.
+- [ ] $A = 6$ og $d = 6$
+  Likevektslinja er gjennomsnittet av største og minste verdi, ikke den minste verdien.
+- [ ] $A = 12$ og $d = 6$
+  Begge er feil. $A$ er halve forskjellen, og $d$ er gjennomsnittet: $A = 6$ og $d = 12$.
+
+### flervalg-3
+- regel: sinusmodell
+
+Hvor mye er grafen til $f(x) = \sin\left(2x - \frac{\pi}{2}\right)$ forskjøvet i forhold til $\sin(2x)$?
+
+- [x] $\frac{\pi}{4}$ mot høyre
+  Riktig. $2x - \frac{\pi}{2} = 2\left(x - \frac{\pi}{4}\right)$, så grafen er forskjøvet $\frac{\pi}{4}$ mot høyre.
+- [ ] $\frac{\pi}{2}$ mot høyre
+  Du har lest av $\varphi$ direkte. Sett $c = 2$ utenfor en parentes først.
+- [ ] $\frac{\pi}{4}$ mot venstre
+  Fortegnsfeil. $x - \frac{\pi}{4}$ betyr en forskyvning mot høyre.
+- [ ] $\pi$ mot høyre
+  Du har ganget med $c = 2$. Du skal dele: $\frac{\frac{\pi}{2}}{2} = \frac{\pi}{4}$.
+
+### flervalg-4
+- regel: sinusmodell
+
+En temperaturmodell har periode 24 timer. Hva er $c$ i $A\sin(cx + \varphi) + d$?
+
+- [x] $c = \frac{\pi}{12}$
+  Riktig. $c = \frac{2\pi}{p} = \frac{2\pi}{24} = \frac{\pi}{12}$. Kontroll: $\frac{2\pi}{c} = 24$.
+- [ ] $c = 24$
+  Du har satt $c$ lik perioden. Da blir perioden $\frac{2\pi}{24} \approx 0{,}26$ timer.
+- [ ] $c = 48\pi$
+  Du har ganget $2\pi$ med perioden. Det er $c = \frac{2\pi}{p}$.
+- [ ] $c = \frac{1}{24}$
+  Du har glemt $2\pi$. Da blir perioden $2\pi \cdot 24 \approx 151$ timer.
+
+### flervalg-5
+- regel: derivasjon
+
+Deriver $g(x) = 2\sin x + 3\cos x$.
+
+- [x] $g'(x) = 2\cos x - 3\sin x$
+  Riktig. $(\sin x)' = \cos x$ og $(\cos x)' = -\sin x$.
+- [ ] $g'(x) = 2\cos x + 3\sin x$
+  Du har glemt minustegnet i $(\cos x)' = -\sin x$.
+- [ ] $g'(x) = -2\cos x + 3\sin x$
+  Du har byttet om fortegnene. Det er cosinus som får minus når den deriveres, ikke sinus.
+- [ ] $g'(x) = -2\cos x - 3\sin x$
+  $(\sin x)' = \cos x$, uten minus. Bare $(\cos x)'$ gir minus.
+
+### flervalg-6
+- regel: derivasjon
+
+$f(x) = \tan x$. Hva er $f'\left(\frac{\pi}{4}\right)$?
+
+- [x] $2$
+  Riktig. $f'(x) = 1 + \tan^2 x$, og $\tan\frac{\pi}{4} = 1$ gir $1 + 1 = 2$.
+- [ ] $1$
+  Det er $\tan\frac{\pi}{4}$, funksjonsverdien. Den deriverte er $1 + \tan^2 x$.
+- [ ] $\frac{1}{2}$
+  Du har regnet $\cos^2\frac{\pi}{4}$. Den deriverte er $\frac{1}{\cos^2 x}$.
+- [ ] $\sqrt{2}$
+  Du har regnet $\frac{1}{\cos x}$. Nevneren skal være kvadrert: $\frac{1}{\cos^2 x}$.
+
+### flervalg-7
+- regel: med-kjerne
+
+Deriver $f(x) = 5\sin(0{,}5x + 1) + 3$.
+
+- [x] $f'(x) = 2{,}5\cos(0{,}5x + 1)$
+  Riktig. $5 \cdot 0{,}5\cos(0{,}5x + 1)$. Konstantleddet 3 forsvinner.
+- [ ] $f'(x) = 5\cos(0{,}5x + 1)$
+  Du har glemt den indre deriverte $c = 0{,}5$.
+- [ ] $f'(x) = 2{,}5\cos(0{,}5x + 1) + 3$
+  Konstantleddet $d = 3$ forsvinner når du deriverer.
+- [ ] $f'(x) = 2{,}5\cos(0{,}5x)$
+  Faseforskyvningen blir stående inne i cosinus. Kjernen $0{,}5x + 1$ er urørt.
+
+### flervalg-8
+- regel: med-kjerne, sinusmodell
+
+Dagslengden er $D(x) = 6\sin(0{,}5x) + 10$. Hva er den største endringen per tidsenhet, $|D'(x)|$?
+
+- [x] $3$
+  Riktig. $D'(x) = 3\cos(0{,}5x)$, og $|\cos| \leq 1$. Den største endringen er $A \cdot c = 6 \cdot 0{,}5 = 3$.
+- [ ] $6$
+  Du har glemt faktoren $c = 0{,}5$ fra kjerneregelen.
+- [ ] $0$
+  Det er endringen på toppen av grafen. Den største endringen er der grafen krysser likevektslinja.
+- [ ] $16$
+  Det er den største verdien av $D(x)$, ikke av $D'(x)$.

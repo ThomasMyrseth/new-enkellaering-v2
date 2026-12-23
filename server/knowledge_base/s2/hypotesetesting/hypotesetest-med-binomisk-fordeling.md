@@ -131,6 +131,7 @@ Når vi teller antall suksesser i $n$ forsøk, er testobservatoren binomisk ford
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V23_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S2_2023_v%C3%A5r_L%C3%98SNING
+- regel: hypoteser, p-verdi, konklusjon, forkastningsgrense
 
 #### a)
 Sara mener hun kan smake forskjell på to merker av brus. I en blindtest får hun 12 glass, og hvert glass inneholder et tilfeldig av de to merkene. La $X$ være antall riktige svar. Bestem $P(X = 7)$ hvis Sara bare gjetter. Hvilke antakelser gjør du?
@@ -162,6 +163,9 @@ Finn den minste $k$ der $P(X \geq k) < 0{,}05$ når $n = 25$ og $p = 0{,}5$.
 $$P(X \geq 17) \approx 0{,}054 \qquad P(X \geq 18) \approx 0{,}022$$
 Sara må ha minst 18 riktige svar.
 
+##### Svar
+tall: 18
+
 ### eksamen-2: Er utvalget til intervju tilfeldig?
 - eksamen: S2 høst 2024
 - dato: 2024-11-20
@@ -171,6 +175,7 @@ Sara må ha minst 18 riktige svar.
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S2_2024_h%C3%B8st_L%C3%98SNING
+- regel: hypoteser, p-verdi, konklusjon
 
 #### a)
 En bedrift har 80 søkere til en stilling, 50 kvinner og 30 menn. 12 søkere blir invitert til intervju: 4 kvinner og 8 menn. Ledelsen sier utvalget var tilfeldig. Formuler $H_0$ og $H_1$ for en test av om menn blir foretrukket, og forklar hvorfor hypergeometrisk fordeling passer.
@@ -196,6 +201,7 @@ P-verdien er mindre enn 0,05, så vi forkaster $H_0$. Det er grunnlag for å si 
 ## Øvingsoppgaver
 ### oving-1: Hypoteser og konklusjon
 - nivå: lett
+- regel: hypoteser, konklusjon
 
 #### a)
 En frøprodusent påstår at 90 % av frøene spirer. Du mistenker at andelen er lavere. Sett opp $H_0$ og $H_1$. En test gir p-verdi 0,08. Hva er konklusjonen med signifikansnivå 5 %?
@@ -209,6 +215,7 @@ P-verdien $0{,}08$ er større enn $0{,}05$, så vi forkaster ikke $H_0$. Dataene
 
 ### oving-2: Er mynten skjev?
 - nivå: middels
+- regel: hypoteser, p-verdi, konklusjon
 
 #### a)
 Du kaster en mynt 20 ganger og får 15 kron. Test med signifikansnivå 5 % om mynten gir kron oftere enn halvparten av gangene.
@@ -219,3 +226,104 @@ $H_0\colon p = 0{,}5$ og $H_1\colon p > 0{,}5$. Regn ut $P(X \geq 15)$ med $n = 
 ##### Løsning
 $$P(X \geq 15) = \sum_{k=15}^{20} \binom{20}{k}\left(\frac{1}{2}\right)^{20} \approx 0{,}021$$
 P-verdien er mindre enn 0,05, så vi forkaster $H_0$. Det er grunnlag for å si at mynten gir kron oftere enn halvparten av gangene.
+
+## Flervalg
+### flervalg-1
+- regel: hypoteser
+
+Tidligere fikk 20 % av pasientene bivirkninger av en medisin. En lege tror at andelen er lavere med en ny medisin. Hvilke hypoteser skal hun teste?
+
+- [x] $H_0\colon p = 0{,}2$ og $H_1\colon p < 0{,}2$
+  Riktig. $H_0$ har den gamle verdien med likhetstegn, og mistanken om en lavere andel står i $H_1$.
+- [ ] $H_0\colon p < 0{,}2$ og $H_1\colon p = 0{,}2$
+  Du har skrevet mistanken i $H_0$. Det du vil vise, hører hjemme i $H_1$, og $H_0$ skal ha likhetstegn.
+- [ ] $H_0\colon p = 0{,}2$ og $H_1\colon p > 0{,}2$
+  Retningen er feil. Legen tror andelen er lavere, så $H_1$ skal ha $<$.
+- [ ] $H_0\colon p > 0{,}2$ og $H_1\colon p < 0{,}2$
+  $H_0$ skal alltid ha likhetstegn og den gamle verdien: $H_0\colon p = 0{,}2$.
+
+### flervalg-2
+- regel: hypoteser
+
+En bedrift har hatt 30 % reklamasjoner. Etter en ny rutine håper den at andelen har gått ned. I en stikkprøve er 35 % av varene reklamert. Hva er $H_1$?
+
+- [x] $H_1\colon p < 0{,}3$
+  Riktig. Retningen kommer fra spørsmålet: bedriften vil vise en nedgang. Stikkprøven gir da bare en stor p-verdi.
+- [ ] $H_1\colon p > 0{,}3$
+  Du har valgt retning ut fra stikkprøven. Hypotesene skal settes opp ut fra mistanken før du ser på dataene.
+- [ ] $H_1\colon p = 0{,}35$
+  $0{,}35$ er andelen i utvalget. Hypotesene handler om den ukjente andelen $p$, og $H_1$ sier bare hvilken retning du mistenker.
+- [ ] $H_1\colon p = 0{,}3$
+  Det er nullhypotesen. $H_1$ skal uttrykke det bedriften håper å vise, altså at andelen er lavere enn $0{,}3$.
+
+### flervalg-3
+- regel: p-verdi
+
+Du kaster en mynt 10 ganger og får 9 kron. Du tester $H_0\colon p = 0{,}5$ mot $H_1\colon p > 0{,}5$. Hva er p-verdien?
+
+- [x] $\frac{11}{1024}$
+  Riktig. $P(X \geq 9) = P(X = 9) + P(X = 10) = \frac{10 + 1}{1024} = \frac{11}{1024} \approx 0{,}011$.
+- [ ] $\frac{10}{1024}$
+  Det er bare $P(X = 9)$. P-verdien skal også ta med det som er mer ekstremt, altså $X = 10$.
+- [ ] $\frac{1}{1024}$
+  Du har regnet $1 - P(X \leq 9)$. Da trekker du fra $P(X = 9)$, som skal være med. Bruk $1 - P(X \leq 8)$.
+- [ ] $\frac{1023}{1024}$
+  Det er $P(X \leq 9)$, den gale halen. Ved en test oppover er p-verdien $P(X \geq 9)$.
+
+### flervalg-4
+- regel: p-verdi
+
+En produsent påstår at 90 % av frøene spirer. Du sår 10 frø, og 8 spirer. Du mistenker at andelen er lavere. Hva er p-verdien?
+
+- [x] $P(X \leq 8) \approx 0{,}264$
+  Riktig. Ved mistanke om nedgang tar p-verdien med 8 og alt under: $P(X \leq 8) = 1 - P(X = 9) - P(X = 10) \approx 0{,}264$.
+- [ ] $P(X \geq 8) \approx 0{,}930$
+  Det er halen for en test oppover. Du mistenker nedgang, så du skal bruke $P(X \leq 8)$.
+- [ ] $P(X = 8) \approx 0{,}194$
+  Det er bare sannsynligheten for akkurat 8. P-verdien skal ta med alle utfall som er minst like ekstreme, altså 8 og færre.
+- [ ] $P(X \leq 7) \approx 0{,}070$
+  Du har ikke tatt med det observerte utfallet 8. P-verdien er $P(X \leq 8)$.
+
+### flervalg-5
+- regel: konklusjon
+
+En kafé tester om flere kunder kjøper kake etter en ny meny. Testen gir p-verdi $0{,}03$, og signifikansnivået er 5 %. Hva er riktig konklusjon?
+
+- [x] Vi forkaster $H_0$. Det er grunnlag for å si at andelen som kjøper kake, har økt.
+  Riktig. $0{,}03 < 0{,}05$, så vi forkaster $H_0$. Konklusjonen er skrevet med ordene fra $H_1$.
+- [ ] Vi forkaster ikke $H_0$, fordi p-verdien er mindre enn $0{,}05$.
+  Regelen er snudd. En p-verdi under $\alpha$ betyr at vi forkaster $H_0$.
+- [ ] Det er 3 % sannsynlighet for at $H_0$ er sann.
+  P-verdien er sannsynligheten for et så ekstremt resultat hvis $H_0$ er sann. Den sier ikke hvor sannsynlig $H_0$ er.
+- [ ] Det er bevist at andelen har økt.
+  En test beviser ikke noe. Selv en sann $H_0$ blir forkastet i omtrent 5 % av testene. Skriv «det er grunnlag for å si at».
+
+### flervalg-6
+- regel: konklusjon, p-verdi
+
+Du kaster en mynt 20 ganger og får 14 kron. Du tester om mynten gir kron oftere enn halvparten av gangene. Du har $P(X = 14) \approx 0{,}037$ og $P(X \geq 14) \approx 0{,}058$. Hva er riktig konklusjon på 5 % nivå?
+
+- [x] Vi forkaster ikke $H_0$. Det er ikke grunnlag for å si at mynten gir kron oftere.
+  Riktig. P-verdien er $P(X \geq 14) \approx 0{,}058$, og den er større enn $0{,}05$.
+- [ ] Vi forkaster $H_0$, fordi $0{,}037 < 0{,}05$.
+  $0{,}037$ er $P(X = 14)$. Det er halesannsynligheten $P(X \geq 14)$ som skal sammenlignes med $\alpha$.
+- [ ] Vi forkaster ikke $H_0$. Det er bevist at mynten er rettferdig.
+  Å ikke forkaste $H_0$ betyr ikke at $H_0$ er bevist. 20 kast er kanskje for få til å vise en skjevhet.
+- [ ] Vi forkaster $H_0$, fordi p-verdien $0{,}058$ er større enn $0{,}05$.
+  Regelen er snudd. Vi forkaster bare når p-verdien er mindre enn $\alpha$.
+
+### flervalg-7
+- regel: forkastningsgrense
+
+Du kaster mynten 20 ganger og tester $H_0\colon p = 0{,}5$ mot $H_1\colon p > 0{,}5$ på 5 % nivå. Du har
+$P(X \geq 13) \approx 0{,}132$, $P(X \geq 14) \approx 0{,}058$, $P(X \geq 15) \approx 0{,}021$ og $P(X \geq 16) \approx 0{,}006$.
+Hva er forkastningsgrensen?
+
+- [x] $15$
+  Riktig. $15$ er den minste $k$ som gir $P(X \geq k) < 0{,}05$.
+- [ ] $14$
+  $P(X \geq 14) \approx 0{,}058$ er nærmest $0{,}05$, men den er over. Grensen er den første $k$ med p-verdi under $0{,}05$.
+- [ ] $16$
+  $16$ gir også p-verdi under $0{,}05$, men grensen er den minste slike $k$. Allerede $15$ er nok.
+- [ ] $10$
+  $10$ er forventet antall kron, $n \cdot p_0 = 20 \cdot 0{,}5$. Grensen ligger et godt stykke over forventningen.

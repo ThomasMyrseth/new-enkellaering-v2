@@ -140,6 +140,7 @@ Vi deler $[a, b]$ i $n$ like deler og summerer arealene av rektangler. Når $n \
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/R2_2025_v%C3%A5r_L%C3%98SNING
+- regel: riemannsum, analysens-fundamentalteorem
 
 #### a)
 Kim har skrevet denne koden:
@@ -170,9 +171,13 @@ Programmet regner ut en tilnærmet verdi for
 $$\int_0^3 \left(3x^2 - 4x\right)dx = \Big[x^3 - 2x^2\Big]_0^3 = 27 - 18 = 9$$
 Det skrives ut et tall svært nær 9.
 
+##### Svar
+tall: 9 ± 0,01
+
 ## Øvingsoppgaver
 ### oving-1: Venstresum for hånd
 - nivå: lett
+- regel: riemannsum
 
 #### a)
 Regn ut venstresummen for $f(x) = x^2$ på $[0, 2]$ med $n = 4$, og sammenlign med det eksakte integralet.
@@ -187,6 +192,7 @@ Venstresummen er for liten, fordi $f$ er voksende på intervallet.
 
 ### oving-2: Integralet som grenseverdi
 - nivå: vanskelig
+- regel: riemannsum, sum-av-de-forste
 
 #### a)
 Bruk høyresummer og formelen for $\sum_{i=1}^{n} i$ til å vise at $\int_0^1 x\,dx = \frac{1}{2}$.
@@ -197,3 +203,102 @@ Med $n$ delintervaller er $\Delta x = \frac{1}{n}$ og $x_i = \frac{i}{n}$.
 ##### Løsning
 $$S_n = \sum_{i=1}^{n} \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \cdot \frac{n(n + 1)}{2} = \frac{n + 1}{2n}$$
 $$\int_0^1 x\,dx = \lim_{n \to \infty} \frac{n + 1}{2n} = \lim_{n \to \infty} \left(\frac{1}{2} + \frac{1}{2n}\right) = \frac{1}{2}$$
+
+## Flervalg
+### flervalg-1
+- regel: riemannsum
+
+Regn ut høyresummen for $f(x) = x^2 + 1$ på $[0, 2]$ med $n = 2$.
+
+- [x] $7$
+  Riktig. $\Delta x = 1$, og de høyre endepunktene er $1$ og $2$: $(f(1) + f(2)) \cdot 1 = 2 + 5 = 7$.
+- [ ] $3$
+  Det er venstresummen, med $x = 0$ og $x = 1$. En høyresum bruker høyre endepunkt i hvert delintervall.
+- [ ] $8$
+  Du har tatt med alle tre punktene $0$, $1$ og $2$. Det gir $n + 1 = 3$ rektangler, men det skal være $n = 2$.
+- [ ] $\frac{13}{8}$
+  Du har brukt $\Delta x = \frac{1}{n} = \frac{1}{2}$. Intervallet har lengde 2, så $\Delta x = \frac{2 - 0}{2} = 1$.
+
+### flervalg-2
+- regel: riemannsum
+
+Intervallet $[1, 5]$ deles i $n$ like deler. Hva er $\Delta x$ og $x_i$?
+
+- [x] $\Delta x = \frac{4}{n}$ og $x_i = 1 + \frac{4i}{n}$
+  Riktig. $\Delta x = \frac{b - a}{n} = \frac{5 - 1}{n}$, og $x_i = a + i\,\Delta x$.
+- [ ] $\Delta x = \frac{1}{n}$ og $x_i = \frac{i}{n}$
+  Det gjelder bare for intervallet $[0, 1]$. Bredden er $\frac{b - a}{n}$.
+- [ ] $\Delta x = \frac{4}{n}$ og $x_i = \frac{4i}{n}$
+  Du har glemt startpunktet $a = 1$. Delepunktene er $x_i = a + i\,\Delta x$.
+- [ ] $\Delta x = \frac{5}{n}$ og $x_i = \frac{5i}{n}$
+  Du har brukt $b$ i stedet for $b - a$. Intervallet har lengde $4$, ikke $5$.
+
+### flervalg-3
+- regel: analysens-fundamentalteorem
+
+Regn ut $\int_1^3 2x\,dx$.
+
+- [x] $8$
+  Riktig. $\Big[x^2\Big]_1^3 = 9 - 1 = 8$.
+- [ ] $-8$
+  Du har regnet $F(a) - F(b)$. Det er øvre grense minus nedre grense: $F(3) - F(1)$.
+- [ ] $9$
+  Du har glemt nedre grense. $F(1) = 1$ skal trekkes fra.
+- [ ] $4$
+  Du har satt grensene inn i $f$ i stedet for i en antiderivert: $f(3) - f(1) = 6 - 2$.
+
+### flervalg-4
+- regel: analysens-fundamentalteorem
+
+Hva er $\frac{d}{dx}\int_0^x \sin\left(t^2\right)dt$?
+
+- [x] $\sin\left(x^2\right)$
+  Riktig. Andre del av fundamentalteoremet: den deriverte av arealfunksjonen er integranden, med $t$ byttet ut med $x$.
+- [ ] $2x\cos\left(x^2\right)$
+  Du har derivert $\sin\left(x^2\right)$. Integralet og derivasjonen opphever hverandre, så svaret er bare integranden.
+- [ ] $\sin\left(t^2\right)$
+  Svaret skal være en funksjon av $x$. Bytt $t$ med den øvre grensen $x$.
+- [ ] $0$
+  Integralet er ikke et fast tall. Det avhenger av den øvre grensen $x$.
+
+### flervalg-5
+- regel: trapesmetoden
+
+Bruk trapesmetoden med $n = 2$ på $\int_0^2 x^2\,dx$.
+
+- [x] $3$
+  Riktig. $\Delta x = 1$, så $\frac{1}{2}\Big(f(0) + 2f(1) + f(2)\Big) = \frac{1}{2}(0 + 2 + 4) = 3$.
+- [ ] $5$
+  Du har ganget endepunktene med 2. Bare de indre punktene skal ganges med 2.
+- [ ] $6$
+  Du har glemt faktoren $\frac{\Delta x}{2} = \frac{1}{2}$ foran parentesen.
+- [ ] $\frac{8}{3}$
+  Det er den eksakte verdien av integralet. Trapesmetoden gir en tilnærming, her litt for mye fordi grafen krummer oppover.
+
+### flervalg-6
+- regel: sum-av-de-forste
+
+Hva er $1 + 2 + 3 + \dots + 50$?
+
+- [x] $1275$
+  Riktig. $\frac{50 \cdot 51}{2} = 1275$.
+- [ ] $2550$
+  Du har glemt å dele på 2. Hvert ledd er tatt med to ganger når du parer summen forlengs og baklengs.
+- [ ] $1250$
+  Du har regnet $\frac{50^2}{2}$. Formelen er $\frac{n(n + 1)}{2}$.
+- [ ] $1225$
+  Du har regnet $\frac{49 \cdot 50}{2}$. Med $n = 50$ er det $n(n + 1)$ i telleren.
+
+### flervalg-7
+- regel: sum-av-de-forste, riemannsum
+
+Høyresummen for $f(x) = x$ på $[0, 3]$ med $n$ delintervaller er $S_n = \sum_{i=1}^{n} \frac{3i}{n} \cdot \frac{3}{n}$. Hva er $S_n$ skrevet uten summetegn?
+
+- [x] $S_n = \frac{9(n + 1)}{2n}$
+  Riktig. $\frac{9}{n^2} \sum_{i=1}^{n} i = \frac{9}{n^2} \cdot \frac{n(n + 1)}{2} = \frac{9(n + 1)}{2n}$. Den går mot $\frac{9}{2}$.
+- [ ] $S_n = \frac{3(n + 1)}{2n}$
+  Du har brukt $\Delta x = \frac{1}{n}$. Intervallet har lengde 3, så $\Delta x = \frac{3}{n}$.
+- [ ] $S_n = \frac{9n(n + 1)}{2}$
+  Du har glemt faktoren $\frac{1}{n^2}$. Sett faktorene med $n$ utenfor summetegnet, og ta dem med.
+- [ ] $S_n = \frac{9}{2}$
+  Det er grenseverdien når $n \to \infty$. For en bestemt $n$ er summen litt større.

@@ -163,6 +163,7 @@ Et terminbeløp består av avdrag og renter. I et serielån er avdraget likt hve
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: avdrag-i-et-serielan, renter-i-en-termin
 
 #### a)
 Martine har et lån med fast årlig rente og én termin per år. Lånet skal betales ned på 8 år. Tabellen viser de tre første terminene.
@@ -181,6 +182,9 @@ Avdragene skal til sammen betale hele lånet.
 ##### Løsning
 $$8 \cdot 15\,000 = 120\,000$$
 Martine har lånt 120 000 kroner.
+
+##### Svar
+tall: 120000
 
 #### b)
 Er dette et serielån eller et annuitetslån? Begrunn svaret, og finn renten.
@@ -202,6 +206,7 @@ Renten er 5 % per år.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: renter-i-en-termin, terminbelop
 
 #### a)
 Amir tar opp et forbrukslån på 60 000 kroner med en rentesats på 1,2 % per måned. Terminbeløpet er 2 900 kroner per måned. Lag en nedbetalingsplan som viser renter, avdrag og restgjeld. Hvor mange måneder tar det å betale ned lånet?
@@ -220,6 +225,9 @@ De første månedene:
 
 Regnearket fortsetter på samme måte. Restgjelden er betalt etter 24 måneder. Det siste terminbeløpet blir litt mindre, omtrent 2 682 kroner.
 
+##### Svar
+[antall måneder] tall: 24
+
 ### eksamen-3: Boliglån og månedlig rente
 - eksamen: 2P vår 2024
 - dato: 2024-05-24
@@ -229,6 +237,7 @@ Regnearket fortsetter på samme måte. Restgjelden er betalt etter 24 måneder. 
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 24
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: manedlig-rente-som-svarer-til-en-arlig-rente, renter-i-en-termin, terminbelop
 
 #### a)
 Lina vil kjøpe en leilighet til 3 200 000 kroner. Banken krever minst 15 % egenkapital. Hvor mye kan hun høyst låne?
@@ -240,6 +249,9 @@ Lånet kan høyst være 85 % av prisen.
 $$3\,200\,000 \cdot 0{,}85 = 2\,720\,000$$
 Hun kan høyst låne 2 720 000 kroner.
 
+##### Svar
+tall: 2720000
+
 #### b)
 Renten er 6,2 % per år. Banken regner med månedlige terminer. Hvor stor månedlig rente svarer til 6,2 % per år?
 
@@ -249,6 +261,9 @@ Tolv måneder med vekstfaktoren $1 + r_m$ skal gi vekstfaktoren $1{,}062$ for et
 ##### Løsning
 $$(1 + r_m)^{12} = 1{,}062 \quad\Rightarrow\quad r_m = 1{,}062^{\frac{1}{12}} - 1 \approx 0{,}005025$$
 Den månedlige renten er omtrent 0,503 %.
+
+##### Svar
+[månedlig rente (%)] tall: 0,503 ± 0,001
 
 #### c)
 Lina låner 2 720 000 kroner som annuitetslån over 25 år. Terminbeløpet blir omtrent 17 576 kroner per måned. Omtrent hvor stor del av det første terminbeløpet er renter, og hvor stor del er avdrag?
@@ -261,9 +276,14 @@ $$\text{renter} = 2\,720\,000 \cdot 0{,}005025 \approx 13\,669$$
 $$\text{avdrag} = 17\,576 - 13\,669 = 3\,907$$
 Omtrent 78 % av det første terminbeløpet er renter og 22 % er avdrag.
 
+##### Svar
+[renter (%)] tall: 78 ± 0,5
+[avdrag (%)] tall: 22 ± 0,5
+
 ## Øvingsoppgaver
 ### oving-3: Hva koster lånet totalt?
 - nivå: vanskelig
+- regel: avdrag-i-et-serielan, renter-i-en-termin, terminbelop
 
 #### a)
 Et lån på 200 000 kroner skal betales ned som serielån over 4 år med én termin per år og 6 % rente. Lag en nedbetalingsplan, og finn hvor mye som betales i renter til sammen.
@@ -282,3 +302,105 @@ Avdraget er 50 000 kroner hver termin.
 | 4 | 50 000 | 3 000 | 53 000 |
 
 Rentene til sammen blir $12\,000 + 9\,000 + 6\,000 + 3\,000 = 30\,000$ kroner.
+
+##### Svar
+[renter til sammen (kr)] tall: 30000
+
+## Flervalg
+### flervalg-1
+- regel: terminbelop
+
+Terminbeløpet på et lån er 6 000 kroner. Av dette er 1 500 kroner renter. Hvor mye går restgjelden ned med?
+
+- [x] 4 500 kroner
+  Riktig. Bare avdraget reduserer gjelden: $\text{avdrag} = 6000 - 1500 = 4500$.
+- [ ] 6 000 kroner
+  Du har trukket hele terminbeløpet fra gjelden. Rentene er prisen for lånet og gjør ikke gjelden mindre.
+- [ ] 7 500 kroner
+  Du har lagt sammen terminbeløpet og rentene. Rentene er allerede en del av terminbeløpet.
+- [ ] 1 500 kroner
+  1 500 kroner er rentene. Gjelden går ned med avdraget, som er resten av terminbeløpet.
+
+### flervalg-2
+- regel: renter-i-en-termin
+
+Et serielån på 200 000 kroner har 5 % rente per år, én termin per år og et avdrag på 50 000 kroner. Hvor store er rentene i termin 2?
+
+- [x] 7 500 kroner
+  Riktig. Restgjelden før termin 2 er $200\,000 - 50\,000 = 150\,000$, og $150\,000 \cdot 0{,}05 = 7500$.
+- [ ] 10 000 kroner
+  Du har regnet rentene av hele lånebeløpet. Etter første termin skal du bruke restgjelden.
+- [ ] 2 500 kroner
+  Du har regnet rentene av avdraget. Rentene regnes av restgjelden.
+- [ ] 57 500 kroner
+  57 500 kroner er hele terminbeløpet, avdrag pluss renter. Spørsmålet spør bare etter rentene.
+
+### flervalg-3
+- regel: avdrag-i-et-serielan
+
+Et serielån på 240 000 kroner skal betales ned over 10 år med månedlige terminer. Hvor stort er avdraget hver måned?
+
+- [x] 2 000 kroner
+  Riktig. Det er $10 \cdot 12 = 120$ terminer, og $\frac{240\,000}{120} = 2000$.
+- [ ] 24 000 kroner
+  Du har delt på antall år. Med månedlige terminer må $n$ være antall måneder.
+- [ ] 20 000 kroner
+  Du har delt på 12. Lånet går over 10 år, så det er 120 terminer.
+- [ ] Det kommer an på renten.
+  I et serielån er avdraget $\frac{L}{n}$. Det avhenger ikke av renten. Det er rentene og terminbeløpet som gjør det.
+
+### flervalg-4
+- regel: avdrag-i-et-serielan, terminbelop, renter-i-en-termin
+
+Et serielån på 240 000 kroner skal betales ned over 12 år med én termin per år og 5 % rente. Hva er det første terminbeløpet?
+
+- [x] 32 000 kroner
+  Riktig. Avdraget er $\frac{240\,000}{12} = 20\,000$, og rentene er $240\,000 \cdot 0{,}05 = 12\,000$. Til sammen blir det 32 000 kroner.
+- [ ] 20 000 kroner
+  20 000 kroner er bare avdraget. Terminbeløpet er avdrag pluss renter.
+- [ ] 12 000 kroner
+  12 000 kroner er bare rentene. Terminbeløpet er avdrag pluss renter.
+- [ ] 21 000 kroner
+  Du har regnet rentene av avdraget, $20\,000 \cdot 0{,}05$. Rentene regnes av restgjelden, som er hele lånet i første termin.
+
+### flervalg-5
+- regel: terminbelop-i-et-annuitetslan
+
+Hva skjer fra termin til termin i et annuitetslån?
+
+- [x] Terminbeløpet er likt, rentene synker og avdraget øker.
+  Riktig. Rentene regnes av en restgjeld som blir mindre. Siden terminbeløpet er fast, blir avdraget større.
+- [ ] Avdraget er likt, og terminbeløpet synker.
+  Det beskriver et serielån. I et annuitetslån er det terminbeløpet som er likt.
+- [ ] Terminbeløpet er likt, og rentene og avdraget er like store hele tiden.
+  Rentene regnes av restgjelden, som blir mindre. Derfor endrer fordelingen seg fra termin til termin.
+- [ ] Terminbeløpet er likt, rentene øker og avdraget synker.
+  Det er motsatt. Restgjelden synker, så rentene synker og avdraget øker.
+
+### flervalg-6
+- regel: terminbelop-i-et-annuitetslan, renter-i-en-termin
+
+Et annuitetslån på 100 000 kroner har 5 % rente, én termin per år og terminbeløp omtrent 12 950 kroner. Hvor stort er avdraget i første termin?
+
+- [x] Omtrent 7 950 kroner
+  Riktig. Rentene er $100\,000 \cdot 0{,}05 = 5000$ kroner, så avdraget er $12\,950 - 5000 = 7950$ kroner.
+- [ ] 10 000 kroner
+  Du har delt lånet på 10 terminer. Det gjelder et serielån. I et annuitetslån er avdraget terminbeløpet minus rentene.
+- [ ] Omtrent 12 950 kroner
+  12 950 kroner er hele terminbeløpet. En del av det går til renter.
+- [ ] 5 000 kroner
+  5 000 kroner er rentene. Avdraget er resten av terminbeløpet.
+
+### flervalg-7
+- regel: manedlig-rente-som-svarer-til-en-arlig-rente
+
+Et lån har en effektiv årlig rente på 6 % og månedlige terminer. Omtrent hvor stor er den månedlige renten?
+
+- [x] 0,487 %
+  Riktig. $r_m = 1{,}06^{\frac{1}{12}} - 1 \approx 0{,}00487$, altså omtrent 0,487 %.
+- [ ] 0,5 %
+  Du har delt den effektive årsrenten på 12. Det gir $1{,}005^{12} \approx 1{,}0617$, som er mer enn 6 % per år.
+- [ ] 72 %
+  Du har ganget med 12. Den månedlige renten må være mye mindre enn årsrenten.
+- [ ] 101,2 %
+  Du har regnet $1{,}06^{12} - 1$. Eksponenten skal være $\frac{1}{12}$, ikke 12.

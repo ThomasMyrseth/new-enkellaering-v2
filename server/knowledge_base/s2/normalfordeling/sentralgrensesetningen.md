@@ -131,6 +131,7 @@ Sentralgrensesetningen sier at summen og gjennomsnittet av mange uavhengige vari
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S2_2024_v%C3%A5r_L%C3%98SNING
+- regel: summen, sentralgrensesetningen
 
 #### a)
 Et lykkehjul gir 0 eller 6 poeng, med like stor sannsynlighet. La $X$ være poengene i ett spinn. Bestem $E(X)$, og vis at $\mathrm{SD}(X) = 3$.
@@ -142,6 +143,9 @@ Bruk $E(X) = \sum x \cdot P(X = x)$ og $\mathrm{Var}(X) = \sum (x - \mu)^2 \cdot
 $$E(X) = 0 \cdot \frac{1}{2} + 6 \cdot \frac{1}{2} = 3$$
 $$\mathrm{Var}(X) = (0 - 3)^2 \cdot \frac{1}{2} + (6 - 3)^2 \cdot \frac{1}{2} = 9 \qquad \mathrm{SD}(X) = 3$$
 
+##### Svar
+[E(X)] tall: 3
+
 #### b)
 Ola spinner mange ganger og summerer poengene. Hvor mange spinn må han gjøre for at det skal være omtrent 5 % sannsynlighet for at summen avviker mer enn 48 poeng fra forventet sum?
 
@@ -152,6 +156,9 @@ Summen er tilnærmet normalfordelt. Omtrent 95 % ligger innenfor to standardavvi
 $$2 \cdot \mathrm{SD}(S) = 48 \quad\Rightarrow\quad \sqrt{n} \cdot 3 = 24 \quad\Rightarrow\quad \sqrt{n} = 8 \quad\Rightarrow\quad n = 64$$
 Ola må spinne omtrent 64 ganger.
 
+##### Svar
+tall: 64
+
 ### eksamen-4: Bremselengde for vinterdekk
 - eksamen: S2 høst 2023
 - dato: 2023-11-20
@@ -160,6 +167,7 @@ Ola må spinne omtrent 64 ganger.
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H23_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/S2_2023_h%C3%B8st_L%C3%98SNING
+- regel: gjennomsnittet
 
 #### a)
 Bremselengden $X$ for en type dekk under bestemte forhold er normalfordelt med $\mu = 45$ m og $\sigma = 2{,}5$ m. Bestem sannsynligheten for at bremselengden i en tilfeldig måling er lengre enn 49 meter.
@@ -169,6 +177,9 @@ Bruk CAS eller standardiser: $z = \frac{49 - 45}{2{,}5}$.
 
 ##### Løsning
 $$P(X > 49) = 1 - G(1{,}6) \approx 0{,}055$$
+
+##### Svar
+tall: 0,055 ± 0,001
 
 #### b)
 Bestem $k$ slik at $P(X < k) = 0{,}9$. Gi en praktisk tolkning.
@@ -190,9 +201,13 @@ Gjennomsnittet er normalfordelt med forventning 45 og standardavvik $\frac{2{,}5
 $$\mathrm{SD}\left(\bar X\right) = \frac{2{,}5}{\sqrt{20}} \approx 0{,}559$$
 $$P\left(\bar X < 46\right) = G\left(\frac{46 - 45}{0{,}559}\right) = G(1{,}79) \approx 0{,}963$$
 
+##### Svar
+tall: 0,963 ± 0,002
+
 ## Øvingsoppgaver
 ### oving-3: Hvor stort utvalg trengs?
 - nivå: vanskelig
+- regel: gjennomsnittet
 
 #### a)
 En maskin fyller juice i kartonger. Fyllmengden har standardavvik 4 ml. Hvor mange kartonger må vi måle for at det skal være minst 95 % sannsynlighet for at gjennomsnittet avviker mindre enn 1 ml fra den virkelige forventningen?
@@ -203,3 +218,105 @@ $P\left(|\bar X - \mu| < 1{,}96 \cdot \mathrm{SD}(\bar X)\right) = 0{,}95$. Krev
 ##### Løsning
 $$1{,}96 \cdot \frac{4}{\sqrt{n}} \leq 1 \quad\Rightarrow\quad \sqrt{n} \geq 7{,}84 \quad\Rightarrow\quad n \geq 61{,}5$$
 Vi må måle minst 62 kartonger.
+
+##### Svar
+tall: 62
+
+## Flervalg
+### flervalg-1
+- regel: summen
+
+Hver kunde i en kafé handler for $\mu = 60$ kr med $\sigma = 20$ kr, uavhengig av de andre. Hva er standardavviket til summen $S$ for 100 kunder?
+
+- [x] $200$ kr
+  Riktig. $\mathrm{SD}(S) = \sqrt{100} \cdot 20 = 200$.
+- [ ] $2000$ kr
+  Du har ganget $\sigma$ med $n$. For uavhengige kunder legges variansene sammen, så standardavviket vokser med $\sqrt{n}$.
+- [ ] $2$ kr
+  Det er standardavviket til gjennomsnittet, $\frac{20}{\sqrt{100}}$. Summen sprer seg mer, ikke mindre.
+- [ ] $40\,000$ kr
+  Det er variansen til summen, $100 \cdot 20^2$. Standardavviket er kvadratroten, $200$.
+
+### flervalg-2
+- regel: gjennomsnittet
+
+Personer veier $\mu = 80$ kg med $\sigma = 12$ kg. Hva er standardavviket til gjennomsnittsvekten $\bar X$ for 9 tilfeldige personer?
+
+- [x] $4$ kg
+  Riktig. $\mathrm{SD}\left(\bar X\right) = \frac{12}{\sqrt{9}} = 4$.
+- [ ] $36$ kg
+  Det er standardavviket til summen, $\sqrt{9} \cdot 12$. Gjennomsnittet har $\frac{\sigma}{\sqrt{n}}$.
+- [ ] $12$ kg
+  Det er standardavviket for én person. Gjennomsnittet av flere sprer seg mindre.
+- [ ] Omtrent $1{,}33$ kg
+  Du har delt på $n = 9$. Du skal dele på $\sqrt{n} = 3$.
+
+### flervalg-3
+- regel: summen, sentralgrensesetningen
+
+En heis er godkjent for 800 kg. Personer veier $\mu = 80$ kg med $\sigma = 12$ kg. Hvilken $z$-verdi bruker du for $P(S > 800)$ når 9 personer går inn?
+
+- [x] $z \approx 2{,}22$
+  Riktig. $E(S) = 720$ og $\mathrm{SD}(S) = \sqrt{9} \cdot 12 = 36$, så $z = \frac{800 - 720}{36} \approx 2{,}22$.
+- [ ] $z = 20$
+  Du har brukt $4$ kg, standardavviket til gjennomsnittet, for summen. Summen har $\sqrt{n}\,\sigma = 36$.
+- [ ] $z \approx 0{,}74$
+  Du har brukt $n\sigma = 108$. Standardavviket til summen er $\sqrt{n}\,\sigma = 36$.
+- [ ] $z \approx 6{,}67$
+  Du har brukt $\sigma = 12$ for én person. Summen av 9 personer har standardavvik $36$.
+
+### flervalg-4
+- regel: sentralgrensesetningen
+
+Hva sier sentralgrensesetningen?
+
+- [x] Summen av mange uavhengige variabler med samme fordeling er tilnærmet normalfordelt, uansett fordelingen til hver variabel.
+  Riktig. Det gjelder også gjennomsnittet. Hver enkelt variabel kan være flat, skjev eller bare ha to verdier.
+- [ ] Hver enkelt variabel $X_i$ blir normalfordelt når $n$ er stor.
+  Fordelingen til hver $X_i$ endrer seg ikke. Det er summen og gjennomsnittet som blir tilnærmet normalfordelt.
+- [ ] Den gjelder bare når hver $X_i$ er normalfordelt.
+  Da er summen nøyaktig normalfordelt, og du trenger ikke setningen. Styrken er at den gjelder for alle fordelinger.
+- [ ] Standardavviket til summen blir mindre når $n$ øker.
+  Standardavviket til summen vokser med $\sqrt{n}$. Det er gjennomsnittet som får mindre spredning.
+
+### flervalg-5
+- regel: sentralgrensesetningen, gjennomsnittet
+
+Bremselengden er normalfordelt med $\mu = 45$ m og $\sigma = 2{,}5$ m. Kan du bruke normalfordeling for gjennomsnittet av bare 4 målinger?
+
+- [x] Ja. Hver måling er normalfordelt, så gjennomsnittet er nøyaktig normalfordelt.
+  Riktig. Summen av uavhengige normalfordelte variabler er alltid normalfordelt. Standardavviket er $\frac{2{,}5}{\sqrt{4}} = 1{,}25$ m.
+- [ ] Nei, $n = 4$ er for lite for sentralgrensesetningen.
+  Kravet om stor $n$ gjelder bare når enkeltmålingene ikke er normalfordelt.
+- [ ] Ja, men bare tilnærmet, ifølge sentralgrensesetningen.
+  Her er svaret eksakt, ikke en tilnærming. Hver måling er normalfordelt fra før.
+- [ ] Nei, et gjennomsnitt er aldri normalfordelt.
+  Gjennomsnittet av normalfordelte målinger er normalfordelt, og for stor $n$ blir det tilnærmet normalfordelt uansett.
+
+### flervalg-6
+- regel: normaltilnaerming-til-binomisk-fordeling
+
+$X$ er binomisk med $n = 400$ og $p = 0{,}3$. Hvilket standardavvik bruker du i normaltilnærmingen?
+
+- [x] $\sigma = \sqrt{84} \approx 9{,}17$
+  Riktig. $\sigma = \sqrt{np(1 - p)} = \sqrt{400 \cdot 0{,}3 \cdot 0{,}7} = \sqrt{84}$.
+- [ ] $\sigma = 84$
+  Det er variansen $np(1 - p)$. Standardavviket er kvadratroten av den.
+- [ ] $\sigma = 120$
+  Det er forventningen $np$, ikke standardavviket.
+- [ ] $\sigma = \sqrt{120} \approx 10{,}95$
+  Du har glemt faktoren $1 - p = 0{,}7$ under rottegnet.
+
+### flervalg-7
+- regel: normaltilnaerming-til-binomisk-fordeling
+
+Hvilken binomisk fordeling kan tilnærmes med en normalfordeling etter tommelfingerregelen?
+
+- [x] $n = 100$ og $p = 0{,}5$
+  Riktig. $np = 50$ og $n(1 - p) = 50$, begge større enn 5.
+- [ ] $n = 50$ og $p = 0{,}02$
+  $np = 1$ er mindre enn 5. Fordelingen er for skjev til å tilnærmes med en normalfordeling.
+- [ ] $n = 20$ og $p = 0{,}1$
+  $np = 2$ er mindre enn 5, så tommelfingerregelen er ikke oppfylt.
+- [ ] $n = 200$ og $p = 0{,}01$
+  $n$ er stor, men $np = 2$ er mindre enn 5. Begge kravene må være oppfylt.

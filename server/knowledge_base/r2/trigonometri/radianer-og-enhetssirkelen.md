@@ -116,6 +116,7 @@ En vinkel i radianer er buelengden delt på radien. På enhetssirkelen er punkte
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/R2_2025_v%C3%A5r_L%C3%98SNING
+- regel: radianer, den-trigonometriske-identiteten, enhetssirkelen
 
 #### a)
 I en sirkel med radius 5 har en sentralvinkel $v$ buelengden 8. Hvor stor er $v$ i radianer og i grader?
@@ -125,6 +126,10 @@ $v = \frac{b}{r}$, og $\pi$ radianer er $180^{\circ}$.
 
 ##### Løsning
 $$v = \frac{8}{5} \text{ radianer} \qquad v = \frac{8}{5} \cdot \frac{180^{\circ}}{\pi} = \frac{288^{\circ}}{\pi} \approx 91{,}7^{\circ}$$
+
+##### Svar
+[v i radianer] tall: 1,6
+[v i grader] tall: 91,7 ± 0,05
 
 #### b)
 Om vinkelen $u$ vet vi at $u \in \left\langle 0, \frac{\pi}{2} \right\rangle$ og $\tan u = 3$. Bestem de eksakte verdiene til $\sin u$ og $\cos u$.
@@ -137,9 +142,14 @@ $$9\cos^2 u + \cos^2 u = 1 \quad\Rightarrow\quad \cos^2 u = \frac{1}{10}$$
 $u$ ligger i 1. kvadrant, så begge er positive:
 $$\cos u = \frac{1}{\sqrt{10}} = \frac{\sqrt{10}}{10} \qquad \sin u = 3\cos u = \frac{3\sqrt{10}}{10}$$
 
+##### Svar
+[sin u] uttrykk: 3sqrt(10)/10
+[cos u] uttrykk: sqrt(10)/10
+
 ## Øvingsoppgaver
 ### oving-1: Grader og radianer
 - nivå: lett
+- regel: radianer
 
 #### a)
 Gjør om $150^{\circ}$ til radianer og $\frac{7\pi}{4}$ til grader.
@@ -150,8 +160,13 @@ Gang med $\frac{\pi}{180}$ eller med $\frac{180}{\pi}$.
 ##### Løsning
 $$150^{\circ} = 150 \cdot \frac{\pi}{180} = \frac{5\pi}{6} \qquad \frac{7\pi}{4} = \frac{7 \cdot 180^{\circ}}{4} = 315^{\circ}$$
 
+##### Svar
+[150° i radianer] uttrykk: 5pi/6
+[7π/4 i grader] tall: 315
+
 ### oving-2: Vinkel i fjerde kvadrant
 - nivå: middels
+- regel: den-trigonometriske-identiteten, enhetssirkelen
 
 #### a)
 $\cos v = \frac{3}{4}$, og $v$ ligger i 4. kvadrant. Bestem $\sin v$ og $\tan v$ eksakt.
@@ -163,3 +178,106 @@ Bruk $\sin^2 v + \cos^2 v = 1$. Hvilket fortegn har $\sin v$ i 4. kvadrant?
 $$\sin^2 v = 1 - \frac{9}{16} = \frac{7}{16}$$
 I 4. kvadrant er $\sin v < 0$:
 $$\sin v = -\frac{\sqrt{7}}{4} \qquad \tan v = \frac{-\frac{\sqrt{7}}{4}}{\frac{3}{4}} = -\frac{\sqrt{7}}{3}$$
+
+##### Svar
+[sin v] uttrykk: -sqrt(7)/4
+[tan v] uttrykk: -sqrt(7)/3
+
+## Flervalg
+### flervalg-1
+- regel: radianer
+
+Gjør om $135^{\circ}$ til radianer.
+
+- [x] $\frac{3\pi}{4}$
+  Riktig. $135 \cdot \frac{\pi}{180} = \frac{3\pi}{4}$.
+- [ ] $\frac{4\pi}{3}$
+  Du har snudd brøken $\frac{135}{180}$. Forkortet er den $\frac{3}{4}$, ikke $\frac{4}{3}$.
+- [ ] $\frac{3}{4}$
+  Du har glemt $\pi$. $180^{\circ}$ er $\pi$ radianer, så svaret skal ha med $\pi$.
+- [ ] $\frac{24\,300}{\pi}$
+  Du har ganget med $\frac{180}{\pi}$. Skal gradene bort, må $180$ stå i nevneren: gang med $\frac{\pi}{180}$.
+
+### flervalg-2
+- regel: radianer
+
+En sirkel har radius 6. Hvor lang er buen som hører til en sentralvinkel på $30^{\circ}$?
+
+- [x] $\pi$
+  Riktig. $30^{\circ} = \frac{\pi}{6}$, så $b = v \cdot r = \frac{\pi}{6} \cdot 6 = \pi$.
+- [ ] $180$
+  Du har brukt vinkelen i grader, $30 \cdot 6$. Formelen $b = v \cdot r$ gjelder bare med $v$ i radianer.
+- [ ] $\frac{\pi}{6}$
+  Det er vinkelen i radianer. Buelengden er vinkelen ganget med radien.
+- [ ] $\frac{36}{\pi}$
+  Du har regnet $\frac{r}{v}$. Buelengden er $b = v \cdot r$.
+
+### flervalg-3
+- regel: enhetssirkelen, eksakte-verdier
+
+Hvilket punkt på enhetssirkelen hører til vinkelen $\frac{2\pi}{3}$?
+
+- [x] $\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$
+  Riktig. Vinkelen ligger i 2. kvadrant, så $\cos\frac{2\pi}{3} = -\frac{1}{2}$ og $\sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$.
+- [ ] $\left(\frac{\sqrt{3}}{2}, -\frac{1}{2}\right)$
+  Du har byttet om koordinatene. Punktet er $(\cos v, \sin v)$, med cosinus først.
+- [ ] $\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$
+  Det er punktet for $\frac{\pi}{3}$. I 2. kvadrant er $x$-koordinaten negativ.
+- [ ] $\left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$
+  Det er punktet for $\frac{5\pi}{6}$. For $\frac{2\pi}{3}$ ligger punktet høyere, så sinus er den største verdien, $\frac{\sqrt{3}}{2}$.
+
+### flervalg-4
+- regel: enhetssirkelen
+
+Hva er $\tan\frac{3\pi}{4}$?
+
+- [x] $-1$
+  Riktig. $\tan\frac{3\pi}{4} = \frac{\sin\frac{3\pi}{4}}{\cos\frac{3\pi}{4}} = \frac{\frac{\sqrt{2}}{2}}{-\frac{\sqrt{2}}{2}} = -1$.
+- [ ] $1$
+  Du har mistet fortegnet. I 2. kvadrant er $\cos v < 0$ og $\sin v > 0$, så $\tan v < 0$.
+- [ ] $-\frac{\sqrt{2}}{2}$
+  Det er $\cos\frac{3\pi}{4}$. Tangens er $\frac{\sin v}{\cos v}$.
+- [ ] Ikke definert
+  $\tan v$ er bare udefinert når $\cos v = 0$. Her er $\cos\frac{3\pi}{4} = -\frac{\sqrt{2}}{2}$.
+
+### flervalg-5
+- regel: den-trigonometriske-identiteten
+
+$\sin v = \frac{3}{5}$, og $v$ ligger i 2. kvadrant. Hva er $\cos v$?
+
+- [x] $-\frac{4}{5}$
+  Riktig. $\cos^2 v = 1 - \frac{9}{25} = \frac{16}{25}$, og i 2. kvadrant er $\cos v < 0$.
+- [ ] $\frac{4}{5}$
+  Du har glemt fortegnet. Rota gir et positivt tall, men i 2. kvadrant er cosinus negativ.
+- [ ] $\frac{2}{5}$
+  Du har regnet $1 - \sin v$. Identiteten gjelder kvadratene: $\cos^2 v = 1 - \sin^2 v$.
+- [ ] $-\frac{16}{25}$
+  Det er $\cos^2 v$ med fortegn. Du har glemt å ta rota.
+
+### flervalg-6
+- regel: eksakte-verdier
+
+Hva er $\cos\frac{\pi}{6}$?
+
+- [x] $\frac{\sqrt{3}}{2}$
+  Riktig. $\frac{\pi}{6}$ er en liten vinkel, så punktet ligger langt til høyre, og cosinus er den største verdien.
+- [ ] $\frac{1}{2}$
+  Det er $\sin\frac{\pi}{6}$. Du har byttet om sinus og cosinus.
+- [ ] $\frac{\sqrt{2}}{2}$
+  Det er verdien for $\frac{\pi}{4}$.
+- [ ] $\frac{\sqrt{3}}{3}$
+  Det er $\tan\frac{\pi}{6}$.
+
+### flervalg-7
+- regel: eksakte-verdier, enhetssirkelen
+
+Hva er $\sin\frac{7\pi}{6}$?
+
+- [x] $-\frac{1}{2}$
+  Riktig. $\frac{7\pi}{6} = \pi + \frac{\pi}{6}$ ligger i 3. kvadrant, der sinus er negativ. Referansevinkelen $\frac{\pi}{6}$ gir $\frac{1}{2}$.
+- [ ] $\frac{1}{2}$
+  Du har glemt fortegnet. I 3. kvadrant ligger punktet under $x$-aksen.
+- [ ] $-\frac{\sqrt{3}}{2}$
+  Det er $\cos\frac{7\pi}{6}$. Referansevinkelen $\frac{\pi}{6}$ er liten, så sinusverdien har tallverdi $\frac{1}{2}$.
+- [ ] $\frac{\sqrt{3}}{2}$
+  Både fortegnet og verdien er feil. I 3. kvadrant er sinus negativ, og $\sin\frac{\pi}{6} = \frac{1}{2}$.

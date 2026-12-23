@@ -130,6 +130,7 @@ En uendelig geometrisk rekke har en endelig sum bare når leddene blir mindre og
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H25_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/S2_2025_h%C3%B8st_L%C3%98SNING
+- regel: konvergensomrade, summen-av-en-konvergent-rekke
 
 #### a)
 Bestem summen av den aritmetiske rekken $$-4 + 1 + 6 + \dots + 96$$
@@ -141,6 +142,9 @@ Finn $d$ og antall ledd $n$ før du bruker summeformelen.
 Her er $d = 5$, og antall ledd er
 $$n = \frac{96 - (-4)}{5} + 1 = 20 + 1 = 21$$
 $$S_{21} = \frac{21\,(-4 + 96)}{2} = 21 \cdot 46 = 966$$
+
+##### Svar
+tall: 966
 
 #### b)
 Bestem konvergensområdet til den uendelige geometriske rekken $$4 + 4\left(\frac{1}{3} + x\right) + 4\left(\frac{1}{3} + x\right)^2 + \dots$$
@@ -163,9 +167,13 @@ Høydene etter sprett danner en uendelig geometrisk rekke med $a_1 = 1{,}8$ og $
 $$3 + 2 \cdot \frac{1{,}8}{1 - 0{,}6} = 3 + 2 \cdot 4{,}5 = 12$$
 Ballen beveger seg 12 meter totalt.
 
+##### Svar
+tall: 12
+
 ## Øvingsoppgaver
 ### oving-3: Periodisk desimaltall som brøk
 - nivå: middels
+- regel: summen-av-en-konvergent-rekke
 
 #### a)
 Skriv $0{,}363636\dots$ som en uendelig geometrisk rekke, og bruk den til å vise at $2{,}363636\dots = \frac{26}{11}$.
@@ -180,6 +188,7 @@ $$2{,}3636\dots = 2 + \frac{4}{11} = \frac{26}{11}$$
 
 ### oving-4: Konvergensområde og sum med x i nevneren
 - nivå: vanskelig
+- regel: konvergensomrade, summen-av-en-konvergent-rekke
 
 #### a)
 Rekken $1 + \frac{2}{x} + \frac{4}{x^2} + \dots$ er en uendelig geometrisk rekke. Bestem konvergensområdet.
@@ -200,3 +209,119 @@ Bruk $S = \frac{a_1}{1 - k}$ og forenkle brøken før du løser likningen. Sjekk
 ##### Løsning
 $$S = \frac{1}{1 - \frac{2}{x}} = \frac{x}{x - 2} = 3 \quad\Rightarrow\quad x = 3x - 6 \quad\Rightarrow\quad x = 3$$
 $x = 3$ ligger i konvergensområdet, så svaret er $x = 3$.
+
+##### Svar
+løsninger: 3
+
+## Flervalg
+### flervalg-1
+- regel: konvergens
+
+Hvilken av de uendelige geometriske rekkene konvergerer?
+
+- [x] $9 + 3 + 1 + \frac{1}{3} + \dots$
+  Riktig. $k = \frac{3}{9} = \frac{1}{3}$, og $-1 < \frac{1}{3} < 1$.
+- [ ] $1 - 2 + 4 - 8 + \dots$
+  $k = -2$ er mindre enn $1$, men også mindre enn $-1$. Kravet er $-1 < k < 1$, så rekken divergerer.
+- [ ] $1 - 1 + 1 - 1 + \dots$
+  $k = -1$. Grensen er ikke med, så rekken divergerer. Delsummene veksler mellom $1$ og $0$.
+- [ ] $2 + 3 + 4{,}5 + \dots$
+  $k = 1{,}5 > 1$. Leddene blir større og større, og summen vokser uten grense.
+
+### flervalg-2
+- regel: summen-av-en-konvergent-rekke
+
+Hva er summen av den uendelige rekken $12 + 4 + \frac{4}{3} + \dots$?
+
+- [x] $18$
+  Riktig. $a_1 = 12$ og $k = \frac{1}{3}$ gir $S = \frac{12}{1 - \frac{1}{3}} = \frac{12}{\frac{2}{3}} = 18$.
+- [ ] $9$
+  Du har skrevet $1 + k$ i nevneren. Med positiv $k$ er nevneren $1 - k = \frac{2}{3}$.
+- [ ] $6$
+  Du har brukt det andre leddet, $4$, som $a_1$. Telleren skal være det første leddet, $12$.
+- [ ] $36$
+  Du har delt på $k$. Formelen er $S = \frac{a_1}{1 - k}$.
+
+### flervalg-3
+- regel: summen-av-en-konvergent-rekke, konvergens
+
+Hva er summen av den uendelige rekken $6 - 3 + 1{,}5 - \dots$?
+
+- [x] $4$
+  Riktig. $k = \frac{-3}{6} = -0{,}5$, så $S = \frac{6}{1 - (-0{,}5)} = \frac{6}{1{,}5} = 4$.
+- [ ] $12$
+  Du har brukt $k = 0{,}5$ og mistet fortegnet. Leddene skifter fortegn, så $k = -0{,}5$ og nevneren blir $1{,}5$.
+- [ ] $-2$
+  Du har brukt det andre leddet, $-3$, som $a_1$. Telleren skal være det første leddet, $6$.
+- [ ] Rekken divergerer, fordi $k$ er negativ.
+  En negativ kvotient er ingen hindring. Kravet er $-1 < k < 1$, og $k = -0{,}5$ oppfyller det.
+
+### flervalg-4
+- regel: konvergens, summen-av-en-konvergent-rekke
+
+Hva er summen av den uendelige rekken $2 + 3 + 4{,}5 + \dots$?
+
+- [x] Rekken har ingen sum, fordi $k = 1{,}5$.
+  Riktig. $k = \frac{3}{2} = 1{,}5 > 1$, så rekken divergerer og summen vokser uten grense.
+- [ ] $-4$
+  Det er hva formelen gir, $\frac{2}{1 - 1{,}5}$. Men formelen gjelder bare når $-1 < k < 1$. En sum av positive tall kan ikke bli negativ.
+- [ ] $9{,}5$
+  Det er summen av de tre første leddene. Rekken er uendelig, og leddene blir stadig større.
+- [ ] $4$
+  Du har regnet $\frac{2}{1{,}5 - 1}$. Rekken divergerer fordi $k > 1$, så den har ingen sum.
+
+### flervalg-5
+- regel: konvergensomrade
+
+Rekken $1 + \frac{x - 1}{2} + \left(\frac{x - 1}{2}\right)^2 + \dots$ har kvotienten $k = \frac{x - 1}{2}$. Hva er konvergensområdet?
+
+- [x] $\langle -1, 3\rangle$
+  Riktig. $-1 < \frac{x - 1}{2} < 1$ gir $-2 < x - 1 < 2$, altså $-1 < x < 3$.
+- [ ] $[-1, 3]$
+  Endepunktene er ikke med. For $x = 3$ er $k = 1$, og for $x = -1$ er $k = -1$. Da divergerer rekken.
+- [ ] $\langle -3, 1\rangle$
+  Du har trukket fra $1$ i stedet for å legge til. Fra $-2 < x - 1 < 2$ legger du til $1$ på alle tre sider.
+- [ ] $\langle 0, 2\rangle$
+  Du har glemt å gange med $2$ på alle tre sider. $-1 < \frac{x - 1}{2} < 1$ gir $-2 < x - 1 < 2$.
+
+### flervalg-6
+- regel: konvergensomrade
+
+En uendelig geometrisk rekke har kvotienten $k = \frac{3}{x}$. For hvilke $x$ konvergerer den?
+
+- [x] $x < -3$ eller $x > 3$
+  Riktig. $\left|\frac{3}{x}\right| < 1$ gir $|x| > 3$.
+- [ ] $x > 3$
+  Du har mistet de negative løsningene. For $x = -4$ er $k = -0{,}75$, og rekken konvergerer.
+- [ ] $-3 < x < 3$
+  Du har snudd ulikheten. Er $|x|$ liten, blir $\left|\frac{3}{x}\right|$ stor. Kravet $\left|\frac{3}{x}\right| < 1$ gir $|x| > 3$.
+- [ ] Alle $x \neq 0$
+  $x \neq 0$ trengs for at rekken skal være definert. Men den konvergerer bare når $\left|\frac{3}{x}\right| < 1$, altså $|x| > 3$.
+
+### flervalg-7
+- regel: summen-av-en-konvergent-rekke
+
+Skriv $0{,}454545\dots$ som en brøk.
+
+- [x] $\frac{5}{11}$
+  Riktig. $0{,}45 + 0{,}0045 + \dots$ har $a_1 = 0{,}45$ og $k = 0{,}01$, så $S = \frac{0{,}45}{0{,}99} = \frac{45}{99} = \frac{5}{11}$.
+- [ ] $\frac{1}{2}$
+  Du har brukt $k = 0{,}1$. Perioden har to siffer, så hver periode er flyttet to plasser: $k = 0{,}01$.
+- [ ] $\frac{9}{20}$
+  Det er $0{,}45$, bare den første perioden. Du må summere alle periodene i den uendelige rekken.
+- [ ] $\frac{4}{9}$
+  Det er $0{,}444\dots$. Her gjentar perioden $45$ seg, ikke bare sifferet $4$.
+
+### flervalg-8
+- regel: summen-av-en-konvergent-rekke
+
+En ball slippes fra 4 meter og spretter opp til $50\,\%$ av fallhøyden hver gang. Hvor langt beveger ballen seg totalt?
+
+- [x] $12$ meter
+  Riktig. Første fall er $4$ m. Spretthøydene $2 + 1 + 0{,}5 + \dots$ går både opp og ned: $4 + 2 \cdot \frac{2}{1 - 0{,}5} = 4 + 8 = 12$.
+- [ ] $16$ meter
+  Du har regnet $2 \cdot \frac{4}{1 - 0{,}5}$. Da telles det første fallet to ganger, som om ballen også ble kastet 4 m opp.
+- [ ] $8$ meter
+  Du har bare tatt med spretthøydene én gang. Etter hvert sprett går ballen både opp og ned like langt.
+- [ ] $6$ meter
+  Du har bare tatt med det første fallet og den første spretten. Ballen fortsetter å sprette i det uendelige, og strekningene danner en geometrisk rekke.

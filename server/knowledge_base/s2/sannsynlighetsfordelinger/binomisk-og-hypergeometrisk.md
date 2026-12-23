@@ -124,6 +124,7 @@ Binomisk fordeling brukes når vi gjentar det samme uavhengige forsøket $n$ gan
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/S2_2026_v%C3%A5r_L%C3%98SNING
+- regel: forventning-og-varians-binomisk, binomisk-fordeling
 
 #### a)
 Amir tar bussen 25 ganger. Sannsynligheten for billettkontroll på en tur er 4 %. La $X$ være antall kontroller på de 25 turene. Bestem $E(X)$ og $\mathrm{Var}(X)$.
@@ -133,6 +134,10 @@ $X$ er binomisk fordelt med $n = 25$ og $p = 0{,}04$.
 
 ##### Løsning
 $$E(X) = 25 \cdot 0{,}04 = 1 \qquad \mathrm{Var}(X) = 25 \cdot 0{,}04 \cdot 0{,}96 = 0{,}96$$
+
+##### Svar
+[E(X)] tall: 1
+[Var(X)] tall: 0,96
 
 #### b)
 En billett koster 50 kroner, og boten er 1500 kroner hvis han blir tatt uten billett. Vis at det trolig lønner seg for Amir å kjøpe billett.
@@ -152,6 +157,7 @@ Sammenlign hva 25 billetter koster med forventet sum av bøter.
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S2_2024_v%C3%A5r_L%C3%98SNING
+- regel: hypergeometrisk-fordeling
 
 #### a)
 En pose inneholder like mange hvite og svarte perler. Kari trekker 17 perler tilfeldig og får 10 hvite og 7 svarte. Bestem sannsynligheten for dette resultatet dersom posen inneholdt 24 perler.
@@ -161,6 +167,9 @@ Det er 12 hvite og 12 svarte perler. Trekningen er uten tilbakelegging, så bruk
 
 ##### Løsning
 $$P = \frac{\binom{12}{10}\binom{12}{7}}{\binom{24}{17}} = \frac{66 \cdot 792}{346\,104} = \frac{66}{437} \approx 0{,}151$$
+
+##### Svar
+uttrykk: 66/437
 
 #### b)
 Hva er det mest sannsynlige antallet perler i posen?
@@ -177,9 +186,13 @@ $$P(m) = \frac{\binom{m}{10}\binom{m}{7}}{\binom{2m}{17}}$$
 
 Sannsynligheten er størst når posen har 34 perler, 17 av hver farge.
 
+##### Svar
+tall: 34
+
 ## Øvingsoppgaver
 ### oving-1: Antall seksere
 - nivå: lett
+- regel: binomisk-fordeling, forventning-og-varians-binomisk
 
 #### a)
 Du kaster en vanlig terning 10 ganger. La $X$ være antall seksere. Bestem $P(X = 2)$ og $E(X)$.
@@ -190,3 +203,106 @@ $X$ er binomisk med $n = 10$ og $p = \frac{1}{6}$.
 ##### Løsning
 $$P(X = 2) = \binom{10}{2}\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^8 \approx 0{,}291$$
 $$E(X) = 10 \cdot \frac{1}{6} = \frac{5}{3} \approx 1{,}67$$
+
+##### Svar
+[P(X = 2)] tall: 0,291 ± 0,001
+[E(X)] uttrykk: 5/3
+
+## Flervalg
+### flervalg-1
+- regel: binomisk-fordeling
+
+$X$ er binomisk fordelt med $n = 5$ og $p = 0{,}2$. Hva er $P(X = 1)$?
+
+- [x] $0{,}4096$
+  Riktig. $\binom{5}{1} \cdot 0{,}2 \cdot 0{,}8^4 = 5 \cdot 0{,}2 \cdot 0{,}4096 = 0{,}4096$.
+- [ ] $0{,}08192$
+  Du har glemt $\binom{5}{1} = 5$. Da har du bare regnet ut sannsynligheten for én bestemt rekkefølge.
+- [ ] $0{,}2$
+  Det er sannsynligheten for suksess i ett forsøk. Du må også ha med at de fire andre forsøkene mislykkes.
+- [ ] $0{,}32768$
+  Det er $0{,}8^5 = P(X = 0)$, sannsynligheten for ingen suksesser.
+
+### flervalg-2
+- regel: binomisk-fordeling
+
+Du gjør 3 uavhengige forsøk, og hvert lykkes med sannsynlighet $0{,}1$. Hva er sannsynligheten for minst én suksess?
+
+- [x] $0{,}271$
+  Riktig. $P(X \geq 1) = 1 - P(X = 0) = 1 - 0{,}9^3 = 0{,}271$.
+- [ ] $0{,}243$
+  Det er $P(X = 1)$, nøyaktig én suksess. «Minst én» tar også med to og tre suksesser.
+- [ ] $0{,}3$
+  Du har lagt sammen $0{,}1$ tre ganger. Da teller du utfallene med flere suksesser mer enn én gang. Bruk komplementet.
+- [ ] $0{,}729$
+  Det er $P(X = 0)$, ingen suksesser. «Minst én» er komplementet, $1 - 0{,}729$.
+
+### flervalg-3
+- regel: forventning-og-varians-binomisk
+
+$X$ er binomisk fordelt med $n = 50$ og $p = 0{,}1$. Hva er $\mathrm{Var}(X)$?
+
+- [x] $4{,}5$
+  Riktig. $\mathrm{Var}(X) = np(1 - p) = 50 \cdot 0{,}1 \cdot 0{,}9 = 4{,}5$.
+- [ ] $5$
+  Det er forventningen $np$. Variansen har også faktoren $1 - p = 0{,}9$.
+- [ ] Omtrent $2{,}12$
+  Det er standardavviket, $\sqrt{4{,}5}$. Variansen er $4{,}5$.
+- [ ] $0{,}09$
+  Du har glemt å gange med $n = 50$. $p(1 - p) = 0{,}09$ gjelder ett forsøk.
+
+### flervalg-4
+- regel: forventning-og-varians-binomisk
+
+Du kaster et pengestykke 100 ganger. $X$ er antall kron. Hva er $\mathrm{SD}(X)$?
+
+- [x] $5$
+  Riktig. $\mathrm{SD}(X) = \sqrt{np(1 - p)} = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = \sqrt{25} = 5$.
+- [ ] $25$
+  Det er variansen $np(1 - p)$. Standardavviket er kvadratroten av den.
+- [ ] $50$
+  Det er forventningen $np$, ikke standardavviket.
+- [ ] $0{,}25$
+  Du har glemt å gange med $n = 100$ og ta kvadratroten. $p(1 - p) = 0{,}25$ gjelder ett kast.
+
+### flervalg-5
+- regel: hypergeometrisk-fordeling
+
+En kurv har 3 røde og 5 blå kuler. Du trekker 2 kuler uten tilbakelegging. Hva er sannsynligheten for at begge er røde?
+
+- [x] $\frac{3}{28}$
+  Riktig. $\frac{\binom{3}{2}\binom{5}{0}}{\binom{8}{2}} = \frac{3 \cdot 1}{28} = \frac{3}{28}$.
+- [ ] $\frac{9}{64}$
+  Du har brukt binomisk fordeling med $p = \frac{3}{8}$ begge gangene. Uten tilbakelegging er bare 2 av 7 kuler røde ved andre trekning.
+- [ ] $\frac{15}{28}$
+  Det er sannsynligheten for nøyaktig én rød, $\frac{\binom{3}{1}\binom{5}{1}}{\binom{8}{2}}$. Begge røde gir $\binom{3}{2}\binom{5}{0}$ i telleren.
+- [ ] $\frac{6}{64}$
+  Du har redusert antall røde, men ikke antall kuler. Ved andre trekning er det 7 kuler igjen: $\frac{3}{8} \cdot \frac{2}{7}$.
+
+### flervalg-6
+- regel: hypergeometrisk-fordeling
+
+En kurv har 5 røde og 7 blå kuler. Du trekker 4 uten tilbakelegging. Hvilket uttrykk gir sannsynligheten for nøyaktig 2 røde?
+
+- [x] $\frac{\binom{5}{2}\binom{7}{2}}{\binom{12}{4}}$
+  Riktig. De øverste tallene i telleren summerer til $N = 12$, og de nederste til $n = 4$.
+- [ ] $\frac{\binom{5}{2}\binom{7}{2}}{\binom{12}{2}}$
+  Nevneren skal være antall måter å trekke alle 4 kulene på, $\binom{12}{4}$.
+- [ ] $\binom{4}{2}\left(\frac{5}{12}\right)^2\left(\frac{7}{12}\right)^2$
+  Det er binomisk fordeling med fast $p = \frac{5}{12}$. Uten tilbakelegging fra en liten kurv endrer $p$ seg for hver trekning.
+- [ ] $\frac{\binom{5}{2}\binom{7}{4}}{\binom{12}{4}}$
+  De nederste tallene i telleren skal summere til $n = 4$. Med 2 røde blir det $4 - 2 = 2$ blå, altså $\binom{7}{2}$.
+
+### flervalg-7
+- regel: hypergeometrisk-fordeling, binomisk-fordeling
+
+Hvilken situasjon passer best med en hypergeometrisk fordeling?
+
+- [x] 3 elever trekkes til en komité fra en klasse på 25, og vi teller antall jenter.
+  Riktig. Vi trekker uten tilbakelegging fra en liten gruppe, så andelen jenter endrer seg for hver trekning.
+- [ ] Vi kaster en terning 10 ganger og teller antall seksere.
+  Hvert kast har samme $p = \frac{1}{6}$ og er uavhengig av de andre. Det er binomisk.
+- [ ] Vi kontrollerer 20 varer fra en stor produksjon der $5\,\%$ er defekte.
+  Produksjonen er stor, så $p$ er tilnærmet fast. Da passer binomisk fordeling.
+- [ ] Vi teller antall regndager i en uke når sannsynligheten for regn er $0{,}3$ hver dag.
+  Fast antall dager, samme $p$ hver dag og to utfall gir en binomisk modell.

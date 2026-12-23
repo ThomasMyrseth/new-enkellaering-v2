@@ -121,6 +121,7 @@ Fortegnet til $f'$ forteller hvor grafen stiger og synker, og fortegnet til $f''
 ## Øvingsoppgaver
 ### oving-3: Toppunkt og vendepunkt
 - nivå: vanskelig
+- regel: topp-eller-bunnpunkt, vendepunkt, monotoni
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = x\,e^{-\frac{x}{2}}$, $x \geq 0$. Bestem toppunktet på grafen.
@@ -133,6 +134,10 @@ $$f'(x) = e^{-\frac{x}{2}} + x \cdot \left(-\frac{1}{2}\right)e^{-\frac{x}{2}} =
 $f'(x) > 0$ for $x < 2$ og $f'(x) < 0$ for $x > 2$. Toppunktet er
 $$\left(2, f(2)\right) = \left(2, \frac{2}{e}\right) \approx (2;\ 0{,}74)$$
 
+##### Svar
+[x] tall: 2
+[y] uttrykk: 2/e
+
 #### b)
 Bestem vendepunktet på grafen.
 
@@ -143,3 +148,106 @@ Deriver $f'(x) = \left(1 - \frac{x}{2}\right)e^{-\frac{x}{2}}$ én gang til med 
 $$f''(x) = -\frac{1}{2}e^{-\frac{x}{2}} + \left(1 - \frac{x}{2}\right)\left(-\frac{1}{2}\right)e^{-\frac{x}{2}} = \left(\frac{x}{4} - 1\right)e^{-\frac{x}{2}}$$
 $f''$ skifter fortegn i $x = 4$. Vendepunktet er
 $$\left(4, \frac{4}{e^2}\right) \approx (4;\ 0{,}54)$$
+
+##### Svar
+[x] tall: 4
+[y] uttrykk: 4/e^2
+
+## Flervalg
+### flervalg-1
+- regel: monotoni
+
+Funksjonen $f(x) = x^3 - 12x$ har $f'(x) = 3(x + 2)(x - 2)$. Hvor synker $f$?
+
+- [x] I $[-2, 2]$
+  Riktig. Fortegnslinja viser at $f'(x) < 0$ mellom nullpunktene $-2$ og $2$, så $f$ synker der.
+- [ ] I $\langle \leftarrow, -2]$ og $[2, \rightarrow\rangle$
+  Der er $f'(x) > 0$, så der stiger $f$. Du har byttet om fortegnene på fortegnslinja.
+- [ ] I $\langle \leftarrow, 0]$
+  Der er $f''(x) = 6x$ negativ, så grafen har hul side ned. Det sier noe om krumningen, ikke om hvor $f$ synker.
+- [ ] I $\left[-2\sqrt{3}, 2\sqrt{3}\right]$
+  Du har brukt nullpunktene til $f$, ikke til $f'$. Løs $3x^2 - 12 = 0$, som gir $x^2 = 4$ og $x = \pm 2$.
+
+### flervalg-2
+- regel: topp-eller-bunnpunkt
+
+Funksjonen $f(x) = x^3 - 3x^2$ har $f'(x) = 3x(x - 2)$. Hva er toppunktet på grafen?
+
+- [x] $(0, 0)$
+  Riktig. $f'$ går fra $+$ til $-$ i $x = 0$, og $f(0) = 0$.
+- [ ] $(2, -4)$
+  I $x = 2$ går $f'$ fra $-$ til $+$. Det er et bunnpunkt. Et toppunkt har $f'$ fra $+$ til $-$.
+- [ ] $(1, -2)$
+  Det er vendepunktet, der $f''(x) = 6x - 6 = 0$. Toppunktet finner du der $f'$ skifter fra $+$ til $-$.
+- [ ] $(2, 0)$
+  Du har satt $x = 2$ inn i $f'$ og fått $0$. Funksjonsverdien finner du i $f$, og $x = 2$ gir et bunnpunkt.
+
+### flervalg-3
+- regel: topp-eller-bunnpunkt
+
+En funksjon har $f'(x) = (x - 1)^2(x + 2)$. Hva kan du si om punktet på grafen der $x = 1$?
+
+- [x] Det er verken et toppunkt eller et bunnpunkt.
+  Riktig. $(x - 1)^2 \geq 0$, så $f'$ har samme fortegn som $x + 2$. Det er positivt på begge sider av $x = 1$. $f'$ skifter ikke fortegn, så punktet er et terrassepunkt.
+- [ ] Det er et toppunkt, fordi $f'(1) = 0$.
+  $f'(x_0) = 0$ er ikke nok. Et toppunkt krever at $f'$ går fra $+$ til $-$, men her er $f'$ positiv på begge sider.
+- [ ] Det er et bunnpunkt.
+  $f'$ går ikke fra $-$ til $+$ i $x = 1$. Bunnpunktet ligger i $x = -2$, der $f'$ skifter fra $-$ til $+$.
+- [ ] Det kan ikke avgjøres uten å regne ut $f(1)$.
+  Funksjonsverdien sier hvor punktet ligger, ikke hva slags punkt det er. Det avgjør fortegnslinja til $f'$.
+
+### flervalg-4
+- regel: vendepunkt
+
+Funksjonen $f(x) = x^3 - 6x^2 + 5$ har $f''(x) = 6x - 12$. Hva er vendepunktet på grafen?
+
+- [x] $(2, -11)$
+  Riktig. $f''$ skifter fortegn i $x = 2$, og $f(2) = 8 - 24 + 5 = -11$.
+- [ ] $(0, 5)$
+  Det er toppunktet, der $f'(x) = 3x(x - 4)$ skifter fra $+$ til $-$. Vendepunktet finner du med $f''(x) = 0$.
+- [ ] $(4, -27)$
+  Det er bunnpunktet, der $f'$ skifter fra $-$ til $+$. Vendepunktet finner du med $f''(x) = 0$.
+- [ ] $(2, 0)$
+  Du har satt $x = 2$ inn i $f''$. Funksjonsverdien finner du i $f$: $f(2) = -11$.
+
+### flervalg-5
+- regel: vendepunkt
+
+Har grafen til $f(x) = x^4$ et vendepunkt i $x = 0$?
+
+- [x] Nei, fordi $f''(x) = 12x^2$ ikke skifter fortegn.
+  Riktig. $f''(0) = 0$, men $12x^2 \geq 0$ på begge sider. Grafen har hul side opp hele tiden.
+- [ ] Ja, fordi $f''(0) = 0$.
+  $f''(x_0) = 0$ er ikke nok. $f''$ må også skifte fortegn, og det gjør ikke $12x^2$.
+- [ ] Ja, fordi $f'(0) = 0$.
+  $f'(0) = 0$ betyr at tangenten er vannrett. Vendepunkt handler om at krumningen skifter, altså fortegnet til $f''$.
+- [ ] Nei, fordi $x = 0$ er et toppunkt.
+  $f'(x) = 4x^3$ går fra $-$ til $+$ i $x = 0$, så det er et bunnpunkt. Svaret «nei» er riktig, men grunnen er at $f''$ ikke skifter fortegn.
+
+### flervalg-6
+- regel: krumning
+
+Funksjonen $f(x) = x^3 - 3x^2$ har $f''(x) = 6x - 6$. Hvor har grafen hul side opp?
+
+- [x] I $[1, \rightarrow\rangle$
+  Riktig. $f''(x) = 6x - 6 > 0$ når $x > 1$.
+- [ ] I $\langle \leftarrow, 1]$
+  Der er $f''(x) < 0$, så der har grafen hul side ned. Du har byttet om fortegnene.
+- [ ] I $\langle \leftarrow, 0]$ og $[2, \rightarrow\rangle$
+  Der er $f'(x) > 0$, så der stiger grafen. Krumningen avgjøres av fortegnet til $f''$, ikke $f'$.
+- [ ] I $[3, \rightarrow\rangle$
+  Der er $f(x) = x^2(x - 3) > 0$. Krumningen avgjøres av fortegnet til $f''$, ikke $f$.
+
+### flervalg-7
+- regel: krumning, monotoni
+
+Hvilket utsagn stemmer om grafen til $f(x) = e^{-x}$?
+
+- [x] Den synker og har hul side opp.
+  Riktig. $f'(x) = -e^{-x} < 0$, så $f$ synker. $f''(x) = e^{-x} > 0$, så grafen har hul side opp.
+- [ ] Den synker og har hul side ned.
+  At grafen synker, sier ingenting om krumningen. $f''(x) = e^{-x} > 0$, så grafen har hul side opp.
+- [ ] Den stiger og har hul side opp.
+  $e^{-x}$ er positiv, men det er fortegnet til $f'(x) = -e^{-x}$ som avgjør. Det er negativt, så $f$ synker.
+- [ ] Den stiger og har hul side ned.
+  Begge deler er feil. $f'(x) = -e^{-x} < 0$ gir at $f$ synker, og $f''(x) = e^{-x} > 0$ gir hul side opp.

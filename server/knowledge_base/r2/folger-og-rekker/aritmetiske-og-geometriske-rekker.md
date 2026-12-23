@@ -108,6 +108,7 @@ I en aritmetisk rekke er differansen mellom to ledd fast. I en geometrisk rekke 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: aritmetisk-rekke, uendelig-geometrisk-rekke
 
 #### a)
 Mia bygger et tårn av kvadratiske plater. Den nederste har sidelengde 4 m, og hver ny plate har 0,2 m kortere side enn platen under. Sett opp en aritmetisk rekke for summen av sidelengdene. Hvor mange plater kan det høyst bli, og hva er summen av sidelengdene da?
@@ -122,6 +123,10 @@ Det kan bli høyst 20 plater. Da er $a_{20} = 0{,}2$ og
 $$S_{20} = \frac{20(4 + 0{,}2)}{2} = 42$$
 Summen av sidelengdene er 42 m.
 
+##### Svar
+[antall plater] tall: 20
+[sum av sidelengdene (m)] tall: 42
+
 #### b)
 Ola bygger et annet tårn. Den nederste platen har areal $36 \text{ m}^2$, og hver ny plate har 20 % kortere side enn platen under. Hvor stort kan det samlede arealet av platene bli?
 
@@ -133,9 +138,13 @@ Arealene danner en geometrisk rekke med $a_1 = 36$ og $k = 0{,}64$. Siden $|k| <
 $$S = \frac{36}{1 - 0{,}64} = \frac{36}{0{,}36} = 100$$
 Det samlede arealet kan ikke bli større enn $100 \text{ m}^2$.
 
+##### Svar
+tall: 100
+
 ## Øvingsoppgaver
 ### oving-1: Ledd og sum i en aritmetisk rekke
 - nivå: lett
+- regel: aritmetisk-rekke
 
 #### a)
 En aritmetisk rekke har $a_1 = 3$ og $d = 4$. Finn $a_{20}$ og $S_{20}$.
@@ -146,8 +155,13 @@ Bruk $a_n = a_1 + (n - 1)d$ først.
 ##### Løsning
 $$a_{20} = 3 + 19 \cdot 4 = 79 \qquad S_{20} = \frac{20(3 + 79)}{2} = 820$$
 
+##### Svar
+[a_20] tall: 79
+[S_20] tall: 820
+
 ### oving-2: Konvergensområde
 - nivå: vanskelig
+- regel: uendelig-geometrisk-rekke
 
 #### a)
 For hvilke $x$ konvergerer den geometriske rekken $1 + (2x - 1) + (2x - 1)^2 + \dots$? Finn summen uttrykt ved $x$.
@@ -158,3 +172,102 @@ Kvotienten er $k = 2x - 1$.
 ##### Løsning
 $$-1 < 2x - 1 < 1 \quad\Rightarrow\quad 0 < x < 1$$
 $$S(x) = \frac{1}{1 - (2x - 1)} = \frac{1}{2 - 2x}$$
+
+## Flervalg
+### flervalg-1
+- regel: aritmetisk-rekke
+
+En aritmetisk rekke har $a_1 = 7$ og $d = 3$. Hva er $a_{12}$?
+
+- [x] $a_{12} = 40$
+  Riktig. $a_{12} = 7 + (12 - 1) \cdot 3 = 7 + 33 = 40$.
+- [ ] $a_{12} = 43$
+  Du har regnet $a_1 + n \cdot d$. Fra $a_1$ til $a_{12}$ er det bare 11 steg, så det er $(n - 1)d$.
+- [ ] $a_{12} = 33$
+  Du har glemt første ledd. $(n - 1)d = 33$ skal legges til $a_1 = 7$.
+- [ ] $a_{12} = 36$
+  Du har bare regnet $n \cdot d = 12 \cdot 3$. Formelen er $a_n = a_1 + (n - 1)d$.
+
+### flervalg-2
+- regel: aritmetisk-rekke
+
+Finn summen av de 10 første leddene i rekken $2 + 5 + 8 + \dots$
+
+- [x] $S_{10} = 155$
+  Riktig. $a_{10} = 2 + 9 \cdot 3 = 29$, så $S_{10} = \frac{10(2 + 29)}{2} = 155$.
+- [ ] $S_{10} = 310$
+  Du har glemt å dele på 2. Hvert ledd er tatt med to ganger når du parer $a_1 + a_n$.
+- [ ] $S_{10} = 170$
+  Du har brukt $a_{10} = 2 + 10 \cdot 3 = 32$. Det er bare 9 steg fra $a_1$ til $a_{10}$, så $a_{10} = 29$.
+- [ ] $S_{10} = 29$
+  Det er ledd nummer 10, ikke summen. Sett $a_{10} = 29$ inn i $S_n = \frac{n(a_1 + a_n)}{2}$.
+
+### flervalg-3
+- regel: geometrisk-rekke
+
+En geometrisk rekke har $a_1 = 5$ og $k = 2$. Hva er $a_6$?
+
+- [x] $a_6 = 160$
+  Riktig. $a_6 = 5 \cdot 2^{6 - 1} = 5 \cdot 32 = 160$.
+- [ ] $a_6 = 320$
+  Du har brukt $k^n = 2^6$. Fra $a_1$ til $a_6$ ganger du med $k$ bare 5 ganger, så det er $k^{n-1}$.
+- [ ] $a_6 = 100\,000$
+  Du har regnet $(5 \cdot 2)^5$. Bare $k$ skal opphøyes: $5 \cdot 2^5$.
+- [ ] $a_6 = 15$
+  Du har lagt til 2 i stedet for å gange med 2. I en geometrisk rekke ganger du med $k$ for hvert nytt ledd.
+
+### flervalg-4
+- regel: geometrisk-rekke
+
+Finn summen av de 5 første leddene i rekken $3 + 6 + 12 + \dots$
+
+- [x] $S_5 = 93$
+  Riktig. $a_1 = 3$ og $k = 2$ gir $S_5 = 3 \cdot \frac{2^5 - 1}{2 - 1} = 3 \cdot 31 = 93$.
+- [ ] $S_5 = 45$
+  Du har brukt $k^{n-1}$ i sumformelen. Den har $k^n$: $3 \cdot \left(2^5 - 1\right)$.
+- [ ] $S_5 = 48$
+  Det er ledd nummer 5, $a_5 = 3 \cdot 2^4$, ikke summen av de fem leddene.
+- [ ] $S_5 = 96$
+  Du har glemt $-1$ i telleren. Formelen er $a_1 \cdot \frac{k^n - 1}{k - 1}$.
+
+### flervalg-5
+- regel: uendelig-geometrisk-rekke
+
+Finn summen av den uendelige rekken $12 + 4 + \frac{4}{3} + \dots$
+
+- [x] $S = 18$
+  Riktig. $k = \frac{4}{12} = \frac{1}{3}$, og $|k| < 1$. Da er $S = \frac{12}{1 - \frac{1}{3}} = \frac{12}{\frac{2}{3}} = 18$.
+- [ ] $S = 9$
+  Du har regnet $\frac{12}{1 + \frac{1}{3}}$. Nevneren er $1 - k$, og her er $k$ positiv.
+- [ ] $S = 36$
+  Du har delt på $k$ i stedet for på $1 - k$. Formelen er $S = \frac{a_1}{1 - k}$.
+- [ ] Rekken har ingen sum.
+  Rekken konvergerer fordi $k = \frac{1}{3}$ ligger mellom $-1$ og $1$.
+
+### flervalg-6
+- regel: uendelig-geometrisk-rekke
+
+Finn summen av den uendelige rekken $8 - 4 + 2 - \dots$
+
+- [x] $S = \frac{16}{3}$
+  Riktig. $k = \frac{-4}{8} = -\frac{1}{2}$, så $S = \frac{8}{1 - \left(-\frac{1}{2}\right)} = \frac{8}{\frac{3}{2}} = \frac{16}{3}$.
+- [ ] $S = 16$
+  Du har mistet fortegnet til $k$. Med $k = -\frac{1}{2}$ blir nevneren $1 + \frac{1}{2} = \frac{3}{2}$.
+- [ ] $S = \frac{8}{3}$
+  Du har regnet kvotienten som $\frac{a_1}{a_2} = -2$. Kvotienten er $\frac{a_2}{a_1} = -\frac{1}{2}$.
+- [ ] Rekken har ingen sum fordi $k$ er negativ.
+  En negativ kvotient er ingen hindring. Rekken konvergerer når $-1 < k < 1$, og det gjelder for $k = -\frac{1}{2}$.
+
+### flervalg-7
+- regel: uendelig-geometrisk-rekke
+
+For hvilke $x$ konvergerer den geometriske rekken $1 + \frac{x}{2} + \left(\frac{x}{2}\right)^2 + \dots$?
+
+- [x] $-2 < x < 2$
+  Riktig. $k = \frac{x}{2}$, og $-1 < \frac{x}{2} < 1$ gir $-2 < x < 2$.
+- [ ] $-1 < x < 1$
+  Du har satt kravet på $x$ i stedet for på $k$. Det er kvotienten $k = \frac{x}{2}$ som må ligge mellom $-1$ og $1$.
+- [ ] $-2 \leq x \leq 2$
+  Endepunktene er ikke med. For $x = 2$ er $k = 1$, og da vokser summen uten grense.
+- [ ] $x < 2$
+  Du har bare løst den ene ulikheten. Også $\frac{x}{2} > -1$ må gjelde, så $x > -2$.

@@ -116,6 +116,7 @@ I en aritmetisk rekke er differansen $d$ mellom to ledd som følger etter hveran
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H26.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/S2_2026_h%C3%B8st_L%C3%98SNING
+- regel: ledd-nummer-n, sum-av-de-n-forste-leddene
 
 #### a)
 I en aritmetisk rekke er $a_5 = 23$ og $a_{12} = 51$. Bestem summen av de 25 første leddene i rekken.
@@ -129,9 +130,13 @@ $$a_1 = a_5 - 4d = 23 - 16 = 7$$
 $$a_{25} = 7 + 24 \cdot 4 = 103$$
 $$S_{25} = \frac{25\,(7 + 103)}{2} = 25 \cdot 55 = 1375$$
 
+##### Svar
+tall: 1375
+
 ## Øvingsoppgaver
 ### oving-1: Ledd og sum i en aritmetisk rekke
 - nivå: lett
+- regel: ledd-nummer-n, sum-av-de-n-forste-leddene
 
 #### a)
 Rekken $2 + 5 + 8 + 11 + \dots$ er aritmetisk. Finn $a_{20}$ og summen av de 20 første leddene.
@@ -142,3 +147,92 @@ Her er $a_1 = 2$ og $d = 3$. Finn $a_{20}$ først, og bruk den i summeformelen.
 ##### Løsning
 $$a_{20} = 2 + 19 \cdot 3 = 59$$
 $$S_{20} = \frac{20\,(2 + 59)}{2} = 10 \cdot 61 = 610$$
+
+##### Svar
+[a_20] tall: 59
+[S_20] tall: 610
+
+## Flervalg
+### flervalg-1
+- regel: ledd-nummer-n
+
+En aritmetisk rekke har $a_1 = 4$ og $d = 3$. Hva er $a_{15}$?
+
+- [x] $46$
+  Riktig. $a_{15} = 4 + (15 - 1) \cdot 3 = 4 + 42 = 46$.
+- [ ] $49$
+  Du har regnet $a_1 + n \cdot d$. Fra ledd 1 til ledd 15 er det bare $14$ steg, så du skal gange med $n - 1$.
+- [ ] $42$
+  Du har glemt å legge til det første leddet $a_1 = 4$.
+- [ ] $18$
+  Du har lagt til $n - 1 = 14$, men glemt å gange med $d = 3$.
+
+### flervalg-2
+- regel: sum-av-de-n-forste-leddene
+
+Hva er summen av de 20 første leddene i rekken $3 + 7 + 11 + \dots$?
+
+- [x] $820$
+  Riktig. $a_{20} = 3 + 19 \cdot 4 = 79$, så $S_{20} = \frac{20\,(3 + 79)}{2} = 820$.
+- [ ] $1640$
+  Du har glemt å dele på $2$. Summen er antall ledd ganget med gjennomsnittet av første og siste ledd.
+- [ ] $79$
+  Det er ledd nummer 20, ikke summen av de 20 første leddene.
+- [ ] $860$
+  Du har brukt $a_{20} = 3 + 20 \cdot 4 = 83$. Det skal være $3 + 19 \cdot 4 = 79$.
+
+### flervalg-3
+- regel: antall-ledd
+
+Hvor mange ledd har den aritmetiske rekken $5 + 8 + 11 + \dots + 62$?
+
+- [x] $20$
+  Riktig. $n = \frac{62 - 5}{3} + 1 = 19 + 1 = 20$.
+- [ ] $19$
+  Det er antall steg mellom leddene. Antall ledd er én mer, så du må legge til $1$.
+- [ ] $62$
+  $62$ er verdien av det siste leddet, ikke antall ledd.
+- [ ] $57$
+  $57$ er avstanden fra første til siste ledd. Del på $d = 3$ for å få antall steg, og legg til $1$.
+
+### flervalg-4
+- regel: ledd-nummer-n
+
+I en aritmetisk rekke er $a_4 = 17$ og $a_9 = 37$. Hva er $a_1$ og $d$?
+
+- [x] $a_1 = 5$ og $d = 4$
+  Riktig. Fra $a_4$ til $a_9$ er det $5$ steg, så $5d = 20$ og $d = 4$. Da er $a_1 = 17 - 3 \cdot 4 = 5$.
+- [ ] $a_1 = 1$ og $d = 4$
+  $d$ er riktig, men du har regnet $a_1 = 17 - 4 \cdot 4$. Fra $a_1$ til $a_4$ er det bare $3$ steg.
+- [ ] $a_1 = 7$ og $d = \frac{10}{3}$
+  Du har delt $20$ på $9 - 4 + 1 = 6$. Antall steg fra $a_4$ til $a_9$ er $9 - 4 = 5$.
+- [ ] $a_1 = -43$ og $d = 20$
+  $20$ er endringen over $5$ steg. Del på $5$ for å få $d = 4$.
+
+### flervalg-5
+- regel: ledd-nummer-n
+
+Hvilken av rekkene er aritmetisk?
+
+- [x] $3 + 7 + 11 + 15$
+  Riktig. Differansene er $4$, $4$ og $4$, altså like hele veien.
+- [ ] $2 + 4 + 8 + 16$
+  Differansene er $2$, $4$ og $8$. Her er det forholdet som er fast, så rekken er geometrisk.
+- [ ] $1 + 2 + 4 + 7$
+  Differansene er $1$, $2$ og $3$. De er ikke like, så rekken er ikke aritmetisk.
+- [ ] $1 + 4 + 9 + 16$
+  Differansene er $3$, $5$ og $7$. De er ikke like, så rekken er ikke aritmetisk.
+
+### flervalg-6
+- regel: antall-ledd, sum-av-de-n-forste-leddene
+
+Hva er summen $10 + 15 + 20 + \dots + 50$?
+
+- [x] $270$
+  Riktig. $n = \frac{50 - 10}{5} + 1 = 9$, og $S_9 = \frac{9\,(10 + 50)}{2} = 270$.
+- [ ] $240$
+  Du har brukt $n = 8$ og glemt $+1$ i formelen for antall ledd. Rekken har $9$ ledd.
+- [ ] $300$
+  Du har brukt $n = 10$. Formelen gir $n = \frac{50 - 10}{5} + 1 = 9$.
+- [ ] $540$
+  Du har glemt å dele på $2$ i summeformelen.

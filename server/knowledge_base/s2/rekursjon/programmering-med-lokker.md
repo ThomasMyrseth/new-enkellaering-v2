@@ -162,6 +162,7 @@ En `for`-løkke gjentar noe et fast antall ganger. En `while`-løkke gjentar til
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V23_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S2_2023_v%C3%A5r_L%C3%98SNING
+- regel: rekursjon-i-en-lokke, stoppbetingelse, lopende-sum
 
 #### a)
 Emil får to tilbud om ukepenger. I begge får han 120 kroner den første uken.
@@ -178,6 +179,14 @@ Start med $a_1 = b_1 = 120$ og bruk formlene tre ganger.
 Tilbud 1: $120,\ 135,\ 150,\ 165$ kroner.
 
 Tilbud 2: $120,\ 127{,}20,\ 134{,}83,\ 142{,}92$ kroner.
+
+##### Svar
+[a_2] tall: 135
+[a_3] tall: 150
+[a_4] tall: 165
+[b_2] tall: 127,2
+[b_3] tall: 134,83 ± 0,01
+[b_4] tall: 142,92 ± 0,01
 
 #### b)
 Hvor mange uker tar det før tilbud 2 gir mer ukepenger enn tilbud 1?
@@ -197,6 +206,9 @@ while b <= a:
 print(uke)
 ```
 Programmet skriver ut 25. I uke 25 gir tilbud 2 omtrent 486 kroner, mens tilbud 1 gir 480 kroner.
+
+##### Svar
+tall: 25
 
 #### c)
 Hvor mange uker tar det før tilbud 2 til sammen har gitt mer enn tilbud 1?
@@ -221,6 +233,9 @@ print(uke)
 ```
 Programmet skriver ut 34. Etter 34 uker har tilbud 2 til sammen gitt mer enn tilbud 1.
 
+##### Svar
+tall: 34
+
 ### eksamen-3: Spareplan med økende beløp
 - eksamen: S2 høst 2025
 - dato: 2025-11-17
@@ -230,6 +245,7 @@ Programmet skriver ut 34. Etter 34 uker har tilbud 2 til sammen gitt mer enn til
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H25_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/S2_2025_h%C3%B8st_L%C3%98SNING
+- regel: rekursjon-i-en-lokke, lopende-sum, stoppbetingelse
 
 #### a)
 Nora sparer 2, 5, 9, 14 og 20 kroner de fem første dagene, til sammen 50 kroner. Hun fortsetter i samme mønster. Beskriv den rekursive sammenhengen mellom sparebeløpene, og lag et program som finner hvor mange dager hun må spare før hun har minst 50 000 kroner.
@@ -251,9 +267,13 @@ print(dag, total)
 ```
 Programmet skriver ut `65 50050`. Nora må spare i 65 dager.
 
+##### Svar
+tall: 65
+
 ## Øvingsoppgaver
 ### oving-2: Sum av kvadrattall
 - nivå: middels
+- regel: lopende-sum, stoppbetingelse
 
 #### a)
 Lag et program som finner hvor mange ledd i summen $1 + 4 + 9 + 16 + \dots$ vi må ta med for at summen skal bli større enn 10 000.
@@ -271,3 +291,123 @@ while s <= 10000:
 print(n, s)
 ```
 Programmet skriver ut `31 10416`. Vi må ta med 31 ledd. Kontroll: summen av de 30 første er 9455.
+
+##### Svar
+tall: 31
+
+## Flervalg
+### flervalg-1
+- regel: rekursjon-i-en-lokke
+
+5000 kroner skal vokse med $6\,\%$ per år i 10 år. Programmet starter med `a = 5000` og `for n in range(10):`. Hvilken linje skal stå inne i løkka?
+
+- [x] `a = a*1.06`
+  Riktig. Hver runde regner ut neste ledd fra det forrige, slik som $a_n = a_{n-1} \cdot 1{,}06$.
+- [ ] `a = 5000*1.06`
+  Da regner programmet ut det samme tallet, $5300$, i hver runde. Du må bygge videre på forrige verdi av `a`.
+- [ ] `a = a + 1.06`
+  Da legger programmet til $1{,}06$ kroner hvert år. $6\,\%$ vekst betyr at du ganger med $1{,}06$.
+- [ ] `a = a*1,06`
+  Python bruker desimalpunktum. Med komma gir linjen en feilmelding. Skriv `1.06`.
+
+### flervalg-2
+- regel: rekursjon-i-en-lokke
+
+Hva skriver programmet ut?
+
+```python
+a = 100
+for n in range(3):
+    a = a*2 + 10
+print(a)
+```
+
+- [x] $870$
+  Riktig. `range(3)` gir tre runder: $100 \to 210 \to 430 \to 870$.
+- [ ] $430$
+  Det er verdien etter to runder. `range(3)` gir tre runder, med $n = 0, 1, 2$.
+- [ ] $1750$
+  Det er verdien etter fire runder. `range(3)` gir bare tre runder, fordi sluttverdien ikke er med.
+- [ ] $810$
+  Du har doblet tre ganger og lagt til $10$ bare én gang. I hver runde dobles `a`, og så legges $10$ til.
+
+### flervalg-3
+- regel: lopende-sum
+
+Hva skriver programmet ut?
+
+```python
+s = 0
+for n in range(1, 5):
+    s = s + 2*n
+print(s)
+```
+
+- [x] $20$
+  Riktig. `range(1, 5)` gir $n = 1, 2, 3, 4$, og summen er $2 + 4 + 6 + 8 = 20$.
+- [ ] $8$
+  Det er bare det siste leddet. `s = 0` står før løkka, så summen samler opp alle leddene.
+- [ ] $30$
+  Du har tatt med $n = 5$. `range(1, 5)` stopper ved $4$, fordi sluttverdien ikke er med.
+- [ ] $10$
+  Du har summert $n$, ikke $2n$. Leddet som legges til, er `2*n`.
+
+### flervalg-4
+- regel: stoppbetingelse
+
+Et program skal finne første $n$ der summen $s$ er minst 1000. Hvilken løkke er riktig?
+
+- [x] `while s < 1000:`
+  Riktig. Løkka kjører så lenge summen er under 1000, og stopper første gang $s \geq 1000$.
+- [ ] `while s > 1000:`
+  Summen starter under 1000, så betingelsen er usann fra start. Løkka kjører ikke i det hele tatt.
+- [ ] `while s >= 1000:`
+  Også denne er usann fra start. Løkka skal kjøre så lenge målet ikke er nådd, altså mens $s < 1000$.
+- [ ] `while s == 1000:`
+  Summen blir neppe nøyaktig 1000, og den starter ikke der. Løkka kjører derfor ikke.
+
+### flervalg-5
+- regel: stoppbetingelse, lopende-sum
+
+Hva skriver programmet ut?
+
+```python
+s = 0
+n = 0
+while s <= 100:
+    n = n + 1
+    s = s + n**2
+print(n, s)
+```
+
+- [x] `7 140`
+  Riktig. Etter 6 ledd er summen $91$, som er høyst 100. Løkka kjører én gang til og legger til $49$, så $n = 7$ og $s = 140$.
+- [ ] `6 91`
+  Etter 6 ledd er $s = 91 \leq 100$, så betingelsen er fortsatt sann. Løkka kjører én runde til.
+- [ ] `8 204`
+  Løkka stopper første gang betingelsen er usann. Det skjer allerede når $s = 140$, etter 7 ledd.
+- [ ] `7 100`
+  Summen blir ikke nøyaktig 100. Leddene er kvadrattall, og $1 + 4 + \dots + 49 = 140$.
+
+### flervalg-6
+- regel: lopende-sum, rekursjon-i-en-lokke
+
+Hva skriver programmet ut?
+
+```python
+a = 2
+s = 0
+for n in range(1, 4):
+    s = s + a
+    a = a*3
+print(s)
+```
+
+- [x] $26$
+  Riktig. Leddene $2$, $6$ og $18$ legges til før `a` ganges med 3. Summen er $2 + 6 + 18 = 26$.
+- [ ] $78$
+  Du har ganget `a` med 3 før du la det til summen. Her legges `a` til først, så det første leddet er $2$.
+- [ ] $54$
+  Det er verdien av `a` etter løkka. Programmet skriver ut summen `s`.
+- [ ] $80$
+  Du har kjørt fire runder. `range(1, 4)` gir bare $n = 1, 2, 3$.

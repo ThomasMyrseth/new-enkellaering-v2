@@ -176,6 +176,7 @@ Mange praktiske oppgaver handler om å dele en figur i kjente deler: trekanter, 
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: trekant, parallellogram, trapes, sirkel
 
 #### a)
 Bestem arealet av hver figur. Koordinatene er hjørnene.
@@ -194,6 +195,12 @@ Finn grunnlinjen langs $x$-aksen og høyden som avstanden opp til det høyeste p
 3. Parallelle sider 10 og 5, høyde 4: $A = \frac{(10 + 5) \cdot 4}{2} = 30$
 4. $A = \frac{3}{4} \cdot \pi \cdot 2^2 = 3\pi \approx 9{,}42$
 
+##### Svar
+[1. trekant] tall: 20
+[2. parallellogram] tall: 20
+[3. trapes] tall: 30
+[4. tre firedeler av sirkelen] uttrykk: 3pi
+
 ### eksamen-6: Halvsirkel eller trekant?
 - eksamen: 2P vår 2025
 - dato: 2025-05-19
@@ -203,6 +210,7 @@ Finn grunnlinjen langs $x$-aksen og høyden som avstanden opp til det høyeste p
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: sirkel, trekant, pytagoras
 
 #### a)
 Et bed har form som en halvsirkel med radius 2,0 m. Et annet bed har form som en likebeint trekant med grunnlinje 6,0 m og høyde 2,0 m. Hvilket bed har størst areal, og hvilket har størst omkrets?
@@ -226,6 +234,7 @@ Halvsirkelen har størst areal, og trekanten har størst omkrets.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: kjegle
 
 #### a)
 En stor plantekasse i betong skal ha form som en rett avkortet kjegle. Bunnen skal ha radius 1,2 m, toppen radius 0,6 m og høyden 0,9 m. Kassen skal stå på en kvadratisk plate med areal $6\text{ m}^2$. Vis at bunnen får plass på platen.
@@ -247,6 +256,9 @@ La $H$ være høyden til hele kjeglen. Toppen er en kjegle med høyde $H - 0{,}9
 $$\frac{H - 0{,}9}{H} = \frac{0{,}6}{1{,}2} = \frac{1}{2} \quad\Rightarrow\quad H = 1{,}8$$
 Hele kjeglen er 1,8 m høy.
 
+##### Svar
+tall: 1,8
+
 #### c)
 Hvor mye betong går med hvis plantekassen er massiv?
 
@@ -257,9 +269,13 @@ Volum av hel kjegle minus volum av toppen.
 $$V = \frac{\pi \cdot 1{,}2^2 \cdot 1{,}8}{3} - \frac{\pi \cdot 0{,}6^2 \cdot 0{,}9}{3} = 0{,}864\pi - 0{,}108\pi = 0{,}756\pi \approx 2{,}38$$
 Det går med omtrent 2,4 m³ betong.
 
+##### Svar
+tall: 2,38 ± 0,03
+
 ## Øvingsoppgaver
 ### oving-3: Vann i en tank
 - nivå: middels
+- regel: sylinder
 
 #### a)
 En sylinderformet tank har radius 0,5 m og høyde 1,2 m. Hvor mange liter rommer tanken?
@@ -270,6 +286,9 @@ Regn ut volumet i kubikkmeter og gang med 1000.
 ##### Løsning
 $$V = \pi \cdot 0{,}5^2 \cdot 1{,}2 = 0{,}3\pi \approx 0{,}942\text{ m}^3$$
 Tanken rommer omtrent 942 liter.
+
+##### Svar
+tall: 942 ± 1
 
 ### oving-4: Gjerde rundt et område
 - nivå: vanskelig
@@ -285,3 +304,119 @@ $$x(x + 3) = 40 \quad\Rightarrow\quad x^2 + 3x - 40 = 0 \quad\Rightarrow\quad (x
 Bredden må være positiv, så $x = 5$. Hundegården er 5 m bred og 8 m lang. Omkretsen er
 $$2 \cdot 5 + 2 \cdot 8 = 26$$
 Det trengs 26 m gjerde.
+
+##### Svar
+tall: 26
+
+## Flervalg
+### flervalg-1
+- regel: trekant
+
+En trekant har grunnlinje 10 cm og høyde 6 cm. Den skrå siden er 7 cm. Hva er arealet?
+
+- [x] $30 \text{ cm}^2$
+  Riktig. $A = \frac{10 \cdot 6}{2} = 30$.
+- [ ] $60 \text{ cm}^2$
+  Du har glemt å dele på 2. Trekanten fyller bare halvparten av rektangelet med samme grunnlinje og høyde.
+- [ ] $35 \text{ cm}^2$
+  Du har brukt den skrå siden som høyde. Høyden står vinkelrett på grunnlinjen.
+- [ ] $16 \text{ cm}^2$
+  Du har lagt sammen grunnlinjen og høyden. Arealet er grunnlinje ganger høyde delt på 2.
+
+### flervalg-2
+- regel: parallellogram
+
+Et parallellogram har grunnlinje 8 m, høyde 5 m og skrå sider på 6 m. Hva er arealet?
+
+- [x] $40 \text{ m}^2$
+  Riktig. $A = g \cdot h = 8 \cdot 5 = 40$.
+- [ ] $48 \text{ m}^2$
+  Du har ganget grunnlinjen med den skrå siden. Bruk høyden, som står vinkelrett på grunnlinjen.
+- [ ] $20 \text{ m}^2$
+  Du har delt på 2, slik som for en trekant. Et parallellogram er like stort som et rektangel med samme grunnlinje og høyde.
+- [ ] $28 \text{ m}^2$
+  28 m er omkretsen, $2 \cdot 8 + 2 \cdot 6$. Spørsmålet spør etter arealet.
+
+### flervalg-3
+- regel: trapes
+
+Et trapes har parallelle sider på 9 m og 5 m, og høyden er 4 m. Hva er arealet?
+
+- [x] $28 \text{ m}^2$
+  Riktig. $A = \frac{(9 + 5) \cdot 4}{2} = \frac{56}{2} = 28$.
+- [ ] $56 \text{ m}^2$
+  Du har glemt å dele på 2. Formelen bruker gjennomsnittet av de parallelle sidene.
+- [ ] $90 \text{ m}^2$
+  Du har ganget de parallelle sidene med hverandre. De skal legges sammen: $(9 + 5) \cdot 4$, delt på 2.
+- [ ] $36 \text{ m}^2$
+  Du har bare brukt den lengste siden, $9 \cdot 4$. Begge de parallelle sidene skal med.
+
+### flervalg-4
+- regel: sirkel
+
+Et rundt bord har diameter 1,2 m. Omtrent hvor stort er arealet av bordplaten?
+
+- [x] $1{,}13 \text{ m}^2$
+  Riktig. Radien er $0{,}6$ m, og $A = \pi \cdot 0{,}6^2 \approx 1{,}13$.
+- [ ] $4{,}52 \text{ m}^2$
+  Du har brukt diameteren som radius. Radien er halvparten av diameteren, $0{,}6$ m.
+- [ ] $3{,}77 \text{ m}^2$
+  Du har regnet ut omkretsen, $2\pi \cdot 0{,}6 \approx 3{,}77$ m. Arealet er $\pi r^2$.
+- [ ] $1{,}88 \text{ m}^2$
+  Du har glemt å kvadrere radien, $\pi \cdot 0{,}6$. Arealet har $r^2$.
+
+### flervalg-5
+- regel: sirkel
+
+Et bed har form som en halvsirkel med radius 3 m. Omtrent hvor mange meter kantstein trengs rundt hele bedet?
+
+- [x] $15{,}4$ m
+  Riktig. Halve sirkelbuen er $\pi \cdot 3 \approx 9{,}4$ m, og den rette kanten er $2 \cdot 3 = 6$ m. Til sammen er det omtrent $15{,}4$ m.
+- [ ] $9{,}4$ m
+  Du har bare tatt med den buede delen. Den rette kanten, diameteren, hører også med.
+- [ ] $18{,}8$ m
+  Du har regnet omkretsen av en hel sirkel. Bedet er bare en halvsirkel, pluss den rette kanten.
+- [ ] $14{,}1$ m
+  Du har regnet ut arealet av halvsirkelen, $\frac{\pi \cdot 3^2}{2} \approx 14{,}1 \text{ m}^2$. Kantsteinen følger omkretsen.
+
+### flervalg-6
+- regel: sylinder
+
+Et glass har form som en sylinder med radius 4 cm og høyde 10 cm. Omtrent hvor stort er volumet?
+
+- [x] $503 \text{ cm}^3$
+  Riktig. $V = \pi \cdot 4^2 \cdot 10 = 160\pi \approx 503$.
+- [ ] $2011 \text{ cm}^3$
+  Du har brukt diameteren, 8 cm, i stedet for radien. Da blir volumet fire ganger for stort.
+- [ ] $126 \text{ cm}^3$
+  Du har glemt å kvadrere radien, $\pi \cdot 4 \cdot 10$. Grunnflaten er $\pi r^2$.
+- [ ] $168 \text{ cm}^3$
+  Du har delt på 3, slik som for en kjegle. En sylinder har volum $\pi r^2 h$.
+
+### flervalg-7
+- regel: kjegle
+
+En kjegle har radius 5 cm og høyde 12 cm. Sidekanten er 13 cm. Omtrent hvor stort er volumet?
+
+- [x] $314 \text{ cm}^3$
+  Riktig. $V = \frac{\pi \cdot 5^2 \cdot 12}{3} = 100\pi \approx 314$.
+- [ ] $340 \text{ cm}^3$
+  Du har brukt sidekanten, 13 cm, som høyde. Høyden er den loddrette avstanden fra grunnflaten til spissen.
+- [ ] $942 \text{ cm}^3$
+  Du har glemt å dele på 3. En kjegle har en tredel av volumet til en sylinder med samme grunnflate og høyde.
+- [ ] $1257 \text{ cm}^3$
+  Du har brukt diameteren, 10 cm, i stedet for radien.
+
+### flervalg-8
+- regel: pytagoras
+
+En rettvinklet trekant har hypotenus 13 cm og en katet på 5 cm. Hvor lang er den andre kateten?
+
+- [x] 12 cm
+  Riktig. $b^2 = 13^2 - 5^2 = 169 - 25 = 144$, så $b = \sqrt{144} = 12$.
+- [ ] $13{,}9$ cm
+  Du har lagt sammen kvadratene. Skal du finne en katet, trekker du fra. Kateten må være kortere enn hypotenusen.
+- [ ] 8 cm
+  Du har trukket sidene fra hverandre, $13 - 5$. Pytagoras gjelder kvadratene av sidene.
+- [ ] 144 cm
+  144 er $b^2$. Du må ta kvadratroten for å finne $b$.

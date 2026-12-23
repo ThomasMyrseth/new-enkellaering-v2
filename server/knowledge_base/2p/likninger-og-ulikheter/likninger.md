@@ -157,6 +157,7 @@ En likning sier at to uttrykk er like. Du løser den ved å gjøre det samme på
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: produktregelen
 
 #### a)
 Løs likningen $$(x + 4)(x - 5) = 0$$
@@ -168,9 +169,13 @@ Når et produkt er null, må minst én av faktorene være null.
 $$x + 4 = 0 \quad\text{eller}\quad x - 5 = 0$$
 $$x = -4 \quad\text{eller}\quad x = 5$$
 
+##### Svar
+løsninger: -4; 5
+
 ## Øvingsoppgaver
 ### oving-1: Løs likningen
 - nivå: lett
+- regel: samme-operasjon-pa-begge-sider, forstegradslikning
 
 #### a)
 Løs likningen $$3(x - 2) = 2x + 5$$
@@ -182,8 +187,12 @@ Gang ut parentesen først. Samle $x$-leddene på én side.
 $$3x - 6 = 2x + 5 \quad\Rightarrow\quad 3x - 2x = 5 + 6 \quad\Rightarrow\quad x = 11$$
 Prøve: $3(11 - 2) = 27$ og $2 \cdot 11 + 5 = 27$.
 
+##### Svar
+løsninger: 11
+
 ### oving-2: Likning med brøk
 - nivå: middels
+- regel: likninger-med-brok
 
 #### a)
 Løs likningen $$\frac{x}{2} + 3 = x - 1$$
@@ -194,3 +203,105 @@ Gang alle ledd med 2.
 ##### Løsning
 $$x + 6 = 2x - 2 \quad\Rightarrow\quad 6 + 2 = 2x - x \quad\Rightarrow\quad x = 8$$
 Prøve: $\frac{8}{2} + 3 = 7$ og $8 - 1 = 7$.
+
+##### Svar
+løsninger: 8
+
+## Flervalg
+### flervalg-1
+- regel: samme-operasjon-pa-begge-sider
+
+Løs likningen $2x + 6 = 10$.
+
+- [x] $x = 2$
+  Riktig. Trekk fra 6 på begge sider: $2x = 4$. Del så på 2: $x = 2$.
+- [ ] $x = 8$
+  Du har lagt til 6 i stedet for å trekke fra. Da får du $2x = 16$. Gjør det motsatte av $+6$, altså $-6$.
+- [ ] $x = -1$
+  Du har delt bare $2x$ på 2, ikke 6. Da får du $x + 6 = 5$. Del alle leddene, eller trekk fra 6 først.
+- [ ] $x = 5$
+  Du har delt 10 på 2 og glemt leddet $+6$. Trekk fra 6 før du deler.
+
+### flervalg-2
+- regel: forstegradslikning
+
+En taxitur koster 60 kroner i startpris og 15 kroner per kilometer. Turen kostet 285 kroner. Hvor langt kjørte du?
+
+- [x] 15 km
+  Riktig. $15x + 60 = 285$ gir $15x = 225$, så $x = \frac{225}{15} = 15$.
+- [ ] 23 km
+  Du har lagt startprisen til 285 i stedet for å trekke den fra. Trekk fra konstantleddet først.
+- [ ] 19 km
+  Du har delt 285 på 15 og glemt startprisen på 60 kroner.
+- [ ] 225 km
+  Du har glemt å dele på 15. $15x = 225$ betyr at $x$ er $\frac{225}{15}$.
+
+### flervalg-3
+- regel: forstegradslikning, samme-operasjon-pa-begge-sider
+
+Løs likningen $5x - 4 = 2x + 11$.
+
+- [x] $x = 5$
+  Riktig. $5x - 2x = 11 + 4$ gir $3x = 15$, så $x = 5$. Prøve: begge sidene blir 21.
+- [ ] $x = 1$
+  Du har lagt til $2x$ i stedet for å trekke fra, og fått $7x = 7$. Når et ledd skifter side, skifter det fortegn.
+- [ ] $x = \frac{7}{3}$
+  Du har flyttet $-4$ uten å skifte fortegn, og fått $3x = 11 - 4$. Riktig er $3x = 11 + 4$.
+- [ ] $x = 15$
+  Du har glemt å dele på 3. $3x = 15$ gir $x = 5$.
+
+### flervalg-4
+- regel: produktregelen
+
+Løs likningen $x(x - 6) = 0$.
+
+- [x] $x = 0$ eller $x = 6$
+  Riktig. Én av faktorene må være null: $x = 0$ eller $x - 6 = 0$.
+- [ ] Bare $x = 6$
+  Du har delt begge sider på $x$. Da mister du løsningen $x = 0$.
+- [ ] $x = 0$ eller $x = -6$
+  Du har fått feil fortegn. $x - 6 = 0$ gir $x = 6$. Kontroll: $6 - 6 = 0$.
+- [ ] $x = 1$ eller $x = 6$
+  Faktoren $x$ er null når $x = 0$, ikke når $x = 1$.
+
+### flervalg-5
+- regel: produktregelen
+
+Løs likningen $(2x - 3)(x + 1) = 0$.
+
+- [x] $x = 1{,}5$ eller $x = -1$
+  Riktig. $2x - 3 = 0$ gir $2x = 3$, så $x = 1{,}5$. $x + 1 = 0$ gir $x = -1$.
+- [ ] $x = 3$ eller $x = -1$
+  Du har glemt å dele på 2. $2x = 3$ gir $x = \frac{3}{2} = 1{,}5$.
+- [ ] $x = -1{,}5$ eller $x = 1$
+  Du har fått feil fortegn i begge faktorene. Sett inn for å sjekke: $(2 \cdot 1 - 3)(1 + 1) = -2$, ikke 0.
+- [ ] $x = 1{,}5$ eller $x = 1$
+  Du har fått feil fortegn i den andre faktoren. $x + 1 = 0$ gir $x = -1$.
+
+### flervalg-6
+- regel: produktregelen
+
+Hvilken av likningene kan du løse direkte med produktregelen?
+
+- [x] $(x - 2)(x + 7) = 0$
+  Riktig. Den ene siden er et produkt, og den andre siden er 0. Løsningene er $x = 2$ og $x = -7$.
+- [ ] $(x - 1)(x - 2) = 6$
+  Høyre side er 6, ikke 0. Produktregelen gjelder bare når produktet er null.
+- [ ] $x(x - 3) = 4$
+  Høyre side er 4, ikke 0. To tall kan gi 4 når de ganges på mange måter, så du kan ikke sette faktorene lik 4.
+- [ ] $(x + 1) + (x - 2) = 0$
+  Dette er en sum, ikke et produkt. En sum kan være null uten at noen av leddene er null.
+
+### flervalg-7
+- regel: likninger-med-brok
+
+Løs likningen $\frac{x}{3} + 2 = \frac{x}{4} + 3$.
+
+- [x] $x = 12$
+  Riktig. Gang alle ledd med 12: $4x + 24 = 3x + 36$, så $x = 12$. Prøve: begge sidene blir 6.
+- [ ] $x = 1$
+  Du har bare ganget brøkleddene med 12 og fått $4x + 2 = 3x + 3$. Hvert eneste ledd skal ganges med fellesnevneren.
+- [ ] $x = -12$
+  Du har byttet om tallene og fått $3x + 24 = 4x + 36$. $\frac{x}{3} \cdot 12 = 4x$ og $\frac{x}{4} \cdot 12 = 3x$.
+- [ ] $x = \frac{60}{7}$
+  Du har lagt til $3x$ i stedet for å trekke det fra, og fått $7x = 60$. Når et ledd skifter side, skifter det fortegn.

@@ -125,6 +125,7 @@ Et budsjett er en plan for inntekter og utgifter. Et regnskap viser hva som fakt
 ## Øvingsoppgaver
 ### oving-1: Går budsjettet opp?
 - nivå: lett
+- regel: resultat, arlig-utgift-fordelt-per-maned
 
 #### a)
 Sofie har 27 500 kroner i nettolønn per måned. Hun har disse utgiftene: husleie 11 000 kroner, mat 4 500 kroner, transport 900 kroner, mobil og strøm 1 400 kroner, forsikring 6 000 kroner per år og 3 000 kroner til fritid. Hvor mye kan hun spare per måned?
@@ -138,8 +139,12 @@ $$11\,000 + 4\,500 + 900 + 1\,400 + 500 + 3\,000 = 21\,300$$
 $$27\,500 - 21\,300 = 6\,200$$
 Sofie kan spare 6 200 kroner per måned.
 
+##### Svar
+tall: 6200
+
 ### oving-2: Budsjett mot regnskap
 - nivå: middels
+- regel: avvik
 
 #### a)
 Tabellen viser budsjett og regnskap for mars.
@@ -161,3 +166,117 @@ Mat: $4\,650 - 4\,000 = 650$. Klær: $400 - 1\,000 = -600$. Fritid: $3\,200 - 2\
 Totalt avvik: $650 - 600 + 700 = 750$ kroner over budsjettet.
 $$\frac{650}{4\,000} \cdot 100\,\% = 16{,}25\,\%$$
 Matutgiftene var omtrent 16 % over budsjettet.
+
+##### Svar
+[avvik mat (kr)] tall: 650
+[avvik klær (kr)] tall: -600
+[avvik fritid (kr)] tall: 700
+[avvik totalt (kr)] tall: 750
+[mat over budsjett (%)] tall: 16,25 ± 0,3
+
+## Flervalg
+### flervalg-1
+- regel: resultat
+
+Jonas har 32 000 kroner brutto og 23 500 kroner netto per måned. Utgiftene hans er 24 300 kroner per måned. Hva er resultatet i budsjettet?
+
+- [x] Et underskudd på 800 kroner
+  Riktig. $\text{resultat} = 23\,500 - 24\,300 = -800$. Negativt resultat er underskudd.
+- [ ] Et overskudd på 800 kroner
+  Du har trukket inntektene fra utgiftene. Da får resultatet feil fortegn. Regn inntekter minus utgifter.
+- [ ] Et overskudd på 7 700 kroner
+  Du har brukt bruttolønnen. I budsjettet er det nettolønnen som er inntekten.
+- [ ] Et overskudd på 47 800 kroner
+  Du har lagt sammen inntekter og utgifter. Resultatet er inntekter minus utgifter.
+
+### flervalg-2
+- regel: resultat, arlig-utgift-fordelt-per-maned
+
+Ella har 25 000 kroner i nettolønn per måned. Hun betaler 10 000 kroner i husleie, 5 000 kroner til mat og 7 000 kroner til andre ting hver måned. I tillegg betaler hun 6 000 kroner per år i forsikring. Hva er resultatet per måned?
+
+- [x] Et overskudd på 2 500 kroner
+  Riktig. Forsikringen er $\frac{6000}{12} = 500$ kroner per måned. $25\,000 - 10\,000 - 5000 - 7000 - 500 = 2500$.
+- [ ] Et overskudd på 3 000 kroner
+  Du har glemt forsikringen. Årlige utgifter skal deles på 12 og tas med hver måned.
+- [ ] Et underskudd på 3 000 kroner
+  Du har tatt med hele årsbeløpet for forsikringen i én måned. Del det på 12.
+- [ ] Et underskudd på 2 500 kroner
+  Du har trukket inntektene fra utgiftene. Da får resultatet feil fortegn.
+
+### flervalg-3
+- regel: avvik
+
+Du budsjetterte 900 kroner til strøm. Regnskapet viser 1 250 kroner. Hva er avviket, og hva betyr det?
+
+- [x] 350 kroner: du brukte 350 kroner mer enn planlagt.
+  Riktig. $\text{avvik} = 1250 - 900 = 350$. Positivt avvik på en utgift betyr at du brukte mer enn planlagt.
+- [ ] $-350$ kroner: du brukte 350 kroner mer enn planlagt.
+  Du har regnet budsjett minus regnskap. Avviket er regnskap minus budsjett, $1250 - 900$.
+- [ ] 350 kroner: du brukte 350 kroner mindre enn planlagt.
+  Tallet er riktig, men tolkningen er feil. Regnskapet er høyere enn budsjettet, så du brukte mer.
+- [ ] 2 150 kroner
+  Du har lagt sammen budsjett og regnskap. Avviket er forskjellen, regnskap minus budsjett.
+
+### flervalg-4
+- regel: avvik
+
+Du budsjetterte 1 500 kroner til klær. Regnskapet viser 1 100 kroner. Hva er avviket, og hva betyr det?
+
+- [x] $-400$ kroner: du brukte 400 kroner mindre enn planlagt.
+  Riktig. $\text{avvik} = 1100 - 1500 = -400$. Negativt avvik på en utgift betyr at du brukte mindre.
+- [ ] 400 kroner: du brukte 400 kroner mer enn planlagt.
+  Du har regnet budsjett minus regnskap. Da snur fortegnet, og tolkningen blir feil.
+- [ ] $-400$ kroner: du brukte 400 kroner mer enn planlagt.
+  Tallet er riktig, men tolkningen er feil. Regnskapet er lavere enn budsjettet, så du brukte mindre.
+- [ ] 2 600 kroner
+  Du har lagt sammen budsjett og regnskap. Avviket er regnskap minus budsjett.
+
+### flervalg-5
+- regel: avvik
+
+Tabellen viser budsjett og regnskap for en måned.
+
+| Post | Budsjett | Regnskap |
+|---|---|---|
+| Mat | 4 000 | 4 650 |
+| Klær | 1 000 | 400 |
+| Fritid | 2 500 | 3 200 |
+
+Hva er det totale avviket?
+
+- [x] 750 kroner
+  Riktig. Avvikene er $650$, $-600$ og $700$, og $650 - 600 + 700 = 750$. Du brukte 750 kroner mer enn planlagt.
+- [ ] 1 950 kroner
+  Du har lagt sammen avvikene uten fortegn. Klær har et negativt avvik, $-600$.
+- [ ] $-750$ kroner
+  Du har regnet budsjett minus regnskap. Avviket er regnskap minus budsjett.
+- [ ] 8 250 kroner
+  8 250 kroner er summen av regnskapet. Avviket er forskjellen mellom regnskap og budsjett.
+
+### flervalg-6
+- regel: arlig-utgift-fordelt-per-maned
+
+Bilforsikringen koster 7 800 kroner per år. Hvor mye bør du sette av hver måned?
+
+- [x] 650 kroner
+  Riktig. $\frac{7800}{12} = 650$.
+- [ ] 93 600 kroner
+  Du har ganget med 12. Et årsbeløp skal deles på 12 for å bli et månedsbeløp.
+- [ ] 1 950 kroner
+  Du har delt på 4. Det gir beløpet per kvartal. Et år har 12 måneder.
+- [ ] 780 kroner
+  Du har delt på 10. Et år har 12 måneder.
+
+### flervalg-7
+- regel: arlig-utgift-fordelt-per-maned
+
+En strømregning på 1 800 kroner kommer hvert kvartal. Hvor mye er det per måned?
+
+- [x] 600 kroner
+  Riktig. Årsbeløpet er $4 \cdot 1800 = 7200$ kroner, og $\frac{7200}{12} = 600$.
+- [ ] 150 kroner
+  Du har delt kvartalsbeløpet på 12. Gang først med 4 for å få årsbeløpet.
+- [ ] 1 800 kroner
+  Du har tatt kvartalsbeløpet som et månedsbeløp. Et kvartal er tre måneder.
+- [ ] 7 200 kroner
+  7 200 kroner er årsbeløpet. Del på 12 for å få beløpet per måned.

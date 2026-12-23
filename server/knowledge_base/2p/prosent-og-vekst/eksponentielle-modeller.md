@@ -158,6 +158,7 @@ Når en størrelse endrer seg med samme prosent hver periode, er modellen $f(x) 
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: vekstfaktor-fra-halveringstid, eksponentiell-modell, gjennomsnittlig-endring-per-periode
 
 #### a)
 En fabrikk slipper i dag ut 24 000 tonn av et miljøskadelig stoff per år. Kravet er at utslippet skal halveres hvert åttende år. Ledelsen bruker modellen $U(x) = 24\,000 \cdot 0{,}917^x$ for utslippet $U(x)$ tonn per år om $x$ år. Vis hvordan ledelsen kan ha kommet fram til modellen.
@@ -180,6 +181,9 @@ Vekstfaktoren er $1 - \frac{p}{100}$.
 $$1 - 0{,}917 = 0{,}083$$
 Utslippet reduseres med omtrent 8,3 % per år.
 
+##### Svar
+tall: 8,3 ± 0,1
+
 #### c)
 Hvor mange tonn reduseres utslippet i gjennomsnitt med per år de fire første årene?
 
@@ -191,6 +195,9 @@ $$U(4) = 24\,000 \cdot 0{,}917^4 \approx 16\,970$$
 $$\frac{U(4) - U(0)}{4 - 0} \approx \frac{16\,970 - 24\,000}{4} \approx -1757$$
 Utslippet reduseres i gjennomsnitt med omtrent 1760 tonn per år de fire første årene.
 
+##### Svar
+tall: 1757 ± 10
+
 ### eksamen-7: Utslipp fra to prosesser
 - eksamen: 2P vår 2025
 - dato: 2025-05-19
@@ -200,6 +207,7 @@ Utslippet reduseres i gjennomsnitt med omtrent 1760 tonn per år de fire første
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: eksponentiell-modell
 
 #### a)
 En bedrift har to prosesser. Den ene slipper ut 8000 tonn per år, den andre 2000 tonn per år. Ledelsen mener at $U(x) = 8000 \cdot 0{,}92^x + 2000$ er en god modell for utslippet $U(x)$ tonn per år etter $x$ år. Forklar hva modellen forteller om planen.
@@ -220,6 +228,9 @@ I dag er utslippet $U(0) = 10\,000$. Løs $U(x) = 5000$ grafisk eller med CAS.
 $$8000 \cdot 0{,}92^x + 2000 = 5000 \quad\Rightarrow\quad 0{,}92^x = \frac{3}{8} \quad\Rightarrow\quad x \approx 11{,}8$$
 Det tar omtrent 12 år.
 
+##### Svar
+tall: 11,8 ± 0,3
+
 #### c)
 Hvor mange prosent er det årlige utslippet redusert med etter 10 år?
 
@@ -230,6 +241,9 @@ Regn ut $U(10)$ og sammenlign med $U(0)$.
 $$U(10) = 8000 \cdot 0{,}92^{10} + 2000 \approx 5475$$
 $$\frac{5475 - 10\,000}{10\,000} \cdot 100\,\% \approx -45{,}2\,\%$$
 Utslippet er redusert med omtrent 45 %.
+
+##### Svar
+tall: 45,2 ± 0,5
 
 #### d)
 Myndighetene krever at utslippet skal ned til 1500 tonn per år. Vurder om modellen kan oppfylle kravet.
@@ -249,6 +263,7 @@ Leddet $8000 \cdot 0{,}92^x$ blir mindre og mindre, men aldri negativt. Utslippe
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: eksponentiell-modell
 
 #### a)
 Ida har en YouTube-kanal. Tabellen viser antall abonnenter de siste seks månedene.
@@ -290,9 +305,13 @@ $$10\,000 \cdot 1{,}20^4 = 20\,736$$
 $$\frac{28\,493 - 20\,736}{20\,736} \cdot 100\,\% \approx 37{,}4\,\%$$
 Hun får omtrent 37 % flere abonnenter.
 
+##### Svar
+tall: 37,4 ± 0,5
+
 ## Øvingsoppgaver
 ### oving-5: Når kommer bestanden under 3000?
 - nivå: vanskelig
+- regel: eksponentiell-modell
 
 #### a)
 En dyrebestand er i dag på 5000 dyr og minker med 6 % per år. Etter hvor mange hele år er bestanden for første gang under 3000 dyr?
@@ -304,8 +323,12 @@ Sett opp modellen $B(x) = 5000 \cdot 0{,}94^x$ og løs $B(x) = 3000$. Tenk over 
 $$5000 \cdot 0{,}94^x = 3000 \quad\Rightarrow\quad 0{,}94^x = 0{,}6 \quad\Rightarrow\quad x \approx 8{,}26$$
 Etter 8 år er det $5000 \cdot 0{,}94^8 \approx 3048$ dyr, og etter 9 år er det omtrent 2865. Bestanden er under 3000 for første gang etter 9 år.
 
+##### Svar
+tall: 9
+
 ### oving-6: Les av en modell
 - nivå: lett
+- regel: eksponentiell-modell
 
 #### a)
 Verdien av en bil er gitt ved $V(x) = 320\,000 \cdot 0{,}85^x$, der $x$ er antall år etter kjøpet. Hva var bilen verdt da den ble kjøpt, og hvor mange prosent taper den seg i verdi per år?
@@ -315,3 +338,120 @@ Sett inn $x = 0$. Se på vekstfaktoren.
 
 ##### Løsning
 $V(0) = 320\,000$, så bilen kostet 320 000 kroner. Vekstfaktoren $0{,}85 = 1 - 0{,}15$ betyr at verdien synker med 15 % per år.
+
+##### Svar
+[verdi ved kjøpet (kr)] tall: 320000
+[verditap per år (%)] tall: 15
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-modell
+
+En kommune har 8000 innbyggere, og folketallet øker med 2 % per år. Hvilken modell gir folketallet $f(x)$ om $x$ år?
+
+- [x] $f(x) = 8000 \cdot 1{,}02^x$
+  Riktig. Startverdien er $a = 8000$, og vekstfaktoren ved 2 % økning er $b = 1{,}02$.
+- [ ] $f(x) = 8000 \cdot 0{,}02^x$
+  $0{,}02$ er bare økningen. Vekstfaktoren er $1 + 0{,}02 = 1{,}02$.
+- [ ] $f(x) = 8000 \cdot 1{,}2^x$
+  $1{,}2$ er vekstfaktoren ved 20 % økning. Ved 2 % er $b = 1{,}02$.
+- [ ] $f(x) = 8000 + 160x$
+  Dette er en lineær modell der folketallet øker med 2 % av 8000 hvert år. Lik prosent hvert år gir en eksponentiell modell.
+
+### flervalg-2
+- regel: eksponentiell-modell
+
+Verdien av en båt er $f(x) = 5000 \cdot 0{,}9^x$ kroner etter $x$ år. Hva er båten verdt etter 2 år?
+
+- [x] 4050 kroner
+  Riktig. $f(2) = 5000 \cdot 0{,}9^2 = 5000 \cdot 0{,}81 = 4050$.
+- [ ] 4000 kroner
+  Du har trukket 10 % av 5000 fra to ganger. Den andre nedgangen regnes av en lavere verdi, så bruk $0{,}9^2$.
+- [ ] 9000 kroner
+  Du har ganget med 2 i stedet for å opphøye i 2. $0{,}9^2 = 0{,}9 \cdot 0{,}9$.
+- [ ] 20 250 000 kroner
+  Du har regnet $(5000 \cdot 0{,}9)^2$. Bare vekstfaktoren skal opphøyes i $x$.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+Antall brukere av en app er $f(x) = 6000 \cdot 0{,}85^x + 1500$, der $x$ er antall år. Hvor mange brukere er det i starten?
+
+- [x] 7500 brukere
+  Riktig. $f(0) = 6000 \cdot 0{,}85^0 + 1500 = 6000 \cdot 1 + 1500 = 7500$.
+- [ ] 6000 brukere
+  Du har glemt det konstante leddet. De 1500 faste brukerne er med fra starten.
+- [ ] 1500 brukere
+  Du har tenkt at leddet med $0{,}85^x$ blir null for $x = 0$. Men $0{,}85^0 = 1$, så leddet er 6000.
+- [ ] 6600 brukere
+  Du har satt inn $x = 1$. Starten er $x = 0$.
+
+### flervalg-4
+- regel: eksponentiell-modell
+
+Strømforbruket i et bygg er $E(x) = 40\,000 \cdot 0{,}9^x + 15\,000$ kWh per år, der $x$ er antall år. Hvilket mål kan modellen aldri nå?
+
+- [x] Under 12 000 kWh per år
+  Riktig. Leddet $40\,000 \cdot 0{,}9^x$ blir aldri null eller negativt, så forbruket er alltid over 15 000 kWh.
+- [ ] Under 20 000 kWh per år
+  Dette målet kan nås, fordi 20 000 ligger over konstanten 15 000. GeoGebra gir at det skjer etter omtrent 20 år.
+- [ ] Under 30 000 kWh per år
+  Dette målet kan nås, fordi 30 000 ligger over konstanten 15 000. Det skjer etter omtrent 9 år.
+- [ ] Under 16 000 kWh per år
+  Dette målet kan nås, fordi 16 000 ligger over konstanten 15 000. Det tar lang tid, omtrent 35 år, men det går.
+
+### flervalg-5
+- regel: vekstfaktor-fra-halveringstid
+
+Verdien av en maskin halveres hvert fjerde år. Hva er vekstfaktoren per år?
+
+- [x] Omtrent $0{,}841$
+  Riktig. $b = \left(\frac{1}{2}\right)^{\frac{1}{4}} \approx 0{,}841$. Kontroll: $0{,}841^4 \approx 0{,}50$.
+- [ ] $0{,}875$
+  Du har delt 50 % på 4 år og fått 12,5 % per år. Prosenten regnes av en verdi som blir mindre, så nedgangen må være større.
+- [ ] $0{,}5$
+  $0{,}5$ betyr halvering hvert år. Her tar halveringen fire år, så du må ta fjerderoten av $\frac{1}{2}$.
+- [ ] $0{,}0625$
+  Du har regnet $\left(\frac{1}{2}\right)^4$. Eksponenten skal være $\frac{1}{T} = \frac{1}{4}$, ikke $T$.
+
+### flervalg-6
+- regel: vekstfaktor-fra-dobling
+
+Antall følgere på en konto dobles hver femte måned. Omtrent hvor mange prosent øker antallet med per måned?
+
+- [x] Omtrent 14,9 %
+  Riktig. $b = 2^{\frac{1}{5}} \approx 1{,}149$, altså omtrent 14,9 % vekst per måned.
+- [ ] 20 %
+  Du har delt 100 % på 5. Veksten regnes av et stadig større tall, så det trengs mindre enn 20 % per måned.
+- [ ] 40 %
+  Du har delt 2 på 5. Vekstfaktoren er femteroten av 2, $2^{\frac{1}{5}}$, ikke $\frac{2}{5}$.
+- [ ] 3100 %
+  Du har regnet $2^5 = 32$. Eksponenten skal være $\frac{1}{5}$, ikke 5.
+
+### flervalg-7
+- regel: gjennomsnittlig-endring-per-periode
+
+Et beløp er $f(x) = 10\,000 \cdot 1{,}1^x$ kroner etter $x$ år. Hva er den gjennomsnittlige endringen per år de to første årene?
+
+- [x] 1050 kroner per år
+  Riktig. $f(2) = 12\,100$, og $\frac{12\,100 - 10\,000}{2 - 0} = 1050$.
+- [ ] 2100 kroner per år
+  2100 kroner er den samlede endringen. Del på antall år, 2.
+- [ ] $10{,}5$ % per år
+  Gjennomsnittlig endring måles i kroner per år, ikke i prosent. Regn $\frac{f(2) - f(0)}{2 - 0}$.
+- [ ] 6050 kroner per år
+  Du har delt $f(2)$ på 2. I telleren skal endringen stå, $f(2) - f(0)$.
+
+### flervalg-8
+- regel: gjennomsnittlig-endring-per-periode
+
+Mengden av et stoff er $f(x) = 3200 \cdot 0{,}5^x$ gram etter $x$ timer. Hva er den gjennomsnittlige endringen per time fra $x = 0$ til $x = 4$?
+
+- [x] $-750$ gram per time
+  Riktig. $f(4) = 3200 \cdot 0{,}0625 = 200$, og $\frac{200 - 3200}{4 - 0} = -750$.
+- [ ] $-3000$ gram per time
+  $-3000$ gram er den samlede endringen. Del på antall timer, 4.
+- [ ] $750$ gram per time
+  Du har byttet om $f(x_1)$ og $f(x_2)$. Mengden minker, så svaret skal være negativt.
+- [ ] $-50$ % per time
+  $-50$ % er den prosentvise endringen per time. Gjennomsnittlig endring måles i gram per time.
