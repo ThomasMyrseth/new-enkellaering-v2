@@ -1,7 +1,13 @@
-"""Practice use cases for the course (/kurs): catalog, course, lesson, answer checking, self-rating, progress.
+"""Practice use cases for the course (/kurs): catalog, course, lesson, answer checking, self-rating, lesson steps
+(video seen, rule read), progress.
 
-They return JSON-ready dicts. The lesson serializer below is the only place that turns KB objects into learner JSON,
-and it never includes a Svar value, a correct mark, an explanation or a solution.
+They return JSON-ready dicts. The lesson serializer below is the only place that turns KB objects into learner JSON.
+It never includes a Svar value or an option's correct mark. It adds the learner's own results per item, and with
+them `correct_option` and the picked option's explanation (MC, once the learner has an mc row) and `solution_md`
+(a part, once /kurs/answer would return it): never anything the learner has not earned.
+
+Step rows (kind video/rule) are kept out of `history()`, so mastery, stats and Repeter ignore them; only «Fortsett»,
+`recent` and the lesson's `video_seen`/`rule_read` read them, via `steps()`.
 """
 
 from __future__ import annotations
@@ -18,7 +24,7 @@ from pensum.practice.application.ports import Attempt, AttemptRepository, Clock,
 from pensum.practice.domain.answer_check import CORRECT, AnswerSpec, parse_number
 from pensum.practice.domain.grading import MASTERY_WINDOW, grade_part, mastery, needs_repeat
 
-ANSWERS_PER_MINUTE = 20  # every POST that writes a kurs_attempts row counts
+ANSWERS_PER_MINUTE = 20  # answers and self-ratings; lesson steps don't count
 SOLUTION_AFTER_ATTEMPTS = 2
 MAX_ANSWER_CHARS = 500
 MAX_ANSWER_LINES = 20
@@ -28,6 +34,10 @@ MC_WRONG = "Ikke riktig."
 RATINGS = {"fikk-det-til": "fikk-det-til", "delvis": "delvis", "ikke": "ikke", "ok": "fikk-det-til", "partly": "delvis", "no": "ikke"}
 
 _MC_REF = re.compile(r"^(.+)/flervalg/([a-z0-9]+(?:-[a-z0-9]+)*)\Z")
+_RULE_REF = re.compile(r"^(.+)/regel/([a-z0-9]+(?:-[a-z0-9]+)*)\Z")
+STEP_KINDS = ("video", "rule")
+STEP_WORDS = {"video": ("Video", "Så videoen"), "rule": ("Regel", "Leste regelen")}  # (label prefix, recent result)
+ITEM_RESULTS = 2  # answer rows per item in the lesson
 # shortcut: the KB has no «needs a digital tool» marker, so read it from the prompt; add a task key if this misfires.
 _DIGITAL = re.compile(r"\b(?:geogebra|cas|regneark|python|digitalt verktøy|digitale verktøy|digitale hjelpemidler)\b", re.IGNORECASE)
 _EMPTY_SET = re.compile(r"^\s*(?:ingen.*|∅|\{\s*\})\s*\Z", re.IGNORECASE)
@@ -189,6 +199,47 @@ def _mc_json(t_ref: str, q: McQuestion) -> dict:
     }
 
 
+def _mc_results(q: McQuestion, rows: list[Attempt]) -> dict:
+    """The learner's newest mc rows on the question. correct_option and the explanation only once there is one,
+    as /kurs/answer returns them."""
+    answers = []
+    for a in rows[:ITEM_RESULTS]:
+        row = {"status": a.result, "at": _iso(a.created_at)}
+        if a.answer and a.answer.isdigit():
+            row["picked"] = int(a.answer)
+        answers.append(row)
+    out: dict = {"answers": answers}
+    if rows:
+        order = _shown_order(q)
+        out["correct_option"] = next(pos for pos, i in enumerate(order) if q.options[i].correct)
+        picked = answers[0].get("picked")
+        if picked is not None and picked < len(order):  # a KB edit may have removed the picked option
+            out["explanation_md"] = q.options[order[picked]].explanation_md
+    return out
+
+
+def _svar_lines(raw: str | None) -> list[str] | None:
+    """The learner's own stored answer lines (a JSON list), so the input can show what they tried; None if unreadable."""
+    try:
+        v = json.loads(raw) if raw else None
+    except ValueError:
+        return None
+    return v if isinstance(v, list) and all(isinstance(x, str) for x in v) else None
+
+
+def _task_with_results(t_ref: str, k: Task, rows: dict[tuple[str, str, str | None], list[Attempt]]) -> dict:
+    """_task_json plus, per part, the newest svar rows, the newest self-rating, and solution_md when /kurs/answer
+    would return it (a svar row that isn't wrong, or SOLUTION_AFTER_ATTEMPTS rows)."""
+    out = _task_json(t_ref, k)
+    for pj, p in zip(out["parts"], k.parts):
+        svar, rated = rows.get(("svar", out["ref"], p.label), []), rows.get(("self", out["ref"], p.label), [])
+        pj["results"] = [{"status": a.result, "at": _iso(a.created_at), "answer": _svar_lines(a.answer)} for a in svar[:ITEM_RESULTS]]
+        pj["rating"] = {"value": rated[0].result, "at": _iso(rated[0].created_at)} if rated else None
+        if len(svar) >= SOLUTION_AFTER_ATTEMPTS or any(a.result != "wrong" for a in svar):
+            pj["solution_md"] = p.solution_md
+    return out
+
+
 def _topic_brief(t_ref: str, t: Topic, s: _TopicStats | None) -> dict:
     return {
         "id": t.id,
@@ -254,9 +305,13 @@ class PracticeService:
 
     @staticmethod
     def _item_label(t: Topic, a: Attempt) -> str:
-        """«Flervalg», «Oppgave 2» or «Oppgave 2a»: the numbering of the lesson page (task order in the topic)."""
+        """«Flervalg», «Oppgave 2», «Oppgave 2a» (task order in the topic), or «Video: <rule>» / «Regel: <rule>»."""
         if a.kind == "mc":
             return "Flervalg"
+        if a.kind in STEP_WORDS:
+            rule_id = a.ref.rsplit("/", 1)[-1]
+            label = next((r.label_md for r in t.rules if r.id == rule_id), rule_id)
+            return f"{STEP_WORDS[a.kind][0]}: {label}"
         task_id = a.ref.rsplit("/", 1)[-1]
         i, k = next(((i, k) for i, k in enumerate(t.tasks) if k.id == task_id), (None, None))
         if k is None:
@@ -266,9 +321,13 @@ class PracticeService:
     def _titles(self) -> dict[str, tuple[str, Topic]]:
         return {f"{s.id}/{c.id}/{t.id}": (s.id, t) for s in self._kb.catalog() for c in s.chapters for t in c.topics}
 
-    def _continue(self, history: list[Attempt], subject_id: str | None = None) -> dict | None:
+    def _timeline(self, learner_id: str, history: list[Attempt]) -> list[Attempt]:
+        """Answers, self-ratings and steps together, newest first: what «Fortsett» and `recent` read."""
+        return sorted([*history, *self._attempts.steps(learner_id)], key=lambda a: a.created_at, reverse=True)
+
+    def _continue(self, timeline: list[Attempt], subject_id: str | None = None) -> dict | None:
         titles = self._titles()
-        for a in history:
+        for a in timeline:
             found = titles.get(topic_ref(a.ref))
             if found and (subject_id is None or found[0] == subject_id):
                 return {"ref": topic_ref(a.ref), "title": found[1].title, "item_label": self._item_label(found[1], a)}
@@ -301,7 +360,7 @@ class PracticeService:
         stats = _stats(history)
         return {
             "subjects": [self._subject_summary(s, stats) for s in self._kb.catalog()],
-            "continue": self._continue(history),
+            "continue": self._continue(self._timeline(learner_id, history)),
         }
 
     def course(self, learner_id: str, subject_id: str) -> dict:
@@ -322,7 +381,7 @@ class PracticeService:
         return {
             **self._subject_summary(s, stats),
             "subject_id": s.id,
-            "continue": self._continue(history, s.id),
+            "continue": self._continue(self._timeline(learner_id, history), s.id),
             "chapters": chapters,
             "topics": {t["ref"]: {"mastery": t["mastery"], "last_practised_at": t["last_practised_at"]} for c in chapters for t in c["topics"]},
             "repeat": self._repeat(stats, s.id),
@@ -335,11 +394,21 @@ class PracticeService:
             raise NotFound("Fant ikke temaet.")
         s, c, t = found
         ref = f"{s.id}/{c.id}/{t.id}"
-        stats = _stats([a for a in self._attempts.history(learner_id) if topic_ref(a.ref) == ref]).get(ref)
+        mine = [a for a in self._attempts.history(learner_id) if topic_ref(a.ref) == ref]
+        stats = _stats(mine).get(ref)
+        rows: dict[tuple[str, str, str | None], list[Attempt]] = {}
+        for a in mine:  # newest first, per item
+            rows.setdefault((a.kind, a.ref, a.part), []).append(a)
+        done = {(a.kind, a.ref) for a in self._attempts.steps(learner_id)}
         rules, videos = [], []
         for r in t.rules:
             v = _video(r.video_url)
-            rules.append({"id": r.id, "label": r.label_md, "video_url": r.video_url, "youtube_id": v and v[0], "start_s": v and v[1]})
+            rules.append({
+                "id": r.id, "label": r.label_md, "video_url": r.video_url,
+                "youtube_id": v and v[0], "start_s": v and v[1],
+                "video_seen": ("video", f"{ref}/regel/{r.id}") in done,
+                "rule_read": ("rule", f"{ref}/regel/{r.id}") in done,
+            })
             if v:
                 videos.append({"rule_id": r.id, "label": r.label_md, "url": r.video_url, "youtube_id": v[0], "start_s": v[1]})
         return {
@@ -357,8 +426,12 @@ class PracticeService:
             "last_practised_at": _iso(stats.last_at) if stats else None,
             "rules": rules,
             "videos": videos,
-            "mc": [_mc_json(ref, q) for q in t.mc_questions],
-            "tasks": [_task_json(ref, k) for k in t.tasks],
+            "now": _iso(self._clock.now()),
+            "mc": [
+                {**_mc_json(ref, q), **_mc_results(q, rows.get(("mc", f"{ref}/flervalg/{q.id}", None), []))}
+                for q in t.mc_questions
+            ],
+            "tasks": [_task_with_results(ref, k, rows) for k in t.tasks],
         }
 
     def answer(self, learner_id: str, body: object) -> dict:
@@ -445,6 +518,23 @@ class PracticeService:
         self._rate_limit(learner_id)
         self._attempts.add(learner_id, "self", str(tr), body["part"], None, RATINGS[body["rating"]])
 
+    def record_step(self, learner_id: str, body: object) -> None:
+        """A rule's video seen or the rule read. Idempotent; no rate limit (at most one row per rule and kind)."""
+        self._require(learner_id, active=True)
+        if not isinstance(body, dict) or body.get("kind") not in STEP_KINDS or not isinstance(body.get("ref"), str):
+            raise BadRequest("Send kind ('video' eller 'rule') og ref.")
+        m = _RULE_REF.match(body["ref"])
+        tr = KbRef.parse(m[1]) if m else None
+        if tr is None or tr.kind != "topic":
+            raise BadRequest("Ukjent regel.")
+        found = self._kb.topic(tr.subject_id, tr.chapter_id, tr.topic_id)
+        rule = next((r for r in found[2].rules if r.id == m[2]), None) if found else None
+        if rule is None:
+            raise NotFound("Fant ikke regelen.")
+        if body["kind"] == "video" and _video(rule.video_url) is None:
+            raise NotFound("Regelen har ingen video.")
+        self._attempts.add_step(learner_id, body["kind"], f"{tr}/regel/{rule.id}")
+
     def progress(self, learner_id: str) -> dict:
         self._require(learner_id)
         history = list(self._attempts.history(learner_id))
@@ -456,8 +546,8 @@ class PracticeService:
                 _topic_brief(ref, titles[ref][1], st) for ref, st in stats.items() if ref in titles and titles[ref][0] == s.id
             ]
             subjects.append(summary)
-        recent = []
-        for a in history:
+        recent, timeline = [], self._timeline(learner_id, history)
+        for a in timeline:
             found = titles.get(topic_ref(a.ref))
             if found:
                 recent.append({
@@ -467,8 +557,8 @@ class PracticeService:
                     "topic_ref": topic_ref(a.ref),
                     "title": found[1].title,
                     "label": self._item_label(found[1], a),
-                    "result": RESULT_WORDS.get(a.result, a.result),
+                    "result": STEP_WORDS[a.kind][1] if a.kind in STEP_WORDS else RESULT_WORDS.get(a.result, a.result),
                 })
             if len(recent) == RECENT:
                 break
-        return {"subjects": subjects, "repeat": self._repeat(stats), "recent": recent, "continue": self._continue(history)}
+        return {"subjects": subjects, "repeat": self._repeat(stats), "recent": recent, "continue": self._continue(timeline)}

@@ -1,126 +1,82 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Video, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/pensum/Markdown";
-import { Card, DARK, Feedback, TAP, YELLOW, muted } from "@/components/kurs/ui";
+import { Feedback } from "@/components/kurs/ui";
 import { kursApi, kursErrorText } from "@/lib/kurs";
 import { cn } from "@/lib/utils";
-import type { AnswerResult, McQuestion } from "@/types/kurs";
-import type { LessonVideo } from "@/components/kurs/LessonView";
+import type { ItemState } from "@/lib/kursFlow";
+import type { McQuestion, ResultRow } from "@/types/kurs";
+
+/** What the answer (or the lesson, after a reload) told us about a question. */
+export type McInfo = { correct_option?: number; explanation_md?: string };
 
 type Props = {
-    questions: McQuestion[];
-    videoFor: (ruleIds: string[]) => LessonVideo | undefined;
-    onVideo: (ruleId: string) => void;
-    onAnswered: (n: number) => void;
-    onDone: () => void;
+    q: McQuestion;
+    /** Rows in this attempt; one answer finishes the question. */
+    state: ItemState;
+    info: McInfo;
+    onResult: (row: ResultRow, info: McInfo) => void;
 };
 
-export function McPanel({ questions, videoFor, onVideo, onAnswered, onDone }: Props) {
-    const [i, setI] = useState(0);
-    const [pick, setPick] = useState<number | null>(null);
-    const [result, setResult] = useState<AnswerResult | null>(null);
-    const [res, setRes] = useState<(boolean | null)[]>(() => questions.map(() => null));
-    const [busy, setBusy] = useState(false);
+/** One Flervalg question: tapping an option answers it; then «Riktig.» or «Ikke helt.» with «Riktig svar: …». */
+export function McItem({ q, state, info, onResult }: Props) {
+    const [busy, setBusy] = useState<number | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const row = state.finished ? state.rows[0] : undefined;
+    const picked = row?.picked ?? busy;
+    const right = row?.status === "correct";
+    const correctIdx = row ? info.correct_option : undefined;
+    // The picked option becomes disabled; move focus to the feedback so the keyboard user isn't dropped on <body>.
+    const fb = useRef<HTMLDivElement>(null);
+    const answered = useRef(false);
+    useEffect(() => {
+        if (row && answered.current) fb.current?.focus({ preventScroll: true });
+        answered.current = false;
+    }, [row]);
 
-    if (!questions.length) return <Card><p className={muted}>Dette temaet har ingen flervalgsspørsmål ennå.</p></Card>;
-
-    const answered = res.filter((r) => r !== null).length;
-
-    if (i >= questions.length) {
-        const ok = res.filter(Boolean).length;
-        return (
-            <Card>
-                <h3 className="text-lg font-semibold">
-                    Ferdig: {ok} av {questions.length} riktige
-                </h3>
-                <Progress res={res} />
-                <p className={muted}>Gå til Oppgaver for å regne selv, eller ta et nytt sett.</p>
-                <div className="flex flex-wrap gap-2">
-                    <Button variant="secondary" className={cn(TAP, YELLOW)} onClick={onDone}>
-                        Til oppgavene
-                    </Button>
-                    <Button
-                        variant="outline"
-                        className={TAP}
-                        onClick={() => {
-                            setRes(questions.map(() => null));
-                            setI(0);
-                            onAnswered(0);
-                        }}
-                    >
-                        Nytt sett
-                    </Button>
-                </div>
-            </Card>
-        );
-    }
-
-    const q = questions[i];
-    const checked = result !== null;
-    const right = result?.status === "correct";
-    const correctIdx = result?.correct_option;
-    const video = checked && !right ? videoFor(q.rule_ids) : undefined;
-
-    async function check() {
-        if (pick === null || busy) return;
-        setBusy(true);
+    async function answer(k: number) {
+        if (row || busy !== null) return;
+        setBusy(k);
         setError(null);
+        answered.current = true;
         try {
-            const r = await kursApi.answer({ ref: q.ref, part: null, kind: "mc", answer: String(pick) });
-            setResult(r);
-            const next = res.map((v, k) => (k === i ? r.status === "correct" : v));
-            setRes(next);
-            onAnswered(next.filter((v) => v !== null).length);
+            const r = await kursApi.answer({ ref: q.ref, part: null, kind: "mc", answer: String(k) });
+            onResult({ status: r.status, at: "", picked: k }, { correct_option: r.correct_option, explanation_md: r.explanation_md });
         } catch (e) {
             setError(kursErrorText(e));
         } finally {
-            setBusy(false);
+            setBusy(null);
         }
     }
 
-    const nextQ = () => {
-        setI(i + 1);
-        setPick(null);
-        setResult(null);
-    };
-
     return (
-        <div className="flex flex-col gap-3 xl:gap-5">
-            <div className="flex justify-between">
-                <b>
-                    Spørsmål {i + 1} av {questions.length}
-                </b>
-                <span className={cn("text-sm", muted)}>{answered} besvart</span>
-            </div>
-            <Progress res={res} current={i} />
-            <Markdown className="mt-2 text-lg">{q.stem_md}</Markdown>
+        <div className="flex flex-col gap-3 xl:gap-4">
+            <Markdown className="text-lg">{q.stem_md}</Markdown>
             <div role="group" aria-label="Svaralternativer" className="flex flex-col gap-2 xl:gap-3">
                 {q.options.map((o, k) => {
-                    const isRight = checked && k === correctIdx;
-                    const isWrong = checked && k === pick && !right;
+                    const isRight = !!row && k === correctIdx;
+                    const isWrong = !!row && k === picked && !right;
                     return (
                         <button
                             key={k}
                             type="button"
-                            aria-pressed={pick === k}
-                            disabled={checked}
-                            onClick={() => setPick(k)}
+                            aria-pressed={picked === k}
+                            disabled={!!row || busy !== null}
+                            onClick={() => answer(k)}
                             className={cn(
                                 "flex min-h-[52px] w-full items-center gap-3 rounded-lg border bg-white px-3.5 py-2.5 text-left dark:bg-stone-950 xl:min-h-[60px] xl:px-[18px] xl:py-3.5",
-                                "border-stone-300 dark:border-stone-700",
-                                !checked && pick === k && "border-stone-900 ring-1 ring-inset ring-stone-900 dark:border-stone-100 dark:ring-stone-100",
+                                "border-stone-300 disabled:cursor-default dark:border-stone-700",
+                                busy === k && "border-stone-900 ring-1 ring-inset ring-stone-900 dark:border-stone-100 dark:ring-stone-100",
                                 isRight && "border-green-600 bg-green-50 dark:border-green-500 dark:bg-green-950",
                                 isWrong && "border-red-600 bg-red-50 dark:border-red-500 dark:bg-red-950",
-                                !checked && "cursor-pointer hover:bg-stone-50 dark:hover:bg-stone-900",
+                                !row && busy === null && "cursor-pointer hover:bg-stone-50 dark:hover:bg-stone-900",
                             )}
                         >
                             <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-stone-300 text-sm font-semibold dark:border-stone-700">
-                                {"ABCD"[k]}
+                                {"ABCDEFGH"[k]}
                             </span>
                             <Markdown className="flex-1">{o.text_md}</Markdown>
                             {isRight && <Check className="size-[18px] shrink-0 text-green-700 dark:text-green-400" aria-label="Riktig svar" />}
@@ -130,52 +86,21 @@ export function McPanel({ questions, videoFor, onVideo, onAnswered, onDone }: Pr
                 })}
             </div>
             {error && <Feedback kind="unk" title="Kunne ikke sjekke svaret" body={error} />}
-            {checked &&
-                (right ? (
-                    <Feedback kind="ok" title="Riktig!" body={result.explanation_md || result.feedback} />
-                ) : (
-                    <Feedback kind={result.status === "unchecked" ? "unk" : "bad"} title={result.status === "unchecked" ? "Kunne ikke sjekkes" : "Ikke riktig"} body={result.explanation_md || result.feedback}>
-                        {correctIdx !== undefined && q.options[correctIdx] && (
-                            <span className={cn("flex flex-wrap items-baseline gap-1", muted)}>
-                                Riktig svar: <Markdown className="inline-block">{q.options[correctIdx].text_md}</Markdown>
-                            </span>
-                        )}
-                    </Feedback>
-                ))}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                {video ? (
-                    <Button variant="ghost" size="sm" className="h-11" onClick={() => onVideo(video.ruleId)}>
-                        <Video aria-hidden /> Se video: {video.label}
-                    </Button>
-                ) : (
-                    <span />
-                )}
-                {checked ? (
-                    <Button variant="secondary" className={cn(TAP, "rounded-full", DARK)} onClick={nextQ}>
-                        {i === questions.length - 1 ? "Se resultat" : "Neste"}
-                    </Button>
-                ) : (
-                    <Button variant="secondary" className={cn(TAP, "rounded-full", DARK)} onClick={check} disabled={pick === null || busy}>
-                        {busy ? "Sjekker …" : "Sjekk"}
-                    </Button>
-                )}
+            <div ref={fb} tabIndex={-1} className="outline-none">
+                {row &&
+                    (right ? (
+                        <Feedback kind="ok" title="Riktig." body={info.explanation_md?.replace(/^Riktig[.!]\s*/, "")} />
+                    ) : (
+                        <Feedback kind="bad" title="Ikke helt.">
+                            {correctIdx !== undefined && q.options[correctIdx] && (
+                                <span className="flex flex-wrap items-baseline gap-1 text-stone-800 dark:text-stone-200">
+                                    Riktig svar: <Markdown className="inline-block">{q.options[correctIdx].text_md}</Markdown>
+                                </span>
+                            )}
+                            {info.explanation_md && <Markdown className="text-stone-800 dark:text-stone-200">{info.explanation_md}</Markdown>}
+                        </Feedback>
+                    ))}
             </div>
-        </div>
-    );
-}
-
-function Progress({ res, current }: { res: (boolean | null)[]; current?: number }) {
-    return (
-        <div className="flex gap-1" aria-hidden>
-            {res.map((r, k) => (
-                <i
-                    key={k}
-                    className={cn(
-                        "h-1.5 flex-1 rounded-full",
-                        k === current ? "bg-stone-900 dark:bg-stone-100" : r === true ? "bg-green-600" : r === false ? "bg-red-600" : "bg-stone-200 dark:bg-stone-800",
-                    )}
-                />
-            ))}
         </div>
     );
 }

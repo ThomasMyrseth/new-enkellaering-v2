@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check, CircleHelp, Lock, X } from "lucide-react";
 
@@ -126,6 +127,7 @@ export function Feedback({ kind, title, body, children }: { kind: FeedbackKind; 
 
 /** Signed-out (or not a learner): the practice needs a free account. */
 export function Gate({ what }: { what: string }) {
+    const back = `?neste=${encodeURIComponent(usePathname())}`;
     return (
         <Card className="items-start bg-stone-50 dark:bg-stone-900">
             <Lock className="size-5" aria-hidden />
@@ -133,10 +135,10 @@ export function Gate({ what }: { what: string }) {
             <p className="text-stone-600 dark:text-stone-400">Kontoen er gratis. Vi lagrer fremgangen din, så du kan fortsette der du slapp.</p>
             <div className="flex flex-wrap gap-2">
                 <Button asChild variant="secondary" className={cn(TAP, "rounded-full", DARK)}>
-                    <Link href="/kurs/registrer">Lag gratis konto</Link>
+                    <Link href={`/kurs/registrer${back}`}>Lag gratis konto</Link>
                 </Button>
                 <Button asChild variant="outline" className={TAP}>
-                    <Link href="/login">Logg inn</Link>
+                    <Link href={`/login${back}`}>Logg inn</Link>
                 </Button>
             </div>
         </Card>

@@ -49,16 +49,23 @@ class Learner(Base):
 
 
 class KursAttempt(Base):
-    """Append-only: one row per answer or self-rating. Progress is computed from these rows."""
+    """Append-only: one row per answer or self-rating, and one per lesson step (video seen, rule read). Progress is
+    computed from the answer and self-rating rows; step rows only feed «Fortsett», recent and activity."""
 
     __tablename__ = "kurs_attempts"
     __table_args__ = (
         CheckConstraint(
             "(kind in ('mc', 'svar') and result in ('correct', 'wrong', 'unchecked'))"
-            f" or (kind = 'self' and result in {SELF_RATINGS!r})",
+            f" or (kind = 'self' and result in {SELF_RATINGS!r})"
+            " or (kind in ('video', 'rule') and result = 'done')",
             name="kind_result",
         ),
         Index("ix_kurs_attempts_learner_created", "learner_id", "created_at"),
+        # a lesson step (POST /kurs/step) is stored once per learner, kind and rule ref
+        Index(
+            "uq_kurs_attempts_step", "learner_id", "kind", "ref", unique=True,
+            postgresql_where=text("kind in ('video','rule')"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

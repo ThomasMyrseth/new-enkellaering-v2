@@ -53,12 +53,14 @@ def _strings(obj) -> list[str]:
 # --- 1. no answer leak, every 1T topic ------------------------------------------------------------------------------
 
 LESSON_KEYS = {"topic_ref", "subject_id", "subject_name", "chapter_id", "chapter_title", "topic_id", "title", "intro_md",
-               "rules_md", "key_points_md", "mastery", "last_practised_at", "rules", "videos", "mc", "tasks"}
-RULE_KEYS = {"id", "label", "video_url", "youtube_id", "start_s"}
+               "rules_md", "key_points_md", "mastery", "last_practised_at", "rules", "videos", "mc", "tasks", "now"}
+RULE_KEYS = {"id", "label", "video_url", "youtube_id", "start_s", "video_seen", "rule_read"}
 VIDEO_KEYS = {"rule_id", "label", "url", "youtube_id", "start_s"}
-MC_KEYS = {"id", "ref", "rule_ids", "stem_md", "options"}
+# A fresh learner: no correct_option / explanation_md (MC) or solution_md (part); those need the learner's own rows.
+MC_KEYS = {"id", "ref", "rule_ids", "stem_md", "options", "answers"}
 TASK_KEYS = {"id", "ref", "title", "kind", "level", "source", "rule_ids", "parts"}
-PART_KEYS = {"label", "prompt_md", "hint_md", "answers", "checkable", "answer_kind", "answer_count", "digital_tool"}
+PART_KEYS = {"label", "prompt_md", "hint_md", "answers", "checkable", "answer_kind", "answer_count", "digital_tool",
+             "results", "rating"}
 ANSWER_KEYS = {"kind", "count", "form", "label"}
 
 
@@ -167,6 +169,7 @@ ROUTES = [
     ("get", "/kurs/progress", None),
     ("post", "/kurs/answer", {"ref": TASK, "part": "a)", "kind": "svar", "answer": ["2; 3"]}),
     ("post", "/kurs/self-rating", {"ref": TASK, "part": "a)", "rating": "ok"}),
+    ("post", "/kurs/step", {"kind": "rule", "ref": f"{PILOT}/regel/abc-formelen"}),
 ]
 
 
@@ -368,21 +371,26 @@ SCHEMAS = {
     "KursCourse": {"subject_id": STR, "progress": NUM, "continue": (CONTINUE, NULL),
                    "topics": Rec({"mastery": (NUM, NULL), "last_practised_at": (STR, NULL)}), "repeat": [REPEAT]},
     "KursLesson": {
-        "topic_ref": STR, "mastery": (NUM, NULL), "rules": [{"id": STR, "label": STR}],
+        "topic_ref": STR, "mastery": (NUM, NULL), "now": STR,
+        "rules": [{"id": STR, "label": STR, "video_seen": BOOL, "rule_read": BOOL}],
         "videos": [{"rule_id": STR, "label": STR, "youtube_id": STR, "start_s": NUM}],
-        "mc": [{"id": STR, "ref": STR, "rule_ids": [STR], "stem_md": STR, "options": [{"text_md": STR}]}],
+        "mc": [{"id": STR, "ref": STR, "rule_ids": [STR], "stem_md": STR, "options": [{"text_md": STR}],
+                "answers": [{"status": Lit("correct", "wrong"), "at": STR, "picked": Opt(NUM)}],
+                "correct_option": Opt(NUM), "explanation_md": Opt(STR)}],
         "tasks": [{
             "id": STR, "ref": STR, "title": STR, "kind": Lit("eksamen", "oving"),
             "level": (Lit("lett", "middels", "vanskelig"), NULL), "source": (EXAM_SOURCE, NULL), "rule_ids": [STR],
             "parts": [{"label": STR, "prompt_md": STR, "hint_md": STR, "digital_tool": Opt(BOOL), "answers": [{
                 "kind": Lit("tall", "uttrykk", "løsninger", "tekst"), "count": Opt(NUM),
-                "form": Opt(Lit("faktorisert")), "label": Opt((STR, NULL))}]}],
+                "form": Opt(Lit("faktorisert")), "label": Opt((STR, NULL))}],
+                "results": [{"status": Lit("correct", "wrong", "unchecked"), "at": STR, "answer": [STR]}],
+                "rating": ({"value": Lit("fikk-det-til", "delvis", "ikke"), "at": STR}, NULL), "solution_md": Opt(STR)}],
         }],
     },
     "AnswerResult": {"status": Lit("correct", "wrong", "unchecked"), "feedback": STR, "explanation_md": Opt(STR),
                      "correct_option": Opt(NUM), "solution_md": Opt(STR)},
     "KursProgress": {"subjects": [SUBJECT], "repeat": [REPEAT], "continue": (CONTINUE, NULL), "recent": [{
-        "at": STR, "kind": Lit("mc", "svar", "self"), "ref": STR, "title": STR, "label": STR, "result": STR}]},
+        "at": STR, "kind": Lit("mc", "svar", "self", "video", "rule"), "ref": STR, "title": STR, "label": STR, "result": STR}]},
     "LoginResponse": {"message": Opt(STR), "user_id": STR, "token": Opt(STR), "kinds": Opt([ACCOUNT_KIND]),
                       "kurs_token": Opt(STR)},
     "SignupResponse": {"user_id": STR, "token": STR, "status": Lit("active", "pending_parent"), "kinds": [ACCOUNT_KIND]},
@@ -445,13 +453,15 @@ def test_validator_catches_each_kind_of_mismatch():
 
 
 def _seed_practice(env, uid: str) -> None:
-    """One of each kind, so continue, repeat, recent, mastery and the answer results are all non-empty."""
+    """One of each kind (steps too), so continue, repeat, recent, mastery and the answer results are all non-empty."""
     q = KB.topic(*PILOT.split("/"))[2].mc_questions[0]
     for answer in ("0", "1"):
         _post(env, uid, "/kurs/answer", {"ref": f"{PILOT}/flervalg/{q.id}", "part": None, "kind": "mc", "answer": answer})
     for answer in (["2; 4"], ["2; 4"], ["hei"]):
         _post(env, uid, "/kurs/answer", {"ref": TASK, "part": "a)", "kind": "svar", "answer": answer})
     _post(env, uid, "/kurs/self-rating", {"ref": TASK, "part": "a)", "rating": "partly"})
+    for kind in ("video", "rule"):
+        _post(env, uid, "/kurs/step", {"kind": kind, "ref": f"{PILOT}/regel/abc-formelen"})
     with session_scope() as s:  # an old topic with only an unchecked try: Repeter, with no mastery yet
         s.add(KursAttempt(learner_id=uid, kind="svar", ref="1t/algebra/bevis/oppgave/x", part="a)", result="unchecked",
                           created_at=datetime.now(timezone.utc) - timedelta(days=9)))

@@ -15,6 +15,7 @@ import type {
     SelfRating,
     SignupRequest,
     SignupResponse,
+    StepRequest,
     TokenAction,
     TokenInfo,
     TokenResult,
@@ -46,6 +47,17 @@ export const KURS_SESSION_EVENT = "kurs-session";
 const sessionChanged = () => window.dispatchEvent(new Event(KURS_SESSION_EVENT));
 
 export const kursToken = () => (typeof window === "undefined" ? null : localStorage.getItem(KURS_TOKEN_KEY));
+
+/** `user_id` from the learner JWT's payload (not verified here; only used to key localStorage). */
+export function kursUserId(): string | null {
+    const t = kursToken()?.split(".")[1];
+    if (!t) return null;
+    try {
+        return JSON.parse(atob(t.replace(/-/g, "+").replace(/_/g, "/"))).user_id ?? null;
+    } catch {
+        return null;
+    }
+}
 
 /** Saves what /login or /kurs/signup returned. A learner-only account's main token is its learner token. */
 export function storeLogin(data: LoginResponse) {
@@ -83,6 +95,13 @@ export async function logOut() {
  * Where /login sends an account. Parents (and old backends without `kinds`) land on /min-side exactly as before.
  * null: a teacher-only account, which logs in on /login-laerer.
  */
+/** The lesson to return to after login or signup: `?neste=/kurs/...`. Only same-site /kurs slugs, never an open redirect. */
+export function returnPath(): string | null {
+    if (typeof window === "undefined") return null;
+    const p = new URLSearchParams(window.location.search).get("neste");
+    return p && /^\/kurs\/[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(p) ? p : null;
+}
+
 export function landingFor(kinds: AccountKind[] | undefined): string | null {
     if (!kinds || kinds.includes("student_parent")) return "/min-side";
     if (kinds.includes("learner")) return "/kurs";
@@ -150,6 +169,8 @@ export const kursApi = {
     answer: (body: AnswerRequest) => kursFetch<AnswerResult>("/kurs/answer", { method: "POST", body }),
     selfRating: (ref: string, part: string, rating: SelfRating) =>
         kursFetch<void>("/kurs/self-rating", { method: "POST", body: { ref, part, rating } }),
+    /** 204. Callers ignore a failure: the step is also kept in localStorage. */
+    step: (body: StepRequest) => kursFetch<void>("/kurs/step", { method: "POST", body }),
     progress: () => kursFetch<KursProgress>("/kurs/progress"),
 };
 
@@ -185,7 +206,9 @@ export function parseYoutube(url: string): { id: string; start: number } | null 
     return { id: m[1], start: t ? Number(t[1]) : 0 };
 }
 
-export const embedUrl = (id: string, start: number) => `https://www.youtube-nocookie.com/embed/${id}?start=${start}&rel=0`;
+/** With the IFrame API on (`enablejsapi`, `origin`), so the page hears when the video ends. Call it in the browser only. */
+export const embedUrl = (id: string, start: number) =>
+    `https://www.youtube-nocookie.com/embed/${id}?start=${start}&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
 
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 

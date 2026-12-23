@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FirebaseError } from "firebase/app";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { Check } from "lucide-react";
@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, DARK, Feedback, TAP, muted } from "@/components/kurs/ui";
-import { CONSENT_TEXT, CONSENT_TEXT_VERSION, SCHOOL_YEARS, kursApi, postLogin, storeLogin } from "@/lib/kurs";
+import { CONSENT_TEXT, CONSENT_TEXT_VERSION, SCHOOL_YEARS, kursApi, postLogin, returnPath, storeLogin } from "@/lib/kurs";
 import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { LearnerStatus } from "@/types/kurs";
@@ -122,6 +122,12 @@ const EMPTY = {
 
 export function SignupForm({ subjects }: { subjects: { id: string; name: string }[] }) {
     const [f, setF] = useState(EMPTY);
+    // Set after mount: the server render has no URL, so reading it during render would break hydration.
+    const [loginHref, setLoginHref] = useState("/login");
+    useEffect(() => {
+        const back = returnPath();
+        if (back) setLoginHref(`/login?neste=${encodeURIComponent(back)}`);
+    }, []);
     const [step, setStepRaw] = useState(1);
     // An error from the last submit no longer applies once the user goes back to edit.
     const setStep = (n: number) => { setSubmitError(null); setStepRaw(n); };
@@ -248,7 +254,8 @@ export function SignupForm({ subjects }: { subjects: { id: string; name: string 
                 )}
                 <div className="flex flex-wrap gap-2">
                     <Button asChild variant="secondary" className={cn(TAP, "rounded-full", DARK)}>
-                        <Link href={`/kurs/${f.subj[0]}`}>Gå til {name(f.subj[0])}</Link>
+                        {/* Only rendered after signup (client side), so reading the URL here can't break hydration. */}
+                        {returnPath() ? <Link href={returnPath()!}>Tilbake til leksjonen</Link> : <Link href={`/kurs/${f.subj[0]}`}>Gå til {name(f.subj[0])}</Link>}
                     </Button>
                     <Button asChild variant="outline" className={TAP}>
                         <Link href="/kurs/min-side">Til Min side</Link>
@@ -404,7 +411,7 @@ export function SignupForm({ subjects }: { subjects: { id: string; name: string 
             )}
             <p className={cn("text-center text-sm", muted)}>
                 Har du konto?{" "}
-                <Link href="/login" className="text-amber-800 underline underline-offset-2 dark:text-amber-300">
+                <Link href={loginHref} className="text-amber-800 underline underline-offset-2 dark:text-amber-300">
                     Logg inn
                 </Link>
             </p>

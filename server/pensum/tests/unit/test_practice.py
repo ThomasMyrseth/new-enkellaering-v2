@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from dataclasses import replace as dataclass_replace
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -39,6 +40,7 @@ from pensum.tests.kb_builder import valid_files, write
 NOW = datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc)
 PILOT = "1t/likninger-og-ulikheter/andregradslikninger"
 LEARNER = "learner-1"
+PRACTICE = ("mc", "svar", "self")
 
 
 # --- fakes -----------------------------------------------------------------------------------------------------------
@@ -58,19 +60,29 @@ class FakeAttempts:
     rows: list[tuple[str, Attempt, str | None]] = field(default_factory=list)  # (learner, attempt, answer)
 
     def add(self, learner_id, kind, ref, part, answer, result):
-        self.rows.append((learner_id, Attempt(kind, ref, part, result, self.clock.now()), answer))
+        self.rows.append((learner_id, Attempt(kind, ref, part, result, self.clock.now(), answer), answer))
+
+    def add_step(self, learner_id, kind, ref):  # like ON CONFLICT DO NOTHING on uq_kurs_attempts_step
+        if not any(lid == learner_id and a.kind == kind and a.ref == ref for lid, a, _ in self.rows):
+            self.add(learner_id, kind, ref, None, None, "done")
 
     def count_since(self, learner_id, since):
-        return sum(1 for lid, a, _ in self.rows if lid == learner_id and a.created_at >= since)
+        return sum(1 for lid, a, _ in self.rows if lid == learner_id and a.kind in PRACTICE and a.created_at >= since)
 
     def count_on_item(self, learner_id, ref, part):
         return sum(
             1 for lid, a, _ in self.rows if lid == learner_id and a.kind in ("mc", "svar") and a.ref == ref and a.part == part
         )
 
-    def history(self, learner_id):
-        mine = [(i, a) for i, (lid, a, _) in enumerate(self.rows) if lid == learner_id]
+    def _rows(self, learner_id, kinds):
+        mine = [(i, a) for i, (lid, a, _) in enumerate(self.rows) if lid == learner_id and a.kind in kinds]
         return [a for _, a in sorted(mine, key=lambda x: (x[1].created_at, x[0]), reverse=True)]
+
+    def history(self, learner_id):
+        return self._rows(learner_id, PRACTICE)
+
+    def steps(self, learner_id):
+        return self._rows(learner_id, ("video", "rule"))
 
 
 @dataclass
@@ -420,6 +432,84 @@ def test_continue_label_for_multi_part_task(pilot):
     lesson = svc.lesson(LEARNER, *PILOT.split("/"))
     assert svc.catalog(LEARNER)["continue"]["item_label"] == f"Oppgave {_task_no(lesson, 'oving-2')}b"
     assert re.fullmatch(r"Oppgave \d+b", svc.progress(LEARNER)["recent"][0]["label"])
+
+
+# --- lesson steps (video seen, rule read) -----------------------------------------------------------------------------
+
+
+def test_record_step_video_needs_a_video_and_ref_is_stored_canonical(tmp_path):
+    svc, attempts, clock = _service(_built_kb(tmp_path, "tall: 2"))
+    rule = "fag/integrasjon/bestemt-integral/regel/regel"
+    svc.record_step(LEARNER, {"kind": "video", "ref": f" /{rule}"})  # KbRef.parse trims; the stored ref is canonical
+    clock.t += timedelta(seconds=1)
+    svc.record_step(LEARNER, {"kind": "video", "ref": rule})  # a repeat writes nothing
+    assert [(a.kind, a.ref, a.result) for _, a, _ in attempts.rows] == [("video", rule, "done")]
+    lesson = svc.lesson(LEARNER, "fag", "integrasjon", "bestemt-integral")
+    assert [(r["video_seen"], r["rule_read"]) for r in lesson["rules"]] == [(True, False)]
+    assert lesson["mastery"] is None and lesson["now"] == clock.t.isoformat()
+    assert svc.catalog(LEARNER)["continue"]["item_label"] == "Video: Regel"
+    assert svc.progress(LEARNER)["recent"][0]["result"] == "Så videoen"
+
+    plain = _service(CurriculumQueries(FileKnowledgeBase(write(tmp_path / "plain", valid_files()))))[0]
+    with pytest.raises(NotFound):  # same rule, no video-<id> in this KB
+        plain.record_step(LEARNER, {"kind": "video", "ref": rule})
+    plain.record_step(LEARNER, {"kind": "rule", "ref": rule})
+
+
+def test_pending_learner_cannot_record_a_step(pilot_kb):
+    svc, attempts, _ = _service(pilot_kb, status="pending_parent")
+    with pytest.raises(PendingParent):
+        svc.record_step(LEARNER, {"kind": "rule", "ref": f"{PILOT}/regel/abc-formelen"})
+    with pytest.raises(PendingParent):  # checked before the body, like /kurs/answer
+        svc.record_step(LEARNER, {"kind": "nope"})
+    assert attempts.rows == []
+
+
+def test_lesson_mc_pick_that_no_longer_exists(pilot):
+    svc, attempts, _ = pilot
+    q = svc.lesson(LEARNER, *PILOT.split("/"))["mc"][0]
+    attempts.add(LEARNER, "mc", q["ref"], None, "9", "wrong")  # stored before a KB edit removed options
+    m = svc.lesson(LEARNER, *PILOT.split("/"))["mc"][0]
+    assert m["answers"][0]["picked"] == 9 and isinstance(m["correct_option"], int) and "explanation_md" not in m
+
+
+class _KbWithVideo:
+    """The pilot KB, but every pilot rule's video_url replaced. The KB parser rejects non-YouTube URLs, so only a
+    fake can reach the «video_url set but unparseable» branch of record_step."""
+
+    def __init__(self, kb, url):
+        self._kb, self._url = kb, url
+
+    def __getattr__(self, name):
+        return getattr(self._kb, name)
+
+    def topic(self, *ids):
+        found = self._kb.topic(*ids)
+        if found is None:
+            return None
+        s, c, t = found
+        return s, c, dataclass_replace(t, rules=tuple(dataclass_replace(r, video_url=self._url) for r in t.rules))
+
+
+@pytest.mark.parametrize("url", ["https://vimeo.com/123456", "https://www.youtube.com/watch?v=short", "", "   "])
+def test_video_step_for_an_unparseable_video_url_is_404(pilot_kb, url):
+    svc, attempts, _ = _service(_KbWithVideo(pilot_kb, url))
+    rule = f"{PILOT}/regel/abc-formelen"
+    with pytest.raises(NotFound):
+        svc.record_step(LEARNER, {"kind": "video", "ref": rule})
+    lesson = svc.lesson(LEARNER, *PILOT.split("/"))
+    assert lesson["videos"] == [] and all(r["youtube_id"] is None for r in lesson["rules"])
+    svc.record_step(LEARNER, {"kind": "rule", "ref": rule})  # reading the rule needs no video
+    assert [(a.kind, a.ref) for _, a, _ in attempts.rows] == [("rule", rule)]
+
+
+def test_step_label_for_a_rule_the_kb_no_longer_has(pilot):
+    svc, attempts, _ = pilot
+    attempts.add_step(LEARNER, "video", f"{PILOT}/regel/fjernet-regel")  # stored before a KB edit removed the rule
+    assert svc.catalog(LEARNER)["continue"]["item_label"] == "Video: fjernet-regel"
+    recent = svc.progress(LEARNER)["recent"]
+    assert [(r["kind"], r["label"], r["result"]) for r in recent] == [("video", "Video: fjernet-regel", "Så videoen")]
+    assert svc.progress(LEARNER)["subjects"] == _service(svc._kb)[0].progress(LEARNER)["subjects"]  # no stats moved
 
 
 # --- edge cases of the grading rules in docs/kurs-api-contract.md -----------------------------------------------------

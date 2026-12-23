@@ -170,3 +170,157 @@ def test_sibling_rule_uses_the_family_first_name(app_env):
     _set_child(learner, "Ola")
     assert app_env.client.get(f"/kurs/learner/{learner}/progress", headers=_auth(teacher)).status_code == 404
 
+
+
+# --- lesson steps (POST /kurs/step) and the learner's own results in the lesson ---------------------------------------
+
+RULE = f"{PILOT}/regel/abc-formelen"  # has a video in the KB
+NO_VIDEO = f"{PILOT}/regel/produktregelen-for-null"
+
+
+def _lesson(env, uid) -> dict:
+    return env.client.get(f"/kurs/{PILOT}", headers=_auth(uid, "learner")).json
+
+
+def test_step_auth_active_pending_signed_out(app_env):
+    body = {"kind": "rule", "ref": RULE}
+    uid, pending = _learner(app_env), _learner(app_env, status="pending_parent")
+    r = _post(app_env, uid, "/kurs/step", body)
+    assert r.status_code == 204 and r.get_data() == b"" and r.headers["Cache-Control"] == "no-store"
+    r = _post(app_env, pending, "/kurs/step", body)
+    assert (r.status_code, r.json) == (403, {"error": "pending_parent", "code": "pending_parent"})
+    assert app_env.client.post("/kurs/step", json=body).status_code == 401
+    assert _rows(pending) == []
+    assert [(a.kind, a.ref, a.part, a.answer, a.result) for a in _rows(uid)] == [("rule", RULE, None, None, "done")]
+
+
+@pytest.mark.parametrize("body, status", [
+    (["rule", RULE], 400),
+    ({"kind": "quiz", "ref": RULE}, 400),
+    ({"kind": "rule"}, 400),
+    ({"kind": "rule", "ref": 7}, 400),
+    ({"kind": "rule", "ref": f"{PILOT}/flervalg/abc-formelen"}, 400),
+    ({"kind": "rule", "ref": f"{RULE}\n"}, 400),  # \Z, not $: no trailing newline
+    ({"kind": "rule", "ref": f"{RULE}/x"}, 400),
+    ({"kind": "rule", "ref": "1t/regel/abc-formelen"}, 400),  # a chapter, not a topic
+    ({"kind": "rule", "ref": f"{PILOT}/regel/finnes-ikke"}, 404),
+    ({"kind": "rule", "ref": "1t/finnes/ikke/regel/abc-formelen"}, 404),
+    ({"kind": "video", "ref": NO_VIDEO}, 404),  # the rule exists but has no video_url
+])
+def test_bad_step_writes_nothing(app_env, body, status):
+    uid = _learner(app_env)
+    r = _post(app_env, uid, "/kurs/step", body)
+    assert r.status_code == status and "error" in r.json
+    assert _rows(uid) == []
+
+
+def test_step_is_idempotent(app_env):
+    uid = _learner(app_env)
+    for body in [{"kind": "video", "ref": RULE}, {"kind": "rule", "ref": RULE}, {"kind": "rule", "ref": NO_VIDEO}] * 3:
+        assert _post(app_env, uid, "/kurs/step", body).status_code == 204
+    assert sorted((a.kind, a.ref) for a in _rows(uid)) == sorted([("rule", NO_VIDEO), ("rule", RULE), ("video", RULE)])
+    rules = {r["id"]: r for r in _lesson(app_env, uid)["rules"]}
+    assert (rules["abc-formelen"]["video_seen"], rules["abc-formelen"]["rule_read"]) == (True, True)
+    assert (rules["produktregelen-for-null"]["video_seen"], rules["produktregelen-for-null"]["rule_read"]) == (False, True)
+    assert (rules["diskriminanten"]["video_seen"], rules["diskriminanten"]["rule_read"]) == (False, False)
+
+
+def test_lone_step_moves_only_activity_and_continue(app_env):
+    family, teacher = _family(app_env, first="Ola"), _teacher(app_env)
+    _tutor_link(teacher, family)
+    uid = _linked_learner(app_env, family)
+    _set_child(uid, "Ola")
+    with session_scope() as s:  # _linked_learner seeds answers; this test needs a learner with none
+        s.query(KursAttempt).filter(KursAttempt.learner_id == uid).delete()
+    h = _auth(uid, "learner")
+
+    def views():
+        return {
+            "catalog": app_env.client.get("/kurs/catalog", headers=h).json,
+            "course": app_env.client.get("/kurs/1t", headers=h).json,
+            "progress": app_env.client.get("/kurs/progress", headers=h).json,
+            "lesson": {k: v for k, v in _lesson(app_env, uid).items() if k not in ("now", "rules")},
+            "child": app_env.client.get("/kurs/children", headers=_auth(family)).json["children"][0],
+            "tutor": app_env.client.get(f"/kurs/learner/{uid}/progress", headers=_auth(teacher)).json,
+        }
+
+    before = views()
+    assert before["catalog"]["continue"] is None and before["child"]["last_active_at"] is None
+    assert before["child"]["sessions_7d"] == 0
+    for kind in ("video", "rule"):
+        assert _post(app_env, uid, "/kurs/step", {"kind": kind, "ref": RULE}).status_code == 204
+    after = views()
+
+    want = {"ref": PILOT, "title": "Andregradslikninger", "item_label": "Regel: abc-formelen"}
+    assert after["catalog"]["continue"] == after["course"]["continue"] == after["progress"]["continue"] == want
+    for view in ("catalog", "course", "progress"):  # mastery, progress, topics_started, Repeter: unchanged
+        assert {k: v for k, v in after[view].items() if k not in ("continue", "recent")} == \
+               {k: v for k, v in before[view].items() if k not in ("continue", "recent")}, view
+    assert after["lesson"] == before["lesson"] and after["lesson"]["mastery"] is None
+    assert next(s for s in after["catalog"]["subjects"] if s["id"] == "1t")["topics_started"] == 0
+    assert after["course"]["repeat"] == [] and after["course"]["topics"][PILOT]["mastery"] is None
+    recent = after["progress"]["recent"]
+    assert [(r["kind"], r["label"], r["result"]) for r in recent] == [
+        ("rule", "Regel: abc-formelen", "Leste regelen"), ("video", "Video: abc-formelen", "Så videoen")]
+    for who in ("child", "tutor"):  # parent/tutor activity counts steps (user decision 2026-12-24)
+        assert after[who]["last_active_at"] is not None and after[who]["sessions_7d"] == 1, who
+        assert after[who]["subjects"] == before[who]["subjects"] and after[who]["needs_review"] == []
+
+
+def test_answer_rate_limit_ignores_steps(app_env):
+    uid = _learner(app_env)
+    with session_scope() as s:
+        s.add_all([KursAttempt(learner_id=uid, kind="svar", ref=TASK, part="a)", result="wrong") for _ in range(19)])
+        s.add_all([KursAttempt(learner_id=uid, kind="rule", ref=f"{PILOT}/regel/r{i}", result="done") for i in range(30)])
+    body = {"ref": TASK, "part": "a)", "kind": "svar", "answer": ["2; 3"]}
+    assert _post(app_env, uid, "/kurs/answer", body).status_code == 200  # 19 answer rows: under the cap of 20
+    assert _post(app_env, uid, "/kurs/answer", body).status_code == 429
+    assert _post(app_env, uid, "/kurs/step", {"kind": "video", "ref": RULE}).status_code == 204  # steps have no cap
+
+
+def test_lesson_returns_the_learners_own_results(app_env):
+    uid, other = _learner(app_env), _learner(app_env)
+    fresh = _lesson(app_env, uid)
+    q, q2 = fresh["mc"][0], fresh["mc"][1]
+    assert datetime.fromisoformat(fresh["now"]).tzinfo is not None
+    assert all(m["answers"] == [] and "correct_option" not in m and "explanation_md" not in m for m in fresh["mc"])
+    for pick in ("0", "1", "2"):
+        _post(app_env, uid, "/kurs/answer", {"ref": q["ref"], "part": None, "kind": "mc", "answer": pick})
+    last = _post(app_env, uid, "/kurs/answer", {"ref": q["ref"], "part": None, "kind": "mc", "answer": "3"}).json
+    two_part = f"{PILOT}/oppgave/oving-2"
+    _post(app_env, uid, "/kurs/answer", {"ref": two_part, "part": "a)", "kind": "svar", "answer": ["1; 1"]})  # wrong
+    _post(app_env, uid, "/kurs/answer", {"ref": TASK, "part": "a)", "kind": "svar", "answer": ["1; 1"]})
+    _post(app_env, uid, "/kurs/answer", {"ref": TASK, "part": "a)", "kind": "svar", "answer": ["2; 4"]})
+    for rating in ("no", "partly"):
+        _post(app_env, uid, "/kurs/self-rating", {"ref": TASK, "part": "a)", "rating": rating})
+    _post(app_env, other, "/kurs/answer", {"ref": q2["ref"], "part": None, "kind": "mc", "answer": "0"})  # not mine
+
+    lesson = _lesson(app_env, uid)
+    mc = {m["id"]: m for m in lesson["mc"]}
+    m = mc[q["id"]]
+    assert [(a["status"], a["picked"]) for a in m["answers"]] == [(last["status"], 3), (m["answers"][1]["status"], 2)]
+    assert m["answers"][0]["at"] > m["answers"][1]["at"]  # newest first, only 2
+    assert m["correct_option"] == last["correct_option"] and m["explanation_md"] == last["explanation_md"]
+    m2 = mc[q2["id"]]  # an MC question with no mc row of this learner: no answer key at all
+    assert m2["answers"] == [] and "correct_option" not in m2 and "explanation_md" not in m2
+
+    tasks = {k["ref"]: k for k in lesson["tasks"]}
+    a = tasks[TASK]["parts"][0]
+    assert [r["status"] for r in a["results"]] == ["wrong", "wrong"] and a["solution_md"]  # 2nd try: earned
+    assert a["rating"]["value"] == "delvis" and datetime.fromisoformat(a["rating"]["at"]).tzinfo is not None
+    a2, b2 = tasks[two_part]["parts"]
+    assert [r["status"] for r in a2["results"]] == ["wrong"] and "solution_md" not in a2  # one wrong try: not earned
+    assert (b2["results"], b2["rating"]) == ([], None) and "solution_md" not in b2
+    untouched = [p for k in lesson["tasks"] if k["ref"] not in (TASK, two_part) for p in k["parts"]]
+    assert untouched and all(p["results"] == [] and p["rating"] is None and "solution_md" not in p for p in untouched)
+
+
+def test_lesson_solution_after_one_unchecked_or_correct_try(app_env):
+    uid = _learner(app_env)
+    two_part = f"{PILOT}/oppgave/oving-2"
+    _post(app_env, uid, "/kurs/answer", {"ref": TASK, "part": "a)", "kind": "svar", "answer": ["hei"]})  # unchecked
+    _post(app_env, uid, "/kurs/answer", {"ref": two_part, "part": "b)", "kind": "svar", "answer": ["0"]})  # correct
+    tasks = {k["ref"]: k for k in _lesson(app_env, uid)["tasks"]}
+    assert tasks[TASK]["parts"][0]["results"][0]["status"] == "unchecked" and tasks[TASK]["parts"][0]["solution_md"]
+    assert tasks[two_part]["parts"][1]["results"][0]["status"] == "correct" and tasks[two_part]["parts"][1]["solution_md"]
+    assert "solution_md" not in tasks[two_part]["parts"][0]

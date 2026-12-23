@@ -1,4 +1,4 @@
-"""Enkel Læring Kurs practice routes: catalog, course, lesson, answers, self-ratings and progress for learners.
+"""Enkel Læring Kurs practice routes: catalog, course, lesson, answers, self-ratings, lesson steps and progress.
 
 Thin HTTP adapter over pensum/practice (container.practice()). Every route needs a learner token
 (@learner_required) and sends Cache-Control: no-store. pending_parent learners may read but not answer.
@@ -52,6 +52,13 @@ def answer(user_id):
 @learner_required
 def self_rating(user_id):
     container.practice().rate_self(user_id, request.get_json(silent=True))
+    return "", 204
+
+
+@kurs_practice_bp.post("/step")
+@learner_required
+def step(user_id):
+    container.practice().record_step(user_id, request.get_json(silent=True))
     return "", 204
 
 

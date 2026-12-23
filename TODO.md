@@ -25,6 +25,8 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 
 - [ ] `npm run lint` is broken: `next lint` was removed in Next 16 (`enkellaering_ui/package.json`). Switch the script to `eslint .`, and bump `eslint-config-next` to match Next 16.
 
+- [ ] `scripts/alembic-local.sh check` fails on a drift that predates the Kurs work: the local DB has a column comment on `classes.pensum` («Rules the teacher ticked for this lesson: …») that `server/db/models/classes.py` lacks, so autogenerate would drop it. Add the comment to the model (or drop it in a migration) so `check` is clean and can gate migrations.
+
 ## Pensumhjelp (AI curriculum assistant)
 
 - [ ] Stream chat answers (SSE) instead of waiting for the whole answer. Put it behind the `AssistantModel` port.
@@ -60,9 +62,10 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 ## Enkel Læring Kurs: practice (`server/pensum/practice/`, `server/server_routes/kurs_practice.py`)
 
 - [ ] `digital_tool` on lesson parts is guessed from the prompt text (GeoGebra, CAS, regneark, Python, «digitalt verktøy»; `_DIGITAL` in `pensum/practice/application/use_cases.py`). Add an explicit KB marker (e.g. `- verktøy: ja` on the task or part) if Del 2 sets pick wrong parts.
-- [ ] The rate limit (20 rows per learner per minute) is count-then-insert, so parallel requests can pass it by a few. Take a `pg_advisory_xact_lock(hashtext(learner_id))` if abused.
-- [ ] `SqlAttemptRepository.history` loads every attempt of the learner for each catalog/course/progress call. Aggregate in SQL once learners reach thousands of rows.
+- [ ] The answer rate limit (20 answer and self-rating rows per learner per minute; lesson steps don't count) is count-then-insert, so parallel requests can pass it by a few. Take a `pg_advisory_xact_lock(hashtext(learner_id))` if abused.
+- [ ] `SqlAttemptRepository.history` (and `steps`) load every row of the learner for each catalog/course/lesson/progress call. Aggregate in SQL once learners reach thousands of rows.
 - [ ] A `løsninger` line's `count` in the lesson JSON tells the learner how many solutions there are (needed for one box per solution; an empty set is sent as 1 box). Decide whether that hint is acceptable for «how many solutions» tasks.
+- [ ] `_answer_mc` (`server/pensum/practice/application/use_cases.py`) stores the mc row under the raw `t_ref`, not the canonical `str(KbRef)`: a ref posted as `kb:1t/…/flervalg/x` is accepted and stored with the `kb:` prefix, so the lesson's `answers`/`correct_option` and mastery never see it (no leak, the learner's own state is lost). Store `f"{tr}/flervalg/{q.id}"`, as `record_step` and `_answer_svar` do.
 
 - [ ] Signup pre-hijack: `/signup` and `/signup-teacher` accept an unverified Firebase email. Someone can sign up first with another person's address; that person then can't create a Firebase login with it, and a course link email to that address would, if confirmed, link a child to the impostor's row. Fix: send a Firebase verification email on the signup pages and require `email_verified` in both signups (existing rows are fine: all have their own Firebase uid). (Security review 2026-12-23.)
 
@@ -72,10 +75,10 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] `GET /kurs/progress` lists all 13 subjects, also those the learner never chose or started. Min side now filters them to the chosen subjects plus any with `topics_started > 0`. Decide whether the route should filter instead, and say so in the contract.
 
 Launch gates (spec `docs/superpowers/specs/2026-12-23-kurs-design.md`, build order G):
-- [ ] **Deploy order:** run `alembic upgrade head` on production before deploying the backend: migrations `d1e2f3a4b5c6` (`learners`, `kurs_attempts`, `kurs_tokens`) and `e2f3a4b5c6d7` (`kurs_email_log`). The new `/login` queries `learners`, so without the table every parent login fails with 500.
+- [ ] **Deploy order:** run `alembic upgrade head` on production before deploying the backend: migrations `d1e2f3a4b5c6` (`learners`, `kurs_attempts`, `kurs_tokens`), `e2f3a4b5c6d7` (`kurs_email_log`) and `f4a5b6c7d8e9` (lesson steps: `video`/`rule` rows in `kurs_attempts`, index `uq_kurs_attempts_step`). The new `/login` queries `learners`, so without the table every parent login fails with 500. Deploy the backend with `/kurs/step` and the new lesson fields before the lesson-flow frontend.
 - [ ] **Before deploy:** six job routes now need an admin token or the Cloud Tasks OIDC token (`admin_or_scheduler` in `server/server_routes/config.py`): `/hide-old-orders`, `/send-hello-email`, `/send-email-about-inactive-students-to-admin`, `/send-email-to-teachers-without-about-me`, `/send-email-to-teachers-without-quizes`, `/send-email-to-teachers-and-students-with-few-classes`. Check Cloud Scheduler: any job that calls them must send an OIDC token for `TASKS_INVOKER_SA` with audience `SERVICE_URL`, or it gets 401.
 - [ ] **Deploy order:** deploy the frontend together with the backend. The new `/login` returns 200 for a teacher-only account (was 401); the old login page would store that teacher token as a parent and send them to `/min-side`.
-- [ ] Privacy page (`enkellaering_ui/app/privacy`): a course section on what is stored, why, how long, the parent's consent, and deletion.
+- [ ] Privacy page (`enkellaering_ui/app/privacy`): a course section on what is stored, why, how long, the parent's consent, and deletion. Also say that lesson videos are an embedded YouTube player (youtube-nocookie, IFrame API), which loads Google's script and sets YouTube storage once the video plays, and that lesson position is kept in the browser's localStorage.
 - [ ] Check the self-consent age (13, or 15 if the 2025 proposal passed) on Lovdata. Today `birth_year <= year - 14` is active; younger is `pending_parent`.
 
 Follow-ups:
@@ -109,14 +112,14 @@ Follow-ups:
 
 ## Kurs UI (`enkellaering_ui/app/kurs/`)
 
-- [ ] The lesson Video tab has no chapter list: the prototype showed chapter chips («0:38 Hvorfor den virker»). Needs chapter starts (from `video/media/chapters/*.json`) in the lesson data; then render them as buttons that restart the embed at that second.
-- [ ] Practice state is per page visit: after a reload, Flervalg starts at question 1, tries reset and the tab counts show 0. If that annoys learners, add the learner's latest result per question/part to `GET /kurs/<fag>/<kap>/<tema>` and seed the panels from it.
+- [ ] Lesson video bar keeps «Spill av videoen» while the video plays. Swap it (e.g. «Marker videoen som sett») from the YouTube player's PLAYING state in `LessonView.tsx`.
+- [ ] Lesson steps done while signed out (rules read, videos seen, kept in localStorage) are lost at signup: the new account starts at step 1. Carry the signed-out state into the account after signup (post the done steps to `/kurs/step`), or accept it (costs one tap per step).
+
+- [ ] The lesson's video step (`LessonView.tsx` `VideoStep`) has no chapter list: the first prototype showed chapter chips («0:38 Hvorfor den virker»). Needs chapter starts (from `video/media/chapters/*.json`) in the lesson data; then render them as buttons that restart the embed at that second.
 - [ ] «Lever» in exam training (`components/kurs/ExamView.tsx`) submits right away, even with unanswered tasks. Consider an AlertDialog («2 oppgaver er ikke besvart. Levere likevel?») when any are empty.
-- [ ] The Video tab and the «Se video» buttons are untested in the browser: no KB rule has a `video_url` yet. Check them at 390 px and desktop once the first video links are in the KB.
-- [ ] The mastery dots in the lesson header (`LessonView.tsx`, `lesson.mastery`) only update after a reload, not after a right answer.
-- [ ] A `pending_parent` learner only learns that practice is closed after pressing «Sjekk» (403). Show «Venter på samtykke fra foresatt» on the Flervalg/Oppgaver tabs up front (needs `status` from `/kurs/me` or the lesson JSON).
+- [ ] Flervalg option buttons (`components/kurs/McPanel.tsx` `McItem`) have the accessible name «A», «B», «C», «D» only: Chrome drops the KaTeX MathML from a button's name, and `aria-labelledby` flattens it («2 x 2 + 12 x + 9», fractions as «x + 2 x»). Give each option a spoken form (e.g. a `speech` field from the KB or a tested TeX-to-Norwegian helper) and use it as `aria-label`. Same in exam mode if it reuses the option buttons.
 - [ ] `Card` in `components/kurs/ui.tsx` is a hand-rolled copy of `components/ui/card.tsx`. Build it on the shadcn Card when the kurs styles settle.
-- [ ] Self-rating values differ: the API contract (`docs/kurs-api-contract.md`) uses `ok|partly|no`, `server/db/models/learner.py` stores `fikk-det-til|delvis|ikke`. Map them in the route, or switch the frontend to the DB values in one change.
+- [ ] Self-rating values differ: the API contract (`docs/kurs-api-contract.md`) uses `ok|partly|no`, `server/db/models/learner.py` stores `fikk-det-til|delvis|ikke`. Map them in the route, or switch the frontend to the DB values in one change. The lesson's `parts[].rating.value` already sends the DB values.
 
 ## UI (older pages)
 

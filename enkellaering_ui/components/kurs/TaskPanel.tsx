@@ -1,20 +1,18 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-import { CircleHelp, Lock, Video } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { CircleHelp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Markdown } from "@/components/pensum/Markdown";
-import { sourceLine } from "@/components/pensum/TaskBits";
-import { Card, DARK, Feedback, TAP, YELLOW, muted } from "@/components/kurs/ui";
-import type { LessonVideo } from "@/components/kurs/LessonView";
+import { DARK, Feedback, TAP, YELLOW, muted } from "@/components/kurs/ui";
 import { kursApi, kursErrorText } from "@/lib/kurs";
+import { checkable, type ItemState } from "@/lib/kursFlow";
 import { pensumApi } from "@/lib/pensum";
 import { cn } from "@/lib/utils";
-import type { AnswerSpec, AnswerStatus, KursPart, KursTask, SelfRating } from "@/types/kurs";
-import type { RuleItem } from "@/types/pensum";
+import type { AnswerSpec, KursPart, KursTask, RatingRow, ResultRow, SelfRating } from "@/types/kurs";
 
 // --- shared with the exam page -------------------------------------------------------------
 
@@ -22,9 +20,12 @@ import type { RuleItem } from "@/types/pensum";
 export type Vals = string[][];
 
 const boxes = (s: AnswerSpec) => (s.kind === "tekst" ? 0 : s.kind === "løsninger" ? Math.max(1, s.count ?? 1) : 1);
-export const checkable = (p: KursPart) => p.answers.some((a) => a.kind !== "tekst");
+export { checkable };
 export const isEmpty = (p: KursPart, v: Vals) => p.answers.some((a, j) => [...Array(boxes(a))].some((_, k) => !(v[j]?.[k] ?? "").trim()));
 /** One string per answer line; a `løsninger` line's boxes are joined with "; ". */
+/** The inverse of toAnswer: stored answer lines back into input boxes. */
+const fromAnswer = (p: KursPart, lines: string[]): Vals => p.answers.map((a, j) => (a.kind === "tekst" ? [] : (lines[j] ?? "").split(";").map((x) => x.trim())));
+
 export const toAnswer = (p: KursPart, v: Vals) =>
     p.answers.map((a, j) => (a.kind === "tekst" ? "" : (v[j] ?? []).slice(0, boxes(a)).map((x) => x.trim()).join("; ")));
 
@@ -84,244 +85,200 @@ export async function fetchSolution(ref: string, label: string): Promise<string>
     return task.parts.find((p) => p.label === label)?.solution_md ?? "";
 }
 
-// --- the Oppgaver tab ----------------------------------------------------------------------
+// --- one long-answer part in the lesson flow ----------------------------------------------
 
-type ItemState = {
-    vals: Vals;
-    tries: number;
-    status: AnswerStatus | "empty" | null;
-    feedback: string;
-    hint: boolean;
-    solution: string | null;
-    showSolution: boolean;
-    rating: SelfRating | null;
-    error: string | null;
-    busy: boolean;
-};
-const fresh = (): ItemState => ({ vals: [], tries: 0, status: null, feedback: "", hint: false, solution: null, showSolution: false, rating: null, error: null, busy: false });
+/** What the answer (or the lesson, after a reload) told us about a part. */
+export type PartInfo = { solution_md?: string };
 
-const RATINGS: [SelfRating, string][] = [["ok", "Fikk det til"], ["partly", "Delvis"], ["no", "Ikke"]];
-const LEVEL: Record<string, string> = { lett: "Lett", middels: "Middels", vanskelig: "Vanskelig" };
+const RATINGS: [SelfRating, string, string][] = [
+    ["ok", "fikk-det-til", "Fikk det til"],
+    ["partly", "delvis", "Delvis"],
+    ["no", "ikke", "Fikk det ikke til"],
+];
 
-type Props = {
-    tasks: KursTask[];
-    rules: RuleItem[];
-    videoFor: (ruleIds: string[]) => LessonVideo | undefined;
-    onVideo: (ruleId: string) => void;
-    onCorrect: (n: number) => void;
+type ItemProps = {
+    task: KursTask;
+    part: KursPart;
+    /** Rows and rating in this attempt. */
+    state: ItemState;
+    info: PartInfo;
+    onResult: (row: ResultRow, info: PartInfo) => void;
+    onRate: (rating: RatingRow) => void;
 };
 
-export function TaskPanel({ tasks, rules, videoFor, onVideo, onCorrect }: Props) {
-    const items = tasks.flatMap((t, ti) =>
-        t.parts.map((p) => ({ task: t, part: p, key: `${t.ref}#${p.label}`, label: t.parts.length > 1 ? `${ti + 1}${p.label.replace(/\)$/, "")}` : `${ti + 1}` })),
+function Hint({ md }: { md: string }) {
+    const [open, setOpen] = useState(false);
+    if (!md) return null;
+    return (
+        <div className="flex flex-col gap-2">
+            <div>
+                <Button variant="outline" size="sm" className="h-11" aria-expanded={open} onClick={() => setOpen(!open)}>
+                    <CircleHelp aria-hidden /> {open ? "Skjul hint" : "Vis hint"}
+                </Button>
+            </div>
+            {open && (
+                <div className="rounded-md bg-yellow-50 px-3 py-2.5 dark:bg-yellow-950/40 xl:px-4 xl:py-3.5">
+                    <b>Hint:</b> <Markdown>{md}</Markdown>
+                </div>
+            )}
+        </div>
     );
-    const [cur, setCur] = useState(0);
-    const [st, setSt] = useState<Record<string, ItemState>>({});
-    useEffect(() => onCorrect(Object.values(st).filter((x) => x.status === "correct").length), [st, onCorrect]);
+}
 
-    if (!items.length) return <Card><p className={muted}>Dette temaet har ingen oppgaver ennå.</p></Card>;
+function Solution({ md }: { md: string | null }) {
+    return (
+        <div className="flex flex-col gap-2 rounded-lg bg-stone-50 px-3.5 py-3 dark:bg-stone-900 xl:px-5 xl:py-[18px]">
+            <b>Løsningsforslag</b>
+            {md === null ? <p className={muted}>Henter …</p> : <Markdown>{md || "Løsningsforslaget mangler for denne oppgaven."}</Markdown>}
+        </div>
+    );
+}
 
-    const it = items[Math.min(cur, items.length - 1)];
-    const s = st[it.key] ?? fresh();
-    const update = (patch: Partial<ItemState>) =>
-        setSt((o) => ({ ...o, [it.key]: { ...(o[it.key] ?? fresh()), ...patch } }));
+/** The worked solution once earned: from the answer or the lesson, else the public task route. */
+function useSolution(task: KursTask, part: KursPart, on: boolean, known?: string) {
+    const [fetched, setFetched] = useState<string | null>(null);
+    const [error, setError] = useState(false);
+    useEffect(() => {
+        if (!on || known !== undefined || fetched !== null) return;
+        fetchSolution(task.ref, part.label).then(setFetched, () => setError(true));
+    }, [on, known, fetched, task.ref, part.label]);
+    return { md: known ?? fetched, error };
+}
 
-    const canCheck = checkable(it.part);
-    const unlocked = !canCheck || s.status === "correct" || s.status === "unchecked" || s.tries >= 2;
-    const video = videoFor(it.task.rule_ids);
-    const ruleNames = it.task.rule_ids.map((id) => rules.find((r) => r.id === id)?.label ?? id);
+function Rating({ task, part, state, question, onRate }: Pick<ItemProps, "task" | "part" | "state" | "onRate"> & { question: string }) {
+    const [error, setError] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+    async function rate(api: SelfRating, db: string) {
+        setBusy(true);
+        setError(null);
+        try {
+            await kursApi.selfRating(task.ref, part.label, api);
+            onRate({ value: db, at: "" });
+        } catch (e) {
+            setError(kursErrorText(e));
+        } finally {
+            setBusy(false);
+        }
+    }
+    return (
+        <div className="flex flex-col gap-2">
+            <b>{question}</b>
+            <div role="group" aria-label="Vurder deg selv" className="flex flex-wrap gap-2">
+                {RATINGS.map(([api, db, l]) => (
+                    <button
+                        key={api}
+                        type="button"
+                        aria-pressed={state.rating?.value === db}
+                        disabled={busy}
+                        onClick={() => rate(api, db)}
+                        className={cn(
+                            "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold",
+                            state.rating?.value === db ? "border-stone-900 bg-stone-900 text-stone-50 dark:border-stone-50 dark:bg-stone-50 dark:text-stone-900" : "border-stone-300 bg-white dark:border-stone-700 dark:bg-stone-950",
+                        )}
+                    >
+                        {l}
+                    </button>
+                ))}
+            </div>
+            {error && <Feedback kind="unk" title="Noe gikk galt" body={error} />}
+        </div>
+    );
+}
+
+/** A part with a machine check: two tries (an unchanged answer doesn't use one), then the solution. */
+export function TaskItem({ task, part, state, info, onResult, onRate }: ItemProps) {
+    // After a reload, show what the learner typed last in this attempt.
+    const prev = state.rows[0]?.answer;
+    const [vals, setVals] = useState<Vals>(() => (prev ? fromAnswer(part, prev) : []));
+    const [last, setLast] = useState<string | null>(() => (prev ? JSON.stringify(prev) : null));
+    const [note, setNote] = useState<"empty" | "same" | null>(null);
+    const [feedback, setFeedback] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const status = state.rows.find((r) => r.status !== "wrong")?.status ?? (state.tries ? "wrong" : null);
+    const sol = useSolution(task, part, state.finished, info.solution_md);
+    const id = `tk-${task.id}-${part.label.replace(/\W/g, "")}`;
+    // The server's wrong-answer text starts «Ikke helt.» (answer_check.py); the title already says that.
+    const tip = feedback.replace(/^Ikke helt\.\s*/, "").replace(/^Prøv igjen\.$/, "");
 
     async function check() {
-        if (s.busy || s.status === "correct") return;
-        if (isEmpty(it.part, s.vals)) return update({ status: "empty", error: null });
-        update({ busy: true, error: null });
+        if (busy || state.finished) return;
+        if (isEmpty(part, vals)) return setNote("empty");
+        const answer = toAnswer(part, vals);
+        if (JSON.stringify(answer) === last) return setNote("same");
+        setBusy(true);
+        setError(null);
+        setNote(null);
         try {
-            const r = await kursApi.answer({ ref: it.task.ref, part: it.part.label, kind: "svar", answer: toAnswer(it.part, s.vals) });
-            // «Kunne ikke sjekkes» unlocks the solution and does not use a try.
-            update({ busy: false, status: r.status, feedback: r.feedback, tries: s.tries + (r.status === "wrong" ? 1 : 0), solution: r.solution_md ?? s.solution });
+            const r = await kursApi.answer({ ref: task.ref, part: part.label, kind: "svar", answer });
+            setLast(JSON.stringify(answer));
+            setFeedback(r.feedback ?? "");
+            onResult({ status: r.status, at: "" }, { solution_md: r.solution_md });
         } catch (e) {
-            update({ busy: false, error: kursErrorText(e) });
+            setError(kursErrorText(e));
+        } finally {
+            setBusy(false);
         }
     }
-
-    async function openSolution() {
-        if (s.solution !== null) return update({ showSolution: true });
-        update({ busy: true, error: null });
-        try {
-            update({ busy: false, showSolution: true, solution: await fetchSolution(it.task.ref, it.part.label) });
-        } catch {
-            update({ busy: false, error: "Kunne ikke hente løsningsforslaget. Prøv igjen." });
-        }
-    }
-
-    async function rate(r: SelfRating) {
-        update({ rating: r, error: null });
-        try {
-            await kursApi.selfRating(it.task.ref, it.part.label, r);
-        } catch (e) {
-            update({ rating: null, error: kursErrorText(e) });
-        }
-    }
-
-    const tries2 = s.tries >= 2;
-    const fb = {
-        correct: <Feedback kind="ok" title="Riktig!" body={s.feedback || "Svaret stemmer. Se løsningsforslaget og sammenlign med utregningen din."} />,
-        wrong: (
-            <Feedback
-                kind="bad"
-                title="Ikke riktig ennå"
-                body={tries2 ? "Du har prøvd to ganger. Se løsningsforslaget og finn ut hvor det gikk galt." : `${s.feedback ? `${s.feedback} ` : ""}Du har ett forsøk til før løsningsforslaget åpnes.`}
-            />
-        ),
-        unchecked: (
-            <Feedback
-                kind="unk"
-                title="Kunne ikke sjekkes"
-                body={s.feedback || "Vi klarte ikke å lese svaret. Skriv tall som 0,5, −2 eller 1/2. Du kan også se løsningsforslaget og vurdere selv."}
-            />
-        ),
-        empty: <Feedback kind="unk" title="Fyll inn svaret" body={isMulti(it.part) ? "Skriv inn alle svarene før du sjekker." : "Skriv inn svaret før du sjekker."} />,
-    };
 
     return (
-        <div className="flex flex-col gap-3 xl:gap-5">
-            <div role="group" aria-label="Oppgaver" className="flex flex-wrap gap-1.5">
-                {items.map((x, k) => {
-                    const xs = st[x.key];
-                    const ok = xs?.status === "correct";
-                    return (
-                        <button
-                            key={x.key}
-                            type="button"
-                            onClick={() => setCur(k)}
-                            aria-current={k === cur ? "true" : undefined}
-                            aria-label={`Oppgave ${x.label}${ok ? ", riktig" : ""}`}
-                            className={cn(
-                                "min-h-11 min-w-11 rounded-lg border px-2.5 text-sm",
-                                k === cur
-                                    ? "border-stone-900 bg-stone-900 text-stone-50 dark:border-stone-50 dark:bg-stone-50 dark:text-stone-900"
-                                    : ok || xs?.rating
-                                      ? "border-yellow-600 bg-yellow-50 dark:bg-yellow-950/40"
-                                      : "border-stone-300 bg-white dark:border-stone-700 dark:bg-stone-950",
-                            )}
-                        >
-                            {x.label}
-                            {ok && " ✓"}
-                        </button>
-                    );
-                })}
+        <div className="flex flex-col gap-3 xl:gap-4">
+            <Markdown className="text-lg">{part.prompt_md}</Markdown>
+            <div className="flex flex-wrap items-center gap-3">
+                <AnswerInputs id={id} part={part} vals={vals} onChange={(v) => (setVals(v), setNote(null))} onEnter={check} disabled={state.finished} />
+                <Button variant="secondary" className={cn(TAP, "rounded-full", DARK)} onClick={check} disabled={state.finished || busy}>
+                    {busy ? "Sjekker …" : "Sjekk svar"}
+                </Button>
             </div>
+            {!state.finished && <p className={cn("text-sm", muted)}>Desimalkomma går fint: 0,5. Brøk: 1/2.</p>}
+            {error && <Feedback kind="unk" title="Noe gikk galt" body={error} />}
+            {note === "empty" && <Feedback kind="unk" title="Fyll inn svaret" body={isMulti(part) ? "Skriv inn alle svarene før du sjekker." : "Skriv inn svaret før du sjekker."} />}
+            {!state.finished && status === "wrong" && (
+                <Feedback kind="bad" title="Ikke riktig ennå." body={note === "same" ? "Endre svaret ditt, eller åpne hintet." : `${tip ? `${tip} ` : ""}Prøv én gang til, eller åpne hintet.`} />
+            )}
+            {!state.finished && note === "same" && status !== "wrong" && <Feedback kind="unk" title="Samme svar" body="Endre svaret ditt, eller åpne hintet." />}
+            {!state.finished && <Hint md={part.hint_md} />}
+            {state.finished && status === "correct" && <Feedback kind="ok" title="Riktig." body={`${feedback && !/^riktig[.!]?$/i.test(feedback.trim()) ? `${feedback} ` : ""}Sammenlign med løsningsforslaget:`} />}
+            {state.finished && status === "unchecked" && (
+                <Feedback kind="unk" title="Kunne ikke sjekkes" body={feedback || "Vi klarte ikke å lese svaret. Sammenlign med løsningsforslaget og vurder selv."} />
+            )}
+            {state.finished && status === "wrong" && <Feedback kind="bad" title="Ikke riktig." body="Du har prøvd to ganger. Se hvor det gikk galt:" />}
+            {state.finished && <Solution md={sol.error ? "Kunne ikke hente løsningsforslaget." : sol.md} />}
+            {state.finished && status !== "correct" && (
+                <Rating task={task} part={part} state={state} onRate={onRate} question={status === "wrong" ? "Hvordan gikk det, når du ser løsningen?" : "Hvordan gikk det?"} />
+            )}
+        </div>
+    );
+}
 
-            <Card>
-                <div className={cn("flex flex-wrap gap-x-2 gap-y-1 text-sm", muted)}>
-                    <b className="text-stone-900 dark:text-stone-50">Oppgave {it.label}</b>
-                    <span>·</span>
-                    <span>{it.task.title}</span>
-                    {it.task.level && (
-                        <>
-                            <span>·</span>
-                            <span>{LEVEL[it.task.level]}</span>
-                        </>
-                    )}
-                    {it.task.source && (
-                        <>
-                            <span>·</span>
-                            <span>{sourceLine(it.task.source)}</span>
-                        </>
-                    )}
-                    {ruleNames.length > 0 && (
-                        <>
-                            <span>·</span>
-                            <span>regel: {ruleNames.join(", ")}</span>
-                        </>
-                    )}
+/** A part with no machine check: «Vis løsningsforslag», then a rating that completes the item (not mastery). */
+export function SelfItem({ task, part, state, shown, onShow, onRate }: Omit<ItemProps, "info" | "onResult"> & { info: PartInfo; shown: boolean; onShow: () => void }) {
+    const open = shown || !!state.rating;
+    const sol = useSolution(task, part, open, undefined);
+    // The button unmounts on click; move focus to the solution so the keyboard user isn't dropped on <body>.
+    const solRef = useRef<HTMLDivElement>(null);
+    const clicked = useRef(false);
+    useEffect(() => {
+        if (open && clicked.current) solRef.current?.focus({ preventScroll: true });
+        clicked.current = false;
+    }, [open]);
+    return (
+        <div className="flex flex-col gap-3 xl:gap-4">
+            <Markdown className="text-lg">{part.prompt_md}</Markdown>
+            <p className={cn("text-sm", muted)}>Denne oppgaven skriver du på papir. Når du er ferdig, sammenligner du med løsningsforslaget.</p>
+            <Hint md={part.hint_md} />
+            {open ? (
+                <div ref={solRef} tabIndex={-1} className="flex flex-col gap-3 outline-none xl:gap-4">
+                    <Solution md={sol.error ? "Kunne ikke hente løsningsforslaget." : sol.md} />
+                    <Rating task={task} part={part} state={state} onRate={onRate} question="Hvordan gikk det? Svaret ditt teller når du har valgt." />
                 </div>
-                <Markdown className="text-lg">{it.part.prompt_md}</Markdown>
-
-                {canCheck ? (
-                    <>
-                        <div className="flex flex-wrap items-center gap-3">
-                            <AnswerInputs id={`tk-${cur}`} part={it.part} vals={s.vals} onChange={(v) => update({ vals: v, status: s.status === "empty" ? null : s.status })} onEnter={check} disabled={s.status === "correct"} />
-                            <Button variant="secondary" className={cn(TAP, YELLOW)} onClick={check} disabled={s.status === "correct" || s.busy}>
-                                {s.busy ? "Sjekker …" : "Sjekk svar"}
-                            </Button>
-                        </div>
-                        <p className={cn("text-sm", muted)}>Desimalkomma går fint: 0,5. Brøk: 1/2.</p>
-                        {s.status && fb[s.status]}
-                    </>
-                ) : (
-                    <p className={cn("text-sm", muted)}>Denne oppgaven sjekkes ikke automatisk. Regn den, og sammenlign med løsningsforslaget.</p>
-                )}
-                {s.error && <Feedback kind="unk" title="Noe gikk galt" body={s.error} />}
-
-                <div className="flex flex-wrap gap-2">
-                    {it.part.hint_md && (
-                        <Button variant="outline" size="sm" className="h-11" aria-expanded={s.hint} onClick={() => update({ hint: !s.hint })}>
-                            <CircleHelp aria-hidden /> {s.hint ? "Skjul hint" : "Vis hint"}
-                        </Button>
-                    )}
-                    {video && (
-                        <Button variant="outline" size="sm" className="h-11" onClick={() => onVideo(video.ruleId)}>
-                            <Video aria-hidden /> Se video: {video.label}
-                        </Button>
-                    )}
+            ) : (
+                <div>
+                    <Button variant="secondary" className={cn(TAP, "rounded-full", YELLOW)} onClick={() => ((clicked.current = true), onShow())}>
+                        Vis løsningsforslag
+                    </Button>
                 </div>
-                {s.hint && (
-                    <div className="rounded-md bg-yellow-50 px-3 py-2.5 dark:bg-yellow-950/40 xl:px-4 xl:py-3.5">
-                        <b>Hint:</b> <Markdown>{it.part.hint_md}</Markdown>
-                    </div>
-                )}
-
-                {unlocked ? (
-                    s.showSolution ? (
-                        <>
-                            <div className="flex flex-col gap-2 rounded-lg bg-stone-50 px-3.5 py-3 dark:bg-stone-900 xl:px-5 xl:py-[18px]">
-                                <b>Løsningsforslag</b>
-                                <Markdown>{s.solution || "Løsningsforslaget mangler for denne oppgaven."}</Markdown>
-                            </div>
-                            <div className="flex flex-col gap-2">
-                                <b>Hvordan gikk det?</b>
-                                <div role="group" aria-label="Vurder deg selv" className="flex flex-wrap gap-2">
-                                    {RATINGS.map(([v, l]) => (
-                                        <button
-                                            key={v}
-                                            type="button"
-                                            aria-pressed={s.rating === v}
-                                            onClick={() => rate(v)}
-                                            className={cn(
-                                                "inline-flex min-h-11 items-center rounded-full border px-3 text-sm",
-                                                s.rating === v ? "border-yellow-600 bg-yellow-200 dark:bg-yellow-900/60" : "border-stone-300 bg-white dark:border-stone-700 dark:bg-stone-950",
-                                            )}
-                                        >
-                                            {l}
-                                        </button>
-                                    ))}
-                                </div>
-                                {s.rating && (
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className={cn("text-sm", muted)}>Lagret. Dette teller med i mestringen din.</span>
-                                        {cur < items.length - 1 && (
-                                            <Button variant="secondary" size="sm" className={cn("h-11 rounded-full", DARK)} onClick={() => setCur(cur + 1)}>
-                                                Neste oppgave
-                                            </Button>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        </>
-                    ) : (
-                        <div>
-                            <Button variant="secondary" className={cn(TAP, "rounded-full", DARK)} onClick={openSolution} disabled={s.busy}>
-                                Vis løsningsforslag
-                            </Button>
-                        </div>
-                    )
-                ) : (
-                    <p className={cn("flex items-center gap-1.5 text-sm", muted)}>
-                        <Lock className="size-4" aria-hidden /> Løsningsforslaget åpnes når du har svart riktig eller prøvd to ganger.
-                    </p>
-                )}
-            </Card>
+            )}
         </div>
     );
 }

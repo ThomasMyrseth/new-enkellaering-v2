@@ -11,7 +11,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ApiError } from "@/lib/api";
-import { landingFor, postLogin, storeLogin } from "@/lib/kurs";
+import { landingFor, postLogin, returnPath, storeLogin } from "@/lib/kurs";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -35,7 +35,8 @@ export default function LoginForm() {
       // Send the token to the backend. /login returns the account kinds; parents land on /min-side as before, learners on /kurs.
       try {
         const data = await postLogin(idToken);
-        const target = landingFor(data.kinds);
+        const land = landingFor(data.kinds);
+        const target = land === "/kurs" ? (returnPath() ?? land) : land;
         if (!target) {
           setErrorMessage("Dette er en lærerkonto. Lærere logger inn på /login-laerer.");
           return;

@@ -114,7 +114,18 @@ export type KursPart = {
     answers: AnswerSpec[];
     /** Needs CAS/GeoGebra/regneark: left out of Del 2 sets (2027 format). */
     digital_tool?: boolean;
+    /** The learner's newest 2 `svar` rows, newest first. Missing on an old backend. */
+    results?: ResultRow[];
+    /** The newest self-rating (DB value), or null. */
+    rating?: RatingRow | null;
+    /** Only once earned (a non-wrong row, or 2 rows all-time). */
+    solution_md?: string;
 };
+
+/** One answer row of the learner's, from the lesson. `picked`: the shown option position (mc only). */
+/** `answer`: the learner's own typed lines (svar only), for prefilling the input after a reload. */
+export type ResultRow = { status: AnswerStatus; at: string; picked?: number; answer?: string[] | null };
+export type RatingRow = { value: string; at: string };
 
 export type KursTask = {
     id: string;
@@ -127,14 +138,27 @@ export type KursTask = {
     parts: KursPart[];
 };
 
-export type McQuestion = { id: string; ref: string; rule_ids: string[]; stem_md: string; options: { text_md: string }[] };
+export type McQuestion = {
+    id: string;
+    ref: string;
+    rule_ids: string[];
+    stem_md: string;
+    options: { text_md: string }[];
+    /** The learner's newest 2 `mc` rows, newest first. Missing on an old backend. */
+    answers?: ResultRow[];
+    /** Only when `answers` is not empty. */
+    correct_option?: number;
+    explanation_md?: string;
+};
 
 export type KursVideo = { rule_id: string; label: string; youtube_id: string; start_s: number };
 
 export type KursLesson = {
     topic_ref: string;
     mastery: Percent | null;
-    rules: { id: string; label: string }[];
+    /** Server time (ISO) when the lesson was built. Missing on an old backend. */
+    now?: string;
+    rules: { id: string; label: string; video_seen?: boolean; rule_read?: boolean }[];
     videos: KursVideo[];
     mc: McQuestion[];
     tasks: KursTask[];
@@ -159,6 +183,9 @@ export type AnswerResult = {
 
 export type SelfRating = "ok" | "partly" | "no";
 
-export type Activity = { at: string; kind: "mc" | "svar" | "self"; ref: string; title: string; label: string; result: string };
+/** POST /kurs/step: a rule's video seen or the rule read. `ref`: "<fag>/<kap>/<tema>/regel/<rule-id>". */
+export type StepRequest = { kind: "video" | "rule"; ref: string };
+
+export type Activity = { at: string; kind: "mc" | "svar" | "self" | "video" | "rule"; ref: string; title: string; label: string; result: string };
 
 export type KursProgress = { subjects: SubjectProgress[]; repeat: RepeatItem[]; recent: Activity[]; continue: ContinueRef | null };
