@@ -25,18 +25,19 @@ Grant to `service_role` only. Do not grant to `anon` or `authenticated`: the fro
 
 ## Agent pipeline
 
-Three project agents live in `.claude/agents/`:
+Four project agents live in `.claude/agents/`:
 - `critic-engineer` reviews plans and diffs.
 - `testing-engineer` writes and runs tests.
 - `frontend-designer` checks the UI in Chrome DevTools and fixes it.
+- `ux-flow-tester` walks a page's user flow in Chrome as a student and reports where it stops making sense. It doesn't edit code.
 
 For feature work, use them in this order:
 
 1. Write the plan.
 2. Dispatch **critic-engineer** on the plan. Revise the plan for its BLOCKER and MAJOR findings, and bring its open questions to the user.
 3. Implement step by step. After each backend or frontend step, dispatch **testing-engineer**.
-4. After each UI step, dispatch **frontend-designer**.
-5. Fix until testing-engineer and frontend-designer both report PASS.
+4. After each UI step, dispatch **frontend-designer**. When the step changes a flow a student or parent walks through (a lesson, signup, exam mode, Min side), also dispatch **ux-flow-tester**.
+5. Fix until testing-engineer, frontend-designer and (when dispatched) ux-flow-tester all report PASS.
 
 The agents learn from each other:
 - At the end of every run, each agent appends dated one-line lessons to the `## Learnings` section of its own file. Lessons for another agent go in that agent's file, tagged `(from <agent>)`.

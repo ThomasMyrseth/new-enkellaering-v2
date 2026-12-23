@@ -96,7 +96,7 @@ Et terminbeløp består av avdrag og renter. I et serielån er avdraget likt hve
   Eksempel: et lån på 100 000 kroner over 10 år med 5 % rente og én termin per år. Serielånet har første terminbeløp 15 000 kroner og 27 500 kroner i renter til sammen. Annuitetslånet har terminbeløp omtrent 12 950 kroner og omtrent 29 505 kroner i renter. Annuitetslånet koster omtrent 2 005 kroner mer.
 
   Vanlig feil: å tro at annuitetslånet er billigst fordi første terminbeløp er lavest.
-- Boliglån krever minst 15 % egenkapital, og at du tåler en renteøkning på 3 prosentpoeng.
+- Boliglån krever minst 10 % egenkapital, og at du tåler en renteøkning på 3 prosentpoeng.
 
   Egenkapital er den delen av boligprisen du betaler med egne penger. Banken kan bare låne deg resten. Kravet om egenkapital skal hindre at folk låner mer enn de klarer å betale tilbake. I tillegg må banken sjekke at du tåler at renten øker med 3 prosentpoeng.
 
