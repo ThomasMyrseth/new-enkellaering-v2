@@ -265,7 +265,7 @@ def test_login_parent_who_is_also_teacher_gets_todays_parent_token(env):
     """Today /login gives such an account the parent token (first students row by email). It still must."""
     teacher = _teacher(env)
     family = _family(env, email=_email(teacher))
-    r = env.client.post("/login", json={"id_token": f"{teacher}|{_email(teacher)}"})
+    r = env.client.post("/login", json={"id_token": f"{teacher}|{_email(teacher)}|verified"})
     assert r.status_code == 200 and r.json["user_id"] == family and r.json["kinds"] == ["teacher", "student_parent"]
     assert set(r.json) == {"message", "user_id", "token", "kinds"}
     assert "kind" not in jwt.decode(r.json["token"], SECRET, algorithms=["HS256"])

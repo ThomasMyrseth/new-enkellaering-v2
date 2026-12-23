@@ -36,7 +36,7 @@ def register():
 
         firstname_parent = data.get("firstname_parent")
         lastname_parent = data.get("lastname_parent")
-        email_parent = data.get("email_parent")
+        email_parent = decoded.get("email")  # the login's own address, not the body's: login matches rows by it
         phone_parent = data.get("phone_parent")
         firstname_student = data.get("firstname_student")
         lastname_student = data.get("lastname_student")
@@ -105,7 +105,7 @@ def register_teacher():
         user_id = decoded.get('uid')
         firstname = data.get("firstname")
         lastname = data.get("lastname")
-        email = data.get("email")
+        email = decoded.get("email")  # the login's own address, not the body's: login matches rows by it
         phone = data.get("phone")
         address = data.get("address") or "N/A"
         postal_code = data.get("postal_code") or "0000"
@@ -163,9 +163,10 @@ def login():
             return jsonify({"error": "Invalid token"}), 401
 
         uid = decoded.get('uid')
-        users = get_student_by_email(email)
+        users = _owned(get_student_by_email(email), decoded)
+        teachers = _owned(get_teacher_by_email(email), decoded)
         # kinds is in routing priority: teacher > parent > learner. The UI routes on it.
-        kinds = account_kinds(email, uid, bool(users))
+        kinds = account_kinds(email if teachers else None, uid, bool(users))
 
         # A parent or teacher who also has a course account opens /kurs with as="learner" (the «Kurs» link).
         if data.get('as') == LEARNER_KIND:
@@ -182,8 +183,8 @@ def login():
             user = users[0]
             token = generate_token(user['user_id'])
             return jsonify({"message": "Login successful", "user_id": user['user_id'], "token": token, "kinds": kinds, **kurs_token}), 200
-        if "teacher" in kinds:
-            teacher = get_teacher_by_email(email)[0]
+        if teachers:
+            teacher = teachers[0]
             token = generate_token(teacher['user_id'])
             return jsonify({"message": "Login successful", "user_id": teacher['user_id'], "token": token, "kinds": kinds, **kurs_token}), 200
         if LEARNER_KIND in kinds:
@@ -197,6 +198,14 @@ def login():
         logging.error(f"Login error: {e}")
         return jsonify({"error": "Authentication failed", "details": str(e)}), 500
 
+def _owned(rows: list[dict] | None, decoded: dict) -> list[dict]:
+    """The family/teacher rows this Firebase login may act as. Rows with its own uid come first. A row found only by
+    email needs a verified email, else anyone who registers that address in Firebase first would get the account."""
+    rows, uid = rows or [], decoded.get('uid')
+    own = [r for r in rows if r.get('user_id') == uid]
+    return own + ([r for r in rows if r.get('user_id') != uid] if decoded.get('email_verified') is True else [])
+
+
 @auth_bp.route('/login-teacher', methods=['POST'])
 def login_teacher():
     data = request.json
@@ -209,7 +218,7 @@ def login_teacher():
         if not email:
             return jsonify({"error": "Invalid token"}), 401
 
-        teachers = get_teacher_by_email(email)
+        teachers = _owned(get_teacher_by_email(email), decoded)
         if not teachers:
             return jsonify({"error": "User not found"}), 401
 

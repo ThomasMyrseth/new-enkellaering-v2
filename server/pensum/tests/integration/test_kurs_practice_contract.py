@@ -492,7 +492,7 @@ def test_account_json_matches_the_frontend_types(env):
     out.append(("LearnerProfile", "PATCH /kurs/me", env.client.patch("/kurs/me", json={"school_year": "Vg2"}, headers=_auth(uid, "learner")).json))
     out.append(("TokenInfo", "GET /kurs/token/<t>", env.client.get(f"/kurs/token/{env.sent[-1]['raw']}").json))
     family = _family(env)
-    out.append(("LoginResponse", "POST /login (parent)", env.client.post("/login", json={"id_token": f"x-{uid}|{_email(family)}"}).json))
+    out.append(("LoginResponse", "POST /login (parent)", env.client.post("/login", json={"id_token": f"x-{uid}|{_email(family)}|verified"}).json))
     _linked_learner(env, family)
     out.append(("ChildrenResponse", "GET /kurs/children", env.client.get("/kurs/children", headers=_auth(family)).json))
     problems = [f"{route}: {m}" for name, route, body in out for m in mismatches(body, SCHEMAS[name])]
@@ -505,7 +505,7 @@ def test_login_kinds_and_kurs_token(env):
     with session_scope() as s:  # the parent's own Firebase uid also has a course account
         s.add(Learner(user_id=uid, firstname_student="Kari", lastname_student="Test", email_student=_email(family),
                       birth_year=1980, school_year="Vg3", subjects=["1t"], marketing_consent=True, status="active"))
-    body = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}"}).json
+    body = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}|verified"}).json
     assert body["kinds"] == ["student_parent", "learner"]
     assert jwt.decode(body["kurs_token"], config.SECRET_KEY, algorithms=["HS256"])["kind"] == "learner"
     assert "kind" not in jwt.decode(body["token"], config.SECRET_KEY, algorithms=["HS256"])

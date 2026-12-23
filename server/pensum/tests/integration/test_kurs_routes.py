@@ -424,13 +424,36 @@ def test_email_escapes_names(env):
 
 def test_login_existing_parent_unchanged_plus_kinds(env):
     family = _family(env)
-    r = env.client.post("/login", json={"id_token": f"some-other-uid|{_email(family)}"})
+    r = env.client.post("/login", json={"id_token": f"{family}|{_email(family)}"})
     assert r.status_code == 200
     assert set(r.json) == {"message", "user_id", "token", "kinds"}
     assert r.json["message"] == "Login successful" and r.json["user_id"] == family and r.json["kinds"] == ["student_parent"]
     assert "kurs_token" not in r.json  # a parent without a course account gets exactly today's fields plus kinds
     claims = jwt.decode(r.json["token"], SECRET, algorithms=["HS256"])
     assert claims["user_id"] == family and "kind" not in claims
+
+
+def test_login_by_email_alone_needs_a_verified_email(env):
+    """Someone who registers a family's or teacher's address in Firebase first (unverified) must not get their account."""
+    family, teacher = _family(env), _teacher(env)
+    for email in (_email(family), _email(teacher)):
+        assert env.client.post("/login", json={"id_token": f"attacker|{email}"}).status_code == 401
+    assert env.client.post("/login-teacher", json={"id_token": f"attacker|{_email(teacher)}"}).status_code == 401
+    r = env.client.post("/login", json={"id_token": f"other-device|{_email(family)}|verified"})
+    assert r.status_code == 200 and r.json["user_id"] == family  # a verified address may still log in
+    r = env.client.post("/login-teacher", json={"id_token": f"{teacher}|{_email(teacher)}"})
+    assert r.status_code == 200 and r.json["user_id"] == teacher  # the row's own uid needs no verification
+
+
+def test_signup_takes_the_email_from_the_login_not_the_body(env):
+    uid = env.new_id()
+    with session_scope() as s:
+        before = s.scalar(select(func.count()).select_from(Teacher).where(Teacher.user_id == uid))
+    r = env.client.post("/signup-teacher", json={"id_token": f"{uid}|{_email(uid)}", "firstname": "A", "lastname": "B",
+                                                "email": "victim@example.test", "phone": "1"})
+    with session_scope() as s:
+        email = s.scalar(select(Teacher.email).where(Teacher.user_id == uid))
+    assert before == 0 and r.status_code == 200 and email == _email(uid)
 
 
 def test_login_unknown_user_401(env):
@@ -451,12 +474,12 @@ def test_login_parent_and_learner_gets_parent_token_unless_asked(env):
     family = _family(env)
     uid = env.new_id()
     _own_signup(env, uid, family, verified=True)
-    r = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}"})
+    r = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}|verified"})  # verified: may use the family row
     assert r.json["kinds"] == ["student_parent", "learner"] and r.json["user_id"] == family
     assert "kind" not in jwt.decode(r.json["token"], SECRET, algorithms=["HS256"])
     kurs_token = jwt.decode(r.json["kurs_token"], SECRET, algorithms=["HS256"])  # learner token alongside
     assert kurs_token["kind"] == "learner" and kurs_token["user_id"] == uid
-    r = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}", "as": "learner"})
+    r = env.client.post("/login", json={"id_token": f"{uid}|{_email(family)}|verified", "as": "learner"})
     assert r.json["user_id"] == uid and jwt.decode(r.json["token"], SECRET, algorithms=["HS256"])["kind"] == "learner"
 
 

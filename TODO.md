@@ -17,7 +17,6 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 - [ ] `/request-new-teacher` lets a parent request any teacher id, including retired or frozen ones, and every request emails the teacher and the admin. Decide whether to allow only active teachers.
 - [ ] `/upload-review` now needs an accepted, non-hidden link (`get_teacher_for_student`). A family whose link was hidden can no longer review that teacher. Confirm that this is intended.
 
-- [ ] `/login` and `/login-teacher` (`server/server_routes/authentication.py`) pick the parent or teacher account by the Firebase token's email and never check `email_verified`. Anyone who creates a Firebase user with an address before its owner does gets that family's or teacher's token. Not enforced now, because today's tutoring parents likely never verified. Consider a verification step (for example, verify on first login, then require it). `/kurs/signup` already requires a verified email before it auto-links to a family.
 - [ ] Teacher qualification quiz (`/quiz`) is graded in the browser: `/get-quiz` needs no login and sends the correct options, and `/submit-quiz` stores whatever score the client reports. Grade on the server and require a teacher login. (Found 2026-12-23 in the quiz research inventory.)
 
 ## Tooling
