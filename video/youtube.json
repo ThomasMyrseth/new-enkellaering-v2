@@ -180,6 +180,96 @@
       "id": "BbsOzrotLdQ",
       "in_playlist": true,
       "linked": true
+    },
+    "scenes/1p/prosentpoeng-og-promille/endring_i_prosentpoeng.py": {
+      "class": "EndringIProsentpoeng",
+      "subject": "1p",
+      "rule": "endring-i-prosentpoeng",
+      "topic_file": "server/knowledge_base/1p/prosent/prosentpoeng-og-promille.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "Xoj-6kvWn6Q"
+    },
+    "scenes/1p/omvendt-proporsjonale-storrelser/omvendt_proporsjonale_storrelser.py": {
+      "class": "OmvendtProporsjonale",
+      "subject": "1p",
+      "rule": "omvendt-proporsjonale-storrelser",
+      "topic_file": "server/knowledge_base/1p/proporsjonalitet/omvendt-proporsjonale-storrelser.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "7wsSytajcik"
+    },
+    "scenes/1p/sammensatte-maleenheter/massetetthet.py": {
+      "class": "Massetetthet",
+      "subject": "1p",
+      "rule": "massetetthet",
+      "topic_file": "server/knowledge_base/1p/maleenheter/sammensatte-maleenheter.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "R-rimNPjdRU"
+    },
+    "scenes/1t/identitet-og-likning/identitet.py": {
+      "class": "Identitet",
+      "subject": "1t",
+      "rule": "identitet",
+      "topic_file": "server/knowledge_base/1t/algebra/identitet-og-likning.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "-0NONxgBH6M"
+    },
+    "scenes/1t/identitet-og-likning/like_polynomer.py": {
+      "class": "LikePolynomer",
+      "subject": "1t",
+      "rule": "like-polynomer",
+      "topic_file": "server/knowledge_base/1t/algebra/identitet-og-likning.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "2fa-52iqf2I"
+    },
+    "scenes/1t/likningssystemer/innsettingsmetoden.py": {
+      "class": "Innsettingsmetoden",
+      "subject": "1t",
+      "rule": "innsettingsmetoden",
+      "topic_file": "server/knowledge_base/1t/likninger-og-ulikheter/likningssystemer.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "q8alTL7fJ4U"
+    },
+    "scenes/1t/polynomdivisjon/divisjon_med_rest.py": {
+      "class": "DivisjonMedRest",
+      "subject": "1t",
+      "rule": "divisjon-med-rest",
+      "topic_file": "server/knowledge_base/1t/polynomdivisjon/polynomdivisjon.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "ELuzZpJeCwE"
+    },
+    "scenes/1t/polynomdivisjon/faktorsetningen.py": {
+      "class": "Faktorsetningen",
+      "subject": "1t",
+      "rule": "faktorsetningen",
+      "topic_file": "server/knowledge_base/1t/polynomdivisjon/polynomdivisjon.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "ZAU02o7r7fM"
+    },
+    "scenes/1t/andregradsfunksjoner/nullpunktform.py": {
+      "class": "Nullpunktform",
+      "subject": "1t",
+      "rule": "nullpunktform",
+      "topic_file": "server/knowledge_base/1t/funksjoner/andregradsfunksjoner.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "cY1MzFkagGo"
+    },
+    "scenes/1t/rasjonale-funksjoner/vertikal_asymptote.py": {
+      "class": "VertikalAsymptote",
+      "subject": "1t",
+      "rule": "vertikal-asymptote",
+      "topic_file": "server/knowledge_base/1t/funksjoner/rasjonale-funksjoner.md",
+      "status": "private",
+      "uploaded": "2026-12-24",
+      "id": "pwQWlrwiz0M"
     }
   },
   "channel": {
