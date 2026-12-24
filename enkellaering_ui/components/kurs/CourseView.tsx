@@ -9,13 +9,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Bar, Card, Crumbs, Dots, Gate, TAP, YELLOW, muted, useKursSession } from "@/components/kurs/ui";
 import { kursApi, kursErrorText, lessonHref, repeatReason, shortName, subjectLabel } from "@/lib/kurs";
+import { Markdown } from "@/components/pensum/Markdown";
 import { cn } from "@/lib/utils";
 import type { KursCourse, RepeatItem } from "@/types/kurs";
 
 export type CourseOutline = {
     id: string;
     name: string;
-    chapters: { id: string; title: string; topics: { id: string; title: string; videos: number }[] }[];
+    chapters: { id: string; title: string; intro_md: string; aims: string[]; topics: { id: string; title: string; videos: number }[] }[];
 };
 
 export function RepeatList({ items, withSubject = false }: { items: RepeatItem[]; withSubject?: boolean }) {
@@ -159,6 +160,25 @@ export function CourseView({ course }: { course: CourseOutline }) {
                                                 </Link>
                                             );
                                         })}
+                                        {(ch.intro_md || ch.aims.length > 0) && (
+                                            <div className="flex flex-col gap-3 border-t border-stone-200 px-4 py-3 dark:border-stone-800 xl:px-6 xl:py-4">
+                                                {ch.intro_md && <Markdown className="text-stone-700 dark:text-stone-300">{ch.intro_md}</Markdown>}
+                                                {ch.aims.length > 0 && (
+                                                    <div className="flex flex-col gap-2">
+                                                        <span className={cn("text-xs font-semibold uppercase tracking-wide", muted)}>
+                                                            Kompetansemål
+                                                        </span>
+                                                        <ul className="flex flex-col gap-2">
+                                                            {ch.aims.map((aim, i) => (
+                                                                <li key={i} className="border-l-2 border-stone-300 pl-3 text-sm dark:border-stone-700">
+                                                                    «{aim}»
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
                                     </AccordionContent>
                                 </AccordionItem>
                             );

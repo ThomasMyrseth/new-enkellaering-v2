@@ -30,7 +30,8 @@ export default async function LessonPage({ params }: { params: Params }) {
             <LessonView
                 subject={{ id: subject.id, name: subject.name }}
                 chapter={{ id: chapter.id, title: chapter.title }}
-                topic={{ id: topic.id, title: topic.title, rules: topic.rules, rules_md: topic.rules_md }}
+                topic={{ id: topic.id, title: topic.title, rules: topic.rules, rules_md: topic.rules_md, intro_md: topic.intro_md, key_points_md: topic.key_points_md }}
+                figures={chapter.figures}
             />
         </KursShell>
     );

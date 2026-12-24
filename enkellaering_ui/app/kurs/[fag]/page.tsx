@@ -19,6 +19,8 @@ async function outline(fag: string): Promise<CourseOutline | null> {
         chapters: subject.chapters.map((c, i) => ({
             id: c.id,
             title: c.title,
+            intro_md: full[i]?.chapter.intro_md ?? "",
+            aims: full[i]?.chapter.aims ?? [],
             topics: c.topics.map((t) => ({
                 id: t.id,
                 title: t.title,
