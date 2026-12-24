@@ -127,6 +127,7 @@ Når alle utfall er like sannsynlige, er sannsynligheten antall gunstige delt p�
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: addisjonssetningen, komplementsetningen, uniform-modell
 
 #### a)
 I en klasse med 25 elever har 9 valgt fransk og 12 valgt fysikk. 4 elever har valgt begge. Bestem sannsynligheten for at en tilfeldig valgt elev verken har valgt fransk eller fysikk.
@@ -138,6 +139,9 @@ Finn hvor mange som har valgt minst ett av fagene med addisjonssetningen.
 Minst ett av fagene: $9 + 12 - 4 = 17$. Verken fransk eller fysikk: $25 - 17 = 8$.
 $$P = \frac{8}{25} = 0{,}32$$
 
+##### Svar
+tall: 0,32
+
 ### eksamen-2: Positiv test, er personen syk?
 - eksamen: S1 høst 2024
 - dato: 2024-11-14
@@ -147,6 +151,7 @@ $$P = \frac{8}{25} = 0{,}32$$
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: betinget-sannsynlighet-og-bayes-setning
 
 #### a)
 En hurtigtest for en sykdom har disse egenskapene:
@@ -163,9 +168,13 @@ $$P(\text{positiv}) = 0{,}02 \cdot 0{,}95 + 0{,}98 \cdot 0{,}03 = 0{,}019 + 0{,}
 $$P(\text{syk} \mid \text{positiv}) = \frac{0{,}019}{0{,}0484} \approx 0{,}39$$
 Bare omtrent 39 % av dem som tester positivt, er syke, fordi sykdommen er sjelden.
 
+##### Svar
+tall: 0,39 ± 0,005
+
 ## Øvingsoppgaver
 ### oving-1: Terningkast
 - nivå: lett
+- regel: uniform-modell
 
 #### a)
 Du kaster én terning. Hva er sannsynligheten for minst 5 øyne?
@@ -177,8 +186,12 @@ Hvilke utfall er gunstige?
 Gunstige utfall er 5 og 6:
 $$P = \frac{2}{6} = \frac{1}{3}$$
 
+##### Svar
+uttrykk: 1/3
+
 ### oving-2: Sum av to terninger
 - nivå: middels
+- regel: uniform-modell
 
 #### a)
 Du kaster to terninger. Hva er sannsynligheten for at summen blir 8?
@@ -190,8 +203,12 @@ Det er $6 \cdot 6 = 36$ like sannsynlige utfall. Tell parene med sum 8.
 Parene er $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$ og $(6,2)$:
 $$P = \frac{5}{36}$$
 
+##### Svar
+uttrykk: 5/36
+
 ### oving-3: Minst én sekser
 - nivå: vanskelig
+- regel: komplementsetningen, produktsetningen
 
 #### a)
 Du kaster en terning fire ganger. Hva er sannsynligheten for minst én sekser? Er det over eller under 50 %?
@@ -202,3 +219,105 @@ Bruk komplementet: ingen seksere på fire kast.
 ##### Løsning
 $$P = 1 - \left(\frac{5}{6}\right)^4 = 1 - \frac{625}{1296} = \frac{671}{1296} \approx 0{,}518$$
 Sannsynligheten er litt over 50 %.
+
+##### Svar
+uttrykk: 671/1296
+
+## Flervalg
+### flervalg-1
+- regel: uniform-modell
+
+Du kaster to terninger. Hva er sannsynligheten for at summen blir 7?
+
+- [x] $\frac{1}{6}$
+  Riktig. Av de 36 like sannsynlige parene gir 6 summen 7: $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ og $(6,1)$. $\frac{6}{36} = \frac{1}{6}$.
+- [ ] $\frac{1}{11}$
+  Summene 2–12 er ikke like sannsynlige. Sum 7 kan oppstå på flere måter enn sum 2. Tell parene blant de 36 utfallene.
+- [ ] $\frac{1}{12}$
+  Du har talt $(3,4)$ og $(4,3)$ som samme utfall. Terningene er to ulike terninger, så de er to utfall.
+- [ ] $\frac{1}{36}$
+  Det er sannsynligheten for ett bestemt par. Seks par gir summen 7.
+
+### flervalg-2
+- regel: komplementsetningen
+
+$X$ er antall seksere på 5 terningkast. Hva er komplementet til hendelsen «minst 2 seksere»?
+
+- [x] Høyst 1 sekser, altså 0 eller 1
+  Riktig. Mulige verdier er 0–5. Stryker du 2, 3, 4 og 5, står 0 og 1 igjen.
+- [ ] Høyst 2 seksere
+  Da tar du med 2, som hører til «minst 2». Komplementet er det som er igjen: 0 eller 1.
+- [ ] Nøyaktig 1 sekser
+  Du har glemt 0 seksere. Den verdien hører heller ikke til «minst 2».
+- [ ] Mer enn 2 seksere
+  Det er en del av hendelsen selv, ikke komplementet. Komplementet er verdiene som ikke er med: 0 og 1.
+
+### flervalg-3
+- regel: komplementsetningen, produktsetningen
+
+En bedrift har tre leverandører. Hver av dem er forsinket med sannsynlighet 0,1, uavhengig av hverandre. Hva er sannsynligheten for at minst én er forsinket?
+
+- [x] $1 - 0{,}9^3 = 0{,}271$
+  Riktig. $P(\text{ingen forsinket}) = 0{,}9^3 = 0{,}729$, så $P(\text{minst én}) = 1 - 0{,}729$.
+- [ ] $0{,}3$
+  Du har lagt sammen $0{,}1 + 0{,}1 + 0{,}1$. Da telles tilfellene med flere forsinkelser flere ganger. Bruk komplementet.
+- [ ] $0{,}001$
+  $0{,}1^3$ er sannsynligheten for at alle tre er forsinket, ikke minst én.
+- [ ] $0{,}729$
+  Det er sannsynligheten for at ingen er forsinket. Du må trekke den fra 1.
+
+### flervalg-4
+- regel: addisjonssetningen
+
+$P(A) = 0{,}5$, $P(B) = 0{,}4$ og $P(A \cap B) = 0{,}2$. Hva er $P(A \cup B)$?
+
+- [x] $0{,}7$
+  Riktig. $P(A \cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$.
+- [ ] $0{,}9$
+  Du har glemt å trekke fra overlappet. Da telles utfallene i $A \cap B$ to ganger.
+- [ ] $0{,}5$
+  Du har trukket fra overlappet to ganger. Det skal trekkes fra én gang: $0{,}9 - 0{,}2$.
+- [ ] $0{,}2$
+  Det er $P(A \cap B)$, at begge skjer. $A \cup B$ betyr at minst én av dem skjer.
+
+### flervalg-5
+- regel: produktsetningen
+
+$A$ og $B$ er uavhengige, med $P(A) = 0{,}6$ og $P(B) = 0{,}5$. Hva er $P(A \cap B)$?
+
+- [x] $0{,}3$
+  Riktig. For uavhengige hendelser er $P(A \cap B) = 0{,}6 \cdot 0{,}5 = 0{,}3$.
+- [ ] $1{,}1$
+  Du har lagt sammen. En sannsynlighet kan aldri være over 1. For at begge skal skje, ganger du.
+- [ ] $0{,}8$
+  Det er $P(A \cup B) = 0{,}6 + 0{,}5 - 0{,}3$, at minst én skjer. $A \cap B$ betyr at begge skjer.
+- [ ] $0{,}1$
+  Du har trukket fra. Produktsetningen sier at du ganger sannsynlighetene.
+
+### flervalg-6
+- regel: produktsetningen
+
+Av 10 kort er 4 røde. Du trekker 2 kort uten tilbakelegging. Hva er sannsynligheten for at begge er røde?
+
+- [x] $\frac{2}{15}$
+  Riktig. $P(\text{rød}) \cdot P(\text{rød} \mid \text{rød}) = \frac{4}{10} \cdot \frac{3}{9} = \frac{12}{90} = \frac{2}{15}$.
+- [ ] $\frac{4}{25}$
+  $\frac{4}{10} \cdot \frac{4}{10}$ gjelder med tilbakelegging. Her er trekkene avhengige, så bruk $P(A) \cdot P(B \mid A)$.
+- [ ] $\frac{3}{25}$
+  Du har gjort telleren én mindre, men ikke nevneren. Etter første trekk er det 9 kort igjen: $\frac{3}{9}$.
+- [ ] $\frac{7}{10}$
+  Du har lagt sammen $\frac{4}{10} + \frac{3}{10}$. For at begge skal skje, ganger du.
+
+### flervalg-7
+- regel: betinget-sannsynlighet-og-bayes-setning
+
+20 % av kundene i en butikk er medlemmer. Av medlemmene kjøper 50 % premium, og av de andre kjøper 10 % premium. En tilfeldig kunde kjøper premium. Hva er sannsynligheten for at kunden er medlem?
+
+- [x] $\frac{5}{9} \approx 0{,}56$
+  Riktig. $P(\text{premium}) = 0{,}2 \cdot 0{,}5 + 0{,}8 \cdot 0{,}1 = 0{,}18$, og $P(\text{medlem} \mid \text{premium}) = \frac{0{,}10}{0{,}18} = \frac{5}{9}$.
+- [ ] $0{,}5$
+  Det er $P(\text{premium} \mid \text{medlem})$. Oppgaven spør om $P(\text{medlem} \mid \text{premium})$.
+- [ ] $0{,}1$
+  Det er $P(\text{medlem} \cap \text{premium})$. Du må dele på $P(\text{premium}) = 0{,}18$.
+- [ ] $0{,}18$
+  Det er $P(\text{premium})$ for en tilfeldig kunde. Den står i nevneren i Bayes' setning.

@@ -19,18 +19,18 @@ type ApiFetchOptions = {
     method?: string;
     body?: unknown;
     auth?: boolean;
+    /** Sent instead of the stored `token`. */
+    token?: string | null;
     signal?: AbortSignal;
 };
 
 export async function apiFetch<T>(path: string, opts: ApiFetchOptions = {}): Promise<T> {
     const { method = "GET", body, auth = true, signal } = opts;
+    const bearer = opts.token !== undefined ? opts.token : getToken();
 
     const headers: Record<string, string> = {};
     if (body !== undefined) headers["Content-Type"] = "application/json";
-    if (auth) {
-        const token = getToken();
-        if (token) headers["Authorization"] = `Bearer ${token}`;
-    }
+    if (auth && bearer) headers["Authorization"] = `Bearer ${bearer}`;
 
     const response = await fetch(`${BASE_URL}${path}`, {
         method,
@@ -50,5 +50,6 @@ export async function apiFetch<T>(path: string, opts: ApiFetchOptions = {}): Pro
         throw new ApiError(message, response.status);
     }
 
+    if (response.status === 204) return undefined as T;
     return response.json() as Promise<T>;
 }

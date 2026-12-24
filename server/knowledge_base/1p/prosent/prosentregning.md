@@ -118,6 +118,7 @@ Prosent betyr hundredeler. Du bruker prosent til å finne en del av en helhet, t
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: prosentvis-endring, hvor-mange-prosent
 
 #### a)
 En kopp kaffe koster 25 kroner i kantina og 35 kroner på en kafé. Hvor mange prosent dyrere er kaffen på kafeen?
@@ -130,9 +131,13 @@ Forskjellen er $35 - 25 = 10$ kroner.
 $$\frac{10}{25} \cdot 100 = 0{,}4 \cdot 100 = 40$$
 Kaffen er 40 % dyrere på kafeen.
 
+##### Svar
+tall: 40
+
 ## Øvingsoppgaver
 ### oving-1: Rabatt på en jakke
 - nivå: lett
+- regel: prosentdel
 
 #### a)
 En jakke koster 1200 kroner. Butikken gir 35 % rabatt. Hva blir den nye prisen?
@@ -144,8 +149,12 @@ Med 35 % rabatt betaler du 65 % av prisen.
 $$1200 \cdot 0{,}65 = 780$$
 Jakken koster 780 kroner.
 
+##### Svar
+tall: 780
+
 ### oving-2: Finn merverdiavgiften
 - nivå: middels
+- regel: pris-med-merverdiavgift
 
 #### a)
 En sykkel koster 9000 kroner med 25 % merverdiavgift. Hvor mye av prisen er merverdiavgift?
@@ -156,3 +165,91 @@ Prisen med mva er 125 % av prisen uten mva. Del på $1{,}25$.
 ##### Løsning
 $$\text{pris uten mva} = \frac{9000}{1{,}25} = 7200$$
 Merverdiavgiften er $9000 - 7200 = 1800$ kroner.
+
+##### Svar
+tall: 1800
+
+## Flervalg
+### flervalg-1
+- regel: prosentdel
+
+En genser koster 450 kroner. Hvor mye er 6 % av prisen?
+
+- [x] 27 kroner
+  Riktig. $\frac{6}{100} \cdot 450 = 0{,}06 \cdot 450 = 27$.
+- [ ] 2700 kroner
+  Du har ganget med 6 i stedet for $0{,}06$. Del prosenten på 100 først.
+- [ ] 270 kroner
+  Du har ganget med $0{,}6$, som er 60 %. 6 % er $0{,}06$.
+- [ ] 75 kroner
+  Du har delt prisen på 6. Prosent betyr hundredeler, så du skal gange med $\frac{6}{100}$.
+
+### flervalg-2
+- regel: hvor-mange-prosent
+
+18 av 24 elever i en klasse har sykkel. Hvor mange prosent har sykkel?
+
+- [x] 75 %
+  Riktig. $\frac{18}{24} \cdot 100 = 0{,}75 \cdot 100 = 75$.
+- [ ] 133 %
+  Du har delt helheten på delen. Delen skal stå i telleren: $\frac{18}{24}$. Over 100 % kan ikke stemme her.
+- [ ] 6 %
+  6 er antallet uten sykkel, ikke en prosent. Del delen på helheten og gang med 100.
+- [ ] 25 %
+  25 % er andelen som ikke har sykkel, $\frac{6}{24} \cdot 100$. Spørsmålet gjelder dem som har sykkel.
+
+### flervalg-3
+- regel: prosentvis-endring
+
+Prisen på en pizza øker fra 80 kroner til 100 kroner. Hvor mange prosent øker prisen?
+
+- [x] 25 %
+  Riktig. $\frac{100 - 80}{80} \cdot 100 = \frac{20}{80} \cdot 100 = 25$.
+- [ ] 20 %
+  Du har delt på den nye prisen. Grunnlaget er den gamle prisen, 80 kroner.
+- [ ] 125 %
+  Du har regnet $\frac{100}{80} \cdot 100$. Det betyr at ny pris er 125 % av den gamle, altså en økning på 25 %.
+- [ ] $0{,}25$ %
+  Du har glemt å gange med 100. $\frac{20}{80} = 0{,}25$, som er 25 %.
+
+### flervalg-4
+- regel: prosentvis-endring
+
+En sykkel blir satt ned fra 250 kroner til 200 kroner. Hvor mange prosent er den satt ned?
+
+- [x] 20 %
+  Riktig. $\frac{250 - 200}{250} \cdot 100 = \frac{50}{250} \cdot 100 = 20$.
+- [ ] 25 %
+  Du har delt på den nye prisen, $\frac{50}{200}$. Grunnlaget er den gamle prisen, 250 kroner.
+- [ ] 50 %
+  50 er nedgangen i kroner, ikke i prosent. Del den på den gamle prisen.
+- [ ] 80 %
+  Den nye prisen er 80 % av den gamle. Nedgangen er $100 - 80 = 20$ %.
+
+### flervalg-5
+- regel: pris-med-merverdiavgift
+
+En vare koster 800 kroner uten merverdiavgift. Hva koster den med 25 % mva?
+
+- [x] 1000 kroner
+  Riktig. $1{,}25 \cdot 800 = 1000$.
+- [ ] 200 kroner
+  Det er bare merverdiavgiften, $0{,}25 \cdot 800$. Prisen med mva er $800 + 200$.
+- [ ] 600 kroner
+  Du har trukket fra mva. Merverdiavgiften kommer i tillegg til prisen.
+- [ ] 825 kroner
+  Du har lagt til 25 kroner i stedet for 25 %. 25 % av 800 er 200 kroner.
+
+### flervalg-6
+- regel: pris-med-merverdiavgift
+
+En vare koster 1250 kroner med 25 % mva. Hvor mye av prisen er merverdiavgift?
+
+- [x] 250 kroner
+  Riktig. Prisen uten mva er $\frac{1250}{1{,}25} = 1000$, så mva er $1250 - 1000 = 250$ kroner.
+- [ ] $312{,}50$ kroner
+  Du har tatt 25 % av prisen med mva. Mva er 25 % av prisen uten mva, så del på $1{,}25$ først.
+- [ ] 1000 kroner
+  1000 kroner er prisen uten mva. Merverdiavgiften er forskjellen, $1250 - 1000$.
+- [ ] $937{,}50$ kroner
+  Du har regnet $1250 \cdot 0{,}75$. Å trekke fra 25 % av sluttprisen gir ikke prisen uten mva. Del på $1{,}25$.

@@ -107,6 +107,7 @@ I praktiske situasjoner er det ofte én størrelse som varierer, for eksempel ti
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 25
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: okning-per-enhet, fast-del-pluss-lik-okning, lose-for-x
 
 #### a)
 En dugnadsgjeng maler et langt gjerde. I dag er 12 m malt. De vil male like mange meter hver dag, og målet er at 60 m skal være malt etter 16 dager. Sett opp en modell for hvor mange meter som er malt etter $x$ dager.
@@ -118,6 +119,9 @@ Hvor mange meter skal males på 16 dager? Del på antall dager.
 De skal male $60 - 12 = 48$ m på 16 dager, altså $\frac{48}{16} = 3$ m per dag.
 $$L(x) = 3x + 12, \quad 0 \leq x \leq 16$$
 
+##### Svar
+uttrykk: 3x + 12
+
 #### b)
 Hvor mange dager tar det før 33 m er malt ifølge modellen?
 
@@ -128,9 +132,13 @@ Løs $L(x) = 33$.
 $$3x + 12 = 33 \quad\Rightarrow\quad 3x = 21 \quad\Rightarrow\quad x = 7$$
 Det tar 7 dager.
 
+##### Svar
+tall: 7
+
 ## Øvingsoppgaver
 ### oving-2: Taxiprisen
 - nivå: middels
+- regel: fast-del-pluss-lik-okning, lose-for-x
 
 #### a)
 En taxi har startpris 60 kroner og tar 18 kroner per kilometer. Lag en formel for prisen $P(x)$ for en tur på $x$ km. Hva koster 25 km, og hvor langt kan du kjøre for 600 kroner?
@@ -143,6 +151,11 @@ $$P(x) = 18x + 60$$
 $$P(25) = 18 \cdot 25 + 60 = 510$$
 $$18x + 60 = 600 \quad\Rightarrow\quad x = 30$$
 25 km koster 510 kroner, og for 600 kroner kan du kjøre 30 km.
+
+##### Svar
+[formel] uttrykk: 18x + 60
+[pris for 25 km] tall: 510
+[km for 600 kroner] tall: 30
 
 ### oving-3: Håndhilsninger
 - nivå: vanskelig
@@ -158,3 +171,106 @@ Hver av de $n$ personene hilser på $n - 1$ andre, men da er hver håndhilsning 
 $$H(n) = \frac{n(n - 1)}{2}$$
 Kontroll: $H(4) = \frac{4 \cdot 3}{2} = 6$. Med 10 personer:
 $$H(10) = \frac{10 \cdot 9}{2} = 45$$
+
+##### Svar
+[formel] uttrykk: n(n - 1)/2
+[10 personer] tall: 45
+
+## Flervalg
+### flervalg-1
+- regel: fast-del-pluss-lik-okning
+
+Et treningssenter tar 200 kroner i innmelding og 300 kroner per måned. Hvilken formel gir prisen $y$ for $x$ måneder?
+
+- [x] $y = 300x + 200$
+  Riktig. Månedsprisen 300 er økningen per enhet, og innmeldingen 200 er den faste delen.
+- [ ] $y = 200x + 300$
+  Du har byttet om $a$ og $b$. Innmeldingen betaler du én gang, så den er den faste delen $b$.
+- [ ] $y = 500x$
+  Du har lagt sammen innmelding og månedspris. Innmeldingen betales bare én gang, ikke hver måned.
+- [ ] $y = 300x$
+  Du har glemt den faste delen. Innmeldingen på 200 kroner kommer i tillegg.
+
+### flervalg-2
+- regel: fast-del-pluss-lik-okning
+
+Prisen for $x$ måneder på treningssenteret er $y = 300x + 200$. Hva koster ett år?
+
+- [x] 3800 kroner
+  Riktig. $300 \cdot 12 + 200 = 3600 + 200 = 3800$.
+- [ ] 6000 kroner
+  Du har ganget både månedsprisen og innmeldingen med 12. Innmeldingen betales bare én gang.
+- [ ] 3600 kroner
+  Du har glemt den faste delen. Legg til innmeldingen: $3600 + 200$.
+- [ ] 2700 kroner
+  Du har byttet om tallene og regnet $200 \cdot 12 + 300$. Månedsprisen er 300, og den ganges med 12.
+
+### flervalg-3
+- regel: okning-per-enhet
+
+En strømregning er 500 kroner ved 200 kWh og 800 kroner ved 400 kWh. Hva koster strømmen per kWh?
+
+- [x] $1{,}50$ kroner
+  Riktig. $a = \frac{800 - 500}{400 - 200} = \frac{300}{200} = 1{,}5$.
+- [ ] $2{,}50$ kroner
+  Du har regnet $\frac{500}{200}$. Da tar du med den faste delen. Del endringen i pris på endringen i kWh.
+- [ ] $2$ kroner
+  Du har regnet $\frac{800}{400}$. Da tar du med den faste delen. Bruk endringene: $\frac{300}{200}$.
+- [ ] Omtrent $0{,}67$ kroner
+  Du har byttet om teller og nevner. Pris per kWh er endring i kroner delt på endring i kWh: $\frac{300}{200}$.
+
+### flervalg-4
+- regel: okning-per-enhet, fast-del-pluss-lik-okning
+
+Strømmen koster $1{,}50$ kroner per kWh, og regningen er 500 kroner ved 200 kWh. Hvor stor er den faste delen?
+
+- [x] 200 kroner
+  Riktig. $500 - 1{,}5 \cdot 200 = 500 - 300 = 200$.
+- [ ] 300 kroner
+  Du har regnet $500 - 200$ og trukket kWh fra kroner. Trekk fra prisen for strømmen: $1{,}5 \cdot 200 = 300$ kroner.
+- [ ] 500 kroner
+  500 kroner er hele regningen. Den faste delen er det som er igjen når du trekker fra $1{,}5 \cdot 200$.
+- [ ] 1100 kroner
+  Du har lagt til i stedet for å trekke fra. Den faste delen er $500 - 1{,}5 \cdot 200$.
+
+### flervalg-5
+- regel: lose-for-x
+
+Et mobilabonnement koster 100 kroner per måned pluss 20 kroner per GB. Hvor mange GB kan du bruke for 300 kroner?
+
+- [x] 10 GB
+  Riktig. $20x + 100 = 300$ gir $x = \frac{300 - 100}{20} = \frac{200}{20} = 10$.
+- [ ] 15 GB
+  Du har regnet $\frac{300}{20}$ og glemt den faste delen. Trekk fra 100 kroner først.
+- [ ] $-85$ GB
+  Du har delt før du trakk fra: $\frac{300}{20} - 100$. Trekk alltid fra den faste delen først.
+- [ ] 20 GB
+  Du har lagt til den faste delen: $\frac{300 + 100}{20}$. Den faste delen skal trekkes fra.
+
+### flervalg-6
+- regel: lose-for-x
+
+En taxi koster 50 kroner i startpris og 15 kroner per km. Hvor langt kan du kjøre for 500 kroner?
+
+- [x] 30 km
+  Riktig. $15x + 50 = 500$ gir $x = \frac{500 - 50}{15} = \frac{450}{15} = 30$.
+- [ ] Omtrent 33,3 km
+  Du har regnet $\frac{500}{15}$ og glemt startprisen. Trekk fra 50 kroner først.
+- [ ] Omtrent 36,7 km
+  Du har lagt til startprisen: $\frac{550}{15}$. Startprisen skal trekkes fra: $\frac{500 - 50}{15}$.
+- [ ] 450 km
+  Du har trukket fra startprisen, men glemt å dele på prisen per km: $\frac{450}{15} = 30$.
+
+### flervalg-7
+- regel: okning-per-enhet
+
+Å leie en båt i 2 timer koster 700 kroner. 5 timer koster 1300 kroner. Hva er prisen per time?
+
+- [x] 200 kroner
+  Riktig. $a = \frac{1300 - 700}{5 - 2} = \frac{600}{3} = 200$.
+- [ ] 260 kroner
+  Du har regnet $\frac{1300}{5}$. Da tar du med den faste delen. Del endringen i pris på endringen i timer.
+- [ ] 350 kroner
+  Du har regnet $\frac{700}{2}$. Da tar du med den faste delen. Bruk endringene: $\frac{600}{3}$.
+- [ ] $-200$ kroner
+  Du har trukket fra i ulik rekkefølge: $\frac{700 - 1300}{5 - 2}$. Starter du med 1300 i telleren, starter du med 5 i nevneren.

@@ -85,6 +85,7 @@ Et sammensatt regneuttrykk beskriver en situasjon med flere regneoperasjoner i e
 ## Øvingsoppgaver
 ### oving-3: Kinotur
 - nivå: middels
+- regel: pris-for-flere-varer
 
 #### a)
 4 barn og 2 voksne skal på kino. En barnebillett koster 90 kr, og en voksenbillett koster 130 kr. Hvert barn får popkorn til 45 kr. Skriv ett regneuttrykk for hva kinoturen koster, og regn ut.
@@ -96,8 +97,12 @@ Regn ut hver del for seg: barnebilletter, voksenbilletter og popkorn.
 $$4 \cdot 90 + 2 \cdot 130 + 4 \cdot 45 = 360 + 260 + 180 = 800$$
 Kinoturen koster 800 kr. Et annet riktig uttrykk er $4 \cdot (90 + 45) + 2 \cdot 130$.
 
+##### Svar
+[kinoturen (kr)] tall: 800
+
 ### oving-4: Lag en fortelling
 - nivå: vanskelig
+- regel: felles-utgift-delt-likt
 
 #### a)
 Skriv en tekstoppgave som passer til uttrykket $(250 - 3 \cdot 45) : 5$, og regn ut svaret.
@@ -110,6 +115,9 @@ Eksempel: «Klassen har 250 kr. De kjøper 3 baller til 45 kr per ball. Resten d
 $$(250 - 3 \cdot 45) : 5 = (250 - 135) : 5 = 115 : 5 = 23$$
 Hver gruppe får 23 kr.
 
+##### Svar
+tall: 23
+
 #### b)
 Sett inn parenteser slik at $6 + 4 \cdot 5 - 2 = 30$ blir riktig.
 
@@ -118,3 +126,102 @@ Prøv å få $10$ på den ene siden av gangetegnet og $3$ på den andre.
 
 ##### Løsning
 $$(6 + 4) \cdot (5 - 2) = 10 \cdot 3 = 30$$
+
+## Flervalg
+### flervalg-1
+- regel: pris-for-flere-varer
+
+Du kjøper $3$ boller til $25$ kr og $2$ brus til $15$ kr. Hva koster det?
+
+- [x] $105$ kr
+  Riktig. $3 \cdot 25 + 2 \cdot 15 = 75 + 30 = 105$.
+- [ ] $200$ kr
+  Du har regnet $(3 + 2) \cdot (25 + 15)$. Da betaler du for $5$ boller og $5$ brus.
+- [ ] $45$ kr
+  Du har lagt sammen alle tallene. Antallet skal ganges med stykkprisen for hver vare.
+- [ ] $40$ kr
+  Du har lagt sammen bare prisene. Da har du kjøpt én bolle og én brus.
+
+### flervalg-2
+- regel: pris-for-flere-varer
+
+Du kjøper $5$ blyanter til $8$ kr og $2$ viskelær til $12$ kr. Hvilket uttrykk viser hva det koster?
+
+- [x] $5 \cdot 8 + 2 \cdot 12$
+  Riktig. Antall ganger stykkpris for hver vare: $40 + 24 = 64$ kr.
+- [ ] $(5 + 2) \cdot (8 + 12)$
+  Her betaler du for $7$ blyanter og $7$ viskelær: $140$ kr. Regn ut hver vare for seg.
+- [ ] $5 \cdot (8 + 2) \cdot 12$
+  Her blandes antall og pris: $600$ kr. Gang hvert antall med sin egen pris.
+- [ ] $5 + 8 + 2 + 12$
+  Her legges antall og priser sammen: $27$. Antallet skal ganges med stykkprisen.
+
+### flervalg-3
+- regel: pris-for-flere-varer
+
+$4$ barn får hver en kinobillett til $90$ kr og popkorn til $45$ kr. Hvilket uttrykk viser hva det koster?
+
+- [x] $4 \cdot (90 + 45)$
+  Riktig. Hvert barn koster $90 + 45 = 135$ kr, og $4 \cdot 135 = 540$ kr.
+- [ ] $4 \cdot 90 + 45$
+  Uten parentes får bare ett barn popkorn: $360 + 45 = 405$ kr.
+- [ ] $4 \cdot 45 + 90$
+  Her får bare ett barn kinobillett: $180 + 90 = 270$ kr.
+- [ ] $4 + 90 + 45$
+  Her legges antallet til prisene: $139$. Fire barn betyr at prisen for ett barn ganges med $4$.
+
+### flervalg-4
+- regel: felles-utgift-delt-likt
+
+Fire venner kjøper pizza for $120$ kr og brus for $80$ kr. De deler regningen likt. Hvilket uttrykk viser hva hver betaler?
+
+- [x] $(120 + 80) : 4$
+  Riktig. Legg sammen først, og del så: $200 : 4 = 50$ kr.
+- [ ] $120 + 80 : 4$
+  Uten parentes deles bare brusen: $120 + 20 = 140$ kr. Pizzaen skal også deles.
+- [ ] $120 : 4 + 80$
+  Her deles bare pizzaen: $30 + 80 = 110$ kr. Brusen skal også deles.
+- [ ] $(120 + 80) \cdot 4$
+  Her ganges summen med $4$: $800$ kr. Når regningen deles likt, deler du på $4$.
+
+### flervalg-5
+- regel: felles-utgift-delt-likt
+
+Fem venner leier en hytte for $1\,500$ kr og kjøper mat for $500$ kr. De deler likt. Hvor mye betaler hver?
+
+- [x] $400$ kr
+  Riktig. $(1\,500 + 500) : 5 = 2\,000 : 5 = 400$. Kontroll: $5 \cdot 400 = 2\,000$.
+- [ ] $1\,600$ kr
+  Du har delt bare maten: $1\,500 + 500 : 5$. Sett parentes rundt summen før du deler.
+- [ ] $2\,000$ kr
+  Det er hele regningen. Del på $5$ venner: $400$ kr.
+- [ ] $800$ kr
+  Du har delt bare hytta: $1\,500 : 5 + 500$. Hele summen skal deles.
+
+### flervalg-6
+- regel: felles-utgift-delt-likt
+
+Regn ut $(250 - 3 \cdot 45) : 5$.
+
+- [x] $23$
+  Riktig. I parentesen ganger du først: $3 \cdot 45 = 135$ og $250 - 135 = 115$. Så $115 : 5 = 23$.
+- [ ] $223$
+  Du har delt bare $135$ på $5$. Parentesen gjør at hele $250 - 135$ skal deles.
+- [ ] $115$
+  Du har regnet ut parentesen, men glemt å dele på $5$.
+- [ ] $2\,223$
+  Du har regnet $250 - 3 = 247$ først. Inne i parentesen kommer ganging før minus.
+
+### flervalg-7
+- regel: felles-utgift-delt-likt
+
+Hvor må parentesene stå for at $6 + 4 \cdot 5 - 2$ skal bli $30$?
+
+- [x] $(6 + 4) \cdot (5 - 2)$
+  Riktig. $10 \cdot 3 = 30$.
+- [ ] $(6 + 4) \cdot 5 - 2$
+  Her blir det $10 \cdot 5 - 2 = 48$. Du trenger parentes rundt $5 - 2$ også.
+- [ ] $6 + 4 \cdot (5 - 2)$
+  Her blir det $6 + 4 \cdot 3 = 18$. Du trenger parentes rundt $6 + 4$ også.
+- [ ] $6 + (4 \cdot 5) - 2$
+  Denne parentesen endrer ingenting, for ganging kommer først uansett: $6 + 20 - 2 = 24$.

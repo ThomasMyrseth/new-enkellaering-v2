@@ -118,6 +118,7 @@ En logaritme svarer på spørsmålet «hvilken eksponent må grunntallet ha for 
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: definisjonen-av-logaritmen, andre-grunntall, rot-som-potens, logaritmereglene
 
 #### a)
 Sorter uttrykkene i stigende rekkefølge. Husk å begrunne svaret.
@@ -145,9 +146,13 @@ Del opp hvert ledd med logaritmereglene før du samler like ledd. Husk at $\lg 1
 $$\lg\left(a^2 b\right) - \lg\frac{a}{b^2} + \lg(10b) = \left(2\lg a + \lg b\right) - \left(\lg a - 2\lg b\right) + \left(1 + \lg b\right)$$
 $$= \lg a + 4\lg b + 1$$
 
+##### Svar
+uttrykk: lg(a) + 4lg(b) + 1
+
 ## Øvingsoppgaver
 ### oving-1: Forenkle potenser og logaritmer
 - nivå: lett
+- regel: definisjonen-av-logaritmen, potensregler, rot-som-potens
 
 #### a)
 Regn ut $$\ln e^3 + \ln\frac{1}{e}$$
@@ -158,6 +163,9 @@ Skriv $\frac{1}{e}$ som $e^{-1}$, og bruk $\ln e^x = x$.
 ##### Løsning
 $$\ln e^3 + \ln e^{-1} = 3 + (-1) = 2$$
 
+##### Svar
+tall: 2
+
 #### b)
 Skriv som én potens av $a$ ($a > 0$): $$\frac{a^3 \cdot a^{-1}}{\sqrt{a}}$$
 
@@ -166,3 +174,91 @@ Skriv $\sqrt{a} = a^{\frac{1}{2}}$ og legg sammen eksponentene.
 
 ##### Løsning
 $$\frac{a^3 \cdot a^{-1}}{a^{\frac{1}{2}}} = a^{3 - 1 - \frac{1}{2}} = a^{\frac{3}{2}}$$
+
+##### Svar
+uttrykk: a^(3/2)
+
+## Flervalg
+### flervalg-1
+- regel: potensregler
+
+Skriv som én potens av $a$ ($a > 0$): $$\frac{\left(a^3\right)^2 \cdot a^4}{a^5}$$
+
+- [x] $a^5$
+  Riktig. $\left(a^3\right)^2 = a^6$, så uttrykket er $a^{6 + 4 - 5} = a^5$.
+- [ ] $a^4$
+  Du har lagt sammen eksponentene i $\left(a^3\right)^2$. En potens av en potens gir produktet: $\left(a^3\right)^2 = a^{3 \cdot 2} = a^6$.
+- [ ] $a^{19}$
+  Du har ganget eksponentene i $a^6 \cdot a^4$. Når du ganger potenser med samme grunntall, legger du sammen eksponentene: $a^{6 + 4} = a^{10}$.
+- [ ] $a^2$
+  Du har delt eksponentene i brøken. Når du deler potenser, trekker du fra: $\frac{a^{10}}{a^5} = a^{10 - 5} = a^5$.
+
+### flervalg-2
+- regel: rot-som-potens
+
+Skriv som én potens av $a$ ($a > 0$): $$\sqrt[3]{a^2} \cdot \sqrt{a}$$
+
+- [x] $a^{\frac{7}{6}}$
+  Riktig. $\sqrt[3]{a^2} = a^{\frac{2}{3}}$ og $\sqrt{a} = a^{\frac{1}{2}}$, så produktet er $a^{\frac{2}{3} + \frac{1}{2}} = a^{\frac{7}{6}}$.
+- [ ] $a^2$
+  Du har snudd brøken og skrevet $\sqrt[3]{a^2} = a^{\frac{3}{2}}$. Rotindeksen står i nevneren: $\sqrt[3]{a^2} = a^{\frac{2}{3}}$.
+- [ ] $a^{\frac{1}{3}}$
+  Du har ganget eksponentene. Når du ganger potenser, legger du sammen eksponentene: $\frac{2}{3} + \frac{1}{2} = \frac{7}{6}$.
+- [ ] $a^{\frac{8}{3}}$
+  Du har skrevet $\sqrt{a} = a^2$. Kvadratroten er $a^{\frac{1}{2}}$, ikke $a^2$.
+
+### flervalg-3
+- regel: definisjonen-av-logaritmen
+
+Hva er $\lg 0{,}001$?
+
+- [x] $-3$
+  Riktig. $0{,}001 = 10^{-3}$, så $\lg 0{,}001 = \lg 10^{-3} = -3$.
+- [ ] $3$
+  Du har mistet fortegnet. $10^3 = 1000$, men $0{,}001 = \frac{1}{1000} = 10^{-3}$.
+- [ ] $-2$
+  Du har talt nullene etter kommaet. Sjekk: $10^{-2} = 0{,}01$, ikke $0{,}001$.
+- [ ] Ikke definert
+  Logaritmen er definert for alle positive tall, også tall mellom 0 og 1. Det er $\lg 0$ og logaritmen av negative tall som ikke finnes.
+
+### flervalg-4
+- regel: logaritmereglene
+
+Regn ut $\lg 50 + \lg 2$.
+
+- [x] $2$
+  Riktig. Produktregelen gir $\lg 50 + \lg 2 = \lg(50 \cdot 2) = \lg 100 = 2$.
+- [ ] $\lg 52$
+  Du har lagt sammen tallene inni. En sum av logaritmer blir logaritmen av produktet: $\lg(50 \cdot 2) = \lg 100$.
+- [ ] $\lg 25$
+  Du har brukt brøkregelen. Den gjelder en differanse. En sum gir et produkt: $\lg(50 \cdot 2)$.
+- [ ] $100$
+  Du har funnet $\lg 100$, men ikke regnet den ut. Logaritmen er eksponenten: $\lg 100 = 2$, fordi $10^2 = 100$.
+
+### flervalg-5
+- regel: logaritmereglene, definisjonen-av-logaritmen
+
+Løs likningen $(\ln x)^2 = 9$.
+
+- [x] $x = e^3$ eller $x = e^{-3}$
+  Riktig. $(\ln x)^2 = 9$ gir $\ln x = 3$ eller $\ln x = -3$, altså $x = e^3$ eller $x = e^{-3}$.
+- [ ] $x = e^{\frac{9}{2}}$
+  Du har behandlet $(\ln x)^2$ som $2\ln x$. Regelen $\ln a^p = p\ln a$ gjelder $\ln\left(x^2\right)$, ikke logaritmen ganget med seg selv.
+- [ ] Bare $x = e^3$
+  Du har mistet den negative roten. $\ln x = -3$ gir også en løsning, $x = e^{-3}$, fordi $\left(\ln e^{-3}\right)^2 = (-3)^2 = 9$.
+- [ ] $x = 3$ eller $x = -3$
+  Det er verdiene av $\ln x$, ikke av $x$. Fra $\ln x = 3$ får du $x = e^3$. Og $x = -3$ går ikke, for $\ln$ er bare definert for positive tall.
+
+### flervalg-6
+- regel: andre-grunntall
+
+Hvilket uttrykk er lik $\log_2 10$?
+
+- [x] $\frac{\ln 10}{\ln 2}$
+  Riktig. $\log_a b = \frac{\ln b}{\ln a}$ med $a = 2$ og $b = 10$. Tallet du tar logaritmen av, står i telleren.
+- [ ] $\frac{\ln 2}{\ln 10}$
+  Du har snudd brøken. Det er $\log_{10} 2 = \lg 2$. Tallet du tar logaritmen av, står i telleren.
+- [ ] $\ln 5$
+  Du har regnet $\frac{\ln 10}{\ln 2}$ som $\ln\frac{10}{2}$. En brøk av logaritmer er ikke logaritmen av en brøk.
+- [ ] $\frac{\ln 10}{2}$
+  Du har delt på grunntallet. Formelen deler på logaritmen til grunntallet: $\ln 2$, ikke $2$.

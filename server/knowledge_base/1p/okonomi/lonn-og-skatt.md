@@ -125,6 +125,7 @@ Bruttolønn er lønnen før skatt, og nettolønn er det du får utbetalt. Mange 
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 21
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: provisjon
 
 #### a)
 Jonas skal selge lodd for et idrettslag hver fredagskveld. Et lodd koster 25 kroner. Han kan velge mellom to måter å få lønn på.
@@ -171,6 +172,11 @@ $$A: 12 \cdot 35\,000 + 4 \cdot 12\,000 = 468\,000$$
 $$B: 12 \cdot 40\,000 + 4 \cdot 8\,000 = 512\,000$$
 $$C: 12 \cdot 44\,000 + 4 \cdot 2\,000 = 536\,000$$
 
+##### Svar
+[A] tall: 468000
+[B] tall: 512000
+[C] tall: 536000
+
 #### b)
 Hvor mange reiseoppdrag må du ha i løpet av et år for at bedrift A, B eller C skal gi best lønn?
 
@@ -188,6 +194,7 @@ $B = C$ når $6000n = 48\,000$, altså $n = 8$. $A = B$ når $4000n = 60\,000$, 
 ## Øvingsoppgaver
 ### oving-1: Lønn for en uke
 - nivå: lett
+- regel: bruttolonn
 
 #### a)
 Amir har timelønn 185 kroner og jobber 32 timer en uke. Hva blir bruttolønnen?
@@ -199,8 +206,12 @@ Gang timelønnen med antall timer.
 $$185 \cdot 32 = 5920$$
 Bruttolønnen er 5920 kroner.
 
+##### Svar
+tall: 5920
+
 ### oving-2: Fra brutto til netto
 - nivå: middels
+- regel: prosenttrekk
 
 #### a)
 Maria har en bruttolønn på 38 000 kroner i måneden og 31 % prosenttrekk. Hva får hun utbetalt?
@@ -211,3 +222,91 @@ Hun får utbetalt $100 - 31 = 69$ % av bruttolønnen.
 ##### Løsning
 $$38\,000 \cdot 0{,}69 = 26\,220$$
 Maria får utbetalt 26 220 kroner.
+
+##### Svar
+tall: 26220
+
+## Flervalg
+### flervalg-1
+- regel: bruttolonn
+
+Nora har timelønn 180 kroner og jobber 7 timer og 30 minutter en lørdag. Hva er bruttolønna for dagen?
+
+- [x] 1350 kroner
+  Riktig. 7 timer og 30 minutter er $7{,}5$ timer, og $180 \cdot 7{,}5 = 1350$.
+- [ ] 1314 kroner
+  Du har regnet 30 minutter som $0{,}3$ timer. En halv time er $0{,}5$ timer, så tiden er $7{,}5$ timer.
+- [ ] 1260 kroner
+  Du har glemt de 30 minuttene. Hun jobber $7{,}5$ timer, ikke 7.
+- [ ] 945 kroner
+  Du har trukket 30 % skatt. Bruttolønn er lønna før skatt: $180 \cdot 7{,}5$.
+
+### flervalg-2
+- regel: overtid
+
+Ole har timelønn 200 kroner og 50 % overtidstillegg. En uke jobber han 37,5 vanlige timer og 4 timer overtid. Hva er bruttolønna for uka?
+
+- [x] 8700 kroner
+  Riktig. Overtidssatsen er $200 \cdot 1{,}5 = 300$. Lønna er $200 \cdot 37{,}5 + 300 \cdot 4 = 7500 + 1200 = 8700$.
+- [ ] 12 450 kroner
+  Du har ganget alle $41{,}5$ timene med overtidssatsen. Bare de 4 timene utover vanlig arbeidstid får tillegget.
+- [ ] 8300 kroner
+  Du har glemt overtidstillegget. De 4 overtidstimene betales med $200 \cdot 1{,}5 = 300$ kroner.
+- [ ] 7900 kroner
+  Du har bare tatt med tillegget på 100 kroner for overtidstimene. Hver overtidstime gir hele overtidssatsen, 300 kroner.
+
+### flervalg-3
+- regel: prosenttrekk
+
+Bruttolønna er 30 000 kroner, og prosenttrekket er 30 %. Hva får du utbetalt?
+
+- [x] 21 000 kroner
+  Riktig. Du får $100 - 30 = 70$ % av bruttolønna: $30\,000 \cdot 0{,}70 = 21\,000$.
+- [ ] 9000 kroner
+  Det er skattetrekket, $30\,000 \cdot 0{,}30$. Utbetalt er resten, $30\,000 - 9000$.
+- [ ] 29 100 kroner
+  Du har trukket 3 % i stedet for 30 %. 30 % trekk gir vekstfaktoren $0{,}70$.
+- [ ] 39 000 kroner
+  Du har lagt trekket til lønna. Skatten trekkes fra, så du får mindre enn bruttolønna.
+
+### flervalg-4
+- regel: feriepenger
+
+Lise tjente 200 000 kroner i 2025 og 250 000 kroner i 2026. Feriepengesatsen er 12 %. Hvor mye får hun i feriepenger i 2026?
+
+- [x] 24 000 kroner
+  Riktig. Feriepengene regnes av lønna året før: $0{,}12 \cdot 200\,000 = 24\,000$.
+- [ ] 30 000 kroner
+  Du har brukt lønna fra 2026. Feriepengene i 2026 er tjent opp i 2025.
+- [ ] 54 000 kroner
+  Du har brukt lønna for begge årene. Grunnlaget er bare lønna året før.
+- [ ] 2400 kroner
+  Du har ganget med $0{,}012$. 12 % er $0{,}12$.
+
+### flervalg-5
+- regel: provisjon
+
+En selger har fastlønn 20 000 kroner og 4 % provisjon. En måned selger hun for 150 000 kroner. Hva blir lønna?
+
+- [x] 26 000 kroner
+  Riktig. $20\,000 + 0{,}04 \cdot 150\,000 = 20\,000 + 6000 = 26\,000$.
+- [ ] 20 800 kroner
+  Du har regnet provisjonen av fastlønna. Provisjonen regnes bare av salget.
+- [ ] 6000 kroner
+  Det er bare provisjonen. Fastlønna kommer i tillegg.
+- [ ] 26 800 kroner
+  Du har regnet 4 % av både salget og fastlønna. Provisjonen regnes bare av salget.
+
+### flervalg-6
+- regel: provisjon
+
+En selger har fastlønn 18 000 kroner og 5 % provisjon. Hvor mye må hun selge for i løpet av en måned for å tjene 26 000 kroner?
+
+- [x] 160 000 kroner
+  Riktig. Provisjonen må være $26\,000 - 18\,000 = 8000$, og $\frac{8000}{0{,}05} = 160\,000$.
+- [ ] 520 000 kroner
+  Du har delt hele lønna på $0{,}05$. Fastlønna er ikke provisjon, så trekk den fra først.
+- [ ] 400 kroner
+  Du har ganget $8000$ med $0{,}05$. For å finne salget må du dele på $0{,}05$.
+- [ ] 16 000 kroner
+  Du har brukt $0{,}5$ for 5 %. 5 % er $0{,}05$, så salget er $\frac{8000}{0{,}05}$.

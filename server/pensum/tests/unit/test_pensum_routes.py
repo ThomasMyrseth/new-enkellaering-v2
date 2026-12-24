@@ -96,6 +96,20 @@ def test_topic(client):
     assert [k["id"] for k in body["topic"]["tasks"]] == ["eksamen-1", "oving-1", "oving-2"]
 
 
+def test_topic_rules_carry_video_url(fixture_client, tmp_path):
+    url = "https://youtu.be/AbC_-fGhIjK"
+    path = tmp_path / "synlig/integrasjon/bestemt-integral.md"  # fixture_client's KB, parsed on the first request
+    path.write_text(path.read_text().replace("rekkefølge: 1\n", f"rekkefølge: 1\nvideo-regel: {url}\n", 1))
+
+    topic = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon/bestemt-integral"))["topic"]
+    assert topic["rules"] == [{"id": "regel", "label": "Regel", "video_url": url}]
+    other = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon/areal"))["topic"]
+    assert other["rules"] == [{"id": "regel", "label": "Regel", "video_url": None}]  # sent as null, not left out
+    # the chapter page (public accordion) builds its topics the same way
+    chapter = _ok(fixture_client.get("/pensum/kb/synlig/integrasjon"))["chapter"]
+    assert {t["id"]: t["rules"][0]["video_url"] for t in chapter["topics"]} == {"bestemt-integral": url, "areal": None}
+
+
 def test_task(client):
     body = _ok(client.get("/pensum/kb/s2/integrasjon/ubestemt-integral/tasks/eksamen-1"))
     assert set(body) == {"subject", "chapter", "topic", "task"}
@@ -187,3 +201,56 @@ def test_figure_path_traversal_is_404(client, url):
     for leak in ("Areal under grafen", "tittel:", "navn:", "root:"):
         assert leak not in body
     assert "Content-Security-Policy" not in resp.headers
+
+
+# --- answers and multiple choice never go public -------------------------------------------------
+
+_SECRETS = ("hemmeligsvar", "0,0042", "flervalgstamme", "flervalgforklaring", "feilalternativ")
+_PRIVATE_BLOCKS = {
+    "##### Løsning\n$x^2 + C$\n": "##### Løsning\n$x^2 + C$\n\n##### Svar\nuttrykk: hemmeligsvar\nform: faktorisert\n",
+    "##### Løsning\n$\\frac{1}{2}$\n": "##### Løsning\n$\\frac{1}{2}$\n\n##### Svar\ntall: 0,5 ± 0,0042\n",
+    "- nivå: lett\n": "- nivå: lett\n- regel: regel\n",
+}
+_FLERVALG = "\n## Flervalg\n### flervalg-1\n- regel: regel\n\nflervalgstamme $x$?\n\n" + "".join(
+    f"- [{'x' if i == 0 else ' '}] feilalternativ {i}\n  flervalgforklaring {i}.\n" for i in range(4)
+)
+
+
+@pytest.fixture
+def private_kb(tmp_path, monkeypatch):
+    files = valid_files("synlig", navn="Synlig fag")
+    rel = "synlig/integrasjon/bestemt-integral.md"
+    for old, new in _PRIVATE_BLOCKS.items():
+        assert old in files[rel]
+        files[rel] = files[rel].replace(old, new)
+    files[rel] += _FLERVALG
+    q = CurriculumQueries(FileKnowledgeBase(write(tmp_path, files)))
+    t = q.topic("synlig", "integrasjon", "bestemt-integral")[2]
+    assert t.mc_questions and t.task("oving-1").parts[0].answers and t.task("oving-1").rule_ids  # the blocks parsed
+    monkeypatch.setattr(container, "curriculum", lambda: q)
+    return q
+
+
+def test_public_routes_never_send_answers_or_multiple_choice(private_kb):
+    client = _client()
+    for url in ("/pensum/catalog", "/pensum/kb/synlig/integrasjon", "/pensum/kb/synlig/integrasjon/bestemt-integral"):
+        text = client.get(url).get_data(as_text=True)
+        assert not [s for s in _SECRETS if s in text], url
+    for task_id in ("eksamen-1", "oving-1"):
+        resp = client.get(f"/pensum/kb/synlig/integrasjon/bestemt-integral/tasks/{task_id}")
+        assert not [s for s in _SECRETS if s in resp.get_data(as_text=True)], task_id
+        task = _ok(resp)["task"]
+        # exactly today's JSON: no answers, rule_ids or anything added to the model later
+        assert set(task) == TASK_SUMMARY_KEYS | {"parts", "siblings"}
+        assert all(set(p) == {"label", "prompt_md", "hint_md", "solution_md"} for p in task["parts"])
+        assert all(set(k) == TASK_SUMMARY_KEYS for k in task["siblings"])
+    topic = _ok(client.get("/pensum/kb/synlig/integrasjon/bestemt-integral"))["topic"]
+    assert set(topic) == TOPIC_KEYS
+
+
+def test_read_doc_and_search_never_see_answers_or_multiple_choice(private_kb):
+    doc = private_kb.read("synlig/integrasjon/bestemt-integral")
+    assert "## Øvingsoppgaver" in doc and "$x^2 + C$" in doc  # the solution itself stays
+    assert not [s for s in (*_SECRETS, "Svar", "Flervalg") if s in doc]
+    for secret in _SECRETS:
+        assert private_kb.search(secret) == [], secret

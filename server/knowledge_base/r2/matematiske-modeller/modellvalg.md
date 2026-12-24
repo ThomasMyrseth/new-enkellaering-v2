@@ -107,6 +107,7 @@ Formen på dataene og kunnskap om situasjonen bestemmer hvilken funksjonstype so
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: sinusmodell
 
 #### a)
 Datatrafikken hos en internettleverandør et døgn er modellert ved
@@ -130,6 +131,10 @@ $D'(t) = 30\,000 \cdot 0{,}26\cos(0{,}26t - 2{,}6)$ er størst når cosinus er 1
 $$0{,}26t - 2{,}6 = 0 \quad\Rightarrow\quad t = 10 \qquad D'(10) = 30\,000 \cdot 0{,}26 = 7800$$
 Klokka 10 økte trafikken raskest, med 7800 gigabit per time per time.
 
+##### Svar
+[tidspunkt (timer etter midnatt)] tall: 10
+[økning (gigabit per time per time)] tall: 7800
+
 #### c)
 Hvor stor del av den totale datamengden dette døgnet ble overført mellom kl. 8 og kl. 16?
 
@@ -140,9 +145,13 @@ Datamengden er integralet av trafikken. Del integralet fra 8 til 16 på integral
 $$\frac{\int_8^{16} D(t)\,dt}{\int_0^{24} D(t)\,dt} \approx 0{,}415$$
 Omtrent 41,5 % av datamengden ble overført i arbeidstiden.
 
+##### Svar
+[andel (%)] tall: 41,5 ± 0,1
+
 ## Øvingsoppgaver
 ### oving-1: Hvilken modell passer?
 - nivå: lett
+- regel: sinusmodell, logistisk-modell, eksponentiell-modell
 
 #### a)
 Foreslå en funksjonstype for hver situasjon, og begrunn kort:
@@ -158,3 +167,116 @@ Se etter periode, en øvre grense eller fast prosentvis vekst.
 1. Sinusmodell, fordi tidevannet gjentar seg periodisk.
 2. Logistisk modell, fordi veksten flater ut mot antallet i målgruppen.
 3. Eksponentiell modell, fordi endringen er en fast prosent per år.
+
+## Flervalg
+### flervalg-1
+- regel: sinusmodell
+
+Vannstanden i en havn varierer mellom 0,4 m og 3,2 m. Hva er amplituden $A$ og likevektslinja $d$ i en sinusmodell?
+
+- [x] $A = 1{,}4$ og $d = 1{,}8$
+  Riktig. $A = \frac{3{,}2 - 0{,}4}{2} = 1{,}4$ og $d = \frac{3{,}2 + 0{,}4}{2} = 1{,}8$.
+- [ ] $A = 2{,}8$ og $d = 1{,}8$
+  Du har brukt hele forskjellen som amplitude. $A$ er halve avstanden mellom største og minste verdi.
+- [ ] $A = 1{,}4$ og $d = 0{,}4$
+  Likevektslinja ligger midt mellom største og minste verdi, ikke på den minste verdien.
+- [ ] $A = 1{,}8$ og $d = 1{,}4$
+  Du har byttet om $A$ og $d$. $d$ er gjennomsnittet av største og minste verdi.
+
+### flervalg-2
+- regel: sinusmodell
+
+Et fenomen gjentar seg hver 12. måned. Hva er $c$ i $f(t) = A\sin(ct + \varphi) + d$ når $t$ er i måneder?
+
+- [x] $c = \frac{\pi}{6}$
+  Riktig. $c = \frac{2\pi}{p} = \frac{2\pi}{12} = \frac{\pi}{6}$. Kontroll: $\frac{2\pi}{c} = 12$.
+- [ ] $c = 12$
+  Du har satt $c$ lik perioden. Perioden er $p = \frac{2\pi}{c}$.
+- [ ] $c = 24\pi$
+  Du har ganget $2\pi$ med perioden. Det er $c = \frac{2\pi}{p}$.
+- [ ] $c = \frac{1}{12}$
+  Du har glemt $2\pi$. Da blir perioden $\frac{2\pi}{\frac{1}{12}} = 24\pi$ måneder.
+
+### flervalg-3
+- regel: logistisk-modell
+
+Hva er startverdien og den øvre grensen til $f(t) = \frac{600}{1 + 5e^{-0{,}4t}}$?
+
+- [x] Startverdi 100 og øvre grense 600
+  Riktig. $f(0) = \frac{600}{1 + 5} = 100$, og $e^{-0{,}4t} \to 0$ gir $f(t) \to 600$.
+- [ ] Startverdi 600 og øvre grense 100
+  Du har byttet om. $C = 600$ er verdien funksjonen nærmer seg, ikke startverdien.
+- [ ] Startverdi 120 og øvre grense 600
+  Du har regnet $\frac{600}{5}$. Ved $t = 0$ er $e^0 = 1$, så nevneren er $1 + 5 = 6$.
+- [ ] Startverdi 100 og øvre grense 3000
+  Den øvre grensen er $C = 600$. Når $t$ blir stor, går nevneren mot 1.
+
+### flervalg-4
+- regel: logistisk-modell
+
+$f(t) = \frac{600}{1 + 5e^{-0{,}4t}}$. Ved hvilken funksjonsverdi er veksten størst?
+
+- [x] $f(t) = 300$
+  Riktig. En logistisk modell vokser raskest i vendepunktet, der $f(t) = \frac{C}{2} = 300$.
+- [ ] $f(t) = 600$
+  600 er grensen. Når $f(t)$ nærmer seg grensen, flater veksten ut og går mot 0.
+- [ ] $f(t) = 100$
+  Det er startverdien. Veksten øker etter starten, helt til $f(t) = \frac{C}{2}$.
+- [ ] $f(t) = 150$
+  150 er en fjerdedel av grensen. Veksten er størst ved halve grensen, $\frac{600}{2} = 300$.
+
+### flervalg-5
+- regel: eksponentiell-modell
+
+Et fond vokser med 4 % per år. Hva er $k$ i $f(t) = a \cdot e^{kt}$?
+
+- [x] $k = \ln 1{,}04$
+  Riktig. Vekstfaktoren er $e^k = 1{,}04$, så $k = \ln 1{,}04 \approx 0{,}0392$.
+- [ ] $k = 0{,}04$
+  Det gir vekstfaktoren $e^{0{,}04} \approx 1{,}0408$, altså litt mer enn 4 % per år.
+- [ ] $k = 1{,}04$
+  $1{,}04$ er vekstfaktoren, ikke $k$. Vekstfaktoren er $e^k$.
+- [ ] $k = 4$
+  Prosenten skal ikke settes inn direkte. Da blir vekstfaktoren $e^4 \approx 55$.
+
+### flervalg-6
+- regel: eksponentiell-modell
+
+Hvordan endrer $f(t) = 2000e^{-0{,}1t}$ seg når $t$ øker med 1?
+
+- [x] Den avtar med omtrent 9,5 %.
+  Riktig. Vekstfaktoren er $e^{-0{,}1} \approx 0{,}905$, så funksjonen avtar med omtrent $9{,}5$ %.
+- [ ] Den avtar med 10 %.
+  $k = -0{,}1$ er ikke prosentendringen. Vekstfaktoren er $e^{-0{,}1} \approx 0{,}905$.
+- [ ] Den vokser med omtrent 10,5 %.
+  Du har mistet fortegnet til $k$. Med $k < 0$ avtar modellen.
+- [ ] Den avtar med 0,1 %.
+  $k = -0{,}1$ tilsvarer omtrent $-10$ %, ikke $-0{,}1$ %. Regn ut vekstfaktoren $e^{-0{,}1}$.
+
+### flervalg-7
+- regel: polynommodell
+
+Hvor mange topp- og bunnpunkter kan en tredjegradsmodell høyst ha?
+
+- [x] 2
+  Riktig. Et polynom av grad $n$ har høyst $n - 1$ topp- og bunnpunkter. Den deriverte er et andregradspolynom med høyst to nullpunkter.
+- [ ] 3
+  Graden er 3, men topp- og bunnpunktene er nullpunktene til den deriverte, som har grad 2.
+- [ ] 1
+  Det er antallet vendepunkter. Et tredjegradspolynom kan ha både et toppunkt og et bunnpunkt.
+- [ ] 0
+  Noen tredjegradspolynomer har ingen topp- eller bunnpunkter, men spørsmålet gjelder det høyeste antallet.
+
+### flervalg-8
+- regel: polynommodell
+
+Salget av en vare er modellert ved $f(t) = -3t^2 + 24t + 5$. Hva er det største salget?
+
+- [x] 53
+  Riktig. $f'(t) = -6t + 24 = 0$ gir $t = 4$, og $f(4) = -48 + 96 + 5 = 53$.
+- [ ] 4
+  Det er tidspunktet for toppen. Spørsmålet gjelder salget, $f(4)$.
+- [ ] 5
+  Det er startverdien $f(0)$. Toppen finner du der $f'(t) = 0$.
+- [ ] 149
+  Du har mistet minustegnet i $-3t^2$. $-3 \cdot 4^2 = -48$.

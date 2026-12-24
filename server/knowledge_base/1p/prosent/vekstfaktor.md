@@ -1,6 +1,8 @@
 ---
 tittel: Vekstfaktor og gjentatte endringer
 rekkefølge: 3
+video-vekstfaktor-ved-okning: https://www.youtube.com/watch?v=yWLaOygiCLk
+video-vekstfaktor-ved-nedgang: https://www.youtube.com/watch?v=Z1_zsGegtQM
 ---
 Vekstfaktoren er tallet du ganger med når en størrelse endres med en fast prosent. Med vekstfaktor kan du regne ut flere endringer etter hverandre i én operasjon.
 
@@ -149,6 +151,7 @@ Vekstfaktoren er tallet du ganger med når en størrelse endres med en fast pros
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2026_V%C3%A5r_LK20_L%C3%98SNING
+- regel: vekstfaktor-ved-nedgang, flere-ulike-endringer, samme-endring-n-ganger
 
 #### a)
 Ingrid har kjøpt en ny bil til 400 000 kroner. Anta at verdien faller med 15 % det første året og deretter med 8 % per år de neste fire årene.
@@ -163,9 +166,13 @@ Vekstfaktorene er $1 - 0{,}15 = 0{,}85$ og $1 - 0{,}08 = 0{,}92$.
 $$\text{verdi etter fem år} = 400\,000 \cdot 0{,}85 \cdot 0{,}92^4$$
 Med hjelpemidler blir dette omtrent 243 574 kroner.
 
+##### Svar
+uttrykk: 400000 * 0,85 * 0,92^4
+
 ## Øvingsoppgaver
 ### oving-5: Penger i banken
 - nivå: middels
+- regel: vekstfaktor-ved-okning, samme-endring-n-ganger
 
 #### a)
 Emil setter 50 000 kroner i banken til 4 % rente per år. Hvor mye har han etter 6 år hvis han ikke tar ut noe?
@@ -177,8 +184,12 @@ Vekstfaktoren er $1{,}04$. Den brukes én gang for hvert år.
 $$K_6 = 50\,000 \cdot 1{,}04^6 \approx 63\,266$$
 Emil har omtrent 63 266 kroner etter 6 år.
 
+##### Svar
+tall: 63266 ± 1
+
 ### oving-6: Tilbake til opprinnelig pris
 - nivå: vanskelig
+- regel: flere-ulike-endringer, tilbake-til-verdien-for-endringen
 
 #### a)
 En vare blir først 20 % dyrere. Senere settes prisen ned med 20 %. Hvor mange prosent må prisen nå økes med for at den skal bli lik den opprinnelige prisen?
@@ -191,3 +202,105 @@ $$1{,}20 \cdot 0{,}80 = 0{,}96$$
 Varen koster nå 96 % av den opprinnelige prisen. Vekstfaktoren tilbake er
 $$V = \frac{1}{0{,}96} \approx 1{,}0417$$
 Prisen må økes med omtrent 4,2 %.
+
+##### Svar
+tall: 4,2 ± 0,05
+
+## Flervalg
+### flervalg-1
+- regel: vekstfaktor-ved-okning
+
+Hva er vekstfaktoren når en pris øker med 4 %?
+
+- [x] $1{,}04$
+  Riktig. $V = 1 + \frac{4}{100} = 1{,}04$.
+- [ ] $1{,}4$
+  $1{,}4$ betyr en økning på 40 %. 4 % er $0{,}04$, så $V = 1{,}04$.
+- [ ] $0{,}96$
+  $0{,}96$ er vekstfaktoren for en nedgang på 4 %. Ved økning legger du til: $1 + 0{,}04$.
+- [ ] $4$
+  Å gange med 4 firedobler prisen. Vekstfaktoren er $1 + \frac{p}{100}$.
+
+### flervalg-2
+- regel: vekstfaktor-ved-nedgang
+
+Hva er vekstfaktoren når verdien synker med 8 %?
+
+- [x] $0{,}92$
+  Riktig. $V = 1 - \frac{8}{100} = 0{,}92$.
+- [ ] $0{,}8$
+  $0{,}8$ er vekstfaktoren for 20 % nedgang. 8 % er $0{,}08$, så $V = 1 - 0{,}08 = 0{,}92$.
+- [ ] $0{,}08$
+  $0{,}08$ er delen som forsvinner. Vekstfaktoren er delen som blir igjen: $1 - 0{,}08$.
+- [ ] $1{,}08$
+  $1{,}08$ er vekstfaktoren for 8 % økning. Ved nedgang trekker du fra.
+
+### flervalg-3
+- regel: ny-verdi
+
+Sara tjener 32 000 kroner i måneden og får 3 % lønnsøkning. Hva blir den nye månedslønna?
+
+- [x] 32 960 kroner
+  Riktig. $32\,000 \cdot 1{,}03 = 32\,960$.
+- [ ] 960 kroner
+  Du har ganget med $0{,}03$. Da får du bare økningen, ikke den nye lønna.
+- [ ] 41 600 kroner
+  Du har brukt vekstfaktoren $1{,}3$, som er 30 % økning. 3 % gir $1{,}03$.
+- [ ] 31 040 kroner
+  Du har brukt $0{,}97$, som er 3 % nedgang. Ved lønnsøkning er vekstfaktoren $1{,}03$.
+
+### flervalg-4
+- regel: flere-ulike-endringer
+
+En vare koster 2000 kroner. Prisen øker først med 10 %, og så settes den ned med 20 %. Hva koster varen nå?
+
+- [x] 1760 kroner
+  Riktig. $2000 \cdot 1{,}10 \cdot 0{,}80 = 1760$.
+- [ ] 1800 kroner
+  Du har lagt sammen prosentene, $10 - 20 = -10$ %. Den andre endringen regnes av den nye prisen, så du må gange vekstfaktorene.
+- [ ] 440 kroner
+  Du har brukt $0{,}20$ som vekstfaktor for nedgangen. 20 % nedgang gir $V = 0{,}80$.
+- [ ] 2640 kroner
+  Du har brukt $1{,}20$ for nedgangen. Ved nedgang trekker du fra: $1 - 0{,}20 = 0{,}80$.
+
+### flervalg-5
+- regel: samme-endring-n-ganger
+
+Du setter 10 000 kroner i banken til 3 % rente per år. Omtrent hvor mye har du etter 5 år?
+
+- [x] 11 593 kroner
+  Riktig. $10\,000 \cdot 1{,}03^5 \approx 11\,593$.
+- [ ] 11 500 kroner
+  Du har lagt sammen rentene, $5 \cdot 3 = 15$ %. Da får du ikke med renters rente. Bruk $1{,}03^5$.
+- [ ] 51 500 kroner
+  Du har regnet $10\,000 \cdot 1{,}03 \cdot 5$. Vekstfaktoren skal brukes fem ganger, altså $1{,}03^5$, ikke ganges med 5.
+- [ ] 11 255 kroner
+  Du har brukt eksponenten 4. Etter 5 år er vekstfaktoren brukt fem ganger: $1{,}03^5$.
+
+### flervalg-6
+- regel: tilbake-til-verdien-for-endringen
+
+Etter 20 % rabatt koster en jakke 6000 kroner. Hva kostet den før rabatten?
+
+- [x] 7500 kroner
+  Riktig. $\frac{6000}{0{,}80} = 7500$. Sjekk: $7500 \cdot 0{,}80 = 6000$.
+- [ ] 7200 kroner
+  Du har lagt 20 % til 6000. Rabatten var 20 % av den gamle prisen, ikke av den nye. Del på $0{,}80$.
+- [ ] 4800 kroner
+  Du har trukket 20 % fra 6000. Den gamle prisen må være høyere enn den nye.
+- [ ] 30 000 kroner
+  Du har delt på $0{,}20$. Vekstfaktoren for 20 % rabatt er $0{,}80$.
+
+### flervalg-7
+- regel: tilbake-til-verdien-for-endringen, vekstfaktor-ved-okning
+
+Etter en prisøkning på 25 % koster en billett 500 kroner. Hva kostet den før økningen?
+
+- [x] 400 kroner
+  Riktig. $\frac{500}{1{,}25} = 400$. Sjekk: $400 \cdot 1{,}25 = 500$.
+- [ ] 375 kroner
+  Du har trukket 25 % fra 500. Økningen var 25 % av den gamle prisen. Del på $1{,}25$.
+- [ ] 625 kroner
+  Du har ganget med $1{,}25$. Da går du en økning til fremover, ikke tilbake.
+- [ ] 2000 kroner
+  Du har delt på $0{,}25$. Vekstfaktoren for 25 % økning er $1{,}25$.

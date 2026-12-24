@@ -120,6 +120,7 @@ Et tall på standardform er skrevet som et tall mellom 1 og 10 ganget med en tie
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: addisjon, standardform
 
 #### a)
 Forskere anslår at det i en innsjø er $6 \cdot 10^9$ hoppekreps, $2 \cdot 10^{11}$ hjuldyr og $8 \cdot 10^{10}$ vannlopper.
@@ -134,6 +135,9 @@ $$6 \cdot 10^9 = 0{,}06 \cdot 10^{11} \qquad 8 \cdot 10^{10} = 0{,}8 \cdot 10^{1
 $$0{,}06 \cdot 10^{11} + 2 \cdot 10^{11} + 0{,}8 \cdot 10^{11} = 2{,}86 \cdot 10^{11}$$
 Det er til sammen $2{,}86 \cdot 10^{11}$ dyr.
 
+##### Svar
+tall: 286000000000
+
 ### eksamen-3: Del et lite tall på et stort tall
 - eksamen: 1P høst 2026
 - dato: 2026-11-27
@@ -143,6 +147,7 @@ Det er til sammen $2{,}86 \cdot 10^{11}$ dyr.
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/MAT1019%20Matematikk%201P%20H26%20pdfx.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1P_2026_h%C3%B8st_LK20_L%C3%98SNING
+- regel: divisjon, standardform
 
 #### a)
 Regn ut
@@ -157,6 +162,7 @@ $$\frac{0{,}000\,000\,035}{7\,000\,000} = \frac{3{,}5 \cdot 10^{-8}}{7 \cdot 10^
 ## Øvingsoppgaver
 ### oving-2: Jorda og månen
 - nivå: middels
+- regel: divisjon
 
 #### a)
 Jorda har massen $5{,}97 \cdot 10^{24}$ kg, og månen har massen $7{,}35 \cdot 10^{22}$ kg. Hvor mange ganger større masse har jorda enn månen?
@@ -168,8 +174,12 @@ Del de to massene. Del tallene foran for seg og tierpotensene for seg.
 $$\frac{5{,}97 \cdot 10^{24}}{7{,}35 \cdot 10^{22}} = \frac{5{,}97}{7{,}35} \cdot 10^{2} \approx 0{,}812 \cdot 100 \approx 81$$
 Jorda har omtrent 81 ganger så stor masse som månen.
 
+##### Svar
+tall: 81 ± 0,5
+
 ### oving-3: Avstanden til sola
 - nivå: vanskelig
+- regel: multiplikasjon, divisjon, standardform
 
 #### a)
 Lyset fra sola bruker 8 minutter og 20 sekunder til jorda. Lyset går $3 \cdot 10^5$ km per sekund. Hvor langt er det fra sola til jorda?
@@ -182,6 +192,9 @@ Gjør om tiden til sekunder, og bruk at strekning er fart ganget med tid.
 $$s = 3 \cdot 10^5 \cdot 500 = 3 \cdot 10^5 \cdot 5 \cdot 10^2 = 15 \cdot 10^7 = 1{,}5 \cdot 10^8$$
 Det er omtrent $1{,}5 \cdot 10^8$ km fra sola til jorda.
 
+##### Svar
+tall: 150000000
+
 #### b)
 Ett lysår er omtrent $9{,}46 \cdot 10^{12}$ km. Hvor mange lysår er det fra sola til jorda?
 
@@ -191,3 +204,77 @@ Del avstanden fra a) på lengden av ett lysår.
 ##### Løsning
 $$\frac{1{,}5 \cdot 10^8}{9{,}46 \cdot 10^{12}} \approx 0{,}159 \cdot 10^{-4} = 1{,}59 \cdot 10^{-5}$$
 Avstanden er omtrent $1{,}6 \cdot 10^{-5}$ lysår.
+
+##### Svar
+tall: 0,0000159 ± 0,0000005
+
+## Flervalg
+### flervalg-1
+- regel: standardform
+
+Skriv $4\,500\,000$ på standardform.
+
+- [x] $4{,}5 \cdot 10^6$
+  Riktig. Kommaet flyttes seks plasser mot venstre, fra $4\,500\,000$ til $4{,}5$.
+- [ ] $4{,}5 \cdot 10^5$
+  Du har telt nullene. Tallet har fem nuller, men kommaet flyttes seks plasser.
+- [ ] $45 \cdot 10^5$
+  Verdien stemmer, men det er ikke standardform. Tallet foran tierpotensen skal være mellom 1 og 10.
+- [ ] $4{,}5 \cdot 10^{-6}$
+  En negativ eksponent gir et lite tall, $0{,}000\,004\,5$. Store tall har positiv eksponent.
+
+### flervalg-2
+- regel: standardform
+
+Skriv $0{,}0007$ på standardform.
+
+- [x] $7 \cdot 10^{-4}$
+  Riktig. Kommaet flyttes fire plasser mot høyre, og et lite tall gir negativ eksponent.
+- [ ] $7 \cdot 10^4$
+  Det er $70\,000$. Tall mellom 0 og 1 har negativ eksponent.
+- [ ] $7 \cdot 10^{-3}$
+  Du har telt de tre nullene etter kommaet. Kommaet må flyttes fire plasser for å komme forbi 7.
+- [ ] $7 \cdot 10^{-5}$
+  Du har flyttet kommaet én plass for langt. $7 \cdot 10^{-5} = 0{,}000\,07$.
+
+### flervalg-3
+- regel: multiplikasjon
+
+Regn ut $\left(4 \cdot 10^5\right) \cdot \left(3 \cdot 10^2\right)$, og skriv svaret på standardform.
+
+- [x] $1{,}2 \cdot 10^8$
+  Riktig. $4 \cdot 3 = 12$ og $10^{5+2} = 10^7$, så produktet er $12 \cdot 10^7 = 1{,}2 \cdot 10^8$.
+- [ ] $12 \cdot 10^7$
+  Verdien stemmer, men du har glemt å justere. $12$ er ikke mellom 1 og 10, så skriv $1{,}2 \cdot 10^8$.
+- [ ] $1{,}2 \cdot 10^{11}$
+  Du har ganget eksponentene. Ved ganging av tierpotenser legger du dem sammen: $5 + 2 = 7$.
+- [ ] $1{,}2 \cdot 10^6$
+  Du har justert eksponenten feil vei. Når $12$ blir $1{,}2$, må eksponenten øke med 1: $12 \cdot 10^7 = 1{,}2 \cdot 10^8$.
+
+### flervalg-4
+- regel: divisjon
+
+Regn ut $\frac{6 \cdot 10^{-4}}{2 \cdot 10^{3}}$.
+
+- [x] $3 \cdot 10^{-7}$
+  Riktig. $\frac{6}{2} = 3$ og $10^{-4-3} = 10^{-7}$.
+- [ ] $3 \cdot 10^{-1}$
+  Du har regnet $-4 + 3$. Ved divisjon trekker du fra: $-4 - 3 = -7$.
+- [ ] $3 \cdot 10^{7}$
+  Du har mistet minustegnet. Skriv hele uttrykket: $10^{-4-3} = 10^{-7}$.
+- [ ] $3 \cdot 10^{-12}$
+  Du har ganget eksponentene. Ved divisjon trekker du eksponenten i nevneren fra: $-4 - 3 = -7$.
+
+### flervalg-5
+- regel: addisjon
+
+Regn ut $4 \cdot 10^6 + 3 \cdot 10^5$, og skriv svaret på standardform.
+
+- [x] $4{,}3 \cdot 10^6$
+  Riktig. $3 \cdot 10^5 = 0{,}3 \cdot 10^6$, så summen er $(4 + 0{,}3) \cdot 10^6 = 4{,}3 \cdot 10^6$.
+- [ ] $7 \cdot 10^{11}$
+  Du har lagt sammen både tallene og eksponentene. Ved addisjon må tierpotensene gjøres like først.
+- [ ] $7 \cdot 10^6$
+  Du har lagt sammen 4 og 3 uten å gjøre tierpotensene like. $3 \cdot 10^5$ er bare $0{,}3 \cdot 10^6$.
+- [ ] $1{,}2 \cdot 10^{12}$
+  Du har regnet som om det var ganging. Ved addisjon skriver du leddene med samme tierpotens og legger sammen tallene foran.

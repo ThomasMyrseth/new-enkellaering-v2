@@ -123,6 +123,7 @@ Kvadratroten av et tall $a$ er det positive tallet som ganget med seg selv gir $
 ## Øvingsoppgaver
 ### oving-5: Finn kvadratroten
 - nivå: lett
+- regel: kvadratrot
 
 #### a)
 Regn ut $\sqrt{64}$, $\sqrt{121}$ og $\sqrt{0{,}25}$.
@@ -134,8 +135,14 @@ Hvilket tall ganget med seg selv gir tallet under rottegnet?
 $$\sqrt{64} = 8 \qquad \sqrt{121} = 11 \qquad \sqrt{0{,}25} = 0{,}5$$
 Kontroll: $0{,}5 \cdot 0{,}5 = 0{,}25$.
 
+##### Svar
+[√64] tall: 8
+[√121] tall: 11
+[√0,25] tall: 0,5
+
 ### oving-6: Røtter i praksis
 - nivå: vanskelig
+- regel: kvadratrot, siden-i-et-kvadrat-med-areal-a, rot-av-et-produkt
 
 #### a)
 Mellom hvilke to hele tall ligger $\sqrt{90}$? Forklar.
@@ -145,6 +152,10 @@ Finn kvadrattallene rett under og rett over 90.
 
 ##### Løsning
 $81 < 90 < 100$, så $\sqrt{81} < \sqrt{90} < \sqrt{100}$, altså $9 < \sqrt{90} < 10$.
+
+##### Svar
+[heltallet under] tall: 9
+[heltallet over] tall: 10
 
 #### b)
 Et kvadratisk jorde har areal 2 500 m². Hvor langt blir et gjerde rundt hele jordet?
@@ -156,6 +167,9 @@ Finn først lengden av én side.
 $$s = \sqrt{2500} = 50$$
 Hver side er 50 m, så gjerdet blir $4 \cdot 50 = 200$ m.
 
+##### Svar
+[gjerde (m)] tall: 200
+
 #### c)
 Regn ut $\sqrt{36 \cdot 49}$ uten kalkulator.
 
@@ -164,3 +178,119 @@ Bruk regelen for roten av et produkt.
 
 ##### Løsning
 $$\sqrt{36 \cdot 49} = \sqrt{36} \cdot \sqrt{49} = 6 \cdot 7 = 42$$
+
+##### Svar
+tall: 42
+
+## Flervalg
+### flervalg-1
+- regel: kvadratrot
+
+Hva er $\sqrt{144}$?
+
+- [x] $12$
+  Riktig. $12 \geq 0$ og $12 \cdot 12 = 144$.
+- [ ] $72$
+  Du har delt $144$ på $2$. Sjekk: $72 \cdot 72 = 5184$, ikke $144$.
+- [ ] $-12$
+  Også $(-12) \cdot (-12) = 144$, men kvadratroten er bestemt til å være det positive tallet. $\sqrt{144} = 12$.
+- [ ] $20\,736$
+  Du har kvadrert i stedet for å ta roten: $144^2 = 20\,736$. Kvadratroten er tallet som ganget med seg selv gir $144$.
+
+### flervalg-2
+- regel: kvadratrot
+
+Hva er $\sqrt{0{,}36}$?
+
+- [x] $0{,}6$
+  Riktig. $0{,}6 \cdot 0{,}6 = 0{,}36$.
+- [ ] $0{,}06$
+  Sjekk: $0{,}06 \cdot 0{,}06 = 0{,}0036$. Kommaet står feil.
+- [ ] $0{,}18$
+  Du har delt $0{,}36$ på $2$. Sjekk: $0{,}18 \cdot 0{,}18 = 0{,}0324$.
+- [ ] $6$
+  Sjekk: $6 \cdot 6 = 36$, ikke $0{,}36$. Kommaet må med: $0{,}6 \cdot 0{,}6 = 0{,}36$.
+
+### flervalg-3
+- regel: kvadratrot-og-kvadrat-opphever-hverandre
+
+Hva er $\sqrt{(-4)^2}$?
+
+- [x] $4$
+  Riktig. $(-4)^2 = 16$, og $\sqrt{16} = 4$. Kvadratroten er aldri negativ.
+- [ ] $-4$
+  Regelen $\sqrt{a^2} = a$ gjelder bare når $a \geq 0$. Regn innenfra: $(-4)^2 = 16$ og $\sqrt{16} = 4$.
+- [ ] $16$
+  Du har glemt å ta kvadratroten. $(-4)^2 = 16$, og $\sqrt{16} = 4$.
+- [ ] $2$
+  Du har tatt roten av $4$ i stedet for av $16$. Regn ut under rottegnet først: $(-4)^2 = 16$.
+
+### flervalg-4
+- regel: rot-av-et-produkt
+
+Regn ut $\sqrt{16 \cdot 25}$ uten kalkulator.
+
+- [x] $20$
+  Riktig. $\sqrt{16} \cdot \sqrt{25} = 4 \cdot 5 = 20$.
+- [ ] $400$
+  Du har glemt å ta kvadratroten. $16 \cdot 25 = 400$, og $\sqrt{400} = 20$.
+- [ ] $9$
+  Du har lagt sammen røttene: $4 + 5$. Regelen gjelder ganging, så røttene skal ganges: $4 \cdot 5 = 20$.
+- [ ] $200$
+  Du har delt $400$ på $2$. Kvadratroten av $400$ er $20$, fordi $20 \cdot 20 = 400$.
+
+### flervalg-5
+- regel: rot-av-et-produkt
+
+Hva er $\sqrt{36 + 64}$?
+
+- [x] $10$
+  Riktig. Regn ut under rottegnet først: $\sqrt{100} = 10$.
+- [ ] $14$
+  Du har regnet $\sqrt{36} + \sqrt{64} = 6 + 8$. Regelen gjelder bare ganging, ikke en sum.
+- [ ] $50$
+  Du har delt $100$ på $2$. Sjekk: $50 \cdot 50 = 2500$.
+- [ ] $100$
+  Du har glemt å ta kvadratroten. $36 + 64 = 100$, og $\sqrt{100} = 10$.
+
+### flervalg-6
+- regel: rot-av-et-produkt
+
+Regn ut $\sqrt{4900}$ i hodet.
+
+- [x] $70$
+  Riktig. $4900 = 49 \cdot 100$, så $\sqrt{4900} = \sqrt{49} \cdot \sqrt{100} = 7 \cdot 10 = 70$.
+- [ ] $700$
+  Du har glemt å ta roten av $100$. $\sqrt{100} = 10$, så svaret er $7 \cdot 10 = 70$.
+- [ ] $7$
+  Du har tatt roten av $49$, men glemt $\sqrt{100} = 10$. Sjekk: $7 \cdot 7 = 49$, ikke $4900$.
+- [ ] $2450$
+  Du har delt $4900$ på $2$. Kvadratroten er tallet som ganget med seg selv gir $4900$: $70 \cdot 70 = 4900$.
+
+### flervalg-7
+- regel: siden-i-et-kvadrat-med-areal-a
+
+Et kvadratisk rom har areal $81$ m². Hvor lang er hver side?
+
+- [x] $9$ m
+  Riktig. $s = \sqrt{81} = 9$, fordi $9 \cdot 9 = 81$.
+- [ ] $20{,}25$ m
+  Du har delt arealet på $4$. Det blander arealet med omkretsen. Siden er $\sqrt{81} = 9$ m.
+- [ ] $40{,}5$ m
+  Du har delt arealet på $2$. Arealet er side ganger side, så siden er $\sqrt{81}$.
+- [ ] $36$ m
+  $36$ m er omkretsen, $4 \cdot 9$. Spørsmålet er lengden av én side.
+
+### flervalg-8
+- regel: siden-i-et-kvadrat-med-areal-a, kvadratrot
+
+Et kvadratisk jorde har areal $50$ m². Mellom hvilke to hele tall ligger lengden av en side, målt i meter?
+
+- [x] Mellom $7$ og $8$
+  Riktig. $7^2 = 49$ og $8^2 = 64$. Siden $49 < 50 < 64$, ligger $\sqrt{50}$ mellom $7$ og $8$, nær $7$.
+- [ ] Mellom $25$ og $26$
+  Du har delt $50$ på $2$. Sjekk: $25 \cdot 25 = 625$.
+- [ ] Mellom $12$ og $13$
+  Du har delt $50$ på $4$, som om det var omkretsen. Sjekk: $12 \cdot 12 = 144$.
+- [ ] Mellom $6$ og $7$
+  $7^2 = 49$ er mindre enn $50$, så $\sqrt{50}$ er større enn $7$.

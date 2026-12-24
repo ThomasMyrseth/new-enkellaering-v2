@@ -120,6 +120,7 @@ Skalarproduktet gir vinkler og avgjør om vektorer står vinkelrett på hverandr
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V23_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: volum, areal
 
 #### a)
 Punktene $A(0, 0, 0)$, $B(4, 0, 0)$, $C(2, 3, 0)$ og $T(0, 0, 6)$ danner en pyramide. Regn ut volumet av pyramiden.
@@ -129,6 +130,9 @@ Grunnflaten $ABC$ ligger i $xy$-planet, og høyden er 6.
 
 ##### Løsning
 $$A_{ABC} = \frac{1}{2} \cdot 4 \cdot 3 = 6 \qquad V = \frac{1}{3} \cdot 6 \cdot 6 = 12$$
+
+##### Svar
+tall: 12
 
 #### b)
 Regn ut arealet av trekant $BCT$.
@@ -141,6 +145,9 @@ $$\overrightarrow{BC} = [-2, 3, 0] \qquad \overrightarrow{BT} = [-4, 0, 6]$$
 $$\overrightarrow{BC} \times \overrightarrow{BT} = [18, 12, 12] = 6[3, 2, 2]$$
 $$A_{BCT} = \frac{1}{2} \cdot 6\sqrt{9 + 4 + 4} = 3\sqrt{17}$$
 
+##### Svar
+uttrykk: 3sqrt(17)
+
 #### c)
 Bestem avstanden fra $A$ til planet gjennom $B$, $C$ og $T$.
 
@@ -149,6 +156,9 @@ Bruk volumet: $V = \frac{1}{3} \cdot A_{BCT} \cdot d$.
 
 ##### Løsning
 $$12 = \frac{1}{3} \cdot 3\sqrt{17} \cdot d \quad\Rightarrow\quad d = \frac{12}{\sqrt{17}} = \frac{12\sqrt{17}}{17}$$
+
+##### Svar
+uttrykk: 12/sqrt(17)
 
 ### eksamen-2: Trekant, linje og plan
 - eksamen: R2 vår 2024
@@ -159,6 +169,7 @@ $$12 = \frac{1}{3} \cdot 3\sqrt{17} \cdot d \quad\Rightarrow\quad d = \frac{12}{
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V24_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/R2_2024_v%C3%A5r_L%C3%98SNING
+- regel: areal, avstand-fra-punkt, vektorprodukt, lengde-og-skalarprodukt
 
 #### a)
 Gitt punktene $A(1, 0, 1)$, $B(3, 1, 1)$ og $C(1, 2, 0)$. Bestem arealet av trekant $ABC$.
@@ -170,6 +181,9 @@ $A = \frac{1}{2}\left|\overrightarrow{AB} \times \overrightarrow{AC}\right|$.
 $$\overrightarrow{AB} = [2, 1, 0] \qquad \overrightarrow{AC} = [0, 2, -1]$$
 $$\overrightarrow{AB} \times \overrightarrow{AC} = [-1, 2, 4] \qquad A = \frac{1}{2}\sqrt{1 + 4 + 16} = \frac{\sqrt{21}}{2}$$
 
+##### Svar
+uttrykk: sqrt(21)/2
+
 #### b)
 Bestem avstanden fra $C$ til linja gjennom $A$ og $B$.
 
@@ -178,6 +192,9 @@ Arealet er også $\frac{1}{2} \cdot |AB| \cdot d$.
 
 ##### Løsning
 $$\frac{\sqrt{21}}{2} = \frac{1}{2}\sqrt{5} \cdot d \quad\Rightarrow\quad d = \frac{\sqrt{21}}{\sqrt{5}} = \frac{\sqrt{105}}{5}$$
+
+##### Svar
+uttrykk: sqrt(105)/5
 
 #### c)
 $A$, $B$ og $C$ ligger i planet $\alpha$. Lag en parameterframstilling for linja $\ell$ som går gjennom $P(1, -2, 3)$ og står vinkelrett på $\alpha$.
@@ -198,9 +215,15 @@ $D = (0, 0, s)$. $\overrightarrow{PD}$ må stå vinkelrett på normalvektoren $[
 $$\overrightarrow{PD} = [-1, 2, s - 3] \qquad [-1, 2, s - 3] \cdot [-1, 2, 4] = 1 + 4 + 4s - 12 = 4s - 7 = 0$$
 $$s = \frac{7}{4} \qquad D = \left(0, 0, \frac{7}{4}\right)$$
 
+##### Svar
+[x] tall: 0
+[y] tall: 0
+[z] tall: 1,75
+
 ## Øvingsoppgaver
 ### oving-1: Lengde, skalarprodukt og vinkel
 - nivå: lett
+- regel: lengde-og-skalarprodukt
 
 #### a)
 $\vec{u} = [1, 2, 2]$ og $\vec{v} = [3, 0, -4]$. Finn $|\vec{u}|$, $\vec{u} \cdot \vec{v}$ og vinkelen mellom vektorene.
@@ -212,8 +235,14 @@ $|\vec{v}| = 5$.
 $$|\vec{u}| = \sqrt{1 + 4 + 4} = 3 \qquad \vec{u} \cdot \vec{v} = 3 + 0 - 8 = -5$$
 $$\cos v = \frac{-5}{3 \cdot 5} = -\frac{1}{3} \quad\Rightarrow\quad v \approx 109{,}5^{\circ}$$
 
+##### Svar
+[|u|] tall: 3
+[u · v] tall: -5
+[vinkel (grader)] tall: 109,5 ± 0,05
+
 ### oving-2: Vektorprodukt og areal
 - nivå: middels
+- regel: vektorprodukt, areal
 
 #### a)
 Regn ut $[1, 2, 0] \times [0, 1, 3]$, kontroller at svaret står vinkelrett på begge vektorene, og finn arealet av parallellogrammet de utspenner.
@@ -225,3 +254,108 @@ Bruk formelen koordinat for koordinat.
 $$[1, 2, 0] \times [0, 1, 3] = [2 \cdot 3 - 0 \cdot 1,\; 0 \cdot 0 - 1 \cdot 3,\; 1 \cdot 1 - 2 \cdot 0] = [6, -3, 1]$$
 Kontroll: $[6, -3, 1] \cdot [1, 2, 0] = 6 - 6 = 0$ og $[6, -3, 1] \cdot [0, 1, 3] = -3 + 3 = 0$.
 $$A = \sqrt{36 + 9 + 1} = \sqrt{46}$$
+
+##### Svar
+[x-koordinat] tall: 6
+[y-koordinat] tall: -3
+[z-koordinat] tall: 1
+[areal] uttrykk: sqrt(46)
+
+## Flervalg
+### flervalg-1
+- regel: lengde-og-skalarprodukt
+
+Hva er lengden av vektoren $[2, -3, 6]$?
+
+- [x] $7$
+  Riktig. $\sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{4 + 9 + 36} = \sqrt{49} = 7$.
+- [ ] $5$
+  Du har lagt sammen koordinatene, $2 - 3 + 6$. Lengden er kvadratroten av summen av kvadratene.
+- [ ] $\sqrt{13}$
+  Du har glemt $z$-koordinaten. I rommet er lengden $\sqrt{x^2 + y^2 + z^2}$.
+- [ ] $49$
+  Du har glemt kvadratroten. $49$ er lengden i andre.
+
+### flervalg-2
+- regel: lengde-og-skalarprodukt
+
+Finn vinkelen mellom $\vec{u} = [1, 1, 0]$ og $\vec{v} = [-1, 0, 1]$.
+
+- [x] $120^{\circ}$
+  Riktig. $\vec{u} \cdot \vec{v} = -1$ og $|\vec{u}| = |\vec{v}| = \sqrt{2}$, så $\cos v = \frac{-1}{2}$ og $v = 120^{\circ}$.
+- [ ] $60^{\circ}$
+  Du har droppet minustegnet. Et negativt skalarprodukt gir $\cos v < 0$, altså en stump vinkel.
+- [ ] $135^{\circ}$
+  Du har bare delt på lengden av den ene vektoren. Del på $|\vec{u}|\,|\vec{v}| = \sqrt{2} \cdot \sqrt{2} = 2$.
+- [ ] $90^{\circ}$
+  Vektorene står bare vinkelrett når skalarproduktet er 0. Her er det $-1$.
+
+### flervalg-3
+- regel: lengde-og-skalarprodukt
+
+For hvilken $t$ står $[2, t, 1]$ vinkelrett på $[1, 3, -5]$?
+
+- [x] $t = 1$
+  Riktig. Skalarproduktet må være 0: $2 + 3t - 5 = 0$, så $t = 1$.
+- [ ] $t = -1$
+  Du har fått feil fortegn da du flyttet over. $3t - 3 = 0$ gir $t = 1$.
+- [ ] $t = -\frac{7}{3}$
+  Du har mistet minustegnet i $1 \cdot (-5)$. Leddet er $-5$, ikke $+5$.
+- [ ] $t = \frac{5}{3}$
+  Du har glemt leddet $2 \cdot 1 = 2$. Alle tre koordinatparene skal være med i skalarproduktet.
+
+### flervalg-4
+- regel: vektorprodukt
+
+Regn ut $[1, 2, 0] \times [3, 1, 1]$.
+
+- [x] $[2, -1, -5]$
+  Riktig. $[2 \cdot 1 - 0 \cdot 1,\; 0 \cdot 3 - 1 \cdot 1,\; 1 \cdot 1 - 2 \cdot 3] = [2, -1, -5]$.
+- [ ] $[2, 1, -5]$
+  Fortegnsfeil i midterste koordinat. Den er $z_1 x_2 - x_1 z_2 = 0 - 1 = -1$.
+- [ ] $[-2, 1, 5]$
+  Det er $[3, 1, 1] \times [1, 2, 0]$. Du har byttet rekkefølgen, og da skifter alle koordinatene fortegn.
+- [ ] $[3, 2, 0]$
+  Du har ganget koordinatene parvis. Vektorproduktet bruker kryssvise produkter, for eksempel $y_1 z_2 - z_1 y_2$.
+
+### flervalg-5
+- regel: areal
+
+Finn arealet av trekanten med hjørner $A(1, 0, 0)$, $B(1, 2, 0)$ og $C(1, 0, 3)$.
+
+- [x] $3$
+  Riktig. $\overrightarrow{AB} = [0, 2, 0]$ og $\overrightarrow{AC} = [0, 0, 3]$ gir $\overrightarrow{AB} \times \overrightarrow{AC} = [6, 0, 0]$, så arealet er $\frac{1}{2} \cdot 6 = 3$.
+- [ ] $6$
+  Det er arealet av parallellogrammet. En trekant er halvparten: $\frac{1}{2}\left|\overrightarrow{AB} \times \overrightarrow{AC}\right|$.
+- [ ] $\frac{7}{2}$
+  Du har krysset posisjonsvektorene $\overrightarrow{OB} \times \overrightarrow{OC}$. Bruk sidene $\overrightarrow{AB}$ og $\overrightarrow{AC}$, som går ut fra samme hjørne.
+- [ ] $18$
+  Du har glemt kvadratroten i lengden. $|[6, 0, 0]| = 6$, ikke $36$.
+
+### flervalg-6
+- regel: volum
+
+Finn volumet av pyramiden med hjørner $A(0, 0, 0)$, $B(2, 0, 0)$, $C(0, 3, 0)$ og $D(1, 1, 4)$.
+
+- [x] $4$
+  Riktig. $\overrightarrow{AB} \times \overrightarrow{AC} = [0, 0, 6]$ og $\overrightarrow{AD} = [1, 1, 4]$, så $V = \frac{1}{6}|24| = 4$.
+- [ ] $8$
+  Du har brukt $\frac{1}{3}$ foran trippelproduktet. Med trekantet grunnflate er faktoren $\frac{1}{6}$.
+- [ ] $24$
+  Det er volumet av parallellepipedet. Pyramiden er $\frac{1}{6}$ av det.
+- [ ] $12$
+  Du har brukt $\frac{1}{2}$. Trekanten gir $\frac{1}{2}$ og pyramiden $\frac{1}{3}$, til sammen $\frac{1}{6}$.
+
+### flervalg-7
+- regel: avstand-fra-punkt
+
+Finn avstanden fra $C(0, 4, 0)$ til linja gjennom $A(0, 0, 0)$ og $B(2, 1, 2)$.
+
+- [x] $\frac{8\sqrt{2}}{3}$
+  Riktig. $\overrightarrow{AC} \times \overrightarrow{AB} = [8, 0, -8]$ med lengde $8\sqrt{2}$, og $\left|\overrightarrow{AB}\right| = 3$.
+- [ ] $8\sqrt{2}$
+  Det er arealet av parallellogrammet. Del på grunnlinja $\left|\overrightarrow{AB}\right| = 3$ for å få høyden.
+- [ ] $2\sqrt{2}$
+  Du har delt på $\left|\overrightarrow{AC}\right| = 4$. Del på lengden av vektoren som ligger langs linja, $\left|\overrightarrow{AB}\right| = 3$.
+- [ ] $\frac{4\sqrt{2}}{3}$
+  Du har tatt med $\frac{1}{2}$ som for en trekant. Avstanden er arealet av parallellogrammet delt på $\left|\overrightarrow{AB}\right|$.

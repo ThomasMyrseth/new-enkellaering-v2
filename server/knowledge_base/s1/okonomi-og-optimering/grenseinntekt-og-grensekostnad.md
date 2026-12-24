@@ -109,6 +109,7 @@ Grensekostnaden $K'(x)$ er omtrent hvor mye det koster å produsere én enhet ti
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: grensekostnad-og-grenseinntekt, storst-overskudd
 
 #### a)
 En bedrift produserer og selger $x$ båtmotorer per år. Inntekten og kostnaden (i 1000 kr) er
@@ -122,6 +123,9 @@ Deriver $I$ og sett inn 20.
 $$I'(x) = 300 - 1{,}2x, \qquad I'(20) = 276$$
 Når bedriften selger 20 motorer, øker inntekten med omtrent 276 000 kr hvis den selger én motor til.
 
+##### Svar
+tall: 276
+
 #### b)
 Hvor mange motorer må bedriften selge for å få størst overskudd, og hvor stort er det?
 
@@ -131,6 +135,10 @@ $O(x) = I(x) - K(x)$. Løs $O'(x) = 0$.
 ##### Løsning
 $$O(x) = 240x - 0{,}6x^2 - 800, \qquad O'(x) = 240 - 1{,}2x = 0 \quad\Rightarrow\quad x = 200$$
 $O(200) = 23\,200$. Største overskudd er 23,2 millioner kroner ved 200 motorer.
+
+##### Svar
+[Antall motorer] tall: 200
+[Største overskudd (1000 kr)] tall: 23200
 
 #### c)
 Bedriften regner med at de 50 første motorene blir feilfrie, men at 10 % av motorene etter dette ikke kan selges. Bestem det største overskuddet bedriften kan få med denne antakelsen.
@@ -142,6 +150,9 @@ Når bedriften produserer $x \geq 50$ motorer, selger den $s(x) = 50 + 0{,}9(x -
 $$O(x) = 300\,s(x) - 0{,}6\,s(x)^2 - (60x + 800)$$
 CAS gir toppunkt for $x \approx 210{,}5$. $O(210) \approx 22\,218{,}4$ og $O(211) \approx 22\,218{,}4$. Største overskudd er omtrent 22,2 millioner kroner, når bedriften produserer 210 motorer og selger 194 av dem.
 
+##### Svar
+tall: 22218,4 ± 1
+
 ### eksamen-3: T-skjorter og en kampanje
 - eksamen: S1 vår 2025
 - dato: 2025-05-19
@@ -151,6 +162,7 @@ CAS gir toppunkt for $x \approx 210{,}5$. $O(210) \approx 22\,218{,}4$ og $O(211
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: inntekt-nar-prisen-avhenger-av-antallet, storst-overskudd
 
 #### a)
 En bedrift selger $x$ hettegensere per uke til prisen $p(x) = -0{,}002x^2 + 0{,}4x + 120$ kroner. Kostnaden er $K(x) = 0{,}2x^2 + 6000$ kroner per uke. Bestem den største mulige inntekten per uke.
@@ -162,6 +174,9 @@ $I(x) = x \cdot p(x)$. Finn toppunktet med CAS.
 $$I(x) = -0{,}002x^3 + 0{,}4x^2 + 120x$$
 $I'(x) = 0$ for $x \approx 223$. Største inntekt er $I(223) \approx 24\,472$ kr per uke.
 
+##### Svar
+tall: 24472 ± 1
+
 #### b)
 Bestem det største mulige overskuddet per uke.
 
@@ -170,6 +185,9 @@ $O(x) = I(x) - K(x)$.
 
 ##### Løsning
 $O'(x) = 0$ for $x \approx 178{,}6$. $O(179) \approx 10\,417{,}5$ er større enn $O(178)$. Største overskudd er omtrent 10 418 kr per uke, ved 179 gensere.
+
+##### Svar
+tall: 10418 ± 1
 
 #### c)
 En uke gir bedriften 40 kr per solgte genser til veldedighet. Hva er det største antallet gensere bedriften kan produsere og selge den uken uten å gå med underskudd?
@@ -180,9 +198,13 @@ Løs $O(x) - 40x \geq 0$ og finn den største hele løsningen.
 ##### Løsning
 $O(x) - 40x = 0$ for $x \approx 219{,}9$, og uttrykket er positivt rett under. $O(219) - 40 \cdot 219 \approx 105$ kr, mens $x = 220$ gir underskudd. Bedriften kan selge høyst 219 gensere.
 
+##### Svar
+tall: 219
+
 ## Øvingsoppgaver
 ### oving-3: Grensekostnad lik pris
 - nivå: middels
+- regel: storst-overskudd, grensekostnad-og-grenseinntekt
 
 #### a)
 En bedrift selger en vare for 70 kr. Kostnaden er $K(x) = 0{,}02x^2 + 30x + 5000$ kroner. Bruk at overskuddet er størst når $K'(x) = 70$, og finn det største overskuddet.
@@ -194,3 +216,91 @@ $I(x) = 70x$, så $I'(x) = 70$.
 $$K'(x) = 0{,}04x + 30 = 70 \quad\Rightarrow\quad x = 1000$$
 $$O(1000) = 70\,000 - (20\,000 + 30\,000 + 5000) = 15\,000$$
 Største overskudd er 15 000 kr, ved 1000 enheter.
+
+##### Svar
+tall: 15000
+
+## Flervalg
+### flervalg-1
+- regel: grensekostnad-og-grenseinntekt
+
+$K(x)$ er kostnaden i kroner ved å produsere $x$ enheter, og $K'(40) = 120$. Hva betyr det?
+
+- [x] Når bedriften lager 40 enheter, koster én enhet til omtrent 120 kr ekstra.
+  Riktig. Grensekostnaden er tilnærmet $K(41) - K(40)$, kostnaden for den neste enheten.
+- [ ] Det koster 120 kr å lage alle de 40 enhetene.
+  Det ville vært $K(40) = 120$. $K'(40)$ gjelder bare den neste enheten.
+- [ ] Hver av de 40 enhetene koster 120 kr i gjennomsnitt.
+  Det er enhetskostnaden $E(40) = \frac{K(40)}{40}$. $K'(40)$ er kostnaden for én enhet til.
+- [ ] Kostnaden øker med 120 kr når produksjonen går fra 0 til 40 enheter.
+  Det er $K(40) - K(0)$. Den deriverte gjelder en liten endring rundt $x = 40$.
+
+### flervalg-2
+- regel: grensekostnad-og-grenseinntekt
+
+Inntekten $I(x)$ er i 1000 kr, og $I'(15) = 235$. Hva er en riktig tolkning?
+
+- [x] Når bedriften selger 15 enheter, øker inntekten med omtrent 235 000 kr om salget øker med én enhet.
+  Riktig. Grenseinntekten er økningen i inntekt for én enhet til, og tallet er i 1000 kr.
+- [ ] Inntekten er 235 000 kr når bedriften selger 15 enheter.
+  Det er en verdi, $I(15)$. $I'(15)$ er en endring.
+- [ ] Inntekten øker med omtrent 235 kr om salget øker med én enhet.
+  Du har glemt at tallet er i 1000 kr. Økningen er 235 000 kr.
+- [ ] Hver av de 15 enhetene ga 235 000 kr i inntekt.
+  Det er en gjennomsnittlig inntekt. $I'(15)$ gjelder bare den neste enheten.
+
+### flervalg-3
+- regel: storst-overskudd
+
+$I(x) = 300x - 0{,}5x^2$ og $K(x) = 100x + 2000$. Hvilket salg gir størst overskudd?
+
+- [x] $x = 200$
+  Riktig. $I'(x) = K'(x)$ gir $300 - x = 100$, altså $x = 200$. $O'(x) = 200 - x$ skifter fra pluss til minus der.
+- [ ] $x = 300$
+  Der er $I'(x) = 0$, så det gir størst inntekt. Størst overskudd er der $I'(x) = K'(x)$.
+- [ ] $x = 400$
+  Du har derivert $0{,}5x^2$ til $0{,}5x$. Riktig er $(0{,}5x^2)' = x$, så $I'(x) = 300 - x$.
+- [ ] $x = 100$
+  100 er grensekostnaden $K'(x)$, ikke antallet. Sett $I'(x) = 100$, og løs for $x$.
+
+### flervalg-4
+- regel: inntekt-nar-prisen-avhenger-av-antallet
+
+Prisen er $p(x) = 500 - 2x$ kroner når bedriften selger $x$ enheter. Hva er grenseinntekten $I'(x)$?
+
+- [x] $I'(x) = 500 - 4x$
+  Riktig. $I(x) = x \cdot p(x) = 500x - 2x^2$, så $I'(x) = 500 - 4x$.
+- [ ] $I'(x) = -2$
+  Det er $p'(x)$, hvor fort prisen endrer seg. Deriver $I(x) = x \cdot p(x)$ i stedet.
+- [ ] $I'(x) = 500 - 2x$
+  Det er prisen. Når prisen synker med salget, er grenseinntekten mindre enn prisen.
+- [ ] $I'(x) = 500x - 2x^2$
+  Det er inntekten $I(x)$. Du må derivere den.
+
+### flervalg-5
+- regel: inntekt-nar-prisen-avhenger-av-antallet
+
+Prisen er $p(x) = 400 - 0{,}5x$ kroner ved salg av $x$ enheter. Hva er den største inntekten?
+
+- [x] $80\,000$ kr
+  Riktig. $I(x) = 400x - 0{,}5x^2$ og $I'(x) = 400 - x = 0$ gir $x = 400$, så $I(400) = 160\,000 - 80\,000 = 80\,000$.
+- [ ] $160\,000$ kr
+  Du har regnet $400 \cdot 400$ og glemt leddet $-0{,}5x^2$. $I(400) = 400 \cdot p(400) = 400 \cdot 200$.
+- [ ] $0$ kr
+  Du har løst $p(x) = 0$. Da er prisen 0 og inntekten også. Størst inntekt finner du der $I'(x) = 0$.
+- [ ] $400$ kr
+  400 er antallet som gir størst inntekt. Sett det inn i $I(x)$ for å finne inntekten.
+
+### flervalg-6
+- regel: storst-overskudd
+
+$O(x) = -0{,}5x^2 + 160x - 3000$. En avgift på 10 kr per solgte enhet kommer i tillegg. Hvilket salg gir nå størst overskudd?
+
+- [x] $x = 150$
+  Riktig. Nytt overskudd er $O(x) - 10x = -0{,}5x^2 + 150x - 3000$, med toppunkt der $-x + 150 = 0$.
+- [ ] $x = 160$
+  Du har trukket fra 10 bare én gang, som en fast kostnad. Avgiften er per enhet, så du trekker fra $10x$.
+- [ ] $x = 170$
+  Du har lagt til avgiften i stedet for å trekke den fra. Den er en kostnad, så den senker overskuddet.
+- [ ] $x = 155$
+  Du har delt avgiften på 2. Den deriverte av $10x$ er 10, så $O'(x) = -x + 150$.

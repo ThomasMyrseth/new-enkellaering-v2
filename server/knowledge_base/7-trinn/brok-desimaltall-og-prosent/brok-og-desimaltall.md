@@ -96,6 +96,7 @@ En brøk $\frac{a}{b}$ betyr $a$ av $b$ like store deler. Desimaltall bruker pla
 ## Øvingsoppgaver
 ### oving-1: Skriv som desimaltall
 - nivå: lett
+- regel: tideler-og-hundredeler
 
 #### a)
 Skriv $\frac{3}{10}$, $\frac{7}{100}$ og $\frac{45}{100}$ som desimaltall.
@@ -106,8 +107,14 @@ Tideler står på første plass etter komma, hundredeler på andre plass.
 ##### Løsning
 $$\frac{3}{10} = 0{,}3 \qquad \frac{7}{100} = 0{,}07 \qquad \frac{45}{100} = 0{,}45$$
 
+##### Svar
+[3/10] tall: 0,3
+[7/100] tall: 0,07
+[45/100] tall: 0,45
+
 ### oving-2: Hvilket tall er størst?
 - nivå: middels
+- regel: brok-som-deling, tideler-og-hundredeler
 
 #### a)
 Ordne tallene fra minst til størst: $\frac{3}{4}$, $0{,}7$, $\frac{2}{3}$ og $0{,}72$.
@@ -118,3 +125,108 @@ Gjør alle tallene om til desimaltall med tre desimaler.
 ##### Løsning
 $\frac{3}{4} = 0{,}750$ og $\frac{2}{3} = 0{,}666\ldots \approx 0{,}667$. De to andre er $0{,}700$ og $0{,}720$. Da er
 $$\frac{2}{3} < 0{,}7 < 0{,}72 < \frac{3}{4}$$
+
+##### Svar
+[1. (minst)] uttrykk: 2/3
+[2.] tall: 0,7
+[3.] tall: 0,72
+[4. (størst)] uttrykk: 3/4
+
+## Flervalg
+### flervalg-1
+- regel: brok-som-deling
+
+Hva er $\frac{3}{5}$ som desimaltall?
+
+- [x] $0{,}6$
+  Riktig. Brøkstreken betyr «delt på»: $3 : 5 = 0{,}6$.
+- [ ] $1{,}67$
+  Du har regnet $5 : 3$. Det er telleren, $3$, som skal deles på nevneren, $5$.
+- [ ] $0{,}35$
+  Du har skrevet tallene etter hverandre etter komma. En brøk er en deling: $3 : 5 = 0{,}6$.
+- [ ] $0{,}3$
+  Du har lest $3$ som tideler. Det gjelder bare når nevneren er $10$. Her må du dele: $3 : 5 = 0{,}6$.
+
+### flervalg-2
+- regel: brok-som-deling
+
+5 kanelboller skal deles likt på 2 venner. Hvor mange boller får hver?
+
+- [x] $2{,}5$ boller
+  Riktig. Hver får $\frac{5}{2} = 5 : 2 = 2{,}5$ boller.
+- [ ] $0{,}4$ boller
+  Du har regnet $2 : 5$. Det er bollene, $5$, som skal deles på de $2$ vennene.
+- [ ] $2$ boller
+  Du har glemt den siste bollen. $5 : 2$ er $2$ med $1$ i rest, og resten deles også: hver får en halv til.
+- [ ] $2{,}1$ boller
+  Du har skrevet resten $1$ som en tidel. Resten er $1$ bolle delt på $2$, altså $0{,}5$. Svaret er $2{,}5$.
+
+### flervalg-3
+- regel: tideler-og-hundredeler
+
+Hva er $\frac{7}{100}$ som desimaltall?
+
+- [x] $0{,}07$
+  Riktig. Hundredeler står på andre plass etter komma, så $\frac{7}{100} = 0{,}07$.
+- [ ] $0{,}7$
+  Det er $\frac{7}{10}$, sju tideler. Hundredeler står på andre plass etter komma: $0{,}07$.
+- [ ] $0{,}007$
+  Det er sju tusendeler. Hundredeler har to plasser etter komma, ikke tre.
+- [ ] $7$
+  Du har glemt nevneren. $\frac{7}{100}$ er mye mindre enn $1$, så svaret er $0{,}07$.
+
+### flervalg-4
+- regel: tideler-og-hundredeler
+
+Hvilken brøk er det samme som $0{,}37$?
+
+- [x] $\frac{37}{100}$
+  Riktig. $0{,}37$ er $3$ tideler og $7$ hundredeler, altså $37$ hundredeler.
+- [ ] $\frac{37}{10}$
+  Det er $3{,}7$. Med to sifre etter komma er det hundredeler, så nevneren er $100$.
+- [ ] $\frac{37}{1000}$
+  Det er $0{,}037$. Tusendeler har tre plasser etter komma, men $0{,}37$ har bare to.
+- [ ] $\frac{3}{7}$
+  Kommaet er ikke en brøkstrek. $0{,}37$ betyr $37$ hundredeler: $\frac{37}{100}$.
+
+### flervalg-5
+- regel: tideler-og-hundredeler
+
+Hvilket tall er størst?
+
+- [x] $0{,}5$
+  Riktig. Skriv alle med like mange desimaler: $0{,}500$ er større enn $0{,}450$, $0{,}405$ og $0{,}250$.
+- [ ] $0{,}25$
+  Du har tenkt at $25$ er større enn $5$. Men $0{,}25$ er bare $2$ tideler, mens $0{,}5$ er $5$ tideler.
+- [ ] $0{,}45$
+  $0{,}45$ har $4$ tideler, men $0{,}5$ har $5$. Skriv $0{,}5$ som $0{,}50$, så ser du at $50 > 45$.
+- [ ] $0{,}405$
+  Flest sifre betyr ikke størst. $0{,}405$ har $4$ tideler, mens $0{,}5$ har $5$.
+
+### flervalg-6
+- regel: utvide-og-forkorte
+
+Forkort $\frac{12}{16}$ så mye som mulig.
+
+- [x] $\frac{3}{4}$
+  Riktig. Del teller og nevner på $4$: $\frac{12 : 4}{16 : 4} = \frac{3}{4}$.
+- [ ] $\frac{6}{8}$
+  Du har delt på $2$. Brøken er riktig, men den kan forkortes mer. Del på $2$ en gang til, eller på $4$ med en gang.
+- [ ] $\frac{8}{12}$
+  Du har trukket fra $4$ oppe og nede. Da endrer brøken verdi. Du må dele: $\frac{12 : 4}{16 : 4} = \frac{3}{4}$.
+- [ ] $\frac{3}{16}$
+  Du har delt bare telleren på $4$. Nevneren må deles på det samme tallet: $\frac{3}{4}$.
+
+### flervalg-7
+- regel: utvide-og-forkorte
+
+Hvilken brøk er like stor som $\frac{3}{5}$?
+
+- [x] $\frac{6}{10}$
+  Riktig. Utvid med $2$: $\frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10}$.
+- [ ] $\frac{4}{6}$
+  Du har lagt til $1$ oppe og nede. Det endrer verdien: $\frac{4}{6} = \frac{2}{3}$. Du må gange begge med samme tall.
+- [ ] $\frac{6}{5}$
+  Du har ganget bare telleren med $2$. Da blir brøken dobbelt så stor. Gang nevneren også: $\frac{6}{10}$.
+- [ ] $\frac{3}{10}$
+  Du har ganget bare nevneren med $2$. Da blir brøken halvparten så stor. Gang telleren også: $\frac{6}{10}$.

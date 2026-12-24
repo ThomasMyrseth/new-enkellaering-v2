@@ -101,3 +101,14 @@ It starts (or keeps) the local Supabase on 127.0.0.1, stops any earlier backend 
 - **Login on the real login pages** goes through the production Firebase project. Prefer the dev users above.
 - **Images** stored before the copy keep their production Storage URLs and load read-only. New uploads go to the local buckets (`enkellaering-images`, `enkellaering-resumes`, `quiz-images`).
 - **`server/server_routes/config.py`** creates a Firestore client for the production project at import (see `TODO.md`).
+
+## Auth emulator (sign-up and login without production Firebase)
+
+Use this when testing sign-up, login or account deletion, so no production Firebase users are created or deleted.
+
+1. Install once: `npm install -g firebase-tools` (the Auth emulator needs no Java).
+2. Start it: `scripts/dev-auth-emulator.sh`. It listens on `127.0.0.1:9099` with the demo project `demo-enkellaering`, which cannot reach any real project. The emulator UI is on `127.0.0.1:4000`.
+3. Backend: add `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099` to `server/.env.local`, then `scripts/dev-backend.sh`. `server/app.py` then verifies emulator tokens with the demo project id.
+4. Frontend: add `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099` to `enkellaering_ui/.env.local`, then `npm run dev`. `app/auth/firebase.ts` connects to the emulator.
+
+Users you create live only in the emulator and are gone when it stops. Remove both lines to go back to production Firebase.

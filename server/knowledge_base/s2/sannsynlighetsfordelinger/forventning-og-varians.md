@@ -145,6 +145,7 @@ En sannsynlighetsfordeling gir sannsynligheten for hver verdi $X$ kan ha. Fra ta
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H26.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/S2_2026_h%C3%B8st_L%C3%98SNING
+- regel: summen-av-sannsynlighetene, forventningsverdi, varians, sum-av-n-uavhengige-variabler, standardavvik
 
 #### a)
 En stokastisk variabel $X$ har sannsynlighetsfordelingen
@@ -189,9 +190,14 @@ Forventningene legges sammen. Variansene legges sammen, så standardavviket gang
 ##### Løsning
 $$E(S) = 100 \cdot 1 = 100 \qquad \mathrm{SD}(S) = \sqrt{100} \cdot \sqrt{9} = 10 \cdot 3 = 30$$
 
+##### Svar
+[E(S)] tall: 100
+[SD(S)] tall: 30
+
 ## Øvingsoppgaver
 ### oving-3: Er spillet rettferdig?
 - nivå: vanskelig
+- regel: forventningsverdi, varians, standardavvik
 
 #### a)
 Et spill koster 4 kroner. Du kaster to terninger og får utbetalt 18 kroner hvis summen er 10 eller mer, ellers ingenting. La $X$ være nettogevinsten. Bestem $E(X)$ og $\mathrm{SD}(X)$.
@@ -206,6 +212,10 @@ $$\mathrm{Var}(X) = (14 + 1)^2 \cdot \frac{1}{6} + (-4 + 1)^2 \cdot \frac{5}{6} 
 $$\mathrm{SD}(X) = \sqrt{45} \approx 6{,}71$$
 I det lange løp taper du 1 krone per spill.
 
+##### Svar
+[E(X)] tall: -1
+[SD(X)] uttrykk: sqrt(45)
+
 #### b)
 Hvor stor må utbetalingen være for at spillet skal bli rettferdig?
 
@@ -215,3 +225,105 @@ Rettferdig betyr $E(X) = 0$. Kall utbetalingen $y$.
 ##### Løsning
 $$(y - 4) \cdot \frac{1}{6} - 4 \cdot \frac{5}{6} = 0 \quad\Rightarrow\quad y - 4 = 20 \quad\Rightarrow\quad y = 24$$
 Utbetalingen må være 24 kroner.
+
+##### Svar
+tall: 24
+
+## Flervalg
+### flervalg-1
+- regel: summen-av-sannsynlighetene
+
+En stokastisk variabel har $P(X = 0) = 0{,}2$, $P(X = 1) = 2a$, $P(X = 2) = 0{,}2$ og $P(X = 3) = a$. Bestem $a$.
+
+- [x] $a = 0{,}2$
+  Riktig. $0{,}2 + 2a + 0{,}2 + a = 1$ gir $3a = 0{,}6$, så $a = 0{,}2$.
+- [ ] $a = 0{,}3$
+  Du har telt $2a$ som $a$ og fått $2a = 0{,}6$. Samlet er det $2a + a = 3a$.
+- [ ] $a = 0{,}6$
+  $0{,}6$ er det som er igjen til de ukjente, altså $3a$. Du må dele på $3$.
+- [ ] $a = \frac{1}{3}$
+  Du har satt $3a = 1$ og glemt de kjente sannsynlighetene. Alle fire skal til sammen være $1$.
+
+### flervalg-2
+- regel: forventningsverdi
+
+$X$ har verdiene $0$, $1$, $2$ og $3$ med sannsynlighetene $0{,}1$, $0{,}3$, $0{,}4$ og $0{,}2$. Hva er $E(X)$?
+
+- [x] $1{,}7$
+  Riktig. $0 \cdot 0{,}1 + 1 \cdot 0{,}3 + 2 \cdot 0{,}4 + 3 \cdot 0{,}2 = 1{,}7$.
+- [ ] $1{,}5$
+  Det er vanlig gjennomsnitt av verdiene, $\frac{0 + 1 + 2 + 3}{4}$. Hver verdi skal vektes med sannsynligheten sin.
+- [ ] $3{,}7$
+  Det er $E\left(X^2\right)$. Du har kvadrert verdiene. Forventningen bruker verdiene selv.
+- [ ] $6$
+  Det er summen av verdiene. Hver verdi skal ganges med sannsynligheten sin før du legger sammen.
+
+### flervalg-3
+- regel: varians
+
+$X$ har $E(X) = 1{,}7$ og $E\left(X^2\right) = 3{,}7$. Hva er $\mathrm{Var}(X)$?
+
+- [x] $0{,}81$
+  Riktig. $\mathrm{Var}(X) = E\left(X^2\right) - \mu^2 = 3{,}7 - 2{,}89 = 0{,}81$.
+- [ ] $2$
+  Du har trukket fra $\mu = 1{,}7$ i stedet for $\mu^2 = 2{,}89$.
+- [ ] $0$
+  Du har regnet $E\left(X^2\right)$ som $\left(E(X)\right)^2$. De er ikke like. $E\left(X^2\right) = 3{,}7$, mens $\mu^2 = 2{,}89$.
+- [ ] $0{,}9$
+  $0{,}9$ er standardavviket, $\sqrt{0{,}81}$. Variansen er $0{,}81$.
+
+### flervalg-4
+- regel: standardavvik
+
+En stokastisk variabel har $\mathrm{Var}(X) = 0{,}81$. Hva er $\mathrm{SD}(X)$?
+
+- [x] $0{,}9$
+  Riktig. $\mathrm{SD}(X) = \sqrt{0{,}81} = 0{,}9$.
+- [ ] $0{,}81$
+  Det er variansen. Standardavviket er kvadratroten av variansen.
+- [ ] $0{,}6561$
+  Du har kvadrert variansen. Standardavviket er kvadratroten, ikke kvadratet.
+- [ ] $0{,}405$
+  Du har delt variansen på $2$. Standardavviket er kvadratroten av variansen.
+
+### flervalg-5
+- regel: forventningsverdi
+
+Et spill koster 10 kroner. Med sannsynlighet $0{,}1$ får du utbetalt 50 kroner, ellers ingenting. Hva er forventet nettogevinst?
+
+- [x] $-5$ kroner
+  Riktig. Nettogevinsten er $40$ eller $-10$ kroner: $40 \cdot 0{,}1 - 10 \cdot 0{,}9 = 4 - 9 = -5$.
+- [ ] $5$ kroner
+  Det er forventet utbetaling, $50 \cdot 0{,}1$. Du må trekke fra innsatsen på 10 kroner.
+- [ ] $-4$ kroner
+  Du har brukt $50$ som nettogevinst når du vinner. Innsatsen er betalt, så nettogevinsten er $50 - 10 = 40$.
+- [ ] $-10$ kroner
+  Det er bare innsatsen. Med sannsynlighet $0{,}1$ vinner du, og det trekker forventningen opp.
+
+### flervalg-6
+- regel: forventningsverdi
+
+For et lodd er forventet nettogevinst $E(X) = -20$ kroner. Hva betyr det?
+
+- [x] Kjøper du mange lodd, taper du i gjennomsnitt 20 kroner per lodd.
+  Riktig. $E(X)$ er gjennomsnittet over mange forsøk.
+- [ ] Du taper 20 kroner hver gang du kjøper et lodd.
+  $E(X)$ sier ingenting om ett enkelt lodd. Med ett lodd taper du hele innsatsen, eller du vinner.
+- [ ] Spillet er rettferdig.
+  Et rettferdig spill har $E(X) = 0$. Her er $E(X) < 0$, så du taper i det lange løp.
+- [ ] Du vinner 20 kroner per lodd i det lange løp.
+  Minustegnet betyr tap. Forventet nettogevinst er negativ.
+
+### flervalg-7
+- regel: sum-av-n-uavhengige-variabler
+
+$X$ har $\mu = 2$ og $\sigma = 4$. $S$ er summen av 25 uavhengige variabler med samme fordeling som $X$. Hva er $\mathrm{SD}(S)$?
+
+- [x] $20$
+  Riktig. $\mathrm{SD}(S) = \sqrt{25} \cdot 4 = 20$.
+- [ ] $100$
+  Du har ganget $\sigma$ med $n = 25$. Det er variansene som legges sammen, så standardavviket vokser med $\sqrt{n}$.
+- [ ] $400$
+  Det er variansen, $25 \cdot 4^2$. Standardavviket er kvadratroten, $20$.
+- [ ] $4$
+  Standardavviket blir større når du legger sammen flere variabler. Det vokser med $\sqrt{n}$.

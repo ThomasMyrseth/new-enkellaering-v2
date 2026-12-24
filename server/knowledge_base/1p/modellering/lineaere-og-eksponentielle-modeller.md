@@ -121,6 +121,7 @@ rekkefølge: 1
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: eksponentiell-modell, regresjon
 
 #### a)
 Tabellen viser antall nye brukere av en app i noen måneder. $x$ er antall måneder etter desember 2023, så $x = 1$ er januar 2024.
@@ -158,6 +159,9 @@ Regn ut $A(3)$ og $A(12)$ med CAS.
 $$\frac{A(12) - A(3)}{12 - 3} = \frac{400 \cdot 1{,}2^{12} - 400 \cdot 1{,}2^3}{9} \approx \frac{3566{,}4 - 691{,}2}{9} \approx 319$$
 Fra mars 2024 til desember 2024 økte antall nye brukere i gjennomsnitt med omtrent 319 per måned.
 
+##### Svar
+tall: 319 ± 1
+
 #### d)
 Hvor mange nye brukere får appen i juni 2025, ifølge modellen?
 
@@ -168,6 +172,9 @@ Juni 2025 er 18 måneder etter desember 2023.
 $$A(18) = 400 \cdot 1{,}2^{18} \approx 10\,649$$
 Modellen gir omtrent 10 600 nye brukere i juni 2025.
 
+##### Svar
+tall: 10649 ± 50
+
 ### eksamen-2: Lineær eller eksponentiell vekst?
 - eksamen: 1P høst 2024
 - dato: 2024-11-20
@@ -177,6 +184,7 @@ Modellen gir omtrent 10 600 nye brukere i juni 2025.
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 21
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: lineaer-modell, eksponentiell-modell, vekstfaktor-fra-to-malinger
 
 #### a)
 For 6 måneder siden hadde en nettavis 12 000 abonnenter. I dag har den 15 000.
@@ -190,6 +198,9 @@ Like mange hver måned gir en lineær funksjon. Del økningen på 6.
 Økningen er $15\,000 - 12\,000 = 3000$ på 6 måneder, altså $\frac{3000}{6} = 500$ per måned.
 $$f(x) = 500x + 12\,000$$
 
+##### Svar
+uttrykk: 500x + 12000
+
 #### b)
 Sett opp et uttrykk for en funksjon $g$ som beskriver utviklingen dersom antallet har økt med like mange prosent hver måned.
 
@@ -201,9 +212,13 @@ $$b = \left(\frac{15\,000}{12\,000}\right)^{\frac{1}{6}} = 1{,}25^{\frac{1}{6}} 
 $$g(x) = 12\,000 \cdot 1{,}038^x$$
 Antallet har da økt med omtrent 3,8 % per måned.
 
+##### Svar
+[vekstfaktor] tall: 1,038 ± 0,001
+
 ## Øvingsoppgaver
 ### oving-1: Verdien av en bil
 - nivå: lett
+- regel: eksponentiell-modell
 
 #### a)
 Verdien av en bil er gitt ved $V(t) = 300\,000 \cdot 0{,}85^t$ kroner, der $t$ er antall år etter kjøpet. Tolk tallene $300\,000$ og $0{,}85$, og finn verdien etter 4 år.
@@ -215,3 +230,91 @@ $300\,000$ er verdien når $t = 0$. Vekstfaktoren $0{,}85$ svarer til en nedgang
 Bilen kostet 300 000 kroner, og verdien synker med 15 % per år.
 $$V(4) = 300\,000 \cdot 0{,}85^4 \approx 156\,602$$
 Etter 4 år er bilen verdt omtrent 156 600 kroner.
+
+##### Svar
+[verdi etter 4 år] tall: 156602 ± 5
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-modell
+
+En bakteriekultur har 500 bakterier og øker med 30 % hver time. Hvilken modell passer?
+
+- [x] $g(x) = 500 \cdot 1{,}3^x$
+  Riktig. Fast prosentvis økning gir en eksponentiell modell med $b = 1 + \frac{30}{100} = 1{,}3$.
+- [ ] $g(x) = 500 \cdot 0{,}3^x$
+  $b = 0{,}3$ betyr at bare 30 % blir igjen hver time. Med 30 % økning er $b = 1{,}3$.
+- [ ] $g(x) = 500 \cdot 30^x$
+  $b = 30$ betyr at antallet blir tretti ganger så stort hver time. Gjør prosenten om til vekstfaktor: $1{,}3$.
+- [ ] $g(x) = 150x + 500$
+  Det er en lineær modell med 150 nye bakterier hver time. Økning i prosent gir en eksponentiell modell.
+
+### flervalg-2
+- regel: lineaer-modell
+
+Et gavekort er verdt 2400 kroner. Ida bruker 150 kroner av det hver måned. Hvilken modell gir verdien etter $x$ måneder?
+
+- [x] $f(x) = -150x + 2400$
+  Riktig. Verdien minker med like mye hver måned, så modellen er lineær med $a = -150$ og $b = 2400$.
+- [ ] $f(x) = 150x + 2400$
+  Verdien minker, så stigningstallet må være negativt.
+- [ ] $f(x) = 2400 \cdot 0{,}85^x$
+  Det er en eksponentiell modell der verdien synker med 15 % per måned. Her minker verdien med et fast beløp.
+- [ ] $f(x) = 2400x - 150$
+  Du har byttet om tallene. Endringen per måned ganges med $x$, og startverdien står alene.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+I modellen $A(x) = 400 \cdot 1{,}2^x$ er $x$ antall måneder. Hva betyr tallet $1{,}2$?
+
+- [x] Antallet øker med 20 % per måned.
+  Riktig. $1{,}2 - 1 = 0{,}2 = 20$ %.
+- [ ] Antallet øker med $1{,}2$ % per måned.
+  $1{,}2$ er vekstfaktoren, ikke prosenten. Trekk fra 1: $0{,}2$ er 20 %.
+- [ ] Antallet øker med 120 % per måned.
+  Det ville gitt $b = 2{,}2$. Ny verdi er 120 % av den gamle, så økningen er 20 %.
+- [ ] Antallet øker med $1{,}2$ hver måned.
+  Det ville vært en lineær modell. I $a \cdot b^x$ ganges antallet med $1{,}2$ hver måned.
+
+### flervalg-4
+- regel: vekstfaktor-fra-to-malinger
+
+En verdi øker fra 8000 til 9200 på 5 år, med like mange prosent hvert år. Hva er den årlige vekstfaktoren?
+
+- [x] $b \approx 1{,}028$
+  Riktig. $b = \left(\frac{9200}{8000}\right)^{\frac{1}{5}} = 1{,}15^{\frac{1}{5}} \approx 1{,}028$.
+- [ ] $b = 1{,}03$
+  Du har delt 15 % på 5 år. Det blir renters rente: $1{,}03^5 \approx 1{,}159$, som er mer enn $1{,}15$.
+- [ ] $b = 1{,}15$
+  $1{,}15$ er vekstfaktoren for alle 5 årene. Ta femte rot for å få vekstfaktoren per år.
+- [ ] $b \approx 0{,}972$
+  Du har byttet om start og slutt. Verdien øker, så $b$ må være større enn 1.
+
+### flervalg-5
+- regel: lineaer-modell, eksponentiell-modell
+
+En tabell viser verdiene 200, 240, 288 og $345{,}6$ med like lange steg. Hvilken modell passer?
+
+- [x] Eksponentiell, med 20 % økning per steg
+  Riktig. $\frac{240}{200} = \frac{288}{240} = \frac{345{,}6}{288} = 1{,}2$.
+- [ ] Lineær, med 40 mer per steg
+  Bare den første økningen er 40. Deretter øker verdien med 48 og $57{,}6$.
+- [ ] Eksponentiell, med 40 % økning per steg
+  Du har brukt økningen i det første steget, 40, som prosent. Den er 20 % av 200.
+- [ ] Lineær, fordi tallene øker hver gang
+  Tallene øker, men ikke med like mye. Regn ut forholdene før du velger modell.
+
+### flervalg-6
+- regel: regresjon
+
+Du har en liste med målepunkter som øker med omtrent samme prosent hver gang. Hvilken GeoGebra-kommando bruker du for å finne en modell?
+
+- [x] $\text{RegEksp}(\text{liste})$
+  Riktig. RegEksp tilpasser en eksponentiell funksjon til punktene.
+- [ ] $\text{RegLin}(\text{liste})$
+  RegLin gir en rett linje. Den passer når punktene øker med like mye hver gang.
+- [ ] $\text{RegPot}(\text{liste})$
+  RegPot gir en potensfunksjon $a \cdot x^b$. Fast prosentvis økning gir en eksponentiell modell.
+- [ ] $\text{Ekstremalpunkt}(\text{liste})$
+  Ekstremalpunkt finner toppunkt eller bunnpunkt på en graf. Den lager ingen modell fra punkter.

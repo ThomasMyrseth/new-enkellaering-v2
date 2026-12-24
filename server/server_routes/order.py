@@ -5,7 +5,7 @@ from flask import Blueprint, request, jsonify
 from datetime import datetime, timedelta, timezone
 import logging
 
-from .config import token_required
+from .config import token_required, admin_or_scheduler
 from .tasks_client import enqueue_email_task
 from db.gets import (
     get_all_new_students,
@@ -15,7 +15,8 @@ from db.gets import (
     get_student_by_user_id,
     get_new_orders,
     get_teacher_student,
-    count_new_students_since
+    count_new_students_since,
+    is_admin
 )
 from db.inserts import (
     insert_new_student,
@@ -83,6 +84,8 @@ def get_new_orders_for_teacher_route(user_id):
 @order_bp.route('/update-new-student', methods=["POST"])
 @token_required
 def update_new_student_workflow(user_id):
+    if not is_admin(user_id):  # admin lead workflow only (alter_new_student only checks that a teacher exists)
+        return jsonify({"message": "Forbidden"}), 403
     data = request.get_json()
 
     logging.info(f"data from update new student: {data}")
@@ -300,6 +303,8 @@ def submit_new_student_route():
 @token_required
 def submit_new_student_manual_route(user_id):
     """Admin-entered lead: source is picked manually rather than inferred from click-ids/UTMs."""
+    if not is_admin(user_id):
+        return jsonify({"message": "Forbidden"}), 403
     data = request.get_json()
     phone = data.get("phone")
     source = data.get("source")
@@ -477,6 +482,11 @@ def get_new_teachers_route(user_id):
         return jsonify({"message": f"Error getting new teachers {e}"}), 500
     
 
+def _is_pending_order_of_student(row_id, student_user_id):
+    """The parent's own open orders, as listed on Min side (get_new_orders)."""
+    return str(row_id) in {str(o["order"]["row_id"]) for o in get_new_orders(student_user_id)}
+
+
 @order_bp.route('/cansel-order', methods=["POST"])
 @token_required
 def cansel_new_order_route(user_id):
@@ -487,6 +497,8 @@ def cansel_new_order_route(user_id):
     row_id = data.get('row_id')
     if not row_id:
         return jsonify({"message": "Missing row id"}), 400
+    if not _is_pending_order_of_student(row_id, student_user_id):
+        return jsonify({"message": "Forbidden"}), 403
     try:
         cancel_new_order(row_id)
         return jsonify({"message": "Succesfully hid a row"}), 200
@@ -507,6 +519,8 @@ def update_order_data_route(user_id):
     comments = data.get('comments')
     if not row_id:
         return jsonify({"message": "Missing row id"}), 400
+    if not _is_pending_order_of_student(row_id, student_user_id):
+        return jsonify({"message": "Forbidden"}), 403
     try:
         cloud_update_new_order(row_id, None, physical_or_digital, meeting_location, comments)
         return jsonify({"message": "Updated new order"}), 200
@@ -523,12 +537,17 @@ def teacher_accepts_route(user_id):
         return jsonify({"message": "Unauthorized"}), 401
     data = request.get_json()
     row_id = data.get('row_id')
-    student_user_id = data.get('student_user_id')
-    firstname = data.get('firstname_student')
-    mail = data.get('mail_student')
     accept = data.get('accept')
-    if not (row_id and student_user_id and firstname and mail):
+    if not row_id:
         return jsonify({"message": "Missing fields"}), 400
+    order = next((o for o in get_new_orders_for_teacher(teacher_user_id) if str(o["teacher_student"]["row_id"]) == str(row_id)), None)
+    if order is None:
+        return jsonify({"message": "Forbidden"}), 403
+    # Name and recipient come from the order, never from the request body, so the email can't go to any address.
+    firstname = order["student"].get("firstname_student") or ""
+    mail = order["student"].get("email_parent")
+    if not mail:
+        return jsonify({"message": "The family has no email address"}), 400
 
     # Get teacher info
     try:
@@ -585,6 +604,7 @@ def remove_teacher_from_student_route(user_id):
 
 
 @order_bp.route('/hide-old-orders', methods=['GET'])
+@admin_or_scheduler
 def hide_old_orders_route():
     days = 7
     try:
@@ -597,9 +617,21 @@ def hide_old_orders_route():
 
 
 @order_bp.route('/get-teacher-student', methods=['GET'])
-def get_teacher_student_route():
+@token_required
+def get_teacher_student_route(user_id):
     try:
         ts = get_teacher_student()
+        if not is_admin(user_id):
+            # A teacher sees only their own families, without the admin's notes. Anyone else gets an empty list.
+            ts = [
+                {
+                    "relation": row["relation"],
+                    "teacher": {k: v for k, v in (row["teacher"] or {}).items() if k != "notes"},
+                    "student": {k: v for k, v in (row["student"] or {}).items() if k != "notes"} if row["student"] else None,
+                }
+                for row in ts
+                if row["relation"].get("teacher_user_id") == user_id
+            ]
         return {"teacher_student": ts}, 200
     except Exception as e:
         return jsonify({"message": f"Error getting new teachers {e}"}), 500

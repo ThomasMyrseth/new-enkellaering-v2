@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Link2 } from "lucide-react";
+import { ArrowRight, ChevronDown, Link2, PlayCircle } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { kbHref } from "@/lib/pensum";
 import type { ChapterResponse, Figure, TaskSummary, Topic } from "@/types/pensum";
 
 /** Top-level "- " bullets, each with the explanation indented two spaces under it in the KB. */
-function bulletItems(md: string) {
+export function bulletItems(md: string) {
     const items: { head: string; body: string[] }[] = [];
     for (const line of md.split("\n")) {
         if (line.startsWith("- ")) items.push({ head: line.slice(2), body: [] });
@@ -23,30 +23,44 @@ function bulletItems(md: string) {
     return items;
 }
 
-function BulletList({ md, className }: { md: string; className?: string }) {
+/** `videos[i]` belongs to bullet i: bulletItems and the backend's parse_rules both split on top-level "- " lines. */
+function BulletList({ md, className, videos }: { md: string; className?: string; videos?: (string | null | undefined)[] }) {
     const items = bulletItems(md);
     if (!items.length) return <Markdown>{md}</Markdown>;
     return (
         <ul className={cn("flex flex-col divide-y divide-stone-100 rounded-lg border border-stone-200 dark:divide-stone-800 dark:border-stone-800", className)}>
             {items.map((item, i) => {
                 const body = item.body.join("\n").trim();
+                const video = videos?.[i];
                 return (
                     <li key={i} className="flex min-w-0 items-start gap-3 p-3">
                         <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-yellow-500" />
                         <Collapsible className="flex min-w-0 flex-1 flex-col gap-1">
                             <Markdown className="font-medium">{item.head}</Markdown>
+                            {(body || video) && (
+                                <div className="flex flex-wrap items-center gap-2">
+                                    {body && (
+                                        <CollapsibleTrigger className="group -ml-1 inline-flex min-h-8 w-fit max-lg:min-h-10 items-center gap-1 rounded px-1 text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
+                                            <ChevronDown aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-180" />
+                                            <span className="group-data-[state=open]:hidden">Vis forklaring</span>
+                                            <span className="hidden group-data-[state=open]:inline">Skjul forklaring</span>
+                                        </CollapsibleTrigger>
+                                    )}
+                                    {video && (
+                                        <Button asChild variant="outline" size="sm" className="max-lg:h-10">
+                                            <a href={video} target="_blank" rel="noopener noreferrer">
+                                                <PlayCircle aria-hidden /> Se video
+                                                <span className="sr-only"> (YouTube, åpnes i ny fane)</span>
+                                            </a>
+                                        </Button>
+                                    )}
+                                </div>
+                            )}
                             {body && (
-                                <>
-                                    <CollapsibleTrigger className="group -ml-1 inline-flex min-h-8 w-fit max-lg:min-h-10 items-center gap-1 rounded px-1 text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
-                                        <ChevronDown aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-180" />
-                                        <span className="group-data-[state=open]:hidden">Vis forklaring</span>
-                                        <span className="hidden group-data-[state=open]:inline">Skjul forklaring</span>
-                                    </CollapsibleTrigger>
-                                    {/* forceMount keeps the text in the HTML for search engines; Radix doesn't hide it, the class does */}
-                                    <CollapsibleContent forceMount className="pt-1 data-[state=closed]:hidden">
-                                        <Markdown className="text-stone-600 dark:text-stone-400">{body}</Markdown>
-                                    </CollapsibleContent>
-                                </>
+                                // forceMount keeps the text in the HTML for search engines; Radix doesn't hide it, the class does
+                                <CollapsibleContent forceMount className="pt-1 data-[state=closed]:hidden">
+                                    <Markdown className="text-stone-600 dark:text-stone-400">{body}</Markdown>
+                                </CollapsibleContent>
                             )}
                         </Collapsible>
                     </li>
@@ -64,7 +78,7 @@ export function TopicSection({ topic, onSendToChat, headingAs: H = "h4" }: { top
             {topic.intro_md && <Markdown className="text-stone-700 dark:text-stone-300">{topic.intro_md}</Markdown>}
             <section className="flex flex-col gap-3">
                 <H className="text-base font-semibold">Regler eleven må kunne</H>
-                <BulletList md={topic.rules_md} className="bg-stone-50 dark:bg-stone-900" />
+                <BulletList md={topic.rules_md} videos={topic.rules.map((r) => r.video_url)} className="bg-stone-50 dark:bg-stone-900" />
             </section>
             <section className="flex flex-col gap-3">
                 <H className="text-base font-semibold">Nøkkelpunkter å gå gjennom</H>

@@ -97,6 +97,7 @@ Et anbud er et pristilbud på en jobb. Det består av materialer, arbeid og pås
 ## Øvingsoppgaver
 ### oving-3: Anbud på en jobb
 - nivå: middels
+- regel: materialer-med-paslag, arbeid, sum-uten-mva, pris-med-mva
 
 #### a)
 En bedrift skal gi anbud på en jobb. Materialene koster 18 400 kroner, og bedriften legger på 15 % påslag. Jobben tar 26 timer med en timepris på 520 kroner. Hva blir anbudet med 25 % mva?
@@ -108,3 +109,91 @@ Regn ut materialer med påslag og arbeid hver for seg. Legg sammen og gang med $
 $$18\,400 \cdot 1{,}15 = 21\,160 \qquad 26 \cdot 520 = 13\,520$$
 $$21\,160 + 13\,520 = 34\,680 \qquad 34\,680 \cdot 1{,}25 = 43\,350$$
 Anbudet blir 43 350 kroner med mva. Av dette er 8670 kroner merverdiavgift.
+
+##### Svar
+tall: 43350
+
+## Flervalg
+### flervalg-1
+- regel: materialer-med-paslag
+
+Materialene til en jobb koster 12 500 kroner i innkjøp, og bedriften har 20 % påslag. Hva betaler kunden for materialene, uten mva?
+
+- [x] 15 000 kroner
+  Riktig. $12\,500 \cdot 1{,}20 = 15\,000$.
+- [ ] 2500 kroner
+  Det er bare påslaget. Kunden betaler innkjøpsprisen pluss påslaget: $12\,500 \cdot 1{,}20$.
+- [ ] 15 625 kroner
+  Du har brukt 25 %, som er mva-satsen. Påslaget er 20 %, og mva kommer først til slutt.
+- [ ] 12 520 kroner
+  Du har lagt til 20 kroner i stedet for 20 %. Gang med vekstfaktoren 1,20.
+
+### flervalg-2
+- regel: arbeid
+
+En jobb tar 18 timer. Bedriftens timepris er 620 kroner, og den ansatte har timelønn 250 kroner. Hva koster arbeidet uten mva?
+
+- [x] 11 160 kroner
+  Riktig. $18 \cdot 620 = 11\,160$.
+- [ ] 4500 kroner
+  Du har brukt timelønnen til den ansatte. Kunden betaler bedriftens timepris, 620 kroner.
+- [ ] 638 kroner
+  Du har lagt sammen timene og timeprisen. Arbeid er timer ganget med timepris.
+- [ ] 34,44 kroner
+  Du har delt timeprisen på antall timer. Arbeid er timer ganget med timepris.
+
+### flervalg-3
+- regel: sum-uten-mva, materialer-med-paslag
+
+Materialene koster 8000 kroner i innkjøp, og påslaget er 25 %. Jobben tar 12 timer med timepris 600 kroner. Hva er summen uten mva?
+
+- [x] 17 200 kroner
+  Riktig. Materialer: $8000 \cdot 1{,}25 = 10\,000$. Arbeid: $12 \cdot 600 = 7200$. Sum: $10\,000 + 7200 = 17\,200$.
+- [ ] 15 200 kroner
+  Du har brukt materialprisen uten påslag. Med påslag er materialene 10 000 kroner.
+- [ ] 21 500 kroner
+  Det er prisen med mva, $17\,200 \cdot 1{,}25$. Spørsmålet gjelder summen uten mva.
+- [ ] 10 000 kroner
+  Det er bare materialene med påslag. Legg til arbeidet, $12 \cdot 600 = 7200$.
+
+### flervalg-4
+- regel: pris-med-mva
+
+Summen uten mva for en jobb er 24 000 kroner. Hva blir prisen med 25 % mva?
+
+- [x] 30 000 kroner
+  Riktig. $24\,000 \cdot 1{,}25 = 30\,000$.
+- [ ] 6000 kroner
+  Det er bare mva-beløpet. Prisen med mva er $24\,000 + 6000$.
+- [ ] 37 500 kroner
+  Du har lagt på mva to ganger, $24\,000 \cdot 1{,}25 \cdot 1{,}25$. Mva legges til én gang, på summen.
+- [ ] 32 000 kroner
+  Du har delt på 0,75. Å legge til 25 % er å gange med 1,25.
+
+### flervalg-5
+- regel: pris-med-mva
+
+Et anbud er på 43 750 kroner med 25 % mva. Hvor mye av prisen er mva?
+
+- [x] 8750 kroner
+  Riktig. Uten mva er prisen $\frac{43\,750}{1{,}25} = 35\,000$. Mva er $43\,750 - 35\,000 = 8750$.
+- [ ] 10 937,50 kroner
+  Du har regnet 25 % av prisen med mva. Mva er 25 % av prisen uten mva, så del på 1,25 først.
+- [ ] 35 000 kroner
+  Det er prisen uten mva. Mva-beløpet er differansen, $43\,750 - 35\,000$.
+- [ ] 54 687,50 kroner
+  Du har lagt mva på en pris som allerede har mva. Del på 1,25 for å finne prisen uten mva.
+
+### flervalg-6
+- regel: arbeid, pris-med-mva
+
+En jobb tar 4 timer mer enn planlagt. Timeprisen er 550 kroner. Hvor mye øker prisen til en privatkunde, med 25 % mva?
+
+- [x] 2750 kroner
+  Riktig. Ekstra arbeid er $4 \cdot 550 = 2200$ kroner, og med mva blir det $2200 \cdot 1{,}25 = 2750$.
+- [ ] 2200 kroner
+  Det er økningen uten mva. En privatkunde betaler prisen med mva.
+- [ ] 550 kroner
+  Det er bare én time. Jobben tar 4 timer mer.
+- [ ] 3437,50 kroner
+  Du har lagt på mva to ganger. $2200 \cdot 1{,}25 = 2750$.

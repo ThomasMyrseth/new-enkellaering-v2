@@ -88,6 +88,7 @@ Når $f(x) \geq 0$, er $\int_a^b f(x)\,dx$ arealet mellom grafen og $x$-aksen. A
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: funksjon-fra-den-deriverte-og-ett-punkt, areal-mellom-to-grafer
 
 #### a)
 Om en funksjon $f$ vet du at den er definert for $x > 0$, at $f'(x) = \frac{3}{x^2}$, og at grafen går gjennom $(1, 2)$. Bestem $f(x)$.
@@ -98,6 +99,9 @@ Integrer $3x^{-2}$ og bruk punktet til å finne $C$.
 ##### Løsning
 $$f(x) = \int 3x^{-2}\,dx = -\frac{3}{x} + C$$
 $$f(1) = -3 + C = 2 \quad\Rightarrow\quad C = 5 \qquad f(x) = -\frac{3}{x} + 5$$
+
+##### Svar
+uttrykk: -3/x + 5
 
 #### b)
 Funksjonene $g(x) = x$ og $h(x) = -\frac{4}{x} + 5$ er gitt for $x > 0$. Finn arealet av området som er avgrenset av grafene til $g$ og $h$.
@@ -111,9 +115,13 @@ For $x = 2$ er $h(2) = 3 > g(2) = 2$, så $h$ ligger øverst.
 $$A = \int_1^4 \left(5 - \frac{4}{x} - x\right)dx = \Big[5x - 4\ln x - \frac{x^2}{2}\Big]_1^4$$
 $$= (20 - 4\ln 4 - 8) - \left(5 - 0 - \frac{1}{2}\right) = \frac{15}{2} - 8\ln 2$$
 
+##### Svar
+uttrykk: 15/2 - 8ln(2)
+
 ## Øvingsoppgaver
 ### oving-6: Areal under en parabel
 - nivå: lett
+- regel: areal-under-en-graf
 
 #### a)
 Finn arealet mellom grafen til $f(x) = x^2 + 1$ og $x$-aksen fra $x = 0$ til $x = 3$.
@@ -123,6 +131,9 @@ $f(x) > 0$ overalt, så arealet er integralet.
 
 ##### Løsning
 $$\int_0^3 \left(x^2 + 1\right)dx = \Big[\frac{x^3}{3} + x\Big]_0^3 = 9 + 3 = 12$$
+
+##### Svar
+tall: 12
 
 ### oving-7: Fundamentalteoremet baklengs
 - nivå: middels
@@ -136,3 +147,88 @@ Bruk den andre formen av analysens fundamentalteorem.
 ##### Løsning
 $$F'(x) = e^{x^2} \qquad F(0) = \int_0^0 e^{t^2}\,dt = 0$$
 $F'(x) = e^{x^2} > 0$ for alle $x$, så $F$ er voksende. Vi trenger ikke kjenne en formel for $F$ for å se dette.
+
+## Flervalg
+### flervalg-1
+- regel: areal-under-en-graf
+
+Finn arealet under grafen til $f(x) = 3x^2 + 1$ fra $x = 0$ til $x = 2$.
+
+- [x] $10$
+  Riktig. $\Big[x^3 + x\Big]_0^2 = 8 + 2 = 10$.
+- [ ] $13$
+  Det er $f(2)$, funksjonsverdien. Du må integrere og regne ut $F(2) - F(0)$.
+- [ ] $12$
+  Du har derivert i stedet for å integrere: $f'(x) = 6x$ gir $12 - 0$.
+- [ ] $8$
+  Du har glemt leddet $1$. Det gir $x$ i den antideriverte.
+
+### flervalg-2
+- regel: areal-under-en-graf
+
+Finn arealet mellom grafen til $f(x) = x^2 - 4$ og $x$-aksen fra $x = 0$ til $x = 3$.
+
+- [x] $\frac{23}{3}$
+  Riktig. Nullpunktet er $x = 2$. $\int_0^2 f\,dx = -\frac{16}{3}$ og $\int_2^3 f\,dx = \frac{7}{3}$, så arealet er $\frac{16}{3} + \frac{7}{3} = \frac{23}{3}$.
+- [ ] $-3$
+  Du har integrert over hele intervallet i ett. Et areal er aldri negativt. Del opp ved nullpunktet $x = 2$.
+- [ ] $3$
+  Du har tatt tallverdien av hele integralet. Delene over og under $x$-aksen opphever hverandre delvis. Del opp ved $x = 2$.
+- [ ] $\frac{16}{3}$
+  Det er bare delen under $x$-aksen. Ta med delen fra 2 til 3 også.
+
+### flervalg-3
+- regel: areal-mellom-to-grafer
+
+Finn arealet mellom grafene til $f(x) = 4 - x^2$ og $g(x) = x + 2$.
+
+- [x] $\frac{9}{2}$
+  Riktig. Grafene skjærer i $x = -2$ og $x = 1$, og $f$ ligger øverst. $\int_{-2}^1 \left(2 - x - x^2\right)dx = \frac{9}{2}$.
+- [ ] $-\frac{9}{2}$
+  Du har regnet $g - f$. Den øverste grafen skal stå først, og et areal er aldri negativt.
+- [ ] $9$
+  Det er arealet under $f$ fra $-2$ til $1$. Du har glemt å trekke fra $g$.
+- [ ] $\frac{7}{6}$
+  Du har brukt $0$ som nedre grense. Grensene er skjæringspunktene $x = -2$ og $x = 1$.
+
+### flervalg-4
+- regel: areal-mellom-to-grafer
+
+Finn arealet mellom grafene til $f(x) = x^3$ og $g(x) = x$ fra $x = -1$ til $x = 1$.
+
+- [x] $\frac{1}{2}$
+  Riktig. Grafene bytter plass i $x = 0$. Hver del har areal $\frac{1}{4}$, så arealet er $\frac{1}{2}$.
+- [ ] $0$
+  Du har integrert i ett. De to delene opphever hverandre. Del opp i $x = 0$.
+- [ ] $\frac{1}{4}$
+  Det er bare den ene delen. Arealet fra $-1$ til $0$ skal også med.
+- [ ] $-\frac{1}{2}$
+  Du har trukket fra i feil rekkefølge på begge delene. Sjekk hvilken graf som ligger øverst på hver side av $x = 0$.
+
+### flervalg-5
+- regel: funksjon-fra-den-deriverte-og-ett-punkt
+
+$f'(x) = 4x - 3$ og $f(2) = 5$. Hva er $f(x)$?
+
+- [x] $f(x) = 2x^2 - 3x + 3$
+  Riktig. $f(x) = 2x^2 - 3x + C$ og $f(2) = 8 - 6 + C = 5$ gir $C = 3$.
+- [ ] $f(x) = 2x^2 - 3x$
+  Du har glemt $C$. Da er $f(2) = 2$, og grafen går ikke gjennom punktet.
+- [ ] $f(x) = 2x^2 - 3x + 5$
+  Du har satt $C = 5$ direkte. Sett inn $x = 2$ og løs $2 + C = 5$.
+- [ ] $f(x) = 2x^2 - 3x - 3$
+  Fortegnsfeil da du løste for $C$. $2 + C = 5$ gir $C = 3$.
+
+### flervalg-6
+- regel: funksjon-fra-den-deriverte-og-ett-punkt
+
+$f'(x) = \frac{2}{x}$ for $x > 0$, og $f(1) = 3$. Hva er $f(x)$?
+
+- [x] $f(x) = 2\ln x + 3$
+  Riktig. $f(x) = 2\ln x + C$, og $f(1) = 0 + C = 3$ fordi $\ln 1 = 0$.
+- [ ] $f(x) = 2\ln x$
+  Du har glemt $C$. Da er $f(1) = 0$, ikke 3.
+- [ ] $f(x) = -\frac{2}{x^2} + 5$
+  Du har derivert $\frac{2}{x}$ i stedet for å integrere. En antiderivert til $\frac{1}{x}$ er $\ln x$.
+- [ ] $f(x) = 2\ln x + 1$
+  Du har brukt $\ln 1 = 1$. Riktig er $\ln 1 = 0$, så $C = 3$.

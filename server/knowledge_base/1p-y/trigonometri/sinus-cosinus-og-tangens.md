@@ -101,6 +101,7 @@ I en rettvinklet trekant er forholdet mellom to sider bestemt av vinkelen. Disse
 ## Øvingsoppgaver
 ### oving-1: Finn en katet
 - nivå: lett
+- regel: sinus
 
 #### a)
 I en rettvinklet trekant er hypotenusen 10 cm og en av vinklene $30^\circ$. Hvor lang er kateten som ligger rett overfor vinkelen?
@@ -112,8 +113,12 @@ Motstående katet og hypotenus gir sinus.
 $$\text{motstående} = 10 \cdot \sin 30^\circ = 10 \cdot 0{,}5 = 5$$
 Kateten er 5 cm.
 
+##### Svar
+tall: 5
+
 ### oving-2: Effekttrekanten
 - nivå: vanskelig
+- regel: cosinus, sinus
 
 #### a)
 I en vekselstrømskrets er den tilsynelatende effekten $S = 5$ kVA og fasevinkelen $36{,}9^\circ$. Den aktive effekten $P$ og den reaktive effekten $Q$ er katetene i en rettvinklet trekant der $S$ er hypotenusen og fasevinkelen ligger mellom $S$ og $P$. Finn $P$ og $Q$.
@@ -125,3 +130,106 @@ $P$ er hosliggende katet til fasevinkelen, og $Q$ er motstående katet.
 $$P = 5 \cdot \cos 36{,}9^\circ \approx 4{,}0 \text{ kW}$$
 $$Q = 5 \cdot \sin 36{,}9^\circ \approx 3{,}0 \text{ kVAr}$$
 Effektfaktoren er $\cos 36{,}9^\circ \approx 0{,}80$.
+
+##### Svar
+[P (kW)] tall: 4,0 ± 0,05
+[Q (kVAr)] tall: 3,0 ± 0,05
+
+## Flervalg
+### flervalg-1
+- regel: sinus
+
+En stige på 5 m står mot en vegg og danner $60^\circ$ med bakken. Hvor høyt opp på veggen når stigen, omtrent?
+
+- [x] 4,33 m
+  Riktig. Høyden er motstående katet, og stigen er hypotenusen: $5 \cdot \sin 60^\circ \approx 4{,}33$ m.
+- [ ] 2,5 m
+  Du har brukt cosinus. Det gir avstanden fra veggen langs bakken. Høyden ligger rett overfor vinkelen, så du bruker sinus.
+- [ ] −1,52 m
+  Kalkulatoren står i radianer. Sett den i grader (DEG), så får du $5 \cdot \sin 60^\circ \approx 4{,}33$ m.
+- [ ] 8,66 m
+  Du har brukt tangens. Stigen er hypotenusen, så du bruker sinus. Høyden kan ikke være lengre enn stigen.
+
+### flervalg-2
+- regel: cosinus
+
+En takspærre er 6 m lang og har takvinkel $25^\circ$. Hvor lang er sperren målt vannrett, omtrent?
+
+- [x] 5,44 m
+  Riktig. Den vannrette lengden er hosliggende katet: $6 \cdot \cos 25^\circ \approx 5{,}44$ m.
+- [ ] 2,54 m
+  Du har brukt sinus. Det gir høyden. Den vannrette lengden ligger inntil vinkelen, så du bruker cosinus.
+- [ ] 2,80 m
+  Du har brukt tangens. Sperren er hypotenusen, så du bruker cosinus for den hosliggende kateten.
+- [ ] 6,62 m
+  Du har delt på $\cos 25^\circ$. Den hosliggende kateten er $6 \cdot \cos 25^\circ$, og den må være kortere enn sperren.
+
+### flervalg-3
+- regel: tangens
+
+Du står 15 m fra et tre. Vinkelen opp til toppen er $40^\circ$. Hvor høyt over øyehøyden din er toppen, omtrent?
+
+- [x] 12,6 m
+  Riktig. Høyden er motstående katet og avstanden hosliggende: $15 \cdot \tan 40^\circ \approx 12{,}6$ m.
+- [ ] 9,6 m
+  Du har brukt sinus. Du kjenner ingen hypotenus her, bare de to katetene. Da bruker du tangens.
+- [ ] 11,5 m
+  Du har brukt cosinus. Avstanden langs bakken er en katet, ikke hypotenusen. Bruk tangens.
+- [ ] 17,9 m
+  Du har delt på $\tan 40^\circ$. Høyden er $15 \cdot \tan 40^\circ$.
+
+### flervalg-4
+- regel: sinus
+
+I en rettvinklet trekant er kateten overfor vinkelen $v$ 3 cm, den andre kateten 4 cm og hypotenusen 5 cm. Hva er $\sin v$?
+
+- [x] 0,6
+  Riktig. $\sin v = \frac{\text{motstående}}{\text{hypotenus}} = \frac{3}{5} = 0{,}6$.
+- [ ] 0,8
+  Det er $\cos v = \frac{4}{5}$. Sinus bruker kateten rett overfor vinkelen.
+- [ ] 0,75
+  Det er $\tan v = \frac{3}{4}$. Sinus bruker hypotenusen i nevneren.
+- [ ] 1,67
+  Du har snudd brøken. Sinus er motstående delt på hypotenus, og den er aldri større enn 1.
+
+### flervalg-5
+- regel: grafisk-tolkning
+
+Hvilket punkt på enhetssirkelen hører til vinkelen $v = 50^\circ$? Verdiene er avrundet.
+
+- [x] $(0{,}643;\ 0{,}766)$
+  Riktig. Punktet er $(\cos 50^\circ, \sin 50^\circ) \approx (0{,}643;\ 0{,}766)$.
+- [ ] $(0{,}766;\ 0{,}643)$
+  Du har byttet om koordinatene. Førstekoordinaten er $\cos v$, lengden langs bakken. Andrekoordinaten er $\sin v$, høyden.
+- [ ] $(0{,}643;\ 1{,}192)$
+  Andrekoordinaten er $\tan 50^\circ$. Punktet ligger på en sirkel med radius 1, så høyden er $\sin 50^\circ$.
+- [ ] $(0{,}965;\ -0{,}262)$
+  Kalkulatoren står i radianer. Sett den i grader (DEG). For en vinkel mellom $0^\circ$ og $90^\circ$ er begge koordinatene positive.
+
+### flervalg-6
+- regel: grafisk-tolkning
+
+For $v = 30^\circ$ er $\sin v = 0{,}5$. Hvor høy er en rettvinklet trekant med vinkel $30^\circ$ og hypotenus 3 i stedet for 1?
+
+- [x] 1,5
+  Riktig. Med hypotenus 1 er høyden $\sin 30^\circ = 0{,}5$. Med hypotenus 3 blir alle sidene 3 ganger så lange: $3 \cdot 0{,}5 = 1{,}5$.
+- [ ] 0,5
+  Det er høyden når hypotenusen er 1. Gang med 3 når hypotenusen er 3.
+- [ ] 2,6
+  Du har brukt cosinus. $3 \cdot \cos 30^\circ \approx 2{,}6$ er lengden langs bakken, ikke høyden.
+- [ ] 6
+  Du har delt 3 på $\sin 30^\circ$. Høyden er $3 \cdot \sin 30^\circ$.
+
+### flervalg-7
+- regel: cosinus
+
+I en vekselstrømskrets er den tilsynelatende effekten $S = 10$ kVA og fasevinkelen $30^\circ$. Den aktive effekten $P$ ligger inntil fasevinkelen, og $S$ er hypotenusen. Hva er $P$, omtrent?
+
+- [x] 8,66 kW
+  Riktig. $P = S \cdot \cos 30^\circ = 10 \cdot \cos 30^\circ \approx 8{,}66$ kW.
+- [ ] 5 kW
+  Du har brukt sinus. Det gir den reaktive effekten $Q$. $P$ ligger inntil fasevinkelen, så du bruker cosinus.
+- [ ] 5,77 kW
+  Du har brukt tangens. $S$ er hypotenusen, så du bruker cosinus.
+- [ ] 11,55 kW
+  Du har delt på $\cos 30^\circ$. $P$ er en katet, så den må være mindre enn $S$.

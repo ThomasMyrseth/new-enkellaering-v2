@@ -111,6 +111,7 @@ Kombinatorikk er systematisk telling. Det avgjørende spørsmålet er om rekkef�
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: uordnet-uten-tilbakelegging-kombinasjoner
 
 #### a)
 Fra en klasse på 12 elever trekkes 5 tilfeldig til en arbeidsgruppe. På hvor mange måter kan gruppen settes sammen?
@@ -120,6 +121,9 @@ Rekkefølgen betyr ikke noe.
 
 ##### Løsning
 $$\binom{12}{5} = 792$$
+
+##### Svar
+tall: 792
 
 #### b)
 8 av elevene er jenter og 4 er gutter. Bestem sannsynligheten for at minst to gutter kommer med i gruppen.
@@ -131,6 +135,9 @@ Bruk komplementet: ingen gutter eller nøyaktig én gutt.
 $$P(\text{0 gutter}) = \frac{\binom{8}{5}}{792} = \frac{56}{792}, \qquad P(\text{1 gutt}) = \frac{\binom{4}{1}\binom{8}{4}}{792} = \frac{280}{792}$$
 $$P(\text{minst 2 gutter}) = 1 - \frac{336}{792} = \frac{19}{33} \approx 0{,}576$$
 
+##### Svar
+uttrykk: 19/33
+
 #### c)
 Ida og Sara er to av jentene. Bestem sannsynligheten for at nøyaktig én av dem kommer med.
 
@@ -139,6 +146,9 @@ Velg hvem av de to som kommer med, og fyll de fire andre plassene med elever som
 
 ##### Løsning
 $$P = \frac{2 \cdot \binom{10}{4}}{792} = \frac{420}{792} = \frac{35}{66} \approx 0{,}530$$
+
+##### Svar
+uttrykk: 35/66
 
 ### eksamen-4: Fordeling på soverom
 - eksamen: S1 vår 2026
@@ -149,6 +159,7 @@ $$P = \frac{2 \cdot \binom{10}{4}}{792} = \frac{420}{792} = \frac{35}{66} \appro
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: uordnet-uten-tilbakelegging-kombinasjoner, multiplikasjonsprinsippet
 
 #### a)
 Seks venner skal sove i en hytte med ett rom for to og ett rom for fire. Det spiller ingen rolle hvem som får hvilken seng i rommet. På hvor mange måter kan de fordele seg?
@@ -158,6 +169,9 @@ Når du har valgt hvem som skal på tomannsrommet, er resten bestemt.
 
 ##### Løsning
 $$\binom{6}{2} = 15$$
+
+##### Svar
+tall: 15
 
 #### b)
 Anna får velge rom først, og de fem andre trekker lodd om de resterende plassene. Anna vil helst ikke dele rom med Eva. Hvilket rom bør hun velge, og hva er da sannsynligheten for at hun likevel må dele rom med Eva?
@@ -178,9 +192,13 @@ Velg partneren til én bestemt person først, så partneren til en av de gjenvæ
 Den første personen kan få 5 ulike partnere. Blant de fire som er igjen, kan én bestemt person få 3 ulike partnere. De siste to blir et par.
 $$5 \cdot 3 \cdot 1 = 15$$
 
+##### Svar
+tall: 15
+
 ## Øvingsoppgaver
 ### oving-4: Pallplasser og lag
 - nivå: middels
+- regel: ordnet-uten-tilbakelegging, uordnet-uten-tilbakelegging-kombinasjoner
 
 #### a)
 Åtte løpere stiller til start. På hvor mange måter kan gull, sølv og bronse fordeles? Hvor mange ulike tremannslag kan velges blant de åtte?
@@ -191,3 +209,92 @@ Medaljene er et ordnet utvalg. Et lag er et uordnet utvalg.
 ##### Løsning
 $$8 \cdot 7 \cdot 6 = 336, \qquad \binom{8}{3} = 56$$
 Hvert lag kan stå på pallen i $3! = 6$ rekkefølger, og $56 \cdot 6 = 336$.
+
+##### Svar
+[Medaljer] tall: 336
+[Lag] tall: 56
+
+## Flervalg
+### flervalg-1
+- regel: multiplikasjonsprinsippet
+
+En meny har 3 forretter, 5 hovedretter og 2 desserter. Du skal velge én av hver. Hvor mange ulike middager kan du sette sammen?
+
+- [x] $30$
+  Riktig. Du gjør tre valg etter hverandre, så du ganger: $3 \cdot 5 \cdot 2 = 30$.
+- [ ] $10$
+  Du har lagt sammen. Du legger sammen bare når du velger enten det ene eller det andre. Her velger du alle tre.
+- [ ] $15$
+  Du har glemt dessertene. Hver av de 15 kombinasjonene kan få 2 ulike desserter.
+- [ ] $120$
+  Du har regnet $\binom{10}{3}$, tre retter av ti. Men du skal velge én fra hver gruppe, så du ganger antall valg.
+
+### flervalg-2
+- regel: ordnet-med-tilbakelegging
+
+En PIN-kode har 4 sifre, og hvert siffer kan være 0–9. Samme siffer kan brukes flere ganger. Hvor mange koder finnes?
+
+- [x] $10^4 = 10\,000$
+  Riktig. Fire valg med ti muligheter hver gir $10 \cdot 10 \cdot 10 \cdot 10$.
+- [ ] $4^{10}$
+  Du har byttet om $n$ og $k$. Grunntallet er antall muligheter (10), og eksponenten er antall valg (4).
+- [ ] $10 \cdot 9 \cdot 8 \cdot 7 = 5040$
+  Det er antallet når ingen sifre kan gjentas. Her kan samme siffer brukes flere ganger.
+- [ ] $40$
+  Du har ganget 10 med 4. Hvert av de fire valgene har ti muligheter, så du ganger 10 med seg selv fire ganger.
+
+### flervalg-3
+- regel: ordnet-uten-tilbakelegging
+
+Blant 10 kandidater skal det velges leder, nestleder og sekretær. Ingen kan ha mer enn ett verv. På hvor mange måter kan det gjøres?
+
+- [x] $720$
+  Riktig. $10 \cdot 9 \cdot 8 = 720$. Vervene er ulike, så rekkefølgen betyr noe.
+- [ ] $1000$
+  $10^3$ tillater at samme person får flere verv. Uten tilbakelegging blir det én mindre å velge mellom for hvert verv.
+- [ ] $120$
+  Det er $\binom{10}{3}$, som gjelder når rekkefølgen ikke betyr noe. Her blir det et annet styre om leder og sekretær bytter verv.
+- [ ] $90$
+  Du har tatt med for få faktorer. Tre verv gir tre faktorer: $10 \cdot 9 \cdot 8$.
+
+### flervalg-4
+- regel: uordnet-uten-tilbakelegging-kombinasjoner
+
+På hvor mange måter kan 4 av 9 spillere velges til et lag?
+
+- [x] $\binom{9}{4} = 126$
+  Riktig. Et lag er et uordnet utvalg, og ingen kan velges to ganger.
+- [ ] $9 \cdot 8 \cdot 7 \cdot 6 = 3024$
+  Det er det ordnede antallet. På et lag betyr ikke rekkefølgen noe, så svaret blir $4! = 24$ ganger for stort.
+- [ ] $9^4 = 6561$
+  Det tillater at samme spiller velges flere ganger, og at rekkefølgen teller.
+- [ ] $4! = 24$
+  Det er antall rekkefølger for fire spillere, ikke antall ulike lag.
+
+### flervalg-5
+- regel: uordnet-uten-tilbakelegging-kombinasjoner
+
+Sju venner skal fordele seg på ett rom for 3 og ett rom for 4. Det spiller ingen rolle hvem som får hvilken seng. På hvor mange måter kan de fordele seg?
+
+- [x] $35$
+  Riktig. Når de tre til det minste rommet er valgt, er resten bestemt: $\binom{7}{3} = 35$.
+- [ ] $1225$
+  Du har ganget $\binom{7}{3} \cdot \binom{7}{4}$. Når tremannsrommet er fylt, er firemannsrommet bestemt.
+- [ ] $17{,}5$
+  Du har delt på 2. Rommene har ulik størrelse og kan ikke byttes, så du skal ikke dele.
+- [ ] $210$
+  $7 \cdot 6 \cdot 5$ er et ordnet utvalg. I et rom betyr rekkefølgen ikke noe.
+
+### flervalg-6
+- regel: uordnet-uten-tilbakelegging-kombinasjoner
+
+Hvilket av disse utvalgene er uordnet?
+
+- [x] Å velge 5 elever til en komité
+  Riktig. Det blir samme komité uansett hvilken rekkefølge elevene velges i.
+- [ ] Å lage en firesifret kode
+  Koden 1234 er en annen enn 4321, så rekkefølgen betyr noe.
+- [ ] Å velge leder og nestleder i en klasse
+  Vervene er ulike. Bytter leder og nestleder, blir det et annet utfall.
+- [ ] Å fordele gull, sølv og bronse
+  Plasseringer er ordnede. Gull til Ali og sølv til Bo er noe annet enn det motsatte.

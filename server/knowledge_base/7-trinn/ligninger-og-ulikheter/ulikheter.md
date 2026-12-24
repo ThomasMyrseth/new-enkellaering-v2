@@ -104,6 +104,7 @@ En ulikhet sier at den ene siden er større eller mindre enn den andre. Ulikhete
 ## Øvingsoppgaver
 ### oving-5: Test tallene
 - nivå: lett
+- regel: tegnene, legg-til-eller-trekk-fra-pa-begge-sider
 
 #### a)
 Hvilke av tallene $2$, $5$, $7$ og $10$ er løsninger av $x + 3 > 8$?
@@ -114,8 +115,13 @@ Sett inn hvert tall og sjekk om venstre side blir større enn 8.
 ##### Løsning
 $2 + 3 = 5$, $5 + 3 = 8$, $7 + 3 = 10$ og $10 + 3 = 13$. Bare $10$ og $13$ er større enn 8, så løsningene er $x = 7$ og $x = 10$. Legg merke til at $x = 5$ ikke er med, fordi $8 > 8$ er usant.
 
+##### Svar
+tall: 7
+tall: 10
+
 ### oving-6: Sjokolade for resten
 - nivå: vanskelig
+- regel: legg-til-eller-trekk-fra-pa-begge-sider, del-pa-et-positivt-tall-pa-begge-sider
 
 #### a)
 Kari har 200 kr. Hun kjøper en bok til 65 kr og vil kjøpe så mange sjokolader til 18 kr som mulig. Skriv en ulikhet for antall sjokolader $x$.
@@ -135,3 +141,119 @@ Trekk fra 65 og del på 18. Svaret må være et helt tall.
 ##### Løsning
 $$18x \leq 135 \;\Rightarrow\; x \leq 7{,}5$$
 Hun kan kjøpe 7 sjokolader. Kontroll: $65 + 18 \cdot 7 = 191 \leq 200$, mens $65 + 18 \cdot 8 = 209 > 200$.
+
+##### Svar
+[sjokolader] tall: 7
+
+## Flervalg
+### flervalg-1
+- regel: tegnene
+
+Hvilken påstand er sann?
+
+- [x] $4 \leq 4$
+  Riktig. $\leq$ betyr «mindre enn eller lik». $4$ er lik $4$, så påstanden er sann.
+- [ ] $4 < 4$
+  $<$ betyr «mindre enn». $4$ er ikke mindre enn seg selv, så påstanden er usann.
+- [ ] $5 < 3$
+  $5$ er større enn $3$. Den åpne siden av tegnet skal vende mot det største tallet: $5 > 3$.
+- [ ] $3 > 5$
+  Les fra venstre: $3 > 5$ betyr at $3$ er størst. Det stemmer ikke. Riktig er $3 < 5$.
+
+### flervalg-2
+- regel: tegnene
+
+«Du må være minst $12$ år.» La $x$ være alderen. Hvilken ulikhet passer?
+
+- [x] $x \geq 12$
+  Riktig. «Minst $12$» betyr $12$ eller mer, så $12$ er med.
+- [ ] $x > 12$
+  Da er $12$ år ikke nok. «Minst $12$» betyr at $12$ er med. Bruk $\geq$.
+- [ ] $x \leq 12$
+  Det betyr høyst $12$ år. «Minst» betyr at alderen er $12$ eller mer: $x \geq 12$.
+- [ ] $x < 12$
+  Det betyr yngre enn $12$. «Minst $12$» betyr $x \geq 12$.
+
+### flervalg-3
+- regel: tegnene
+
+«Du kan bruke høyst $200$ kr.» La $x$ være prisen. Hvilken ulikhet passer?
+
+- [x] $x \leq 200$
+  Riktig. «Høyst $200$» betyr $200$ eller mindre, så $200$ er med.
+- [ ] $x < 200$
+  Da kan du ikke bruke nøyaktig $200$ kr. «Høyst» betyr at $200$ er med. Bruk $\leq$.
+- [ ] $x \geq 200$
+  Det betyr minst $200$ kr. «Høyst» betyr at prisen er $200$ eller mindre: $x \leq 200$.
+- [ ] $x > 200$
+  Det betyr mer enn $200$ kr. «Høyst $200$» betyr $x \leq 200$.
+
+### flervalg-4
+- regel: legg-til-eller-trekk-fra-pa-begge-sider
+
+Løs $x + 4 < 10$.
+
+- [x] $x < 6$
+  Riktig. Trekk fra $4$ på begge sider: $x < 10 - 4 = 6$.
+- [ ] $x = 6$
+  En ulikhet har mange løsninger. Alle tall mindre enn $6$ er løsninger, men $6$ er ikke med: $x < 6$.
+- [ ] $x < 14$
+  Du har lagt til $4$. Det står $+4$ sammen med $x$, så du trekker fra $4$ på begge sider.
+- [ ] $x > 6$
+  Du har snudd tegnet. Når du trekker fra på begge sider, blir tegnet stående: $x < 6$.
+
+### flervalg-5
+- regel: legg-til-eller-trekk-fra-pa-begge-sider
+
+Løs $x - 3 \geq 7$.
+
+- [x] $x \geq 10$
+  Riktig. Legg til $3$ på begge sider: $x \geq 7 + 3 = 10$.
+- [ ] $x \geq 4$
+  Du har trukket fra $3$. Det står $-3$ sammen med $x$, så du legger til $3$ på begge sider.
+- [ ] $x > 10$
+  Du har mistet streken under tegnet. Med $\geq$ er $10$ med: $10 - 3 = 7$, og $7 \geq 7$ er sant.
+- [ ] $x \leq 10$
+  Du har snudd tegnet. Når du legger til på begge sider, blir tegnet stående: $x \geq 10$.
+
+### flervalg-6
+- regel: legg-til-eller-trekk-fra-pa-begge-sider
+
+Hvilket av tallene er en løsning av $x + 3 > 8$?
+
+- [x] $7$
+  Riktig. $7 + 3 = 10$, og $10 > 8$ er sant.
+- [ ] $5$
+  $5 + 3 = 8$, og $8 > 8$ er usant. $8$ er ikke større enn seg selv, så $5$ er ikke med.
+- [ ] $4$
+  $4 + 3 = 7$, og $7$ er mindre enn $8$. Løsningene er alle tall større enn $5$.
+- [ ] $2$
+  $2 + 3 = 5$, og $5$ er mindre enn $8$. Løsningene er alle tall større enn $5$.
+
+### flervalg-7
+- regel: del-pa-et-positivt-tall-pa-begge-sider
+
+Løs $3x > 12$.
+
+- [x] $x > 4$
+  Riktig. Del begge sider på $3$: $x > \frac{12}{3} = 4$. Du deler på et positivt tall, så tegnet blir stående.
+- [ ] $x > 9$
+  Du har trukket fra $3$. $3x$ betyr $3 \cdot x$, så du deler på $3$.
+- [ ] $x > 36$
+  Du har ganget med $3$. Det motsatte av å gange med $3$ er å dele på $3$.
+- [ ] $x < 4$
+  Du har snudd tegnet. Når du deler på et positivt tall, blir tegnet stående: $x > 4$.
+
+### flervalg-8
+- regel: del-pa-et-positivt-tall-pa-begge-sider
+
+Kari har $200$ kr. Hun kjøper en bok til $65$ kr og vil kjøpe sjokolader til $18$ kr stykket. Ulikheten $65 + 18x \leq 200$ gir $x \leq 7{,}5$. Hvor mange sjokolader kan hun kjøpe på det meste?
+
+- [x] $7$
+  Riktig. Hun kan ikke kjøpe en halv sjokolade. $65 + 18 \cdot 7 = 191$, og det er under $200$.
+- [ ] $8$
+  Du har rundet opp. $65 + 18 \cdot 8 = 209$, og det er mer enn $200$ kr. Her må du runde ned.
+- [ ] $7{,}5$
+  Hun kan ikke kjøpe en halv sjokolade. Bare hele tall gir mening, så svaret er $7$.
+- [ ] $11$
+  Du har glemt boken og regnet $200 : 18 \approx 11$. Trekk fra $65$ kr først: $135 : 18 = 7{,}5$.

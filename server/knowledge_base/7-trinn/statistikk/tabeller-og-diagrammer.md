@@ -94,6 +94,7 @@ Statistikk starter med å samle inn (logge) data, sortere dem og vise dem slik a
 ## Øvingsoppgaver
 ### oving-1: Lag en frekvenstabell
 - nivå: lett
+- regel: frekvens
 
 #### a)
 20 elever ble spurt om hvor mange søsken de har. Svarene var:
@@ -116,8 +117,16 @@ Sett en tellestrek for hvert svar ved riktig antall søsken, og tell strekene.
 
 Kontroll: $4 + 9 + 5 + 1 + 1 = 20$.
 
+##### Svar
+[0 søsken] tall: 4
+[1 søsken] tall: 9
+[2 søsken] tall: 5
+[3 søsken] tall: 1
+[4 søsken] tall: 1
+
 ### oving-2: Hvilket diagram passer?
 - nivå: middels
+- regel: vinkel-i-sektordiagram
 
 #### a)
 Hvilket diagram passer best til hver situasjon? Begrunn svaret.
@@ -136,6 +145,7 @@ Viser dataene utvikling over tid, sammenligning av kategorier eller deler av en 
 
 ### oving-3: Et misvisende diagram
 - nivå: vanskelig
+- regel: relativ-frekvens
 
 #### a)
 En butikk solgte 480 sykler i 2024 og 520 sykler i 2025. I et søylediagram starter den loddrette aksen på 450. Hvor høye ser søylene ut, målt fra bunnen av diagrammet? Hvorfor er diagrammet misvisende?
@@ -146,6 +156,10 @@ Søylene starter på 450. Trekk 450 fra hvert tall.
 ##### Løsning
 Søylene viser $480 - 450 = 30$ og $520 - 450 = 70$. Søylen for 2025 ser derfor mer enn dobbelt så høy ut ($70$ mot $30$).
 
+##### Svar
+[søylen for 2024] tall: 30
+[søylen for 2025] tall: 70
+
 #### b)
 Hvor mange prosent økte salget egentlig?
 
@@ -155,3 +169,91 @@ Del økningen på salget i 2024.
 ##### Løsning
 $$\frac{520 - 480}{480} = \frac{40}{480} \approx 0{,}083 = 8{,}3\,\%$$
 Salget økte bare med omtrent $8\,\%$. Diagrammet overdriver økningen fordi aksen ikke starter på 0.
+
+##### Svar
+[økning (%)] tall: 8,3 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: frekvens
+
+$12$ elever svarte på hvor mange ganger de trente forrige uke: $2$, $3$, $1$, $2$, $0$, $3$, $2$, $4$, $2$, $1$, $3$, $2$. Hva er frekvensen til verdien $2$?
+
+- [x] $5$
+  Riktig. Verdien $2$ forekommer fem ganger i listen.
+- [ ] $2$
+  Det er selve verdien. Frekvensen er hvor mange ganger verdien forekommer: fem ganger.
+- [ ] $12$
+  Det er antall svar, $n$. Frekvensen til $2$ er hvor mange av svarene som er $2$.
+- [ ] $10$
+  Du har lagt sammen alle totallene: $5 \cdot 2$. Frekvensen er antallet, $5$.
+
+### flervalg-2
+- regel: frekvens
+
+$6$ elever har $0$ kjæledyr, $5$ har $1$, $3$ har $2$ og $1$ har $3$. Hvor mange elever svarte?
+
+- [x] $15$
+  Riktig. Summen av frekvensene er $n$: $6 + 5 + 3 + 1 = 15$.
+- [ ] $6$
+  Du har lagt sammen verdiene: $0 + 1 + 2 + 3$. Antall elever er summen av frekvensene.
+- [ ] $4$
+  Det er antall ulike verdier. Legg sammen frekvensene: $6 + 5 + 3 + 1 = 15$.
+- [ ] $14$
+  Det er hvor mange kjæledyr de har til sammen: $0 \cdot 6 + 1 \cdot 5 + 2 \cdot 3 + 3 \cdot 1$. Antall elever er $15$.
+
+### flervalg-3
+- regel: relativ-frekvens
+
+$15$ elever svarte, og $6$ har ingen kjæledyr. Hva er den relative frekvensen for «ingen kjæledyr»?
+
+- [x] $0{,}4$
+  Riktig. $\frac{6}{15} = 0{,}4$, altså $40\,\%$.
+- [ ] $2{,}5$
+  Du har regnet $\frac{15}{6}$. Frekvensen står i telleren: $\frac{6}{15} = 0{,}4$.
+- [ ] $1{,}5$
+  Du har delt på antall kategorier, $4$. Del på antall elever som svarte: $\frac{6}{15} = 0{,}4$.
+- [ ] $0{,}6$
+  Det er andelen som har kjæledyr: $\frac{9}{15}$. Spørsmålet gjelder dem uten: $\frac{6}{15} = 0{,}4$.
+
+### flervalg-4
+- regel: relativ-frekvens
+
+I en klasse på $25$ elever har $5$ briller. Hvor mange prosent har briller?
+
+- [x] $20\,\%$
+  Riktig. $\frac{5}{25} = 0{,}2 = 20\,\%$.
+- [ ] $5\,\%$
+  Det er frekvensen, $5$ elever. Del på antall elever: $\frac{5}{25} = 20\,\%$.
+- [ ] $80\,\%$
+  Det er andelen uten briller: $\frac{20}{25}$. Spørsmålet gjelder dem med briller.
+- [ ] $500\,\%$
+  Du har regnet $\frac{25}{5} = 5$. Frekvensen står i telleren: $\frac{5}{25} = 0{,}2$.
+
+### flervalg-5
+- regel: vinkel-i-sektordiagram
+
+$15$ elever svarte, og $6$ har ingen kjæledyr. Hvor stor vinkel får «ingen kjæledyr» i et sektordiagram?
+
+- [x] $144^\circ$
+  Riktig. $\frac{6}{15} \cdot 360^\circ = 0{,}4 \cdot 360^\circ = 144^\circ$.
+- [ ] $40^\circ$
+  Du har brukt $100^\circ$ som hele sirkelen. Hele sirkelen er $360^\circ$: $0{,}4 \cdot 360^\circ = 144^\circ$.
+- [ ] $24^\circ$
+  Det er vinkelen for én elev, $\frac{360^\circ}{15}$. Gang med frekvensen $6$: $144^\circ$.
+- [ ] $2\,160^\circ$
+  Du har ganget $6$ med $360^\circ$ og glemt å dele på $15$.
+
+### flervalg-6
+- regel: vinkel-i-sektordiagram
+
+Halvparten av svarene er «fotball». Hvor stor vinkel får fotball i et sektordiagram?
+
+- [x] $180^\circ$
+  Riktig. $\frac{1}{2} \cdot 360^\circ = 180^\circ$, en halv sirkel.
+- [ ] $50^\circ$
+  Du har tenkt på $50\,\%$. Hele sirkelen er $360^\circ$, ikke $100^\circ$: $\frac{1}{2} \cdot 360^\circ = 180^\circ$.
+- [ ] $90^\circ$
+  Det er en firedel av sirkelen. Halvparten er $180^\circ$.
+- [ ] $360^\circ$
+  Det er hele sirkelen, alle svarene. Halvparten er $180^\circ$.

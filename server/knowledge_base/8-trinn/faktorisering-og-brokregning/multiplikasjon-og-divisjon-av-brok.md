@@ -98,6 +98,7 @@ Brøker ganges med teller ganger teller og nevner ganger nevner. Å dele med en 
 ## Øvingsoppgaver
 ### oving-5: Gang brøkene
 - nivå: lett
+- regel: gange-broker
 
 #### a)
 Regn ut $$\frac{2}{5} \cdot \frac{3}{4}$$
@@ -108,8 +109,12 @@ Teller ganger teller og nevner ganger nevner. Forkort til slutt.
 ##### Løsning
 $$\frac{2}{5} \cdot \frac{3}{4} = \frac{6}{20} = \frac{3}{10}$$
 
+##### Svar
+uttrykk: 3/10
+
 ### oving-6: Melk i oppskriften
 - nivå: middels
+- regel: gange-broker, dele-med-en-brok
 
 #### a)
 En oppskrift trenger $\frac{3}{4}$ liter melk. Hvor mye melk trenger du for $\frac{2}{3}$ av oppskriften?
@@ -121,6 +126,9 @@ Regn ut $\frac{2}{3}$ av $\frac{3}{4}$.
 $$\frac{2}{3} \cdot \frac{3}{4} = \frac{6}{12} = \frac{1}{2}$$
 Du trenger en halv liter melk.
 
+##### Svar
+[liter] uttrykk: 1/2
+
 #### b)
 Hvor mange glass på $\frac{1}{6}$ liter kan du fylle fra $\frac{3}{4}$ liter melk?
 
@@ -130,3 +138,105 @@ Del $\frac{3}{4}$ på $\frac{1}{6}$ ved å gange med den omvendte brøken.
 ##### Løsning
 $$\frac{3}{4} : \frac{1}{6} = \frac{3}{4} \cdot \frac{6}{1} = \frac{18}{4} = 4{,}5$$
 Du kan fylle 4 hele glass, og det blir et halvt glass til overs.
+
+##### Svar
+[glass] tall: 4,5
+
+## Flervalg
+### flervalg-1
+- regel: gange-broker
+
+Regn ut $\frac{3}{4} \cdot \frac{2}{7}$, og forkort svaret.
+
+- [x] $\frac{3}{14}$
+  Riktig. $\frac{3 \cdot 2}{4 \cdot 7} = \frac{6}{28} = \frac{3}{14}$.
+- [ ] $\frac{5}{11}$
+  Du har lagt sammen tellerne og nevnerne. Ved ganging ganger du teller med teller og nevner med nevner.
+- [ ] $\frac{21}{8}$
+  Du har snudd den andre brøken. Det gjør du bare når du deler. Her skal du gange rett fram.
+- [ ] $\frac{6}{28}$
+  Verdien er riktig, men svaret er ikke forkortet. $6$ og $28$ har den felles faktoren $2$.
+
+### flervalg-2
+- regel: gange-broker
+
+Regn ut $3 \cdot \frac{2}{7}$.
+
+- [x] $\frac{6}{7}$
+  Riktig. $3 = \frac{3}{1}$, så $\frac{3}{1} \cdot \frac{2}{7} = \frac{6}{7}$.
+- [ ] $\frac{6}{21}$
+  Du har ganget både telleren og nevneren med $3$. Da har du bare forlenget $\frac{2}{7}$. Det er bare telleren som skal ganges.
+- [ ] $\frac{5}{7}$
+  Du har lagt $3$ til telleren i stedet for å gange: $2 + 3 = 5$. Riktig er $3 \cdot 2 = 6$.
+- [ ] $\frac{2}{21}$
+  Du har ganget nevneren med $3$. Da blir brøken mindre, men $3 \cdot \frac{2}{7}$ skal være tre ganger så mye.
+
+### flervalg-3
+- regel: dele-med-en-brok
+
+Regn ut $\frac{3}{5} : \frac{9}{10}$, og forkort svaret.
+
+- [x] $\frac{2}{3}$
+  Riktig. $\frac{3}{5} \cdot \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$.
+- [ ] $\frac{27}{50}$
+  Du har ganget brøkene uten å snu den du deler med. Å dele med $\frac{9}{10}$ er å gange med $\frac{10}{9}$.
+- [ ] $\frac{3}{2}$
+  Du har snudd den første brøken i stedet for den andre: $\frac{5}{3} \cdot \frac{9}{10}$. Det er bare brøken du deler med, som skal snus.
+- [ ] $\frac{50}{27}$
+  Du har snudd begge brøkene. Bare brøken du deler med, skal snus: $\frac{3}{5} \cdot \frac{10}{9}$.
+
+### flervalg-4
+- regel: dele-med-en-brok
+
+Du har $4$ liter saft og fyller flasker på $\frac{1}{3}$ liter. Hvor mange flasker kan du fylle?
+
+- [x] $12$
+  Riktig. $4 : \frac{1}{3} = 4 \cdot 3 = 12$. Hver liter fyller $3$ flasker.
+- [ ] $\frac{4}{3}$
+  Du har ganget med $\frac{1}{3}$ i stedet for å dele. Når du deler med et tall mindre enn $1$, blir svaret større.
+- [ ] $\frac{1}{12}$
+  Du har regnet $\frac{1}{3} : 4$, altså delt den andre veien. Spørsmålet er hvor mange tredjedeler det går på $4$.
+- [ ] $\frac{3}{4}$
+  Du har snudd $4$ til $\frac{1}{4}$ i stedet for å snu $\frac{1}{3}$. Det er brøken du deler med, som skal snus: $4 \cdot 3 = 12$.
+
+### flervalg-5
+- regel: forkort-for-du-ganger
+
+Regn ut $\frac{9}{14} \cdot \frac{7}{12}$, og forkort svaret.
+
+- [x] $\frac{3}{8}$
+  Riktig. $\frac{3 \cdot 3}{2 \cdot 7} \cdot \frac{7}{2 \cdot 2 \cdot 3}$. Stryk $7$ og én $3$: $\frac{3}{2 \cdot 2 \cdot 2} = \frac{3}{8}$.
+- [ ] $\frac{63}{168}$
+  Verdien er riktig, men svaret er ikke forkortet. Stryk felles faktorer før du ganger, så slipper du store tall.
+- [ ] $\frac{3}{4}$
+  Du har strøket en $2$-er som ikke har noen partner i telleren. Stryk én faktor oppe mot én faktor nede, par for par.
+- [ ] $\frac{54}{49}$
+  Du har snudd den andre brøken, som om du skulle dele. Ved ganging snur du ingenting.
+
+### flervalg-6
+- regel: forkort-for-du-ganger
+
+Regn ut $\frac{3}{5} + \frac{5}{7}$.
+
+- [x] $\frac{46}{35}$
+  Riktig. Fellesnevneren er $35$: $\frac{21}{35} + \frac{25}{35} = \frac{46}{35}$.
+- [ ] $\frac{22}{7}$
+  Du har strøket $5$-tallene mot hverandre. Kryssforkorting gjelder bare ganging, ikke pluss.
+- [ ] $\frac{8}{12}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. Ved pluss trenger du fellesnevner.
+- [ ] $\frac{3}{7}$
+  Du har ganget brøkene. Her står det pluss, så du trenger fellesnevner: $\frac{21}{35} + \frac{25}{35}$.
+
+### flervalg-7
+- regel: gange-broker
+
+Hvor mye er $\frac{3}{4}$ av $\frac{2}{5}$?
+
+- [x] $\frac{3}{10}$
+  Riktig. «Av» betyr ganging: $\frac{3}{4} \cdot \frac{2}{5} = \frac{6}{20} = \frac{3}{10}$.
+- [ ] $\frac{23}{20}$
+  Du har lagt sammen brøkene. «Av» betyr ganging, og svaret må være mindre enn $\frac{2}{5}$.
+- [ ] $\frac{15}{8}$
+  Du har delt i stedet for å gange: $\frac{3}{4} \cdot \frac{5}{2}$. «Av» betyr ganging.
+- [ ] $\frac{5}{9}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. Gang teller med teller og nevner med nevner.

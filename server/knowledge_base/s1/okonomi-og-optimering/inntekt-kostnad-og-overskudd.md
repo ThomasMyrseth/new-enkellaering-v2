@@ -112,6 +112,7 @@ En bedrift som produserer og selger $x$ enheter, har inntekt $I(x)$ og kostnad $
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: inntekt, overskudd, enhetskostnad, lavest-enhetskostnad
 
 #### a)
 Et båtbyggeri har kostnaden $K(x) = 150x \cdot 1{,}02^x + 300$ (i 1000 kr) ved å produsere $x$ båter per måned. Alle båtene selges for 450 000 kr per stykk. Hvilken produksjonsmengde gir størst overskudd?
@@ -123,6 +124,9 @@ Med beløp i 1000 kr er $O(x) = 450x - K(x)$. Finn toppunktet med CAS, og sjekk 
 $$O(x) = 450x - 150x \cdot 1{,}02^x - 300$$
 CAS gir $O'(x) = 0$ for $x \approx 31{,}2$. $O(31) \approx 5058{,}7$ og $O(32) \approx 5054{,}2$, så 31 båter per måned gir størst overskudd, omtrent 5,06 millioner kroner.
 
+##### Svar
+tall: 31
+
 #### b)
 Hvilken produksjonsmengde gir lavest enhetskostnad?
 
@@ -132,6 +136,9 @@ $E(x) = \frac{K(x)}{x}$. Finn bunnpunktet, og sjekk hele tall.
 ##### Løsning
 $$E(x) = 150 \cdot 1{,}02^x + \frac{300}{x}$$
 CAS gir $E'(x) = 0$ for $x \approx 9{,}2$. $E(9) \approx 212{,}60$ og $E(10) \approx 212{,}85$, så 9 båter per måned gir lavest enhetskostnad, omtrent 212 600 kr per båt.
+
+##### Svar
+tall: 9
 
 #### c)
 En kunde bestiller 60 båter en måned og betaler mer enn 450 000 kr per båt. Avtalen gir båtbyggeriet et overskudd på 12 millioner kroner. Hvilken pris per båt ble avtalt?
@@ -144,9 +151,13 @@ $K(60) \approx 29\,829{,}3$.
 $$p = \frac{12\,000 + 29\,829{,}3}{60} \approx 697{,}2$$
 Prisen var omtrent 697 000 kr per båt.
 
+##### Svar
+tall: 697155 ± 500
+
 ## Øvingsoppgaver
 ### oving-1: Største overskudd
 - nivå: lett
+- regel: overskudd
 
 #### a)
 Overskuddet ved salg av $x$ enheter er $O(x) = -0{,}5x^2 + 40x - 300$. Finn hvilket salg som gir størst overskudd, og hvor stort det blir.
@@ -157,8 +168,13 @@ Løs $O'(x) = 0$.
 ##### Løsning
 $$O'(x) = -x + 40 = 0 \quad\Rightarrow\quad x = 40, \qquad O(40) = -800 + 1600 - 300 = 500$$
 
+##### Svar
+[Antall enheter] tall: 40
+[Største overskudd] tall: 500
+
 ### oving-2: Lavest enhetskostnad
 - nivå: middels
+- regel: enhetskostnad, lavest-enhetskostnad
 
 #### a)
 Kostnaden er $K(x) = 0{,}5x^2 + 20x + 800$. Finn produksjonsmengden som gir lavest enhetskostnad, og vis at $E(x) = K'(x)$ der.
@@ -170,3 +186,91 @@ $E(x) = 0{,}5x + 20 + \frac{800}{x}$.
 $$E'(x) = 0{,}5 - \frac{800}{x^2} = 0 \quad\Rightarrow\quad x^2 = 1600 \quad\Rightarrow\quad x = 40$$
 $$E(40) = 20 + 20 + 20 = 60, \qquad K'(x) = x + 20, \qquad K'(40) = 60$$
 Lavest enhetskostnad er 60 ved 40 enheter, og der er $E(40) = K'(40)$.
+
+##### Svar
+tall: 40
+
+## Flervalg
+### flervalg-1
+- regel: inntekt
+
+En bedrift selger en vare for 250 kr per stykk. Det koster 90 kr å lage hver enhet. Hva er inntekten $I(x)$ ved salg av $x$ enheter?
+
+- [x] $I(x) = 250x$
+  Riktig. Inntekten er det kundene betaler: pris ganger antall.
+- [ ] $I(x) = 90x$
+  Du har brukt kostnaden per enhet. Den hører til $K(x)$, ikke til inntekten.
+- [ ] $I(x) = 160x$
+  Du har trukket fra kostnaden. Det gir overskuddet per enhet, ikke inntekten.
+- [ ] $I(x) = 340x$
+  Du har lagt sammen pris og kostnad. Inntekten er bare det kunden betaler, $250x$.
+
+### flervalg-2
+- regel: inntekt
+
+Kostnaden $K(x)$ er gitt i 1000 kr. Varen selges for 5000 kr per enhet. Hva er inntekten, også i 1000 kr?
+
+- [x] $I(x) = 5x$
+  Riktig. 5000 kr er 5 tusen kroner, så $I(x) = 5x$ i 1000 kr.
+- [ ] $I(x) = 5000x$
+  Da regner du inntekten i kroner, men kostnaden i 1000 kr. Inntekten blir tusen ganger for stor i forhold til kostnaden.
+- [ ] $I(x) = 0{,}005x$
+  Du har delt på 1000 to ganger. 5000 kr er 5 tusen kroner.
+- [ ] $I(x) = 5$
+  Du har glemt antallet. Inntekten er pris ganger antall solgte enheter.
+
+### flervalg-3
+- regel: overskudd
+
+$I(x) = 200x$ og $K(x) = 0{,}5x^2 + 40x + 3000$. Hva er overskuddet $O(x)$?
+
+- [x] $O(x) = -0{,}5x^2 + 160x - 3000$
+  Riktig. $O(x) = 200x - \left(0{,}5x^2 + 40x + 3000\right) = -0{,}5x^2 + 160x - 3000$.
+- [ ] $O(x) = -0{,}5x^2 + 240x + 3000$
+  Du har glemt parentesen rundt $K(x)$. Da trekker du bare fra $0{,}5x^2$, og de andre leddene får feil fortegn.
+- [ ] $O(x) = 0{,}5x^2 - 160x + 3000$
+  Du har regnet $K(x) - I(x)$. Overskuddet er inntekt minus kostnad.
+- [ ] $O(x) = -0{,}5x^2 + 160x + 3000$
+  Konstantleddet har feil fortegn. Minus foran parentesen gjelder også de faste kostnadene: $-3000$.
+
+### flervalg-4
+- regel: enhetskostnad
+
+$K(x) = 0{,}1x^2 + 20x + 5000$. Hva er enhetskostnaden $E(x)$?
+
+- [x] $E(x) = 0{,}1x + 20 + \frac{5000}{x}$
+  Riktig. Alle leddene i $K(x)$ deles på $x$.
+- [ ] $E(x) = 0{,}1x + 20 + 5000$
+  Du har ikke delt det faste leddet på $x$. Det blir $\frac{5000}{x}$.
+- [ ] $E(x) = 0{,}1x^2 + 20 + \frac{5000}{x}$
+  Du har ikke delt det første leddet på $x$. $\frac{0{,}1x^2}{x} = 0{,}1x$.
+- [ ] $E(x) = 0{,}2x + 20$
+  Det er grensekostnaden $K'(x)$. Enhetskostnaden er $\frac{K(x)}{x}$.
+
+### flervalg-5
+- regel: lavest-enhetskostnad
+
+$K(x) = 2x^2 + 50x + 800$ for $x > 0$. Hvilken produksjonsmengde gir lavest enhetskostnad?
+
+- [x] $x = 20$
+  Riktig. $E(x) = 2x + 50 + \frac{800}{x}$ og $E'(x) = 2 - \frac{800}{x^2} = 0$ gir $x^2 = 400$, altså $x = 20$.
+- [ ] $x = -12{,}5$
+  Du har løst $K'(x) = 0$. Det gir ikke lavest enhetskostnad. Løs $E'(x) = 0$.
+- [ ] $x = 400$
+  Du har stoppet ved $x^2 = 400$. Ta kvadratroten: $x = 20$.
+- [ ] $x = 0$
+  Lavest enhetskostnad er ikke der $K(x)$ er lavest. Ved $x = 0$ er ikke $E(x)$ engang definert. Det er $\frac{K(x)}{x}$ som har et bunnpunkt.
+
+### flervalg-6
+- regel: lavest-enhetskostnad
+
+Enhetskostnaden er lavest ved $x = 30$, og der er $E(30) = 75$ kr. Hva er grensekostnaden $K'(30)$?
+
+- [x] $75$ kr
+  Riktig. Der enhetskostnaden er lavest, er $E(x) = K'(x)$.
+- [ ] $0$ kr
+  Det er $E'(30)$ som er 0. $K'(30)$ er lik $E(30)$ i dette punktet.
+- [ ] $2250$ kr
+  Det er totalkostnaden $K(30) = 30 \cdot 75$. Grensekostnaden er $K'(30) = E(30)$.
+- [ ] $2{,}5$ kr
+  Du har delt $E(30)$ på 30. Der enhetskostnaden er lavest, er $K'(30) = E(30)$.

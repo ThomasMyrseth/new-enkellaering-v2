@@ -118,6 +118,7 @@ En andregradsfunksjon har en parabel som graf. Parabelen har enten et bunnpunkt 
 ## Øvingsoppgaver
 ### oving-3: Undersøk en parabel
 - nivå: middels
+- regel: symmetrilinjen, bunnpunkt-eller-toppunkt, skjaering-med-y-aksen
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = x^2 - 6x + 5$. Finn symmetrilinjen, bunnpunktet, nullpunktene og skjæringspunktet med $y$-aksen.
@@ -130,8 +131,16 @@ Symmetrilinjen: $x = -\frac{-6}{2 \cdot 1} = 3$. Bunnpunktet er $(3, f(3)) = (3,
 Nullpunkter: $x^2 - 6x + 5 = (x - 1)(x - 5) = 0$ gir $x = 1$ og $x = 5$.
 Skjæring med $y$-aksen: $f(0) = 5$, altså punktet $(0, 5)$.
 
+##### Svar
+[symmetrilinjen x =] tall: 3
+[bunnpunkt, x] tall: 3
+[bunnpunkt, y] tall: -4
+[nullpunkter] løsninger: 1; 5
+[skjæring med y-aksen, y] tall: 5
+
 ### oving-4: Ballkast
 - nivå: vanskelig
+- regel: symmetrilinjen, bunnpunkt-eller-toppunkt, skjaering-med-y-aksen
 
 #### a)
 Høyden til en ball er $h(t) = -5t^2 + 20t + 1{,}5$ meter, der $t$ er antall sekunder etter kastet. Når er ballen høyest, og hvor høyt er den da?
@@ -144,6 +153,10 @@ $$t = -\frac{20}{2 \cdot (-5)} = 2$$
 $$h(2) = -5 \cdot 4 + 20 \cdot 2 + 1{,}5 = 21{,}5$$
 Ballen er høyest etter 2 sekunder, 21,5 m over bakken.
 
+##### Svar
+[tid (s)] tall: 2
+[høyde (m)] tall: 21,5
+
 #### b)
 Når er ballen tilbake i samme høyde som den ble kastet fra?
 
@@ -153,3 +166,119 @@ Ballen ble kastet fra høyden $h(0) = 1{,}5$. Løs $h(t) = 1{,}5$.
 ##### Løsning
 $$-5t^2 + 20t + 1{,}5 = 1{,}5 \quad\Rightarrow\quad -5t(t - 4) = 0$$
 $t = 0$ er kastøyeblikket, så ballen er tilbake i samme høyde etter 4 sekunder. Det stemmer med symmetrien: 2 sekunder opp og 2 sekunder ned.
+
+##### Svar
+[tid (s)] tall: 4
+
+## Flervalg
+### flervalg-1
+- regel: andregradsfunksjon
+
+Funksjonen er $f(x) = x^2 - 3x + 2$. Regn ut $f(-2)$.
+
+- [x] $12$
+  Riktig. $f(-2) = (-2)^2 - 3 \cdot (-2) + 2 = 4 + 6 + 2 = 12$.
+- [ ] $4$
+  Du har regnet $(-2)^2$ som $-4$. Minus ganger minus gir pluss: $(-2)^2 = 4$.
+- [ ] $0$
+  Du har regnet $-3 \cdot (-2)$ som $-6$. Det gir $+6$.
+- [ ] $-8$
+  Du har gjort to fortegnsfeil: $(-2)^2 = 4$ og $-3 \cdot (-2) = 6$. Bruk parentes rundt $-2$ på kalkulatoren.
+
+### flervalg-2
+- regel: andregradsfunksjon
+
+Hva er $b$ i $f(x) = 2x^2 - 5x + 1$?
+
+- [x] $b = -5$
+  Riktig. $b$ er tallet foran $x$, med fortegn. Her står det $-5x$.
+- [ ] $b = 5$
+  Du har glemt fortegnet. Leddet er $-5x$, så $b = -5$.
+- [ ] $b = 2$
+  $2$ står foran $x^2$. Det er $a$.
+- [ ] $b = 1$
+  $1$ står alene. Det er $c$.
+
+### flervalg-3
+- regel: bunnpunkt-eller-toppunkt
+
+Har grafen til $f(x) = -x^2 + 4x + 5$ et bunnpunkt eller et toppunkt?
+
+- [x] Et toppunkt, fordi $a = -1 < 0$
+  Riktig. Bare fortegnet til $a$ avgjør. Negativ $a$ gir en parabel som åpner seg nedover.
+- [ ] Et bunnpunkt, fordi $c = 5 > 0$
+  $c$ sier bare hvor grafen skjærer $y$-aksen. Det er fortegnet til $a$ som teller, og $a = -1$.
+- [ ] Et bunnpunkt, fordi $b = 4 > 0$
+  $b$ avgjør ikke om parabelen åpner seg opp eller ned. Se på $a = -1$, som er negativ.
+- [ ] Både et bunnpunkt og et toppunkt
+  En parabel har bare ett av dem. Med $a < 0$ har den et toppunkt.
+
+### flervalg-4
+- regel: symmetrilinjen
+
+Finn symmetrilinjen til $f(x) = x^2 - 6x + 8$.
+
+- [x] $x = 3$
+  Riktig. $x = -\frac{b}{2a} = -\frac{-6}{2 \cdot 1} = 3$.
+- [ ] $x = -3$
+  Du har mistet et fortegn. Med $b = -6$ blir $-\frac{-6}{2} = +3$.
+- [ ] $x = 6$
+  Du har glemt å dele på $2a$. $-\frac{-6}{2 \cdot 1} = 3$.
+- [ ] $x = 4$
+  Du har brukt $c = 8$ i stedet for $b$. Symmetrilinjen bruker $b$ og $a$.
+
+### flervalg-5
+- regel: symmetrilinjen, bunnpunkt-eller-toppunkt
+
+Finn toppunktet til $h(x) = -x^2 + 6x - 5$.
+
+- [x] $(3, 4)$
+  Riktig. $x = -\frac{6}{2 \cdot (-1)} = 3$ og $h(3) = -9 + 18 - 5 = 4$.
+- [ ] $(-3, -32)$
+  Du har glemt fortegnet til $a$. $2a = -2$, så $x = -\frac{6}{-2} = 3$.
+- [ ] $(3, 22)$
+  Du har regnet $-3^2$ som $+9$. Potensen regnes før minus: $-3^2 = -9$, og $h(3) = 4$.
+- [ ] $(6, -5)$
+  Du har glemt å dele på $2$. $x = -\frac{b}{2a} = 3$, ikke $6$.
+
+### flervalg-6
+- regel: symmetrilinjen
+
+En parabel har nullpunktene $x = -2$ og $x = 6$. Hvor ligger symmetrilinjen?
+
+- [x] $x = 2$
+  Riktig. Symmetrilinjen ligger midt mellom nullpunktene: $x = \frac{-2 + 6}{2} = 2$.
+- [ ] $x = 4$
+  $4$ er halve avstanden mellom nullpunktene. Linjen ligger $4$ til høyre for $-2$, altså i $x = 2$.
+- [ ] $x = 3$
+  Du har bare delt $6$ på $2$. Ta med begge nullpunktene: $\frac{-2 + 6}{2} = 2$.
+- [ ] $x = -4$
+  Du har regnet $\frac{-2 - 6}{2}$. Legg sammen nullpunktene: $\frac{-2 + 6}{2} = 2$.
+
+### flervalg-7
+- regel: skjaering-med-y-aksen
+
+Hvor skjærer grafen til $f(x) = 2x^2 - 3x - 5$ $y$-aksen?
+
+- [x] $(0, -5)$
+  Riktig. På $y$-aksen er $x = 0$, og $f(0) = c = -5$.
+- [ ] $(-1, 0)$
+  Det er et nullpunkt, der grafen skjærer $x$-aksen: $f(-1) = 2 + 3 - 5 = 0$. På $y$-aksen er $x = 0$.
+- [ ] $(0, 2)$
+  $2$ er $a$. Setter du inn $x = 0$, blir både $2x^2$ og $-3x$ null, og bare $c = -5$ er igjen.
+- [ ] $(0, 5)$
+  Du har mistet fortegnet. $c = -5$.
+
+### flervalg-8
+- regel: symmetrilinjen, bunnpunkt-eller-toppunkt
+
+En ball har høyden $h(t) = -5t^2 + 10t + 2$ meter etter $t$ sekunder. Hvor høyt kommer ballen?
+
+- [x] $7$ m
+  Riktig. $t = -\frac{10}{2 \cdot (-5)} = 1$ og $h(1) = -5 + 10 + 2 = 7$ m.
+- [ ] $2$ m
+  $2$ m er høyden ballen kastes fra, $h(0)$. Den høyeste høyden er i toppunktet.
+- [ ] $1$ m
+  $t = 1$ er tidspunktet da ballen er høyest. Høyden finner du ved å regne ut $h(1) = 7$.
+- [ ] $17$ m
+  Du har brukt $+5$ i stedet for $-5$: $5 + 10 + 2$. Leddet er $-5t^2$, så $h(1) = 7$.

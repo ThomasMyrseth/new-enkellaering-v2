@@ -110,6 +110,7 @@ Hver likning i et lineært likningssett er en rett linje. Løsningen er punktet 
 ## Øvingsoppgaver
 ### oving-5: Finn skjæringspunktet
 - nivå: lett
+- regel: losningen-er-skjaeringspunktet
 
 #### a)
 Løs likningssettet grafisk, og kontroller ved regning: $$\begin{cases} y = x + 1 \\ y = -x + 5 \end{cases}$$
@@ -121,8 +122,13 @@ Tegn begge linjene i samme koordinatsystem. Den første går gjennom $(0, 1)$, d
 Linjene skjærer hverandre i $(2, 3)$.
 Kontroll: $x + 1 = -x + 5$ gir $2x = 4$, så $x = 2$ og $y = 3$.
 
+##### Svar
+[x] tall: 2
+[y] tall: 3
+
 ### oving-6: Når har likningssettet ingen løsning?
 - nivå: vanskelig
+- regel: ingen-losning
 
 #### a)
 For hvilken verdi av $k$ har likningssettet ingen løsning? $$\begin{cases} 2x + y = 4 \\ kx + 3y = 7 \end{cases}$$
@@ -135,3 +141,119 @@ $$y = -2x + 4 \qquad\text{og}\qquad y = -\frac{k}{3}x + \frac{7}{3}$$
 Linjene er parallelle når stigningstallene er like:
 $$-\frac{k}{3} = -2 \quad\Rightarrow\quad k = 6$$
 Da er konstantleddene ulike ($4 \neq \frac{7}{3}$), så linjene skjærer aldri hverandre. Likningssettet har ingen løsning når $k = 6$.
+
+##### Svar
+[k] tall: 6
+
+## Flervalg
+### flervalg-1
+- regel: losningen-er-skjaeringspunktet
+
+Løs likningssettet $$\begin{cases} y = 3x - 2 \\ y = x + 4 \end{cases}$$
+
+- [x] $x = 3$ og $y = 7$
+  Riktig. $3x - 2 = x + 4$ gir $2x = 6$ og $x = 3$. Da er $y = 3 + 4 = 7$. Sjekk: $3 \cdot 3 - 2 = 7$.
+- [ ] Bare $x = 3$
+  $x = 3$ er riktig, men løsningen av et likningssett er både $x$ og $y$. Sett inn: $y = 3 + 4 = 7$.
+- [ ] $x = 1{,}5$ og $y = 5{,}5$
+  Du har lagt til $x$ i stedet for å trekke fra og fått $4x = 6$. Sjekk: $3 \cdot 1{,}5 - 2 = 2{,}5$, ikke $5{,}5$.
+- [ ] $x = 7$ og $y = 3$
+  Du har byttet om $x$ og $y$. Sjekk: $3 \cdot 7 - 2 = 19$, ikke $3$.
+
+### flervalg-2
+- regel: losningen-er-skjaeringspunktet
+
+Hvilket punkt ligger på begge linjene $y = 2x + 1$ og $y = -x + 7$?
+
+- [x] $(2, 5)$
+  Riktig. $2 \cdot 2 + 1 = 5$ og $-2 + 7 = 5$. Punktet passer i begge likningene, så det er skjæringspunktet.
+- [ ] $(0, 1)$
+  Punktet ligger på $y = 2x + 1$, men $-0 + 7 = 7$, ikke $1$. Det må passe i begge.
+- [ ] $(0, 7)$
+  Punktet ligger på $y = -x + 7$, men $2 \cdot 0 + 1 = 1$, ikke $7$.
+- [ ] $(3, 7)$
+  $2 \cdot 3 + 1 = 7$ stemmer, men $-3 + 7 = 4$, ikke $7$. Punktet ligger bare på den første linjen.
+
+### flervalg-3
+- regel: ingen-losning
+
+Hvilket likningssett har ingen løsning?
+
+- [x] $y = 2x + 1$ og $y = 2x - 3$
+  Riktig. Samme stigningstall og ulikt konstantledd gir parallelle linjer. De møtes aldri.
+- [ ] $y = 2x + 1$ og $y = -2x + 1$
+  Stigningstallene er ulike, så linjene skjærer hverandre. Her i $(0, 1)$.
+- [ ] $y = 2x + 1$ og $2y = 4x + 2$
+  Del den andre likningen på $2$: $y = 2x + 1$. Det er den samme linjen, så det er uendelig mange løsninger.
+- [ ] $y = x + 1$ og $y = 2x + 1$
+  Stigningstallene er ulike, så linjene skjærer hverandre i $(0, 1)$.
+
+### flervalg-4
+- regel: ingen-losning
+
+Du løser $y = 3x + 1$ og $y = 3x - 2$ ved regning og får $1 = -2$. Hva betyr det?
+
+- [x] Likningssettet har ingen løsning
+  Riktig. $x$ forsvant, og det som er igjen, er aldri sant. Linjene er parallelle.
+- [ ] Løsningen er $x = 0$
+  Setter du inn $x = 0$, får du $y = 1$ og $y = -2$. Det går ikke. Svaret er «ingen løsning».
+- [ ] Likningssettet har uendelig mange løsninger
+  Da ville du fått noe som alltid er sant, som $0 = 0$. $1 = -2$ er aldri sant.
+- [ ] Du har regnet feil
+  Utregningen er riktig. Når $x$ forsvinner og resten er usant, har likningssettet ingen løsning.
+
+### flervalg-5
+- regel: uendelig-mange-losninger
+
+Hvor mange løsninger har likningssettet $y = 2x + 4$ og $2y = 4x + 8$?
+
+- [x] Uendelig mange
+  Riktig. Del den andre likningen på $2$: $y = 2x + 4$. Det er den samme linjen, så alle punktene på linjen er løsninger.
+- [ ] Ingen
+  Linjene har samme stigningstall, men også samme konstantledd når du skriver om. De ligger oppå hverandre.
+- [ ] Én, punktet $(0, 4)$
+  $(0, 4)$ er en løsning, men ikke den eneste. Også $(1, 6)$ og $(2, 8)$ passer i begge.
+- [ ] To
+  To rette linjer kan ikke skjære hverandre i nøyaktig to punkter. Her er linjene like.
+
+### flervalg-6
+- regel: ingen-losning
+
+For hvilken verdi av $k$ er linjene $y = kx + 1$ og $y = 3x - 5$ parallelle, slik at likningssettet har ingen løsning?
+
+- [x] $k = 3$
+  Riktig. Parallelle linjer har samme stigningstall. Konstantleddene $1$ og $-5$ er ulike, så linjene møtes aldri.
+- [ ] $k = -3$
+  Med $k = -3$ er stigningstallene ulike, og linjene skjærer hverandre. Parallelle linjer har likt stigningstall.
+- [ ] $k = 1$
+  $1$ er konstantleddet. Parallelle linjer har samme stigningstall, altså $k = 3$.
+- [ ] $k = -5$
+  $-5$ er konstantleddet i den andre linjen. Det er stigningstallene som skal være like.
+
+### flervalg-7
+- regel: uendelig-mange-losninger
+
+For hvilken verdi av $k$ har likningssettet $y = kx + 3$ og $y = 4x + 3$ uendelig mange løsninger?
+
+- [x] $k = 4$
+  Riktig. Da har linjene samme stigningstall og samme konstantledd. Det er den samme linjen.
+- [ ] $k = 3$
+  Med $k = 3$ har linjene ulike stigningstall. De skjærer hverandre i $(0, 3)$.
+- [ ] $k = -4$
+  Linjene skjærer hverandre i $(0, 3)$. For at de skal være like, må stigningstallene være like.
+- [ ] $k = 0$
+  Da er $y = 3$ en vannrett linje, som skjærer $y = 4x + 3$ i ett punkt.
+
+### flervalg-8
+- regel: losningen-er-skjaeringspunktet
+
+Treningssenter A koster $A(x) = 250x + 300$ kroner og B koster $B(x) = 300x$ kroner for $x$ måneder. Etter hvor mange måneder koster de like mye?
+
+- [x] $6$ måneder
+  Riktig. $250x + 300 = 300x$ gir $300 = 50x$ og $x = 6$. Da koster begge $1800$ kr.
+- [ ] $1800$ måneder
+  $1800$ er hva begge koster i skjæringspunktet, altså $y$-verdien. Spørsmålet er antall måneder, $x = 6$.
+- [ ] $-6$ måneder
+  Du har fått fortegnsfeil når du flyttet leddene. $250x - 300x = -50x = -300$ gir $x = 6$.
+- [ ] $1{,}2$ måneder
+  Du har delt $300$ på $250$. Sett uttrykkene like og samle $x$-leddene: $50x = 300$.

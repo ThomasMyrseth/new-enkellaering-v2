@@ -120,6 +120,7 @@ Nominell lønn er det beløpet som står på lønnsslippen. Reallønn er lønnen
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: reallonn, nodvendig-nominell-lonn
 
 #### a)
 Tabellen viser KPI for noen år.
@@ -145,6 +146,9 @@ Reallønn måler kjøpekraft.
 ##### Løsning
 Lik kjøpekraft betyr lik reallønn. Reallønnen måtte være 420 000 kroner også i 2025.
 
+##### Svar
+tall: 420000
+
 #### c)
 I 2015 hadde Jonas en nominell lønn på 600 000 kroner. Hva måtte den nominelle lønnen være i 2025 for at han skulle ha samme kjøpekraft som i 2015?
 
@@ -155,6 +159,9 @@ Bruk $L_2 = L_1 \cdot \frac{\text{KPI}_2}{\text{KPI}_1}$.
 $$600\,000 \cdot \frac{132}{100} = 792\,000$$
 Den nominelle lønnen måtte være 792 000 kroner.
 
+##### Svar
+tall: 792000
+
 ### eksamen-5: Kan husleien settes opp?
 - eksamen: 2P vår 2025
 - dato: 2025-05-19
@@ -164,6 +171,7 @@ Den nominelle lønnen måtte være 792 000 kroner.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 22
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: nodvendig-nominell-lonn
 
 #### a)
 Tabellen viser KPI for oktober noen år.
@@ -194,6 +202,11 @@ Regn ut den prosentvise endringen fra ett år til det neste.
 | 2023–2024 | $\frac{136{,}5 - 133{,}1}{133{,}1} \cdot 100\,\% \approx 2{,}6\,\%$ |
 | 2024–2025 | $\frac{140{,}2 - 136{,}5}{136{,}5} \cdot 100\,\% \approx 2{,}7\,\%$ |
 
+##### Svar
+[2022–2023 (%)] tall: 4,0 ± 0,05
+[2023–2024 (%)] tall: 2,6 ± 0,05
+[2024–2025 (%)] tall: 2,7 ± 0,05
+
 #### c)
 Gjør antakelser og finn ut hvor mye Emma må regne med å betale i husleie per måned fra oktober 2027.
 
@@ -208,6 +221,7 @@ Emma må regne med en husleie på omtrent 10 900 kroner. Andre rimelige antakels
 ## Øvingsoppgaver
 ### oving-2: Økte kjøpekraften?
 - nivå: middels
+- regel: reallonn
 
 #### a)
 Sara hadde en lønn på 500 000 kroner da KPI var 120. Nå er lønnen 540 000 kroner og KPI er 126. Hvor mange prosent har reallønnen hennes endret seg?
@@ -220,8 +234,12 @@ $$\frac{500\,000}{120} \cdot 100 \approx 416\,667 \qquad \frac{540\,000}{126} \c
 $$\frac{428\,571 - 416\,667}{416\,667} \cdot 100\,\% \approx 2{,}9\,\%$$
 Reallønnen har økt med omtrent 2,9 %.
 
+##### Svar
+tall: 2,9 ± 0,1
+
 ### oving-3: Hvor stort lønnstillegg trengs?
 - nivå: vanskelig
+- regel: nodvendig-nominell-lonn
 
 #### a)
 Ali tjener 550 000 kroner. KPI går fra 130,0 til 135,2 det neste året. Ali vil at reallønnen skal øke med 2 %. Hvor stor må den nye nominelle lønnen være, og hvor mange prosent er tillegget?
@@ -233,3 +251,92 @@ Lønnen må først følge KPI, og så øke med 2 % i tillegg. Gang sammen vekstf
 Prisene øker med $\frac{135{,}2}{130{,}0} = 1{,}04$, altså 4 %.
 $$550\,000 \cdot 1{,}04 \cdot 1{,}02 = 583\,440$$
 Den nye lønnen må være 583 440 kroner. Det er et tillegg på $1{,}04 \cdot 1{,}02 = 1{,}0608$, altså omtrent 6,1 %.
+
+##### Svar
+[ny lønn (kr)] tall: 583440
+[tillegg (%)] tall: 6,1 ± 0,05
+
+## Flervalg
+### flervalg-1
+- regel: reallonn
+
+En lønn er 480 000 kroner i et år der KPI er 120. Hva er reallønnen i basisårets kroner?
+
+- [x] 400 000 kroner
+  Riktig. $\frac{480\,000}{120} \cdot 100 = 4000 \cdot 100 = 400\,000$.
+- [ ] 576 000 kroner
+  Du har ganget med $\frac{120}{100}$ i stedet for å dele. Når prisene har steget, blir reallønnen lavere enn den nominelle lønnen.
+- [ ] 384 000 kroner
+  Du har trukket 20 % av 480 000 fra. Prisstigningen er regnet av basisåret, så du må dele på $1{,}20$.
+- [ ] 4 000 kroner
+  Du har glemt å gange med 100 etter at du delte på KPI.
+
+### flervalg-2
+- regel: reallonn
+
+Lønnen til Tom økte fra 400 000 kroner til 440 000 kroner. I samme periode steg KPI fra 100 til 115. Hvor mye har reallønnen endret seg?
+
+- [x] Den har sunket med omtrent 4,3 %.
+  Riktig. Reallønnen er nå $\frac{440\,000}{115} \cdot 100 \approx 382\,609$ kroner, og $\frac{382\,609 - 400\,000}{400\,000} \cdot 100\,\% \approx -4{,}3\,\%$.
+- [ ] Den har sunket med 5 %.
+  Du har trukket prosentene fra hverandre, $10\,\% - 15\,\%$. Det gir bare et omtrentlig svar. Del lønnsfaktoren på prisfaktoren: $\frac{1{,}10}{1{,}15}$.
+- [ ] Den har økt med 10 %.
+  10 % er økningen i nominell lønn. Reallønnen tar også hensyn til at prisene har steget.
+- [ ] Den har sunket med 15 %.
+  15 % er prisstigningen. Lønnen har også økt, så reallønnen har sunket mindre enn det.
+
+### flervalg-3
+- regel: samme-kjopekraft-i-to-ar
+
+Vera tjente 480 000 kroner da KPI var 120. Nå tjener hun 520 000 kroner, og KPI er 130. Hvilken påstand er riktig?
+
+- [x] Hun har samme kjøpekraft som før.
+  Riktig. $\frac{480\,000}{120} = 4000$ og $\frac{520\,000}{130} = 4000$. Brøkene er like, så reallønnen er den samme.
+- [ ] Kjøpekraften har økt med 40 000 kroner.
+  40 000 kroner er økningen i nominell lønn. Alt har gått med til å dekke prisstigningen.
+- [ ] Kjøpekraften har økt med omtrent 8,3 %.
+  8,3 % er lønnsveksten, $\frac{40\,000}{480\,000}$. Prisene har steget like mye, så kjøpekraften er uendret.
+- [ ] Kjøpekraften har økt med omtrent 17 %.
+  Du har satt lønnen fra ett år sammen med KPI fra det andre året. Hver brøk skal ha lønn og KPI fra samme år.
+
+### flervalg-4
+- regel: nodvendig-nominell-lonn, samme-kjopekraft-i-to-ar
+
+Ali tjente 360 000 kroner da KPI var 120. Nå er KPI 140. Hva må lønnen være nå for at han skal ha samme kjøpekraft?
+
+- [x] 420 000 kroner
+  Riktig. $360\,000 \cdot \frac{140}{120} = 420\,000$.
+- [ ] Omtrent 308 571 kroner
+  Du har snudd brøken. KPI har økt, så lønnen må bli høyere.
+- [ ] 504 000 kroner
+  Du har regnet $360\,000 \cdot \frac{140}{100}$, som om den gamle lønnen var fra basisåret. Bruk KPI fra samme år som lønnen, 120.
+- [ ] 432 000 kroner
+  Du har tolket de 20 indekspoengene som 20 %. Fra 120 til 140 er en økning på omtrent 16,7 %.
+
+### flervalg-5
+- regel: nodvendig-nominell-lonn
+
+En lønn var 450 000 kroner da KPI var 125. Nå er KPI 135. Hvor stor må lønnen være nå for at kjøpekraften ikke skal synke?
+
+- [x] 486 000 kroner
+  Riktig. $450\,000 \cdot \frac{135}{125} = 450\,000 \cdot 1{,}08 = 486\,000$.
+- [ ] Omtrent 416 667 kroner
+  Du har snudd brøken. Sjekk at lønnen blir høyere når KPI har økt.
+- [ ] 460 000 kroner
+  Du har lagt de 10 indekspoengene til lønnen som 10 000 kroner. Gang lønnen med $\frac{135}{125}$.
+- [ ] 495 000 kroner
+  Du har tolket 10 indekspoeng som 10 %. Fra 125 til 135 er en økning på 8 %.
+
+### flervalg-6
+- regel: reallonn, samme-kjopekraft-i-to-ar
+
+Per hadde en reallønn på 400 000 kroner i 2020. Fra 2020 til 2025 steg KPI fra 110 til 132. Hva må reallønnen hans være i 2025 for at han skal ha samme kjøpekraft?
+
+- [x] 400 000 kroner
+  Riktig. Lik kjøpekraft betyr lik reallønn. Prisstigningen er allerede tatt med i reallønnen.
+- [ ] 480 000 kroner
+  Du har ganget med $\frac{132}{110}$. Det gir den nominelle lønnen han trenger hvis 400 000 var nominell lønn. Reallønnen skal være uendret.
+- [ ] Omtrent 333 333 kroner
+  Du har delt på $\frac{132}{110}$. Reallønnen er allerede regnet i faste kroner, så du skal ikke regne om.
+- [ ] 528 000 kroner
+  Du har ganget med $1{,}32$. Reallønnen er i basisårets kroner og skal ikke regnes om med KPI.

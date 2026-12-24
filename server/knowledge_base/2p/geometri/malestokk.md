@@ -119,6 +119,7 @@ Målestokken forteller hvor mye mindre eller større en tegning eller et kart er
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: malestokk
 
 #### a)
 På en tegning er en liten fjær 6,0 cm lang. I virkeligheten er fjæren 1,5 mm lang. Bestem målestokken.
@@ -130,6 +131,9 @@ Gjør om til samme enhet: $6{,}0\text{ cm} = 60\text{ mm}$.
 $$\frac{60\text{ mm}}{1{,}5\text{ mm}} = 40$$
 Målestokken er $40 : 1$.
 
+##### Svar
+[k i målestokken k : 1] tall: 40
+
 ### eksamen-2: Finn målestokken til et gammelt kart
 - eksamen: 2P vår 2024
 - dato: 2024-05-24
@@ -139,6 +143,7 @@ Målestokken er $40 : 1$.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: malestokk
 
 #### a)
 Oskar har et gammelt bykart uten målestokk. Han går 360 m langs en rett gate og måler at strekningen er 4,5 cm på kartet. Forklar hvordan han finner målestokken, og finn den.
@@ -154,6 +159,7 @@ $$\frac{36\,000}{4{,}5} = 8\,000$$
 ## Øvingsoppgaver
 ### oving-1: Avstand og areal på et turkart
 - nivå: lett
+- regel: virkelig-lengde, areal-i-malestokk
 
 #### a)
 Et turkart har målestokk $1 : 25\,000$. Avstanden mellom to hytter er 7,2 cm på kartet. Hvor langt er det i virkeligheten?
@@ -165,6 +171,9 @@ Gang med 25 000, og gjør om fra centimeter til meter.
 $$7{,}2 \cdot 25\,000 = 180\,000\text{ cm} = 1\,800\text{ m}$$
 Det er 1,8 km mellom hyttene.
 
+##### Svar
+[avstand (km)] tall: 1,8
+
 #### b)
 Et vann har form omtrent som et rektangel på $2\text{ cm} \cdot 3\text{ cm}$ på kartet. Hvor stort er arealet i virkeligheten, i kvadratmeter?
 
@@ -174,3 +183,91 @@ Finn de virkelige sidelengdene først, eller gang kartarealet med $25\,000^2$.
 ##### Løsning
 Sidene er $2 \cdot 25\,000 = 50\,000\text{ cm} = 500\text{ m}$ og $3 \cdot 25\,000 = 75\,000\text{ cm} = 750\text{ m}$.
 $$500 \cdot 750 = 375\,000\text{ m}^2$$
+
+##### Svar
+tall: 375000
+
+## Flervalg
+### flervalg-1
+- regel: malestokk
+
+Et hus er 15 m langt. På en tegning er det 5 cm langt. Hva er målestokken?
+
+- [x] $1 : 300$
+  Riktig. $15 \text{ m} = 1500 \text{ cm}$, og $\frac{5}{1500} = \frac{1}{300}$.
+- [ ] $1 : 3$
+  Du har delt 5 på 15 uten å gjøre om til samme enhet. Gjør 15 m om til 1500 cm først.
+- [ ] $300 : 1$
+  Du har snudd målestokken. Tegningen er mindre enn huset, så målestokken er $1 : k$.
+- [ ] $1 : 30$
+  Du har regnet $1 \text{ m} = 10 \text{ cm}$. Riktig er $1 \text{ m} = 100 \text{ cm}$.
+
+### flervalg-2
+- regel: malestokk
+
+2 km i virkeligheten er 4 cm på et kart. Hva er målestokken?
+
+- [x] $1 : 50\,000$
+  Riktig. $2 \text{ km} = 200\,000 \text{ cm}$, og $\frac{200\,000}{4} = 50\,000$.
+- [ ] $1 : 500$
+  Du har regnet $1 \text{ km} = 1000 \text{ cm}$. Riktig er $1 \text{ km} = 100\,000 \text{ cm}$.
+- [ ] $2 : 1$
+  Du har delt 4 på 2 uten å gjøre om til samme enhet. Da ser kartet større ut enn virkeligheten.
+- [ ] 1 cm : 0,5 km
+  Det er en god beskrivelse, men ikke en målestokk. I en målestokk har begge sidene samme enhet, og enheten skrives ikke.
+
+### flervalg-3
+- regel: malestokk
+
+Et insekt er 5 mm langt. På en tegning er det 4 cm langt. Hva er målestokken?
+
+- [x] $8 : 1$
+  Riktig. $4 \text{ cm} = 40 \text{ mm}$, og $\frac{40}{5} = 8$. Tegningen er en forstørrelse.
+- [ ] $1 : 8$
+  Du har snudd målestokken. Tegningen er større enn insektet, så målestokken er $k : 1$.
+- [ ] $4 : 5$
+  Du har ikke gjort om til samme enhet. Gjør 4 cm om til 40 mm først.
+- [ ] $80 : 1$
+  Du har regnet $1 \text{ cm} = 100 \text{ mm}$. Riktig er $1 \text{ cm} = 10 \text{ mm}$.
+
+### flervalg-4
+- regel: virkelig-lengde
+
+Et kart har målestokk $1 : 50\,000$. To steder ligger 3,4 cm fra hverandre på kartet. Hvor langt er det mellom stedene i virkeligheten?
+
+- [x] $1{,}7$ km
+  Riktig. $3{,}4 \cdot 50\,000 = 170\,000 \text{ cm} = 1700 \text{ m} = 1{,}7 \text{ km}$.
+- [ ] 17 km
+  Du har regnet $1 \text{ km} = 10\,000 \text{ cm}$. Riktig er $1 \text{ km} = 100\,000 \text{ cm}$.
+- [ ] 170 km
+  Du har tolket 170 000 cm som 170 000 m. Gjør om fra cm: del på 100 for meter og på 1000 til for km.
+- [ ] 170 m
+  Du har delt på 1000 for å gå fra cm til m. Riktig er å dele på 100.
+
+### flervalg-5
+- regel: areal-i-malestokk
+
+Et område er $5 \text{ cm}^2$ på et kart i målestokk $1 : 1000$. Hvor stort er området i virkeligheten?
+
+- [x] $500 \text{ m}^2$
+  Riktig. $5 \cdot 1000^2 = 5\,000\,000 \text{ cm}^2$, og det er $\frac{5\,000\,000}{10\,000} = 500 \text{ m}^2$.
+- [ ] $0{,}5 \text{ m}^2$
+  Du har ganget med $k$ i stedet for $k^2$. Både lengden og bredden blir 1000 ganger så store.
+- [ ] $50\,000 \text{ m}^2$
+  Du har delt på 100 for å gå fra $\text{cm}^2$ til $\text{m}^2$. Siden $1 \text{ m}^2 = 10\,000 \text{ cm}^2$, må du dele på 10 000.
+- [ ] $5\,000\,000 \text{ m}^2$
+  Det er arealet i $\text{cm}^2$. Gjør om til $\text{m}^2$ ved å dele på 10 000.
+
+### flervalg-6
+- regel: areal-i-malestokk
+
+En tomt er 800 m² i virkeligheten. Hvor stor er den på et kart i målestokk $1 : 2000$?
+
+- [x] $2 \text{ cm}^2$
+  Riktig. $800 \text{ m}^2 = 8\,000\,000 \text{ cm}^2$, og $\frac{8\,000\,000}{2000^2} = \frac{8\,000\,000}{4\,000\,000} = 2$.
+- [ ] $4000 \text{ cm}^2$
+  Du har delt på $k$ i stedet for $k^2$. Både lengden og bredden er 2000 ganger mindre på kartet.
+- [ ] $0{,}02 \text{ cm}^2$
+  Du har regnet $1 \text{ m}^2 = 100 \text{ cm}^2$. Riktig er $1 \text{ m}^2 = 10\,000 \text{ cm}^2$.
+- [ ] $0{,}0002 \text{ cm}^2$
+  Du har glemt å gjøre om fra $\text{m}^2$ til $\text{cm}^2$, $\frac{800}{4\,000\,000}$. Gjør om til samme enhet først.

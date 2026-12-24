@@ -93,6 +93,7 @@ Når en funksjon beskriver en endringsrate (grensekostnad, vekstfart, fart), for
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V25_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: samlet-endring
 
 #### a)
 En bedrift har grensekostnaden $K'(x) = 0{,}8x + 40$ kroner per enhet når den produserer $x$ enheter per uke. Bestem $$\int_{10}^{20} K'(x)\,dx$$
@@ -102,6 +103,9 @@ Finn en antiderivert til $K'(x)$, eller bruk CAS.
 
 ##### Løsning
 $$\int_{10}^{20} \left(0{,}8x + 40\right)dx = \Big[0{,}4x^2 + 40x\Big]_{10}^{20} = (160 + 800) - (40 + 400) = 520$$
+
+##### Svar
+tall: 520
 
 #### b)
 Gi en praktisk tolkning av svaret.
@@ -115,6 +119,7 @@ Kostnaden øker med 520 kroner per uke når produksjonen øker fra 10 til 20 enh
 ## Øvingsoppgaver
 ### oving-5: Samlet vekst i en bestand
 - nivå: middels
+- regel: fra-vekstfart-til-endring
 
 #### a)
 En bestand vokser med farten $v(t) = 30e^{0{,}1t}$ individer per år, der $t$ er antall år. Hvor mye vokser bestanden de første 10 årene?
@@ -125,3 +130,91 @@ Den samlede økningen er $\int_0^{10} v(t)\,dt$. Bruk regelen for $\int e^{kx}\,
 ##### Løsning
 $$\int_0^{10} 30e^{0{,}1t}\,dt = \Big[300e^{0{,}1t}\Big]_0^{10} = 300e - 300 = 300(e - 1) \approx 515$$
 Bestanden vokser med omtrent 515 individer de første 10 årene.
+
+##### Svar
+uttrykk: 300(e - 1)
+
+## Flervalg
+### flervalg-1
+- regel: samlet-endring
+
+Grensekostnaden er $K'(x) = 0{,}2x + 10$ kroner per enhet. Hvor mye øker kostnaden når produksjonen øker fra 10 til 20 enheter?
+
+- [x] $130$ kroner
+  Riktig. $\Big[0{,}1x^2 + 10x\Big]_{10}^{20} = 240 - 110 = 130$.
+- [ ] $240$ kroner
+  Du har bare satt inn den øvre grensen. Økningen er $K(20) - K(10)$, så du må trekke fra verdien i $x = 10$.
+- [ ] $2$ kroner
+  Du har satt grensene inn i $K'(x)$. Det er grensekostnaden som har endret seg. Kostnadsøkningen er integralet av $K'$.
+- [ ] $140$ kroner
+  Du har regnet $K'(20) \cdot 10$, som om grensekostnaden var konstant. Den øker med $x$, så du må integrere.
+
+### flervalg-2
+- regel: samlet-endring
+
+En bedrift har grensekostnaden $K'(x)$ kroner per enhet, og $\int_{10}^{20} K'(x)\,dx = 520$. Hva betyr det?
+
+- [x] Kostnaden øker med 520 kroner når produksjonen øker fra 10 til 20 enheter.
+  Riktig. Integralet er $K(20) - K(10)$, altså økningen i kostnad.
+- [ ] Kostnaden ved 20 enheter er 520 kroner.
+  Integralet er bare økningen fra 10 til 20 enheter. For å finne $K(20)$ må du også kjenne $K(10)$.
+- [ ] Kostnaden øker med 520 kroner per enhet.
+  Integralet er en samlet endring i kroner. «Per enhet» forsvinner når du ganger med antall enheter.
+- [ ] Hver enhet fra 10 til 20 koster 520 kroner.
+  520 kroner er kostnaden for alle de 10 enhetene til sammen, ikke for hver enkelt.
+
+### flervalg-3
+- regel: fra-vekstfart-til-endring
+
+Det renner $v(t) = 60 - 3t$ liter vann per minutt inn i en tank. Hvor mye renner inn de første 10 minuttene?
+
+- [x] $450$ liter
+  Riktig. $\int_0^{10} (60 - 3t)\,dt = \Big[60t - 1{,}5t^2\Big]_0^{10} = 600 - 150 = 450$.
+- [ ] $300$ liter
+  Du har regnet $v(10) \cdot 10$. Det forutsetter at farten var $30$ liter per minutt hele tiden, men den sank fra $60$.
+- [ ] $30$ liter
+  $v(10) = 30$ er hvor fort vannet renner etter 10 minutter, i liter per minutt. Mengden finner du med integralet.
+- [ ] $600$ liter
+  Du har regnet $v(0) \cdot 10$, som om farten holdt seg på $60$. Leddet $-3t$ må også integreres.
+
+### flervalg-4
+- regel: fra-vekstfart-til-endring
+
+En bestand vokser med farten $v(t)$ individer per år, der $t$ er antall år. Hvilken enhet har $\int_0^5 v(t)\,dt$?
+
+- [x] Individer
+  Riktig. Individer per år ganger år gir individer. Integralet er den samlede økningen i bestanden.
+- [ ] Individer per år
+  Det er enheten til $v(t)$. Når du integrerer, ganger du med tiden, så «per år» forsvinner.
+- [ ] Individer per år i andre
+  Integrasjon ganger med enheten til $t$. Den deler ikke på den.
+- [ ] År
+  Integralet måler hvor mye bestanden har vokst, ikke hvor lang tid det tok.
+
+### flervalg-5
+- regel: fra-vekstfart-til-endring
+
+En app lastes ned $v(t) = 100e^{-0{,}5t}$ ganger per dag, der $t$ er antall dager etter lansering. Omtrent hvor mange nedlastinger blir det de to første dagene?
+
+- [x] Omtrent $126$
+  Riktig. $\int_0^2 100e^{-0{,}5t}\,dt = \Big[-200e^{-0{,}5t}\Big]_0^2 = 200\left(1 - e^{-1}\right) \approx 126$.
+- [ ] Omtrent $74$
+  Du har regnet $v(2) \cdot 2$. Det forutsetter at farten er konstant, men den synker hele tiden.
+- [ ] Omtrent $-126$
+  Du har mistet minustegnet i den antideriverte. $\int e^{-0{,}5t}\,dt = -2e^{-0{,}5t}$, og da blir svaret positivt.
+- [ ] Omtrent $32$
+  Du har ganget med $k = -0{,}5$ i stedet for å dele. Den antideriverte er $\frac{100}{-0{,}5}e^{-0{,}5t} = -200e^{-0{,}5t}$.
+
+### flervalg-6
+- regel: fra-vekstfart-til-endring
+
+En bestand er på 500 individer ved $t = 0$ og vokser med farten $v(t) = 30e^{0{,}1t}$ individer per år. Omtrent hvor stor er bestanden etter 10 år?
+
+- [x] Omtrent $1015$ individer
+  Riktig. Økningen er $\int_0^{10} 30e^{0{,}1t}\,dt = 300(e - 1) \approx 515$. Bestanden blir $500 + 515 = 1015$.
+- [ ] Omtrent $515$ individer
+  Det er bare økningen. Du må legge til de 500 individene bestanden startet med.
+- [ ] Omtrent $1316$ individer
+  Du har regnet $500 + v(10) \cdot 10$, som om farten var $v(10)$ hele perioden. Farten var lavere før, så du må integrere.
+- [ ] Omtrent $582$ individer
+  Du har lagt $v(10) \approx 82$ til startverdien. $v(10)$ er vekstfarten i ett øyeblikk, ikke økningen over 10 år.

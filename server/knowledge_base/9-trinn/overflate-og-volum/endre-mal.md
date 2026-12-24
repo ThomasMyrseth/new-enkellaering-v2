@@ -110,6 +110,7 @@ Hva skjer med areal og volum når vi gjør en figur større eller endrer bare et
 ## Øvingsoppgaver
 ### oving-5: Dobbelt så lang side
 - nivå: lett
+- regel: alle-lengder-ganges-med-k
 
 #### a)
 En kube har sider på 3 cm. Alle sidene blir doblet. Hvor mange ganger større blir volumet?
@@ -122,8 +123,12 @@ $$V_{\text{før}} = 3^3 = 27 \text{ cm}^3, \qquad V_{\text{etter}} = 6^3 = 216 \
 $$\frac{216}{27} = 8$$
 Volumet blir 8 ganger så stort, fordi $2^3 = 8$.
 
+##### Svar
+tall: 8
+
 ### oving-6: Eske med fast volum
 - nivå: vanskelig
+- regel: bare-en-lengde-ganges-med-k
 
 #### a)
 En eske med kvadratisk bunn og lokk skal romme 1000 cm³. Regn ut overflatearealet for disse tre eskene:
@@ -143,6 +148,11 @@ $$O_2 = 2 \cdot 20^2 + 4 \cdot 20 \cdot 2{,}5 = 800 + 200 = 1000 \text{ cm}^2$$
 $$O_3 = 2 \cdot 5^2 + 4 \cdot 5 \cdot 40 = 50 + 800 = 850 \text{ cm}^2$$
 Kuben (10 cm ganger 10 cm ganger 10 cm) bruker minst papp.
 
+##### Svar
+[eske 1 (cm²)] tall: 600
+[eske 2 (cm²)] tall: 1000
+[eske 3 (cm²)] tall: 850
+
 #### b)
 La bunnen ha side $x$ cm. Vis at overflatearealet er $O = 2x^2 + \frac{4000}{x}$.
 
@@ -153,3 +163,88 @@ Bruk at volumet er 1000 cm³ til å uttrykke høyden med $x$.
 $$x^2 \cdot h = 1000 \quad\Rightarrow\quad h = \frac{1000}{x^2}$$
 $$O = 2x^2 + 4 \cdot x \cdot h = 2x^2 + 4x \cdot \frac{1000}{x^2} = 2x^2 + \frac{4000}{x}$$
 Setter vi inn $x = 10$, får vi $O = 200 + 400 = 600$, som stemmer med a).
+
+## Flervalg
+### flervalg-1
+- regel: alle-lengder-ganges-med-k
+
+Alle lengdene i en eske blir 3 ganger så lange. Hvor mange ganger større blir volumet?
+
+- [x] 27 ganger
+  Riktig. Volum har tre lengder i seg, så det ganges med $k^3 = 3^3 = 27$.
+- [ ] 9 ganger
+  Du har brukt $k^2$. Det gjelder areal. Volum har tre lengder, så det ganges med $k^3$.
+- [ ] 3 ganger
+  Volumet ganges med 3 bare hvis én lengde blir 3 ganger så lang. Her ganges alle tre.
+- [ ] 6 ganger
+  Du har ganget 3 med 2. Volumet ganges med $3 \cdot 3 \cdot 3 = 27$.
+
+### flervalg-2
+- regel: alle-lengder-ganges-med-k
+
+En kube får dobbelt så lange sider. Hvor mange ganger større blir overflatearealet?
+
+- [x] 4 ganger
+  Riktig. Areal har to lengder i seg, så det ganges med $k^2 = 2^2 = 4$.
+- [ ] 8 ganger
+  Du har brukt $k^3$. Det gjelder volum. Overflaten er et areal og ganges med $k^2$.
+- [ ] 2 ganger
+  Hver flate blir både dobbelt så lang og dobbelt så bred, så den blir $2 \cdot 2 = 4$ ganger så stor.
+- [ ] 6 ganger
+  Kuben har seks flater, men antallet endrer seg ikke. Hver flate blir $2^2 = 4$ ganger så stor.
+
+### flervalg-3
+- regel: alle-lengder-ganges-med-k
+
+En eske har volum 40 cm³. Alle lengdene halveres. Hva blir det nye volumet?
+
+- [x] 5 cm³
+  Riktig. $k = \frac{1}{2}$, så volumet ganges med $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$. $\frac{40}{8} = 5$ cm³.
+- [ ] 10 cm³
+  Du har brukt $k^2 = \frac{1}{4}$. Volum ganges med $k^3 = \frac{1}{8}$.
+- [ ] 20 cm³
+  Du har bare halvert volumet. Alle tre lengdene halveres, så volumet blir $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}$ av det gamle.
+- [ ] 320 cm³
+  Du har ganget med 8. Esken blir mindre, så du skal dele på 8.
+
+### flervalg-4
+- regel: bare-en-lengde-ganges-med-k
+
+En eske er 4 cm lang, 3 cm bred og 2 cm høy. Lengden blir 3 ganger så lang. Hva blir det nye volumet?
+
+- [x] 72 cm³
+  Riktig. Bare én lengde ganges med 3, så volumet blir $3 \cdot 24 = 72$ cm³. Kontroll: $12 \cdot 3 \cdot 2 = 72$.
+- [ ] 648 cm³
+  Du har ganget med $3^3 = 27$. Det gjelder bare når alle tre lengdene ganges med 3.
+- [ ] 216 cm³
+  Du har ganget med $3^2 = 9$. Bare lengden endrer seg, så volumet ganges med 3.
+- [ ] 42 cm³
+  Du har lagt 3 cm til lengden. «3 ganger så lang» betyr $3 \cdot 4 = 12$ cm.
+
+### flervalg-5
+- regel: radius-i-en-sylinder-dobles
+
+Radien i en sylinder dobles, og høyden er den samme. Hvor mange ganger større blir volumet?
+
+- [x] 4 ganger
+  Riktig. $\pi (2r)^2 h = 4 \cdot \pi r^2 h$, fordi $(2r)^2 = 4r^2$.
+- [ ] 2 ganger
+  Du har regnet $(2r)^2$ som $2r^2$. Hele parentesen skal opphøyes, også 2-tallet.
+- [ ] 8 ganger
+  Du har brukt $2^3$. Bare radien dobles, ikke høyden, og radien står i andre potens.
+- [ ] 16 ganger
+  Du har opphøyd i andre to ganger. $(2r)^2 = 4r^2$, så volumet ganges med 4.
+
+### flervalg-6
+- regel: radius-i-en-sylinder-dobles, bare-en-lengde-ganges-med-k
+
+En sylinder har volum 50 cm³. Radien dobles, og høyden halveres. Hva blir det nye volumet?
+
+- [x] 100 cm³
+  Riktig. Radien gir faktor $2^2 = 4$, og høyden gir faktor $\frac{1}{2}$. $50 \cdot 4 \cdot \frac{1}{2} = 100$ cm³.
+- [ ] 50 cm³
+  Du har regnet $(2r)^2$ som $2r^2$. Da får du $2 \cdot \frac{1}{2} = 1$. Riktig faktor for radien er 4.
+- [ ] 200 cm³
+  Du har glemt at høyden halveres. Gang også med $\frac{1}{2}$.
+- [ ] 25 cm³
+  Du har bare halvert høyden og glemt radien. Radien gir faktor $2^2 = 4$.

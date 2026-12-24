@@ -97,6 +97,7 @@ En algoritme er ikke ferdig før den er testet. Gode tester finner feil i grense
 ## Øvingsoppgaver
 ### oving-3: Test primtallsprogrammet
 - nivå: middels
+- regel: primtallstest
 
 #### a)
 Programmet skal sjekke om et tall er et primtall:
@@ -125,6 +126,7 @@ if n < 2:
 
 ### oving-4: Færre steg
 - nivå: vanskelig
+- regel: primtallstest
 
 #### a)
 Hvor mange ganger kjører løkken i programmet over når $n = 101$? Hvor mange delere trenger du å teste hvis du bare tester opp til $\sqrt{n}$?
@@ -134,6 +136,10 @@ Hvor mange ganger kjører løkken i programmet over når $n = 101$? Hvor mange d
 
 ##### Løsning
 Løkken tester $d = 2, 3, \ldots, 100$, altså $99$ ganger. Siden $10 < \sqrt{101} < 11$, holder det å teste $d = 2, 3, \ldots, 10$, altså $9$ delere.
+
+##### Svar
+[løkken i programmet] tall: 99
+[delere opp til √n] tall: 9
 
 #### b)
 Forklar hvorfor det holder å teste delere opp til $\sqrt{n}$.
@@ -152,3 +158,115 @@ $\sqrt{10\,007} \approx 100{,}03$.
 
 ##### Løsning
 Den opprinnelige tester $d = 2, \ldots, 10\,006$, altså $10\,005$ delere. Den forbedrede tester $d = 2, \ldots, 100$, altså $99$ delere. Den forbedrede er omtrent 100 ganger raskere.
+
+##### Svar
+[den opprinnelige] tall: 10005
+[den forbedrede] tall: 99
+
+## Flervalg
+### flervalg-1
+- regel: summen-av-de-n-forste-tallene
+
+Hva er $1 + 2 + \ldots + 50$?
+
+- [x] $1275$
+  Riktig. $\frac{50 \cdot 51}{2} = \frac{2550}{2} = 1275$.
+- [ ] $2550$
+  Du har glemt å dele på $2$. $50 \cdot 51$ er summen to ganger.
+- [ ] $1250$
+  Du har brukt $n \cdot n$ i stedet for $n(n + 1)$. Riktig er $\frac{50 \cdot 51}{2} = 1275$.
+- [ ] $1225$
+  Du har brukt $(n - 1) \cdot n$. Riktig er $\frac{50 \cdot 51}{2} = 1275$.
+
+### flervalg-2
+- regel: summen-av-de-n-forste-tallene
+
+Summen $1 + 2 + \ldots + n$ er $210$. Hva er $n$?
+
+- [x] $20$
+  Riktig. $\frac{n(n + 1)}{2} = 210$ gir $n(n + 1) = 420 = 20 \cdot 21$, så $n = 20$.
+- [ ] $105$
+  Du har delt $210$ på $2$. Formelen sier at $n(n + 1) = 2 \cdot 210 = 420$, og $20 \cdot 21 = 420$.
+- [ ] $21$
+  $21$ er $n + 1$. $20 \cdot 21 = 420$, så $n = 20$.
+- [ ] $14$
+  Du har tatt kvadratroten av $210$ og rundet av. Sjekk: $\frac{14 \cdot 15}{2} = 105$, ikke $210$.
+
+### flervalg-3
+- regel: summen-av-de-n-forste-tallene
+
+Programmet skal summere $1 + 2 + 3 + 4 + 5 = 15$, men skriver ut $10$.
+
+```python
+S = 0
+for i in range(5):
+    S = S + i
+print(S)
+```
+
+Hva må stå i stedet for `range(5)`?
+
+- [x] `range(1, 6)`
+  Riktig. Da går `i` fra $1$ til $5$, og summen blir $15$. Det stemmer med $\frac{5 \cdot 6}{2} = 15$.
+- [ ] `range(1, 5)`
+  Den gir $1$ til $4$, fordi `range` stopper før det siste tallet. Summen blir fortsatt $10$.
+- [ ] `range(2, 6)`
+  Den starter på $2$, så $1$ mangler. Summen blir $14$.
+- [ ] `range(1, 7)`
+  Den går til og med $6$. Summen blir $21$, som er ett tall for mye.
+
+### flervalg-4
+- regel: primtallstest
+
+Du skal teste om $97$ er et primtall. Hva er den største deleren $d$ du må teste?
+
+- [x] $9$
+  Riktig. $\sqrt{97} \approx 9{,}8$, så det holder å teste $d = 2, 3, \ldots, 9$.
+- [ ] $96$
+  Det er det den opprinnelige løkken gjør. Det holder å teste opp til $\sqrt{97} \approx 9{,}8$.
+- [ ] $48$
+  Du har delt $97$ på $2$. Det holder å teste opp til kvadratroten, $\sqrt{97} \approx 9{,}8$.
+- [ ] $10$
+  $10$ er større enn $\sqrt{97} \approx 9{,}8$. Det holder å teste opp til $9$.
+
+### flervalg-5
+- regel: primtallstest
+
+Ola tester delere $d = 2, 3, 4, \ldots$ så lenge $d < \sqrt{n}$. Han glemmer at det skal være $d \leq \sqrt{n}$. Hvilket tall vil Ola feilaktig kalle et primtall?
+
+- [x] $49$
+  Riktig. $\sqrt{49} = 7$, så Ola tester bare $d = 2, \ldots, 6$. Ingen av dem går opp, men $49 = 7 \cdot 7$.
+- [ ] $47$
+  $47$ er et primtall, så Ola svarer riktig her.
+- [ ] $45$
+  $3$ går opp i $45$, og $3 < \sqrt{45}$. Ola finner deleren og svarer riktig.
+- [ ] $51$
+  $3$ går opp i $51$, og $3 < \sqrt{51}$. Ola finner deleren og svarer riktig.
+
+### flervalg-6
+- regel: primtallstest
+
+Er $91$ et primtall?
+
+- [x] Nei, $91 = 7 \cdot 13$
+  Riktig. $\sqrt{91} \approx 9{,}5$, så du tester $d$ opp til $9$. Der går $7$ opp.
+- [ ] Ja, fordi $91 = 1 \cdot 91$
+  Alle tall kan skrives som $1$ ganger seg selv. Et primtall har ingen andre delere, men $7$ går opp i $91$.
+- [ ] Ja, fordi verken $2$, $3$ eller $5$ går opp
+  Du har stoppet for tidlig. Du må teste alle $d$ opp til $\sqrt{91} \approx 9{,}5$, og $91 = 7 \cdot 13$.
+- [ ] Nei, $91 = 3 \cdot 31$
+  $3 \cdot 31 = 93$. $91$ er ikke delelig med $3$, fordi tverrsummen er $10$. Deleren er $7$: $91 = 7 \cdot 13$.
+
+### flervalg-7
+- regel: primtallstest
+
+Den forbedrede algoritmen tester $d = 2, 3, \ldots$ opp til $\sqrt{n}$. Hvor mange delere tester den for $n = 200$?
+
+- [x] $13$
+  Riktig. $\sqrt{200} \approx 14{,}1$, så den tester $d = 2, 3, \ldots, 14$. Det er $13$ delere.
+- [ ] $14$
+  Du har telt fra $1$. Testen starter på $d = 2$, så $2, 3, \ldots, 14$ er $13$ delere.
+- [ ] $198$
+  Det er den opprinnelige algoritmen, som tester $d = 2, \ldots, 199$.
+- [ ] $100$
+  Du har delt $200$ på $2$. Det holder å teste opp til $\sqrt{200} \approx 14{,}1$.

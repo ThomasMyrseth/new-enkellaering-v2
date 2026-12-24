@@ -132,6 +132,7 @@ Et prisme og en sylinder har to like og parallelle grunnflater. Volumet er grunn
 ## Øvingsoppgaver
 ### oving-1: Hvor mye vann rommer akvariet?
 - nivå: lett
+- regel: eske, volum-og-liter
 
 #### a)
 Et akvarium har form som en eske med lengde 60 cm, bredde 30 cm og høyde 35 cm. Hvor mange liter rommer akvariet?
@@ -142,8 +143,12 @@ Regn ut volumet i cm³ og bruk at $1 \text{ L} = 1000 \text{ cm}^3$. Eller gjør
 ##### Løsning
 $$V = 60 \cdot 30 \cdot 35 \text{ cm}^3 = 63\,000 \text{ cm}^3 = 63 \text{ dm}^3 = 63 \text{ L}$$
 
+##### Svar
+tall: 63
+
 ### oving-2: Hermetikkboks
 - nivå: middels
+- regel: sylinder
 
 #### a)
 En hermetikkboks er en sylinder med radius 4 cm og høyde 11 cm. Finn volumet og overflatearealet.
@@ -154,3 +159,92 @@ Grunnflaten er en sirkel. Sideflaten brettes ut til et rektangel med lengde $2\p
 ##### Løsning
 $$V = \pi \cdot 4^2 \cdot 11 = 176\pi \approx 552{,}9 \text{ cm}^3$$
 $$O = 2\pi \cdot 4^2 + 2\pi \cdot 4 \cdot 11 = 32\pi + 88\pi = 120\pi \approx 377{,}0 \text{ cm}^2$$
+
+##### Svar
+[volum (cm³)] tall: 552,9 ± 0,1
+[overflate (cm²)] tall: 377,0 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: volum-av-prisme-og-sylinder
+
+Et telt har form som et trekantet prisme. Trekanten i åpningen har grunnlinje 3 m og høyde 2 m. Teltet er 4 m langt. Hva er volumet?
+
+- [x] 12 m³
+  Riktig. $G = \frac{3 \cdot 2}{2} = 3$ m², og $V = G \cdot h = 3 \cdot 4 = 12$ m³.
+- [ ] 24 m³
+  Du har glemt å dele på 2 når du fant arealet av trekanten.
+- [ ] 9 m³
+  Du har lagt sammen målene. Volumet er grunnflate ganger høyde.
+- [ ] 8 m³
+  Du har delt på 3. Det gjør du for en pyramide. Et prisme har $V = G \cdot h$.
+
+### flervalg-2
+- regel: eske
+
+En eske er 6 cm lang, 5 cm bred og 2 cm høy. Hva er overflatearealet?
+
+- [x] 104 cm²
+  Riktig. $O = 2 \cdot 30 + 2 \cdot 12 + 2 \cdot 10 = 60 + 24 + 20 = 104$ cm².
+- [ ] 52 cm²
+  Du har tatt med bare tre flater. Hver flate finnes to ganger, så du må doble.
+- [ ] 60 cm²
+  Det er volumet, $6 \cdot 5 \cdot 2 = 60$ cm³. Overflaten er summen av arealene til de seks flatene.
+- [ ] 74 cm²
+  Du har glemt lokket. Det gjelder bare for en eske uten lokk.
+
+### flervalg-3
+- regel: sylinder
+
+En sylinder har diameter 10 cm og høyde 20 cm. Hva er volumet? Bruk $\pi \approx 3{,}14$.
+
+- [x] 1570 cm³
+  Riktig. $r = 5$ cm, og $V = 3{,}14 \cdot 5^2 \cdot 20 = 1570$ cm³.
+- [ ] 6280 cm³
+  Du har brukt diameteren i stedet for radius. Radius er halve diameteren, 5 cm.
+- [ ] 628 cm³
+  Du har brukt omkretsen $2\pi r$ i stedet for arealet $\pi r^2$ av grunnflaten.
+- [ ] 314 cm³
+  Du har glemt å opphøye radius i andre. Grunnflaten er $\pi r^2 = 3{,}14 \cdot 25$.
+
+### flervalg-4
+- regel: sylinder
+
+En sylinder har radius 2 cm og høyde 5 cm. Hva er overflatearealet? Svar med $\pi$.
+
+- [x] $28\pi$ cm²
+  Riktig. $O = 2\pi \cdot 2^2 + 2\pi \cdot 2 \cdot 5 = 8\pi + 20\pi = 28\pi$ cm².
+- [ ] $24\pi$ cm²
+  Du har tatt med bare én sirkel. En lukket sylinder har både topp og bunn: $2\pi r^2$.
+- [ ] $20\pi$ cm²
+  Det er bare sideflaten. Legg til de to sirklene, $2\pi r^2 = 8\pi$.
+- [ ] $72\pi$ cm²
+  Du har brukt diameteren 4 cm i stedet for radius 2 cm.
+
+### flervalg-5
+- regel: volum-og-liter
+
+Et basseng rommer 2,4 m³ vann. Hvor mange liter er det?
+
+- [x] 2400 L
+  Riktig. 1 m³ er 1000 L, så $2{,}4 \cdot 1000 = 2400$ L.
+- [ ] 240 L
+  Du har regnet 1 m³ som 100 L. Volumet har tre lengder, så 1 m³ er $10 \cdot 10 \cdot 10 = 1000$ dm³.
+- [ ] 24 L
+  Du har ganget med 10. 1 m³ er 1000 L.
+- [ ] 2 400 000 L
+  Du har gjort om til cm³, ikke liter. 1 m³ er 1 000 000 cm³, men 1000 L.
+
+### flervalg-6
+- regel: volum-og-liter, eske
+
+En melkekartong er 7 cm lang, 7 cm bred og 20 cm høy. Hvor mange liter rommer den?
+
+- [x] 0,98 L
+  Riktig. $V = 7 \cdot 7 \cdot 20 = 980$ cm³, og 1000 cm³ er 1 L. Det gir 0,98 L.
+- [ ] 98 L
+  Du har delt på 10 for å gå fra cm³ til dm³. Du skal dele på 1000.
+- [ ] 9,8 L
+  Du har delt på 100. Det er 1000 cm³ i 1 L.
+- [ ] 980 L
+  980 er volumet i cm³. Del på 1000 for å få liter.

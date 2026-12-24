@@ -131,6 +131,7 @@ Før du regner, må alle tall ha enheter som passer sammen. For areal og volum e
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2026_V%C3%A5r_LK20_L%C3%98SNING
+- regel: lengde, volum, masse
 
 #### a)
 En aluminiumsplate har form som et rett prisme. Platen er 800 mm lang, 500 mm bred og 5 mm tykk. Aluminium har en massetetthet på 2,7 g per cm³.
@@ -146,9 +147,13 @@ $$V = 80 \cdot 50 \cdot 0{,}5 = 2000 \text{ cm}^3$$
 $$m = 2{,}7 \cdot 2000 = 5400 \text{ g}$$
 Platen veier 5,4 kg.
 
+##### Svar
+[masse i kg] tall: 5,4
+
 ## Øvingsoppgaver
 ### oving-1: Gjør om enheter
 - nivå: lett
+- regel: areal, volum
 
 #### a)
 Gjør om 2,5 m² til dm².
@@ -160,6 +165,9 @@ Gjør om 2,5 m² til dm².
 $$2{,}5 \cdot 100 = 250$$
 2,5 m² er 250 dm².
 
+##### Svar
+tall: 250
+
 #### b)
 Gjør om 3500 cm³ til liter.
 
@@ -170,8 +178,12 @@ Gjør om 3500 cm³ til liter.
 $$\frac{3500}{1000} = 3{,}5$$
 3500 cm³ er 3,5 L.
 
+##### Svar
+tall: 3,5
+
 ### oving-2: Fylle et basseng
 - nivå: vanskelig
+- regel: volum, tid
 
 #### a)
 Et basseng har form som et rett prisme og er 8 m langt, 4 m bredt og 1,5 m dypt. Det fylles med en vannslange som gir 12 liter per minutt. Hvor lang tid tar det å fylle bassenget? Svar i timer og minutter.
@@ -184,3 +196,92 @@ $$V = 8 \cdot 4 \cdot 1{,}5 = 48 \text{ m}^3 = 48\,000 \text{ L}$$
 $$\frac{48\,000}{12} = 4000 \text{ min}$$
 $$\frac{4000}{60} \approx 66{,}67 \text{ h}$$
 4000 minutter er 66 timer og 40 minutter.
+
+##### Svar
+[timer] tall: 66
+[minutter] tall: 40
+
+## Flervalg
+### flervalg-1
+- regel: lengde
+
+Gjør om $3{,}2$ km til meter.
+
+- [x] 3200 m
+  Riktig. $1 \text{ km} = 1000 \text{ m}$, så $3{,}2 \cdot 1000 = 3200$.
+- [ ] 320 m
+  Du har brukt faktoren 100. Det er 1000 m i 1 km.
+- [ ] $0{,}0032$ m
+  Du har delt i stedet for å gange. I en mindre enhet skal tallet bli større.
+- [ ] 32 000 m
+  Du har brukt faktoren 10 000. Det er 1000 m i 1 km.
+
+### flervalg-2
+- regel: areal
+
+Gjør om $3 \text{ m}^2$ til $\text{cm}^2$.
+
+- [x] $30\,000 \text{ cm}^2$
+  Riktig. $1 \text{ m}^2 = 100 \cdot 100 \text{ cm}^2 = 10\,000 \text{ cm}^2$, så $3 \cdot 10\,000 = 30\,000$.
+- [ ] $300 \text{ cm}^2$
+  Du har brukt faktoren for lengde. For areal skal faktoren kvadreres: $100^2 = 10\,000$.
+- [ ] $3000 \text{ cm}^2$
+  Du har brukt faktoren 1000. For areal er faktoren mellom m og cm $100^2 = 10\,000$.
+- [ ] $0{,}0003 \text{ cm}^2$
+  Du har delt i stedet for å gange. Det går mange kvadratcentimeter på en kvadratmeter.
+
+### flervalg-3
+- regel: volum
+
+Hvor mange liter er $2{,}5 \text{ m}^3$?
+
+- [x] 2500 L
+  Riktig. $1 \text{ m}^3 = 1000 \text{ dm}^3 = 1000 \text{ L}$, så $2{,}5 \cdot 1000 = 2500$.
+- [ ] 250 L
+  Du har brukt $1 \text{ m}^3 = 100$ L. Det er 1000 L, fordi faktoren 10 opphøyes i tredje.
+- [ ] 25 L
+  Du har brukt faktoren 10. Fra $\text{m}^3$ til $\text{dm}^3$ er faktoren $10^3 = 1000$.
+- [ ] 2 500 000 L
+  Det er antall $\text{cm}^3$, altså milliliter. En liter er $1 \text{ dm}^3$, ikke $1 \text{ cm}^3$.
+
+### flervalg-4
+- regel: volum
+
+Et akvarium er 60 cm langt, 30 cm bredt og 40 cm høyt. Hvor mange liter rommer det?
+
+- [x] 72 L
+  Riktig. Regn i dm: $6 \cdot 3 \cdot 4 = 72 \text{ dm}^3 = 72$ L.
+- [ ] 72 000 L
+  $60 \cdot 30 \cdot 40 = 72\,000$ er antall $\text{cm}^3$. Del på 1000 for å få liter.
+- [ ] $7{,}2$ L
+  Du har delt på 10 000. Det er 1000 $\text{cm}^3$ i en liter.
+- [ ] 720 L
+  Du har delt på 100. Det er 1000 $\text{cm}^3$ i en liter.
+
+### flervalg-5
+- regel: masse
+
+Gjør om 750 g til kg.
+
+- [x] $0{,}75$ kg
+  Riktig. $1 \text{ kg} = 1000 \text{ g}$, så $\frac{750}{1000} = 0{,}75$.
+- [ ] $7{,}5$ kg
+  Du har brukt faktoren 100. Det er 1000 g i 1 kg.
+- [ ] 750 000 kg
+  Du har ganget i stedet for å dele. I en større enhet skal tallet bli mindre.
+- [ ] $0{,}075$ kg
+  Du har delt på 10 000. Det er 1000 g i 1 kg.
+
+### flervalg-6
+- regel: tid
+
+Skriv 2 timer og 15 minutter som timer.
+
+- [x] $2{,}25$ timer
+  Riktig. 15 minutter er $\frac{15}{60} = 0{,}25$ timer.
+- [ ] $2{,}15$ timer
+  Du har lest minuttene som desimaler. En time har 60 minutter, ikke 100.
+- [ ] $2{,}5$ timer
+  $0{,}5$ timer er 30 minutter. 15 minutter er $\frac{15}{60} = 0{,}25$ timer.
+- [ ] 135 timer
+  135 er antall minutter. Del på 60 for å få timer.

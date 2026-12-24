@@ -118,6 +118,7 @@ Stigningstallet til en rett linje forteller hvor mye $y$ endrer seg når $x$ øk
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 22
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: gjennomsnittlig-vekstfart
 
 #### a)
 En bedrift har to prosesser som slipper ut 6000 og 1500 tonn per år. Ledelsen mener at
@@ -140,6 +141,9 @@ $U(0) = 7500$. Løs $U(x) = 3750$ med CAS eller grafisk.
 $$6000 \cdot 0{,}9^x + 1500 = 3750 \quad\Rightarrow\quad 0{,}9^x = 0{,}375 \quad\Rightarrow\quad x \approx 9{,}3$$
 Det tar omtrent 9,3 år.
 
+##### Svar
+tall: 9,3 ± 0,05
+
 #### c)
 Hvor mange prosent er utslippet redusert med etter 10 år?
 
@@ -150,6 +154,9 @@ Sammenlign $U(10)$ med $U(0)$.
 $$U(10) = 6000 \cdot 0{,}9^{10} + 1500 \approx 3592$$
 $$\frac{3592 - 7500}{7500} \cdot 100\,\% \approx -52{,}1\,\%$$
 Utslippet er redusert med omtrent 52 %.
+
+##### Svar
+tall: 52,1 ± 0,15
 
 #### d)
 Bestem stigningstallet til linjen gjennom $(0, U(0))$ og $(20, U(20))$. Gi en praktisk tolkning.
@@ -174,6 +181,7 @@ Leddet $6000 \cdot 0{,}9^x$ blir aldri negativt, så $U(x) > 1500$ for alle $x$.
 ## Øvingsoppgaver
 ### oving-1: Stigningstall fra to punkter
 - nivå: lett
+- regel: stigningstall
 
 #### a)
 En linje går gjennom $(2, 150)$ og $(6, 270)$. Finn stigningstallet. Hvis $x$ er antall måneder og $y$ er antall medlemmer i en klubb, hva betyr svaret?
@@ -184,3 +192,102 @@ Del endringen i $y$ på endringen i $x$.
 ##### Løsning
 $$a = \frac{270 - 150}{6 - 2} = \frac{120}{4} = 30$$
 Klubben får i gjennomsnitt 30 nye medlemmer per måned.
+
+## Flervalg
+### flervalg-1
+- regel: stigningstall
+
+En linje går gjennom $(1, 20)$ og $(4, 50)$. Hva er stigningstallet?
+
+- [x] $10$
+  Riktig. $a = \frac{50 - 20}{4 - 1} = \frac{30}{3} = 10$.
+- [ ] $0{,}1$
+  Du har delt endringen i $x$ på endringen i $y$. Endringen i $y$ står i telleren: $\frac{30}{3}$.
+- [ ] $12{,}5$
+  Du har regnet $\frac{50}{4}$. Trekk fra startverdiene både i teller og nevner: $\frac{50 - 20}{4 - 1}$.
+- [ ] $-10$
+  Du har trukket fra i ulik rekkefølge: $\frac{50 - 20}{1 - 4}$. Bruk samme rekkefølge på punktene i teller og nevner.
+
+### flervalg-2
+- regel: stigningstall
+
+Kostnaden for å leie en henger i $x$ timer er $y = 25x + 100$ kroner. Hva forteller tallet 25?
+
+- [x] Kostnaden øker med 25 kroner for hver time.
+  Riktig. 25 er stigningstallet. Når $x$ øker med 1, øker $y$ med 25.
+- [ ] Det koster 25 kroner uansett hvor lenge du leier.
+  Det faste beløpet er konstantleddet, 100 kroner. 25 er økningen per time.
+- [ ] Det koster 25 kroner å leie i 25 timer.
+  25 timer koster $25 \cdot 25 + 100 = 725$ kroner. Tallet 25 er økningen per time.
+- [ ] Kostnaden øker med 25 % per time.
+  Stigningstallet er en økning i kroner, ikke i prosent. Hver time koster 25 kroner ekstra.
+
+### flervalg-3
+- regel: gjennomsnittlig-vekstfart
+
+Gitt $f(x) = 100 \cdot 2^x$. Hva er den gjennomsnittlige vekstfarten fra $x = 1$ til $x = 3$?
+
+- [x] $300$
+  Riktig. $f(1) = 200$ og $f(3) = 800$, så $\frac{800 - 200}{3 - 1} = \frac{600}{2} = 300$.
+- [ ] Omtrent $266{,}7$
+  Du har regnet $\frac{f(3)}{3}$. Trekk fra startverdiene: $\frac{f(3) - f(1)}{3 - 1}$.
+- [ ] $400$
+  Du har glemt å trekke fra $f(1)$ i telleren. Endringen i $f$ er $800 - 200 = 600$.
+- [ ] $600$
+  Det er endringen i $f$. Del på endringen i $x$, som er $3 - 1 = 2$.
+
+### flervalg-4
+- regel: gjennomsnittlig-vekstfart
+
+Klokka 6 er temperaturen 4 °C. Klokka 14 er den 20 °C. Hva er den gjennomsnittlige vekstfarten?
+
+- [x] 2 °C per time
+  Riktig. $\frac{20 - 4}{14 - 6} = \frac{16}{8} = 2$.
+- [ ] 16 °C per time
+  16 °C er hele økningen. Del på antall timer, $14 - 6 = 8$.
+- [ ] $0{,}5$ °C per time
+  Du har delt tiden på temperaturen. Endringen i temperatur står i telleren: $\frac{16}{8}$.
+- [ ] Omtrent $1{,}4$ °C per time
+  Du har regnet $\frac{20}{14}$. Trekk fra startverdiene: $\frac{20 - 4}{14 - 6}$.
+
+### flervalg-5
+- regel: momentan-vekstfart
+
+Du skal finne hvor fort $f$ vokser akkurat når $x = 5$. Hva skal du regne ut?
+
+- [x] Stigningstallet til tangenten i punktet $(5, f(5))$
+  Riktig. «Akkurat når» betyr i ett punkt. Det er stigningstallet til tangenten, $f'(5)$.
+- [ ] Stigningstallet til linjen mellom $(0, f(0))$ og $(5, f(5))$
+  Det gir den gjennomsnittlige vekstfarten fra 0 til 5. I ett punkt bruker du tangenten.
+- [ ] Funksjonsverdien $f(5)$
+  $f(5)$ er verdien i punktet, ikke hvor fort den endrer seg. Vekstfarten er stigningstallet til tangenten.
+- [ ] $\frac{f(5)}{5}$
+  Det er verken gjennomsnittlig eller momentan vekstfart. I ett punkt bruker du tangenten.
+
+### flervalg-6
+- regel: momentan-vekstfart, gjennomsnittlig-vekstfart
+
+Antall brukere av en app er $f(x) = 200 \cdot 1{,}2^x$ etter $x$ måneder. GeoGebra gir $f'(5) \approx 90{,}7$. Hva betyr det?
+
+- [x] Ved 5 måneder øker antall brukere med omtrent 91 per måned.
+  Riktig. $f'(5)$ er den momentane vekstfarten, altså hvor fort antallet øker akkurat da.
+- [ ] Etter 5 måneder har appen omtrent 91 brukere.
+  Det er funksjonsverdien, og $f(5) \approx 498$. $f'(5)$ sier hvor fort antallet vokser.
+- [ ] De første 5 månedene øker antallet i gjennomsnitt med 91 per måned.
+  Det er den gjennomsnittlige vekstfarten, og den er omtrent 60. $f'(5)$ gjelder bare i punktet $x = 5$.
+- [ ] Antallet øker med 90,7 % per måned.
+  Vekstfarten er i brukere per måned, ikke i prosent. Vekstfaktoren 1,2 viser at økningen er 20 % per måned.
+
+### flervalg-7
+- regel: momentan-vekstfart, stigningstall
+
+Tangenten til grafen til $f$ i punktet $(3, 40)$ går også gjennom $(5, 52)$. Hva er den momentane vekstfarten for $x = 3$?
+
+- [x] $6$
+  Riktig. Stigningstallet til tangenten er $\frac{52 - 40}{5 - 3} = \frac{12}{2} = 6$.
+- [ ] Omtrent $13{,}3$
+  Du har regnet $\frac{40}{3}$. Den momentane vekstfarten er stigningstallet til tangenten: $\frac{52 - 40}{5 - 3}$.
+- [ ] $10{,}4$
+  Du har regnet $\frac{52}{5}$. Trekk fra koordinatene til punktet: $\frac{52 - 40}{5 - 3}$.
+- [ ] Omtrent $0{,}17$
+  Du har delt endringen i $x$ på endringen i $y$. Endringen i $y$ står i telleren: $\frac{12}{2}$.

@@ -133,6 +133,7 @@ Mange praktiske problemer inneholder en skjult rettvinklet trekant: en stige mot
 ## Øvingsoppgaver
 ### oving-5: Stige mot vegg
 - nivå: middels
+- regel: diagonal-i-et-rektangel
 
 #### a)
 En stige er 5 m lang. Foten av stigen står 1,4 m fra veggen. Hvor høyt opp på veggen når stigen?
@@ -144,8 +145,12 @@ Stigen er hypotenusen. Finn kateten langs veggen.
 $$h = \sqrt{5^2 - 1{,}4^2} = \sqrt{25 - 1{,}96} = \sqrt{23{,}04} = 4{,}8$$
 Stigen når 4,8 m opp på veggen.
 
+##### Svar
+tall: 4,8
+
 ### oving-6: Får stangen plass i esken?
 - nivå: vanskelig
+- regel: diagonal-i-et-rektangel, romdiagonal-i-en-eske
 
 #### a)
 En eske har målene 60 cm, 40 cm og 45 cm. Får en 85 cm lang stang plass flatt på bunnen av esken?
@@ -157,6 +162,9 @@ Den lengste linjen på bunnen er diagonalen i bunnrektangelet.
 $$d = \sqrt{60^2 + 40^2} = \sqrt{3600 + 1600} = \sqrt{5200} \approx 72{,}1$$
 Diagonalen i bunnen er omtrent 72 cm, så stangen får ikke plass flatt på bunnen.
 
+##### Svar
+[diagonal i bunnen (cm)] tall: 72,1 ± 0,1
+
 #### b)
 Får stangen plass hvis den ligger på skrå fra et nedre hjørne til motsatt øvre hjørne?
 
@@ -166,3 +174,91 @@ Bruk romdiagonalen $\sqrt{l^2 + b^2 + h^2}$.
 ##### Løsning
 $$d = \sqrt{60^2 + 40^2 + 45^2} = \sqrt{3600 + 1600 + 2025} = \sqrt{7225} = 85$$
 Romdiagonalen er nøyaktig 85 cm. I teorien får stangen akkurat plass, men i praksis blir det for trangt hvis stangen har en viss tykkelse.
+
+##### Svar
+[romdiagonal (cm)] tall: 85
+
+## Flervalg
+### flervalg-1
+- regel: diagonal-i-et-rektangel
+
+En dør er 2 m høy og 0,8 m bred. Hvor lang er diagonalen?
+
+- [x] 2,15 m
+  Riktig. $d = \sqrt{2^2 + 0{,}8^2} = \sqrt{4 + 0{,}64} = \sqrt{4{,}64} \approx 2{,}15$ m.
+- [ ] 2,8 m
+  Du har lagt sammen høyden og bredden. Diagonalen er kortere enn å gå langs to sider.
+- [ ] 4,64 m
+  Du har glemt å ta kvadratroten. $\sqrt{4{,}64} \approx 2{,}15$.
+- [ ] 1,83 m
+  Du har trukket fra kvadratene. Diagonalen er hypotenusen, så du legger dem sammen.
+
+### flervalg-2
+- regel: diagonal-i-et-rektangel
+
+En skjerm er 48 cm bred og 36 cm høy. Hvor lang er diagonalen?
+
+- [x] 60 cm
+  Riktig. $d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60$ cm.
+- [ ] 84 cm
+  Du har lagt sammen bredden og høyden. Diagonalen er kortere enn to sider til sammen.
+- [ ] 3600 cm
+  Du har glemt å ta kvadratroten. $\sqrt{3600} = 60$.
+- [ ] 31,7 cm
+  Du har trukket fra kvadratene. Diagonalen er hypotenusen, så du legger dem sammen.
+
+### flervalg-3
+- regel: romdiagonal-i-en-eske
+
+En eske er 2 dm lang, 3 dm bred og 6 dm høy. Hvor lang er romdiagonalen?
+
+- [x] 7 dm
+  Riktig. $d = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{4 + 9 + 36} = \sqrt{49} = 7$ dm.
+- [ ] 3,6 dm
+  Det er bare diagonalen i bunnen, $\sqrt{2^2 + 3^2}$. Ta med høyden også.
+- [ ] 11 dm
+  Du har lagt sammen lengden, bredden og høyden. Romdiagonalen er kortere enn det.
+- [ ] 49 dm
+  Du har glemt å ta kvadratroten. $\sqrt{49} = 7$.
+
+### flervalg-4
+- regel: avstand-mellom-to-punkter-i-et-koordinatsystem
+
+Hva er avstanden mellom punktene $(1, 2)$ og $(4, 6)$?
+
+- [x] 5
+  Riktig. $d = \sqrt{(4 - 1)^2 + (6 - 2)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$.
+- [ ] 7
+  Du har lagt sammen $3 + 4$. Avstanden er hypotenusen: $\sqrt{3^2 + 4^2}$.
+- [ ] 25
+  Du har glemt å ta kvadratroten. $\sqrt{25} = 5$.
+- [ ] 9,4
+  Du har lagt sammen koordinatene, $(4 + 1)$ og $(6 + 2)$. Du skal trekke fra: $(4 - 1)$ og $(6 - 2)$.
+
+### flervalg-5
+- regel: avstand-mellom-to-punkter-i-et-koordinatsystem
+
+Hva er avstanden mellom punktene $(-2, 1)$ og $(3, 13)$?
+
+- [x] 13
+  Riktig. $d = \sqrt{(3 - (-2))^2 + (13 - 1)^2} = \sqrt{5^2 + 12^2} = \sqrt{169} = 13$.
+- [ ] 10,9
+  Du har regnet $(-2 - 3)^2$ som $-25$. Men $(-5)^2 = 25$. Et kvadrat er aldri negativt.
+- [ ] 12,0
+  Du har regnet $3 - 2 = 1$ og glemt minustegnet. $3 - (-2) = 5$.
+- [ ] 17
+  Du har lagt sammen $5 + 12$. Avstanden er $\sqrt{5^2 + 12^2}$.
+
+### flervalg-6
+- regel: hoyden-i-en-likesidet-trekant
+
+En likesidet trekant har sider på 6 cm. Hvor høy er trekanten?
+
+- [x] 5,2 cm
+  Riktig. $h = \sqrt{6^2 - 3^2} = \sqrt{36 - 9} = \sqrt{27} \approx 5{,}2$ cm.
+- [ ] 0 cm
+  Du har brukt hele siden som den korte kateten, $\sqrt{6^2 - 6^2}$. Høyden treffer midten, så kateten er $\frac{6}{2} = 3$ cm.
+- [ ] 6,7 cm
+  Du har lagt sammen kvadratene. Siden på 6 cm er hypotenusen, så høyden må være kortere.
+- [ ] 3 cm
+  3 cm er halve grunnlinjen. Høyden finner du med Pytagoras: $\sqrt{6^2 - 3^2}$.

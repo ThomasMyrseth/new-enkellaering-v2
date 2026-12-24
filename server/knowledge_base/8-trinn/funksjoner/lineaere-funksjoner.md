@@ -102,6 +102,7 @@ En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller 
 ## Øvingsoppgaver
 ### oving-3: Linjen gjennom to punkter
 - nivå: middels
+- regel: stigningstall, konstantledd
 
 #### a)
 En rett linje går gjennom punktene $(1, 4)$ og $(3, 10)$. Finn stigningstallet og et uttrykk for funksjonen.
@@ -115,8 +116,13 @@ Punktet $(1, 4)$ gir $4 = 3 \cdot 1 + b$, altså $b = 1$.
 $$f(x) = 3x + 1$$
 Kontroll: $f(3) = 10$.
 
+##### Svar
+[stigningstall] tall: 3
+[f(x)] uttrykk: 3x + 1
+
 ### oving-4: Stearinlyset
 - nivå: vanskelig
+- regel: lineaer-funksjon, konstantledd
 
 #### a)
 Et stearinlys er 24 cm høyt og brenner ned 1,5 cm per time. Skriv et uttrykk for høyden $h(t)$ etter $t$ timer.
@@ -126,6 +132,9 @@ Starthøyden er konstantleddet. Høyden minker, så stigningstallet er negativt.
 
 ##### Løsning
 $$h(t) = 24 - 1{,}5t$$
+
+##### Svar
+uttrykk: 24 - 1,5t
 
 #### b)
 Hvor høyt er lyset etter 6 timer, og når har det brent helt ned?
@@ -139,6 +148,10 @@ Etter 6 timer er lyset 15 cm høyt.
 $$24 - 1{,}5t = 0 \;\Rightarrow\; t = \frac{24}{1{,}5} = 16$$
 Lyset har brent ned etter 16 timer.
 
+##### Svar
+[høyde etter 6 timer (cm)] tall: 15
+[brent ned etter (timer)] tall: 16
+
 #### c)
 For hvilke verdier av $t$ gir funksjonen mening? Forklar.
 
@@ -147,3 +160,102 @@ Kan tiden være negativ? Kan høyden være negativ?
 
 ##### Løsning
 Modellen gjelder fra lyset tennes til det har brent ned, altså for $0 \leq t \leq 16$. Utenfor dette området gir $h(t)$ en negativ høyde eller en tid før lyset ble tent.
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-funksjon
+
+Hva er stigningstallet $a$ og konstantleddet $b$ i $g(x) = 10 - 2x$?
+
+- [x] $a = -2$ og $b = 10$
+  Riktig. Stigningstallet er tallet som står sammen med $x$, med fortegnet: $-2$. Tallet som står alene, er $b = 10$.
+- [ ] $a = 10$ og $b = -2$
+  Du har lest tallene i den rekkefølgen de står. Stigningstallet er tallet sammen med $x$, uansett hvor det står.
+- [ ] $a = 2$ og $b = 10$
+  Du har mistet fortegnet. Det står $-2x$, så $a = -2$. Grafen synker.
+- [ ] $a = 10$ og $b = 2$
+  Du har byttet om tallene og mistet fortegnet. Tallet sammen med $x$ er $-2$, og konstantleddet er $10$.
+
+### flervalg-2
+- regel: lineaer-funksjon
+
+Hvilken funksjon har en graf som er en rett linje?
+
+- [x] $f(x) = 3x + 1$
+  Riktig. Den har formen $ax + b$. Verdien øker med $3$ for hvert steg, så grafen er en rett linje.
+- [ ] $f(x) = x^2$
+  $x^2$ gir $0, 1, 4, 9$. Økningen $1, 3, 5$ er ikke lik, så grafen krummer.
+- [ ] $f(x) = 2^x$
+  $2^x$ gir $1, 2, 4, 8$. Verdien dobles, og økningen blir større og større. Grafen krummer oppover.
+- [ ] $f(x) = \frac{6}{x}$
+  $\frac{6}{x}$ gir $6, 3, 2$ for $x = 1, 2, 3$. Endringen er ikke lik, så grafen er ikke en rett linje.
+
+### flervalg-3
+- regel: stigningstall
+
+En rett linje går gjennom $(1, 3)$ og $(4, 12)$. Hva er stigningstallet?
+
+- [x] $3$
+  Riktig. $a = \frac{12 - 3}{4 - 1} = \frac{9}{3} = 3$.
+- [ ] $-3$
+  Du har byttet rekkefølge bare under brøkstreken: $\frac{12 - 3}{1 - 4}$. Trekk fra i samme rekkefølge over og under.
+- [ ] $\frac{1}{3}$
+  Du har satt $x$-ene over brøkstreken. Stigningstallet er endring i $y$ delt på endring i $x$.
+- [ ] $9$
+  Du har glemt å dele på endringen i $x$. $y$ øker med $9$ mens $x$ øker med $3$, altså $3$ per steg.
+
+### flervalg-4
+- regel: stigningstall
+
+Et stearinlys er $30$ cm høyt. Etter $4$ timer er det $22$ cm. Hva er stigningstallet, i cm per time?
+
+- [x] $-2$
+  Riktig. $a = \frac{22 - 30}{4 - 0} = \frac{-8}{4} = -2$. Lyset blir $2$ cm kortere hver time.
+- [ ] $2$
+  Du har mistet fortegnet. Lyset blir kortere, så stigningstallet er negativt.
+- [ ] $-8$
+  Du har glemt å dele på antall timer. $-8$ cm er endringen på $4$ timer.
+- [ ] $5{,}5$
+  Du har delt $22$ på $4$. Stigningstallet er endringen i høyde delt på endringen i tid: $\frac{22 - 30}{4}$.
+
+### flervalg-5
+- regel: konstantledd
+
+$f(x) = 4x - 8$. I hvilket punkt skjærer grafen $y$-aksen?
+
+- [x] $(0, -8)$
+  Riktig. $f(0) = 4 \cdot 0 - 8 = -8$. Konstantleddet gir skjæringen med $y$-aksen.
+- [ ] $(2, 0)$
+  Der skjærer grafen $x$-aksen, fordi $f(2) = 0$. Konstantleddet gir skjæringen med $y$-aksen.
+- [ ] $(0, 4)$
+  $4$ er stigningstallet. Skjæringen med $y$-aksen er $(0, b) = (0, -8)$.
+- [ ] $(-8, 0)$
+  Du har byttet om koordinatene. På $y$-aksen er $x = 0$, så punktet er $(0, -8)$.
+
+### flervalg-6
+- regel: konstantledd, lineaer-funksjon
+
+Et basseng har $150$ liter vann og fylles med $25$ liter per minutt. Hvilket uttrykk gir antall liter etter $t$ minutter?
+
+- [x] $V(t) = 25t + 150$
+  Riktig. Startverdien $150$ er konstantleddet, og $25$ liter per minutt er stigningstallet.
+- [ ] $V(t) = 150t + 25$
+  Du har byttet om tallene. Spør deg selv: hva har jeg fra start, og hva skjer per minutt?
+- [ ] $V(t) = 175t$
+  Du har lagt sammen tallene. Da kommer startvannet til hvert minutt. Det skal bare telles én gang.
+- [ ] $V(t) = 150 - 25t$
+  Du har gitt stigningstallet minus. Bassenget fylles, så mengden øker, og $a$ er positiv.
+
+### flervalg-7
+- regel: stigningstall
+
+$f(x) = -3x + 12$. Hvor mye endrer $f(x)$ seg når $x$ øker fra $1$ til $2$?
+
+- [x] $-3$
+  Riktig. $f(1) = 9$ og $f(2) = 6$, så $f(x)$ minker med $3$. Det er stigningstallet $a = -3$.
+- [ ] $3$
+  Du har mistet fortegnet. $f(x)$ går fra $9$ til $6$, så endringen er $-3$.
+- [ ] $6$
+  $6$ er $f(2)$, ikke endringen. Endringen er $f(2) - f(1) = 6 - 9 = -3$.
+- [ ] $12$
+  $12$ er konstantleddet. Endringen når $x$ øker med $1$, er stigningstallet $-3$.

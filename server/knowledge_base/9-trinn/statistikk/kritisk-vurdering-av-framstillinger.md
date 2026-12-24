@@ -155,6 +155,7 @@ Diagrammer og tall i media er ofte valgt for å få fram et bestemt poeng. Eleve
 ## Øvingsoppgaver
 ### oving-5: Prosent og prosentpoeng
 - nivå: middels
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 Andelen elever som sykler til skolen, økte fra 20 % til 25 %. Hvor mange prosentpoeng økte andelen med?
@@ -165,6 +166,9 @@ Prosentpoeng er differansen mellom de to prosenttallene.
 ##### Løsning
 $25 - 20 = 5$. Andelen økte med 5 prosentpoeng.
 
+##### Svar
+tall: 5
+
 #### b)
 Hvor mange prosent økte andelen med?
 
@@ -174,8 +178,12 @@ Del økningen på den opprinnelige verdien.
 ##### Løsning
 $$\frac{25 - 20}{20} \cdot 100\,\% = \frac{5}{20} \cdot 100\,\% = 25\,\%$$
 
+##### Svar
+tall: 25
+
 ### oving-6: Et diagram med kuttet akse
 - nivå: vanskelig
+- regel: kuttet-y-akse, prosentvis-endring
 
 #### a)
 En butikk solgte 480 sykler i 2024 og 520 sykler i 2025. I reklamen vises tallene i et søylediagram der $y$-aksen starter på 450. Hvor mange ganger høyere ser søylen for 2025 ut enn søylen for 2024?
@@ -187,6 +195,9 @@ Den synlige delen av søylen er verdien minus 450.
 $$\frac{520 - 450}{480 - 450} = \frac{70}{30} \approx 2{,}3$$
 Søylen for 2025 ser ut til å være mer enn dobbelt så høy.
 
+##### Svar
+tall: 2,3 ± 0,05
+
 #### b)
 Hvor stor var den faktiske økningen i prosent? Hvem kan ha nytte av å vise diagrammet med kuttet akse?
 
@@ -196,3 +207,105 @@ Bruk formelen for prosentvis endring.
 ##### Løsning
 $$\frac{520 - 480}{480} \cdot 100\,\% \approx 8{,}3\,\%$$
 Salget økte med omtrent 8 %, men diagrammet gir inntrykk av at salget mer enn doblet seg. Butikken har nytte av et slikt diagram i reklame, fordi det får veksten til å se mye større ut enn den er.
+
+##### Svar
+[økning (%)] tall: 8,3 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: prosentvis-endring
+
+Prisen på en sykkel økte fra 4000 kr til 5000 kr. Hvor mange prosent økte prisen?
+
+- [x] 25 %
+  Riktig. $\frac{5000 - 4000}{4000} \cdot 100\,\% = \frac{1000}{4000} \cdot 100\,\% = 25\,\%$.
+- [ ] 20 %
+  Du har delt på den nye verdien, 5000. Du skal alltid dele på den gamle verdien.
+- [ ] 125 %
+  Du har regnet $\frac{5000}{4000} \cdot 100\,\%$ og glemt å trekke fra 100 %. Den nye prisen er 125 % av den gamle, så økningen er 25 %.
+- [ ] 80 %
+  Du har regnet $\frac{4000}{5000}$. Prosentvis endring er endringen delt på den gamle verdien.
+
+### flervalg-2
+- regel: prosentpoeng
+
+Oppslutningen om et parti økte fra 8 % til 10 %. Hvor mange prosentpoeng økte den?
+
+- [x] 2 prosentpoeng
+  Riktig. $10 - 8 = 2$ prosentpoeng.
+- [ ] 25 prosentpoeng
+  25 er den prosentvise økningen, $\frac{2}{8} \cdot 100\,\% = 25\,\%$. Forskjellen mellom prosenttallene er 2 prosentpoeng.
+- [ ] 18 prosentpoeng
+  Du har lagt sammen 8 og 10. Prosentpoeng er differansen, $10 - 8$.
+- [ ] 1,25 prosentpoeng
+  Du har delt 10 på 8. Prosentpoeng finner du ved å trekke fra: $10 - 8$.
+
+### flervalg-3
+- regel: prosentpoeng, prosentvis-endring
+
+Renten på et lån økte fra 4 % til 5 %. Hvilken påstand stemmer?
+
+- [x] Renten økte med 1 prosentpoeng, som er en økning på 25 %.
+  Riktig. $5 - 4 = 1$ prosentpoeng, og $\frac{1}{4} \cdot 100\,\% = 25\,\%$.
+- [ ] Renten økte med 1 %.
+  Forskjellen er 1 prosentpoeng. Som prosent er økningen $\frac{1}{4} \cdot 100\,\% = 25\,\%$, mye mer enn 1 %.
+- [ ] Renten økte med 25 prosentpoeng.
+  25 er prosentvis økning. Renten gikk bare fra 4 til 5, altså 1 prosentpoeng.
+- [ ] Renten økte med 20 %.
+  Du har delt på den nye renten, 5. Del på den gamle: $\frac{1}{4} \cdot 100\,\% = 25\,\%$.
+
+### flervalg-4
+- regel: andel
+
+12 av 30 elever i en klasse spiller et instrument. Hvor stor andel er det?
+
+- [x] 0,4
+  Riktig. $\frac{12}{30} = 0{,}4 = 40\,\%$.
+- [ ] 2,5
+  Du har delt helheten på delen, $\frac{30}{12}$. En andel kan ikke være større enn 1.
+- [ ] 0,6
+  Det er andelen som ikke spiller, $\frac{18}{30}$.
+- [ ] 0,12
+  Du har delt på 100. Klassen har 30 elever, så du deler på 30.
+
+### flervalg-5
+- regel: andel
+
+På skole A sykler 45 av 300 elever. På skole B sykler 45 av 180 elever. Hvor stor andel sykler på skole B?
+
+- [x] 0,25
+  Riktig. $\frac{45}{180} = 0{,}25 = 25\,\%$. På skole A er andelen bare $\frac{45}{300} = 0{,}15$, selv om antallet er det samme.
+- [ ] 0,15
+  Det er andelen på skole A. Skole B har 180 elever, så du deler på 180.
+- [ ] 4
+  Du har delt helheten på delen, $\frac{180}{45}$. En andel kan ikke være større enn 1.
+- [ ] 0,45
+  Du har delt på 100. Skole B har 180 elever.
+
+### flervalg-6
+- regel: kuttet-y-akse
+
+To søyler viser 52 og 56. $y$-aksen starter på 50. Hvor mange ganger høyere ser søylen for 56 ut?
+
+- [x] 3 ganger
+  Riktig. Den synlige delen er $56 - 50 = 6$ og $52 - 50 = 2$, og $\frac{6}{2} = 3$.
+- [ ] 1,08 ganger
+  Det er det virkelige forholdet, $\frac{56}{52}$. Men aksen starter på 50, så du ser bare delen over 50.
+- [ ] 4 ganger
+  Du har regnet $56 - 52$. Sammenlign de synlige delene: $\frac{56 - 50}{52 - 50}$.
+- [ ] 0,33 ganger
+  Du har snudd brøken. Den høyeste søylen står øverst: $\frac{6}{2}$.
+
+### flervalg-7
+- regel: kuttet-y-akse, prosentvis-endring
+
+Et diagram viser at salget økte fra 52 til 56. $y$-aksen starter på 50, så søylen ser 3 ganger så høy ut. Hvor mange prosent økte salget egentlig?
+
+- [x] 7,7 %
+  Riktig. $\frac{56 - 52}{52} \cdot 100\,\% \approx 7{,}7\,\%$.
+- [ ] 200 %
+  Du har brukt de synlige søylene, $\frac{6 - 2}{2}$. Den kuttede aksen får økningen til å se mye større ut enn den er.
+- [ ] 4 %
+  4 er økningen i antall, $56 - 52$. Del på den gamle verdien for å få prosent.
+- [ ] 7,1 %
+  Du har delt på den nye verdien, 56. Del på den gamle: $\frac{4}{52}$.

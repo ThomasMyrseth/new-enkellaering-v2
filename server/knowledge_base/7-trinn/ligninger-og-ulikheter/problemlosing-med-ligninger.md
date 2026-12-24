@@ -87,6 +87,7 @@ Mange tekstoppgaver blir enklere når vi kaller det ukjente for $x$ og skriver e
 ## Øvingsoppgaver
 ### oving-3: Søsken
 - nivå: middels
+- regel: fra-tekst-til-ligning, los-og-svar-med-enhet
 
 #### a)
 Lina er 3 år eldre enn broren sin. Til sammen er de 25 år. Hvor gamle er de?
@@ -98,8 +99,13 @@ La $x$ være alderen til broren. Da er Lina $x + 3$ år.
 $$x + x + 3 = 25 \;\Rightarrow\; 2x = 22 \;\Rightarrow\; x = 11$$
 Broren er 11 år, og Lina er 14 år. Kontroll: $11 + 14 = 25$.
 
+##### Svar
+[broren (år)] tall: 11
+[Lina (år)] tall: 14
+
 ### oving-4: Rektangel med kjent omkrets
 - nivå: vanskelig
+- regel: fra-tekst-til-ligning, los-og-svar-med-enhet
 
 #### a)
 Et rektangel har omkrets 46 cm. Lengden er 5 cm mer enn bredden. Finn lengden og bredden.
@@ -112,6 +118,10 @@ Lengden er $x + 5$.
 $$x + (x + 5) + x + (x + 5) = 46 \;\Rightarrow\; 4x + 10 = 46 \;\Rightarrow\; 4x = 36 \;\Rightarrow\; x = 9$$
 Bredden er 9 cm, og lengden er 14 cm. Kontroll: $9 + 14 + 9 + 14 = 46$.
 
+##### Svar
+[bredde (cm)] tall: 9
+[lengde (cm)] tall: 14
+
 #### b)
 Kan et rektangel ha omkrets 46 cm hvis lengden er 25 cm mer enn bredden? Vurder løsningen.
 
@@ -121,3 +131,102 @@ Sett opp ligningen på samme måte. Er svaret mulig for en bredde?
 ##### Løsning
 $$x + (x + 25) + x + (x + 25) = 46 \;\Rightarrow\; 4x + 50 = 46 \;\Rightarrow\; x = -1$$
 En bredde kan ikke være negativ, så løsningen er ikke gyldig. Et slikt rektangel finnes ikke.
+
+## Flervalg
+### flervalg-1
+- regel: fra-tekst-til-ligning
+
+Tre like bøker og et hefte til $30$ kr koster $240$ kr til sammen. La $x$ være prisen på én bok i kroner. Hvilken ligning passer?
+
+- [x] $3x + 30 = 240$
+  Riktig. Tre bøker koster $3x$, heftet koster $30$, og til sammen er det $240$.
+- [ ] $x + 30 = 240$
+  Her har du bare én bok. Det er tre like bøker, så de koster $3x$.
+- [ ] $3(x + 30) = 240$
+  Her koster heftet $30$ kr tre ganger. Det er bare ett hefte: $3x + 30 = 240$.
+- [ ] $3x = 240 + 30$
+  Heftet er en del av de $240$ kronene. Da skal $30$ trekkes fra, ikke legges til: $3x = 240 - 30$.
+
+### flervalg-2
+- regel: fra-tekst-til-ligning
+
+Lina er $3$ år eldre enn broren sin. Til sammen er de $25$ år. La $x$ være alderen til broren. Hvilken ligning passer?
+
+- [x] $x + x + 3 = 25$
+  Riktig. Broren er $x$ år og Lina er $x + 3$ år. Til sammen er de $25$ år.
+- [ ] $x + 3 = 25$
+  Dette er bare Linas alder. «Til sammen» betyr at brorens alder også skal være med: $x + x + 3 = 25$.
+- [ ] $x + 3x = 25$
+  «$3$ år eldre» betyr $x + 3$, ikke $3x$. $3x$ ville betydd tre ganger så gammel.
+- [ ] $x + x - 3 = 25$
+  Da er Lina $3$ år yngre. Hun er eldre, så alderen hennes er $x + 3$.
+
+### flervalg-3
+- regel: fra-tekst-til-ligning
+
+Jonas kjøper $5$ like pakker med klistremerker. Han gir bort $20$ og har $80$ igjen. La $x$ være antall klistremerker i én pakke. Hvilken ligning passer?
+
+- [x] $5x - 20 = 80$
+  Riktig. Fem pakker er $5x$. Han gir bort $20$, og $80$ blir igjen.
+- [ ] $5x + 20 = 80$
+  «Gir bort» betyr minus, ikke pluss. Ligningen er $5x - 20 = 80$.
+- [ ] $5x = 80$
+  Du har glemt de $20$ han ga bort. Han hadde $80 + 20$ klistremerker før han ga bort noen.
+- [ ] $5(x - 20) = 80$
+  Her gir han bort $20$ fra hver pakke. Han gir bort $20$ til sammen: $5x - 20 = 80$.
+
+### flervalg-4
+- regel: los-og-svar-med-enhet
+
+Løs $3x + 30 = 240$, der $x$ er prisen på én bok. Hva koster én bok?
+
+- [x] $70$ kr
+  Riktig. Trekk fra $30$: $3x = 210$. Del på $3$: $x = 70$. Én bok koster $70$ kr.
+- [ ] $90$ kr
+  Du har lagt til $30$. Det står $+30$, så du trekker fra $30$: $3x = 210$.
+- [ ] $210$ kr
+  Det er prisen for tre bøker. Del på $3$ for å finne prisen på én: $70$ kr.
+- [ ] $80$ kr
+  Du har delt $240$ på $3$ uten å trekke fra heftet først. Trekk fra $30$ først: $210 : 3 = 70$.
+
+### flervalg-5
+- regel: los-og-svar-med-enhet
+
+Et rektangel har omkrets $46$ cm. Lengden er $5$ cm mer enn bredden. Hvor lang er lengden?
+
+- [x] $14$ cm
+  Riktig. $x + (x + 5) + x + (x + 5) = 46$ gir $4x + 10 = 46$, så $x = 9$. Lengden er $9 + 5 = 14$ cm.
+- [ ] $9$ cm
+  Det er bredden, $x$. Spørsmålet gjelder lengden: $9 + 5 = 14$ cm.
+- [ ] $25{,}5$ cm
+  Du har brukt bare to sider: $x + (x + 5) = 46$. Omkretsen er alle fire sidene: $4x + 10 = 46$.
+- [ ] $11{,}5$ cm
+  Du har delt omkretsen på $4$. Da blir alle sidene like lange. Her er lengden $5$ cm mer enn bredden.
+
+### flervalg-6
+- regel: los-og-svar-med-enhet
+
+Lina er $3$ år eldre enn broren. Til sammen er de $25$ år. Ligningen $x + x + 3 = 25$ gir $x = 11$, der $x$ er brorens alder. Hvor gammel er Lina?
+
+- [x] $14$ år
+  Riktig. Lina er $x + 3 = 11 + 3 = 14$ år. Kontroll: $11 + 14 = 25$.
+- [ ] $11$ år
+  Det er alderen til broren, $x$. Lina er $3$ år eldre: $14$ år.
+- [ ] $22$ år
+  Du har løst $x + 3 = 25$. Da er broren $22$ år, og de blir $47$ år til sammen. Sjekk mot teksten.
+- [ ] $12{,}5$ år
+  Du har delt $25$ på $2$. Da blir de like gamle, men Lina er $3$ år eldre.
+
+### flervalg-7
+- regel: fra-tekst-til-ligning
+
+Et rektangel har lengden $5$ cm mer enn bredden. La $x$ være bredden i cm. Hvilket uttrykk er lengden?
+
+- [x] $x + 5$
+  Riktig. «$5$ cm mer enn bredden» betyr bredden pluss $5$.
+- [ ] $5x$
+  $5x$ betyr fem ganger bredden. «$5$ mer enn» betyr $x + 5$.
+- [ ] $x - 5$
+  Da er lengden $5$ cm mindre enn bredden. «Mer enn» gir pluss: $x + 5$.
+- [ ] $5$
+  Da er lengden alltid $5$ cm. Den skal være $5$ cm mer enn bredden: $x + 5$.

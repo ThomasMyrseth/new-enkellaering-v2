@@ -134,6 +134,7 @@ En algoritme er en presis oppskrift med trinn som løser et problem. Et program 
 ## Øvingsoppgaver
 ### oving-1: Vær datamaskinen
 - nivå: lett
+- regel: gjentatt-dobling
 
 #### a)
 Hva skriver programmet ut?
@@ -151,8 +152,12 @@ print(n)
 ##### Løsning
 `n` blir 2, 4, 8, 16 og 32. Programmet skriver ut `32`, fordi $2^5 = 32$.
 
+##### Svar
+tall: 32
+
 ### oving-2: Delelig med 3 eller 5
 - nivå: middels
+- regel: valg-med-betingelse
 
 #### a)
 Lag en algoritme som teller hvor mange av tallene fra 1 til 30 som er delelig med 3 eller med 5. Skriv den som et program, og finn svaret.
@@ -169,3 +174,113 @@ for x in range(1, 31):
 print(antall)
 ```
 Programmet skriver ut `14`. Kontroll uten program: 10 tall er delelige med 3, og 6 er delelige med 5. Tallene 15 og 30 er telt to ganger, så svaret er $10 + 6 - 2 = 14$.
+
+##### Svar
+tall: 14
+
+## Flervalg
+### flervalg-1
+- regel: lokke-som-summerer
+
+Hva skriver programmet ut?
+
+```python
+S = 0
+for i in range(1, 7):
+    S = S + i
+print(S)
+```
+
+- [x] $21$
+  Riktig. `range(1, 7)` gir $1, 2, 3, 4, 5, 6$, og $1 + 2 + 3 + 4 + 5 + 6 = 21$.
+- [ ] $28$
+  Du har tatt med $7$. `range(1, 7)` stopper før $7$, så det siste tallet er $6$.
+- [ ] $22$
+  Du har startet med $S = 1$. Programmet starter med $S = 0$, ellers telles det første tallet to ganger.
+- [ ] $6$
+  $6$ er den siste verdien til `i`, ikke summen. Programmet skriver ut `S`, som er $21$.
+
+### flervalg-2
+- regel: lokke-som-summerer
+
+Du vil summere $1 + 2 + \ldots + 10$ med en løkke `for i in ...`. Hvilken `range` gir riktig sum?
+
+- [x] `range(1, 11)`
+  Riktig. Den gir tallene $1$ til $10$, og summen blir $55$.
+- [ ] `range(10)`
+  Den gir tallene $0$ til $9$. Da mangler $10$, og summen blir $45$.
+- [ ] `range(1, 10)`
+  Den stopper før $10$, så den gir $1$ til $9$. Summen blir $45$.
+- [ ] `range(2, 11)`
+  Den starter på $2$, så $1$ mangler. Summen blir $54$.
+
+### flervalg-3
+- regel: valg-med-betingelse
+
+Hva skriver Python ut for `23 % 5`?
+
+- [x] $3$
+  Riktig. $23 = 4 \cdot 5 + 3$, og `%` gir resten, altså $3$.
+- [ ] $4$
+  $4$ er svaret på delingen, ikke resten. $23 = 4 \cdot 5 + 3$, så resten er $3$.
+- [ ] $4{,}6$
+  Det er vanlig deling, $23 : 5$. `%` gir bare resten: $3$.
+- [ ] $1{,}15$
+  Du har lest `%` som prosent og regnet $23$ % av $5$. I Python gir `%` resten etter deling.
+
+### flervalg-4
+- regel: valg-med-betingelse
+
+Hva skriver programmet ut?
+
+```python
+antall = 0
+for x in range(1, 21):
+    if x % 2 == 0:
+        antall = antall + 1
+print(antall)
+```
+
+- [x] $10$
+  Riktig. Partallene fra $1$ til $20$ er $2, 4, \ldots, 20$. Det er $10$ tall.
+- [ ] $20$
+  Du har telt alle tallene. `antall` øker bare når betingelsen `x % 2 == 0` er sann, altså for partall.
+- [ ] $9$
+  Du har glemt $20$. `range(1, 21)` går til og med $20$, og $20$ er et partall.
+- [ ] $110$
+  Du har lagt sammen partallene: $2 + 4 + \ldots + 20 = 110$. Programmet legger til $1$ hver gang, så det teller dem.
+
+### flervalg-5
+- regel: gjentatt-dobling
+
+En bakterie deler seg i to hvert $20$. minutt. Du starter med $1$ bakterie. Hvor mange bakterier er det etter $2$ timer?
+
+- [x] $64$
+  Riktig. $2$ timer er $120$ minutter, altså $6$ delinger. $2^6 = 64$.
+- [ ] $12$
+  Du har regnet $2 \cdot 6$. Seks doblinger er $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^6 = 64$.
+- [ ] $128$
+  Du har startet på $2$ i stedet for $1$. Da får du én dobling for mye. Fra $1$ bakterie gir $6$ doblinger $64$.
+- [ ] $4$
+  Du har brukt $2$ timer som antall doblinger. Bakterien deler seg hvert $20$. minutt, så det blir $6$ doblinger.
+
+### flervalg-6
+- regel: gjentatt-dobling
+
+Hva skriver programmet ut?
+
+```python
+n = 1
+for i in range(7):
+    n = n * 2
+print(n)
+```
+
+- [x] $128$
+  Riktig. Løkken kjører $7$ ganger, så $n = 2^7 = 128$.
+- [ ] $14$
+  Du har regnet $2 \cdot 7$. Programmet ganger med $2$ sju ganger: $2^7 = 128$.
+- [ ] $64$
+  Du har kjørt løkken $6$ ganger. `range(7)` gir $0, 1, \ldots, 6$, altså $7$ runder.
+- [ ] $256$
+  Du har kjørt løkken $8$ ganger. `range(7)` gir $7$ runder, så $n = 2^7 = 128$.

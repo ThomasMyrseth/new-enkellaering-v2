@@ -95,6 +95,7 @@ To størrelser $x$ og $y$ er omvendt proporsjonale når produktet $x \cdot y$ al
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_H25_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/1P_2025_H%C3%B8st_LK20_L%C3%98SNING
+- regel: omvendt-proporsjonale-storrelser, graf
 
 #### a)
 Et månedskort på et treningssenter koster 600 kroner. Med kortet kan du trene så mange ganger du vil den måneden.
@@ -110,6 +111,12 @@ Del prisen for kortet på antall økter.
 | Pris per økt (kr) | 120 | 60 | 40 | 30 |
 
 $$\frac{600}{5} = 120 \qquad \frac{600}{10} = 60 \qquad \frac{600}{15} = 40 \qquad \frac{600}{20} = 30$$
+
+##### Svar
+[5 økter] tall: 120
+[10 økter] tall: 60
+[15 økter] tall: 40
+[20 økter] tall: 30
 
 #### b)
 Tegn en graf som viser sammenhengen mellom antall økter og prisen per økt.
@@ -131,6 +138,9 @@ Linja $y = 75$ skjærer grafen der
 $$\frac{600}{x} = 75 \quad\Rightarrow\quad x = \frac{600}{75} = 8$$
 Ved 8 økter koster det det samme. Trener du 9 ganger eller mer, ligger grafen under 75, og månedskortet lønner seg.
 
+##### Svar
+tall: 9
+
 ### eksamen-3: Hvilken sammenheng er det?
 - eksamen: 1P høst 2024
 - dato: 2024-11-20
@@ -140,6 +150,7 @@ Ved 8 økter koster det det samme. Trener du 9 ganger eller mer, ligger grafen u
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: omvendt-proporsjonale-storrelser
 
 #### a)
 Avgjør om størrelsene er proporsjonale, omvendt proporsjonale eller verken proporsjonale eller omvendt proporsjonale. Begrunn svarene.
@@ -159,6 +170,7 @@ Se etter om produktet er fast (omvendt proporsjonale), om forholdet er fast (pro
 ## Øvingsoppgaver
 ### oving-2: Flere arbeidere
 - nivå: middels
+- regel: omvendt-proporsjonale-storrelser
 
 #### a)
 12 arbeidere bruker 10 dager på en jobb. Hvor mange dager bruker 15 arbeidere på den samme jobben, når alle arbeider like fort?
@@ -170,8 +182,12 @@ Antall arbeidere ganger antall dager er fast.
 $$k = 12 \cdot 10 = 120 \qquad \frac{120}{15} = 8$$
 15 arbeidere bruker 8 dager.
 
+##### Svar
+tall: 8
+
 ### oving-3: Finn sammenhengen i en tabell
 - nivå: vanskelig
+- regel: omvendt-proporsjonale-storrelser
 
 #### a)
 Tabellen viser sammenhørende verdier av $x$ og $y$.
@@ -190,6 +206,9 @@ $$2 \cdot 20 = 4 \cdot 10 = 5 \cdot 8 = 8 \cdot 5 = 40$$
 Produktet er fast, så $x$ og $y$ er omvendt proporsjonale:
 $$y = \frac{40}{x}$$
 
+##### Svar
+uttrykk: 40/x
+
 #### b)
 Finn $y$ når $x = 16$, og finn $x$ når $y = 16$.
 
@@ -198,3 +217,92 @@ Sett inn i uttrykket fra a). Husk at $x \cdot y = 40$.
 
 ##### Løsning
 $$y = \frac{40}{16} = 2{,}5 \qquad x = \frac{40}{16} = 2{,}5$$
+
+##### Svar
+[y] tall: 2,5
+[x] tall: 2,5
+
+## Flervalg
+### flervalg-1
+- regel: omvendt-proporsjonale-storrelser
+
+Fire venner deler leien av en hytte og betaler 600 kroner hver. Hva betaler hver person hvis de er seks venner som deler den samme leien?
+
+- [x] 400 kroner
+  Riktig. Leien er $4 \cdot 600 = 2400$ kroner, og $\frac{2400}{6} = 400$.
+- [ ] 900 kroner
+  Du har regnet som om størrelsene var proporsjonale. Flere personer gir lavere pris per person.
+- [ ] 2400 kroner
+  Det er hele leien. Den skal deles på seks personer.
+- [ ] 3600 kroner
+  Du har ganget 600 med 6. Produktet $4 \cdot 600 = 2400$ er fast, så del 2400 på 6.
+
+### flervalg-2
+- regel: omvendt-proporsjonale-storrelser
+
+En biltur tar 3 timer med farten 80 km/h. Hvor lang tid tar den samme turen med farten 60 km/h?
+
+- [x] 4 timer
+  Riktig. Strekningen er $80 \cdot 3 = 240$ km, og $\frac{240}{60} = 4$.
+- [ ] $2{,}25$ timer
+  Du har regnet som om tid og fart var proporsjonale. Lavere fart gir lengre tid, ikke kortere.
+- [ ] 240 timer
+  240 er strekningen i km. Tiden er strekningen delt på farten.
+- [ ] Omtrent $1{,}33$ timer
+  Du har bare delt fartene på hverandre, $\frac{80}{60}$. Finn strekningen først, og del den på den nye farten.
+
+### flervalg-3
+- regel: omvendt-proporsjonale-storrelser
+
+Hvilken tabell viser omvendt proporsjonale størrelser $x$ og $y$?
+
+- [x] $(1, 12)$, $(2, 6)$, $(3, 4)$
+  Riktig. $x \cdot y = 12$ for alle parene, så $y = \frac{12}{x}$.
+- [ ] $(1, 10)$, $(2, 8)$, $(3, 6)$
+  $y$ synker, men produktene er 10, 16 og 18. Produktet må være likt for alle parene.
+- [ ] $(1, 4)$, $(2, 8)$, $(3, 12)$
+  Her er forholdet $\frac{y}{x} = 4$ fast. Da er størrelsene proporsjonale, ikke omvendt proporsjonale.
+- [ ] $(1, 12)$, $(2, 7)$, $(3, 2)$
+  $y$ synker med 5 for hver gang $x$ øker med 1. Det er en lineær sammenheng, og produktene er 12, 14 og 6.
+
+### flervalg-4
+- regel: graf
+
+Hvordan ser grafen til $y = \frac{240}{x}$ ut for $x > 0$?
+
+- [x] En hyperbel som synker og aldri treffer aksene
+  Riktig. $y$ blir mindre når $x$ øker, men aldri 0. Og $x = 0$ er ikke tillatt.
+- [ ] En rett linje gjennom origo
+  Det er grafen til proporsjonale størrelser, $y = kx$.
+- [ ] En rett, synkende linje som treffer $x$-aksen i $x = 240$
+  Grafen er ikke rett, og $\frac{240}{x}$ blir aldri 0. Regn ut flere punkter og trekk en jevn kurve.
+- [ ] En kurve som starter i punktet $(0, 240)$
+  Du kan ikke dele på 0, så grafen har ikke noe punkt der $x = 0$. Den treffer ikke $y$-aksen.
+
+### flervalg-5
+- regel: omvendt-proporsjonale-storrelser
+
+6 malere bruker 8 dager på å male et hus. Hvor mange dager bruker 4 malere, når alle arbeider like fort?
+
+- [x] 12 dager
+  Riktig. $k = 6 \cdot 8 = 48$ maler-dager, og $\frac{48}{4} = 12$.
+- [ ] Omtrent $5{,}3$ dager
+  Du har regnet som om størrelsene var proporsjonale. Færre malere gir lengre tid.
+- [ ] 6 dager
+  Du har trukket fra 2 dager fordi det er 2 færre malere. Produktet $6 \cdot 8$ er fast.
+- [ ] 48 dager
+  48 er antall maler-dager. Del på antall malere for å få antall dager.
+
+### flervalg-6
+- regel: omvendt-proporsjonale-storrelser, graf
+
+Et månedskort på svømmehallen koster 450 kroner, og en enkeltbillett koster 50 kroner. Hvor mange ganger må du svømme for at månedskortet skal lønne seg?
+
+- [x] 10 ganger eller mer
+  Riktig. $\frac{450}{x} = 50$ gir $x = 9$. Ved 9 ganger koster det det samme, så kortet lønner seg fra 10 ganger.
+- [ ] 9 ganger eller mer
+  Ved 9 ganger koster det like mye, 450 kroner. Det lønner seg først når prisen per gang er under 50 kroner.
+- [ ] 22 500 ganger eller mer
+  Du har ganget 450 med 50. Sett $\frac{450}{x} = 50$, og løs for $x$.
+- [ ] 1 gang eller mer
+  Én tur koster 450 kroner med månedskort og 50 kroner med enkeltbillett. Kortet lønner seg først når det brukes mange ganger.

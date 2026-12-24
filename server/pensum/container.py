@@ -48,3 +48,17 @@ def chats() -> ChatService:
         ),
         clock=SystemClock(),
     )
+
+
+@lru_cache(maxsize=1)
+def practice():
+    # Imported here so the public KB routes don't need the DB to load.
+    from pensum.infrastructure.sql_attempt_repository import SqlAttemptRepository, SqlLearnerDirectory
+    from pensum.practice.application.use_cases import PracticeService
+
+    return PracticeService(
+        curriculum=curriculum(),
+        attempts=SqlAttemptRepository(),
+        learners=SqlLearnerDirectory(),
+        clock=SystemClock(),
+    )

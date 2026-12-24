@@ -112,6 +112,7 @@ Når vi kjenner farten eller vekstfarten, gir integralet den samlede endringen. 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V25_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/R2_2025_v%C3%A5r_L%C3%98SNING
+- regel: akselerasjon, strekning-fra-fart, gjennomsnittsverdi
 
 #### a)
 Farten til en hare som løper fra en rev, er
@@ -136,6 +137,9 @@ Strekningen er integralet av farten.
 $$s = \int_0^7 v(t)\,dt \approx 86{,}5$$
 Haren løper omtrent 87 meter.
 
+##### Svar
+tall: 86,5 ± 0,5
+
 #### c)
 Bestem gjennomsnittsfarten til haren de første 200 meterne.
 
@@ -147,9 +151,13 @@ $$\int_0^T v(t)\,dt = 200 \quad\Rightarrow\quad T \approx 18{,}7$$
 $$\bar{v} = \frac{200}{18{,}7} \approx 10{,}7$$
 Gjennomsnittsfarten er omtrent 10,7 m/s.
 
+##### Svar
+tall: 10,7 ± 0,05
+
 ## Øvingsoppgaver
 ### oving-3: Gjennomsnittsverdi av sinus
 - nivå: middels
+- regel: gjennomsnittsverdi
 
 #### a)
 Finn gjennomsnittsverdien av $f(x) = \sin x$ på $[0, \pi]$.
@@ -159,3 +167,91 @@ $\bar{f} = \frac{1}{\pi}\int_0^{\pi} \sin x\,dx$.
 
 ##### Løsning
 $$\bar{f} = \frac{1}{\pi}\Big[-\cos x\Big]_0^{\pi} = \frac{1}{\pi}(1 + 1) = \frac{2}{\pi} \approx 0{,}64$$
+
+##### Svar
+uttrykk: 2/pi
+
+## Flervalg
+### flervalg-1
+- regel: strekning-fra-fart
+
+Farten er $v(t) = 2t + 3$ (m/s). Hvor langt beveger gjenstanden seg fra $t = 0$ til $t = 4$?
+
+- [x] $28$ m
+  Riktig. $\int_0^4 (2t + 3)\,dt = \Big[t^2 + 3t\Big]_0^4 = 16 + 12 = 28$.
+- [ ] $11$ m
+  Det er farten $v(4)$. Strekningen er integralet av farten, ikke farten i sluttpunktet.
+- [ ] $2$ m
+  Det er akselerasjonen $v'(t) = 2$. Du har derivert i stedet for å integrere.
+- [ ] $16$ m
+  Du har glemt leddet $3$. Det gir $3t$ i den antideriverte.
+
+### flervalg-2
+- regel: strekning-fra-fart
+
+Farten er $v(t) = t - 2$ (m/s) for $t \in [0, 4]$. Hvor lang strekning tilbakelegger gjenstanden til sammen?
+
+- [x] $4$ m
+  Riktig. Farten er negativ på $[0, 2]$ og positiv på $[2, 4]$. Hver del gir 2 m, så strekningen er $2 + 2 = 4$ m.
+- [ ] $0$ m
+  Det er endringen i posisjon. Gjenstanden går 2 m bakover og 2 m fram igjen. Del opp der $v = 0$ og legg sammen tallverdiene.
+- [ ] $2$ m
+  Du har bare tatt med den ene delen. Både turen bakover og turen fram teller.
+- [ ] $8$ m
+  Du har glemt leddet $-2$ og integrert $t$. Integrer hele farten $t - 2$.
+
+### flervalg-3
+- regel: akselerasjon
+
+Farten er $v(t) = 30 - 30e^{-0{,}2t}$ (m/s). Hva er akselerasjonen ved start?
+
+- [x] $6$ m/s²
+  Riktig. $a(t) = v'(t) = 30 \cdot 0{,}2e^{-0{,}2t} = 6e^{-0{,}2t}$, så $a(0) = 6$.
+- [ ] $30$ m/s²
+  Du har glemt den indre deriverte $-0{,}2$. Den deriverte av $e^{kt}$ er $k e^{kt}$.
+- [ ] $-6$ m/s²
+  Fortegnsfeil. $-30 \cdot (-0{,}2) = 6$, så akselerasjonen er positiv.
+- [ ] $0$ m/s²
+  Det er farten ved start, $v(0) = 0$. Akselerasjonen er $v'(0)$.
+
+### flervalg-4
+- regel: akselerasjon
+
+Farten er $v(t) = -t^2 + 6t$ (m/s) for $t \in [0, 6]$. Når er farten størst?
+
+- [x] Ved $t = 3$
+  Riktig. $a(t) = -2t + 6 = 0$ gir $t = 3$. Akselerasjonen skifter fra positiv til negativ der, så farten har et toppunkt.
+- [ ] Ved $t = 6$
+  Der er $v = 0$, og gjenstanden står stille. Farten er størst der akselerasjonen er null.
+- [ ] Ved $t = 0$
+  Der er farten 0. Farten øker så lenge $a(t) > 0$, altså fram til $t = 3$.
+- [ ] Ved $t = 9$
+  $9$ er den største farten $v(3)$ i m/s, ikke tidspunktet. Og $t = 9$ ligger utenfor intervallet.
+
+### flervalg-5
+- regel: gjennomsnittsverdi
+
+Hva er gjennomsnittsverdien av $f(x) = 3x^2$ på $[0, 2]$?
+
+- [x] $4$
+  Riktig. $\frac{1}{2 - 0}\int_0^2 3x^2\,dx = \frac{1}{2} \cdot 8 = 4$.
+- [ ] $6$
+  Du har tatt gjennomsnittet av endepunktene, $\frac{0 + 12}{2}$. Det stemmer bare når $f$ er lineær.
+- [ ] $8$
+  Du har glemt å dele på lengden av intervallet, $b - a = 2$.
+- [ ] $3$
+  Det er $f(1)$, verdien i midtpunktet. Gjennomsnittsverdien er $\frac{1}{b - a}\int_a^b f(x)\,dx$.
+
+### flervalg-6
+- regel: gjennomsnittsverdi
+
+En bil starter fra ro og kjører 200 m på 20 s. Etter 20 s er farten 16 m/s. Hva er gjennomsnittsfarten?
+
+- [x] $10$ m/s
+  Riktig. Gjennomsnittsfarten er strekningen delt på tiden: $\frac{200}{20} = 10$.
+- [ ] $8$ m/s
+  Du har tatt gjennomsnittet av start- og sluttfarten, $\frac{0 + 16}{2}$. Det stemmer bare når farten øker jevnt.
+- [ ] $16$ m/s
+  Det er farten ved slutten. Gjennomsnittsfarten er strekningen delt på tiden.
+- [ ] $0{,}1$ m/s
+  Du har delt tiden på strekningen. Det er strekningen som skal stå i telleren.

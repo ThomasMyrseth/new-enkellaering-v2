@@ -133,6 +133,7 @@ Når integranden ikke står direkte i tabellen, prøver vi substitusjon, delvis 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V25_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R2_2025_v%C3%A5r_L%C3%98SNING
+- regel: grunnintegraler, telleren-er-den-deriverte-av-nevneren
 
 #### a)
 Regn ut $$\int_0^1 \left(3e^{3x} + 4x\right)dx$$
@@ -142,6 +143,9 @@ En antiderivert til $3e^{3x}$ er $e^{3x}$.
 
 ##### Løsning
 $$\int_0^1 \left(3e^{3x} + 4x\right)dx = \Big[e^{3x} + 2x^2\Big]_0^1 = (e^3 + 2) - (1 + 0) = e^3 + 1$$
+
+##### Svar
+uttrykk: e^3 + 1
 
 #### b)
 Regn ut $$\int \frac{2x + 1}{x^2 + x - 2}\,dx$$
@@ -162,6 +166,7 @@ $$\int \frac{2x + 1}{x^2 + x - 2}\,dx = \ln\left|x^2 + x - 2\right| + C$$
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V24_LK20.pdf
 - side: 9
 - løsningsforslag: https://matematikk.net/side/R2_2024_v%C3%A5r_L%C3%98SNING
+- regel: substitusjon
 
 #### a)
 Regn ut $$\int \cos^4 x \cdot \sin x\,dx$$
@@ -175,6 +180,7 @@ $$\int \cos^4 x \cdot \sin x\,dx = -\int u^4\,du = -\frac{u^5}{5} + C = -\frac{\
 ## Øvingsoppgaver
 ### oving-3: Delvis integrasjon
 - nivå: middels
+- regel: delvis-integrasjon
 
 #### a)
 Regn ut $$\int x e^{2x}\,dx$$
@@ -187,6 +193,7 @@ $$\int x e^{2x}\,dx = \frac{1}{2}x e^{2x} - \int \frac{1}{2}e^{2x}\,dx = \frac{1
 
 ### oving-4: Delbrøkoppspalting
 - nivå: middels
+- regel: delbrokoppspalting
 
 #### a)
 Regn ut $$\int \frac{3}{x^2 - x - 2}\,dx$$
@@ -201,6 +208,7 @@ $$\int \frac{3}{x^2 - x - 2}\,dx = \ln|x - 2| - \ln|x + 1| + C$$
 
 ### oving-5: Delvis integrasjon med grenser
 - nivå: vanskelig
+- regel: delvis-integrasjon
 
 #### a)
 Regn ut $$\int_0^{\pi} x\sin x\,dx$$
@@ -210,3 +218,119 @@ Velg $v = x$ og $u' = \sin x$.
 
 ##### Løsning
 $$\int_0^{\pi} x\sin x\,dx = \Big[-x\cos x\Big]_0^{\pi} + \int_0^{\pi} \cos x\,dx = (-\pi \cdot (-1) - 0) + \Big[\sin x\Big]_0^{\pi} = \pi + 0 = \pi$$
+
+##### Svar
+uttrykk: pi
+
+## Flervalg
+### flervalg-1
+- regel: grunnintegraler
+
+Hva er $\int \sin(2x)\,dx$?
+
+- [x] $-\frac{1}{2}\cos(2x) + C$
+  Riktig. $\left(-\frac{1}{2}\cos(2x)\right)' = -\frac{1}{2} \cdot (-\sin(2x)) \cdot 2 = \sin(2x)$.
+- [ ] $-2\cos(2x) + C$
+  Du har ganget med den indre deriverte. Ved integrasjon deler du på $k = 2$.
+- [ ] $\frac{1}{2}\cos(2x) + C$
+  Fortegnsfeil. Den deriverte av $\cos u$ er $-\sin u$, så du trenger $-\cos$ for å få $\sin$.
+- [ ] $-\cos(2x) + C$
+  Du har glemt faktoren $\frac{1}{k}$. Deriverer du $-\cos(2x)$, får du $2\sin(2x)$.
+
+### flervalg-2
+- regel: grunnintegraler
+
+Hva er $\int e^{-3x}\,dx$?
+
+- [x] $-\frac{1}{3}e^{-3x} + C$
+  Riktig. $\int e^{kx}\,dx = \frac{1}{k}e^{kx} + C$ med $k = -3$.
+- [ ] $-3e^{-3x} + C$
+  Det er den deriverte av $e^{-3x}$. Ved integrasjon deler du på $k$ i stedet for å gange.
+- [ ] $\frac{1}{3}e^{-3x} + C$
+  Du har mistet fortegnet til $k = -3$. $\frac{1}{k} = -\frac{1}{3}$.
+- [ ] $e^{-3x} + C$
+  Bare $e^x$ er sin egen antideriverte. Deriverer du $e^{-3x}$, får du $-3e^{-3x}$.
+
+### flervalg-3
+- regel: grunnintegraler
+
+Regn ut $\int_0^{\pi} \sin x\,dx$.
+
+- [x] $2$
+  Riktig. $\Big[-\cos x\Big]_0^{\pi} = -\cos \pi - (-\cos 0) = 1 + 1 = 2$.
+- [ ] $-2$
+  Du har brukt $\cos x$ som antiderivert. Den riktige er $-\cos x$, fordi $(\cos x)' = -\sin x$.
+- [ ] $0$
+  Du har brukt $\sin x$ som antiderivert: $\sin \pi - \sin 0 = 0$. En antiderivert til $\sin x$ er $-\cos x$.
+- [ ] $1$
+  Du har glemt nedre grense. $-\cos 0 = -1$ skal trekkes fra.
+
+### flervalg-4
+- regel: substitusjon
+
+Hva er $\int 3x^2\left(x^3 + 2\right)^4 dx$?
+
+- [x] $\frac{1}{5}\left(x^3 + 2\right)^5 + C$
+  Riktig. $u = x^3 + 2$ gir $du = 3x^2\,dx$, så integralet er $\int u^4\,du = \frac{u^5}{5} + C$.
+- [ ] $\frac{3}{5}x^2\left(x^3 + 2\right)^5 + C$
+  Du har latt $3x^2$ stå igjen. Den faktoren er $du$, og den forsvinner i byttet.
+- [ ] $\left(x^3 + 2\right)^5 + C$
+  Du har glemt å dele på 5. $\int u^4\,du = \frac{u^5}{5} + C$.
+- [ ] $\frac{1}{15}\left(x^3 + 2\right)^5 + C$
+  Du har delt på 3 én gang for mye. Faktoren $3x^2$ står allerede i integralet, så $du = 3x^2\,dx$ dekker den.
+
+### flervalg-5
+- regel: substitusjon
+
+Du setter $u = \sin x$ i $\int \sin^3 x \cdot \cos x\,dx$. Hva blir integralet skrevet med $u$?
+
+- [x] $\int u^3\,du$
+  Riktig. $du = \cos x\,dx$, så $\sin^3 x \cdot \cos x\,dx = u^3\,du$. Svaret blir $\frac{\sin^4 x}{4} + C$.
+- [ ] $\int u^3 \cos x\,du$
+  Du har latt $\cos x$ stå igjen. Faktoren $\cos x\,dx$ er nettopp $du$, så den forsvinner i byttet.
+- [ ] $-\int u^3\,du$
+  Du har brukt $du = -\sin x\,dx$, som hører til $u = \cos x$. Med $u = \sin x$ er $du = \cos x\,dx$, uten minus.
+- [ ] $\int 3u^2\,du$
+  Du har derivert $u^3$. Integranden er $u^3$, og den skal integreres.
+
+### flervalg-6
+- regel: telleren-er-den-deriverte-av-nevneren
+
+Hva er $\int \frac{x}{x^2 + 9}\,dx$?
+
+- [x] $\frac{1}{2}\ln\left(x^2 + 9\right) + C$
+  Riktig. $\left(x^2 + 9\right)' = 2x$, og telleren er halvparten av det.
+- [ ] $\ln\left(x^2 + 9\right) + C$
+  Du har glemt å justere for faktoren. Telleren er $x$, mens den deriverte av nevneren er $2x$.
+- [ ] $2\ln\left(x^2 + 9\right) + C$
+  Du har ganget med 2 i stedet for å dele. Deriver svaret: $2 \cdot \frac{2x}{x^2 + 9} = \frac{4x}{x^2 + 9}$.
+- [ ] $\frac{x^2}{2} \cdot \ln\left(x^2 + 9\right) + C$
+  Du har integrert telleren og nevneren hver for seg. Bruk at telleren er den deriverte av nevneren, bortsett fra faktoren $\frac{1}{2}$.
+
+### flervalg-7
+- regel: delvis-integrasjon
+
+Hva er $\int x e^x\,dx$?
+
+- [x] $x e^x - e^x + C$
+  Riktig. $v = x$ og $u' = e^x$ gir $x e^x - \int e^x\,dx = x e^x - e^x + C$.
+- [ ] $x e^x + e^x + C$
+  Du har glemt minustegnet foran det nye integralet. Formelen er $u\,v - \int u\,v'\,dx$.
+- [ ] $\frac{x^2}{2}e^x + C$
+  Du har integrert begge faktorene hver for seg. Integralet av et produkt er ikke produktet av integralene.
+- [ ] $x e^x + C$
+  Du har glemt det nye integralet $\int u\,v'\,dx = \int e^x\,dx$.
+
+### flervalg-8
+- regel: delbrokoppspalting
+
+$\frac{4}{(x - 1)(x + 3)} = \frac{A}{x - 1} + \frac{B}{x + 3}$. Finn $A$ og $B$.
+
+- [x] $A = 1$ og $B = -1$
+  Riktig. $4 = A(x + 3) + B(x - 1)$. $x = 1$ gir $4 = 4A$, og $x = -3$ gir $4 = -4B$.
+- [ ] $A = -1$ og $B = 1$
+  Du har byttet om $A$ og $B$. Med $x = 1$ forsvinner leddet med $B$, så du finner $A$.
+- [ ] $A = 4$ og $B = 4$
+  Du har satt begge tellerne lik 4. Gang begge sider med nevneren og sett inn nullpunktene.
+- [ ] $A = 1$ og $B = 1$
+  Fortegnsfeil. $x = -3$ gir $B(-3 - 1) = -4B = 4$, så $B = -1$.

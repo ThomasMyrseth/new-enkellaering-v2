@@ -121,6 +121,7 @@ På 8. trinn får ligningene $x$ på begge sider, parenteser og brøker. Strateg
 ## Øvingsoppgaver
 ### oving-1: Ligning i to steg
 - nivå: lett
+- regel: samme-operasjon-pa-begge-sider
 
 #### a)
 Løs $4x - 7 = 21$.
@@ -132,8 +133,12 @@ Legg til 7 på begge sider, og del så på 4.
 $$4x - 7 = 21 \;\Rightarrow\; 4x = 28 \;\Rightarrow\; x = 7$$
 Prøve: $4 \cdot 7 - 7 = 21$.
 
+##### Svar
+løsninger: 7
+
 ### oving-2: $x$ på begge sider
 - nivå: middels
+- regel: x-pa-begge-sider, parentes
 
 #### a)
 Løs $6x + 5 = 2x - 11$.
@@ -145,6 +150,9 @@ Trekk fra $2x$ og 5 på begge sider.
 $$6x + 5 = 2x - 11 \;\Rightarrow\; 4x = -16 \;\Rightarrow\; x = -4$$
 Prøve: $6 \cdot (-4) + 5 = -19$ og $2 \cdot (-4) - 11 = -19$.
 
+##### Svar
+løsninger: -4
+
 #### b)
 Løs $2(3x - 1) = 4x + 8$.
 
@@ -155,8 +163,12 @@ Gang ut parentesen først.
 $$6x - 2 = 4x + 8 \;\Rightarrow\; 2x = 10 \;\Rightarrow\; x = 5$$
 Prøve: $2(15 - 1) = 28$ og $4 \cdot 5 + 8 = 28$.
 
+##### Svar
+løsninger: 5
+
 ### oving-3: Ligninger med brøk
 - nivå: vanskelig
+- regel: broker
 
 #### a)
 Løs $$\frac{x}{4} - \frac{x}{6} = 3$$
@@ -168,6 +180,9 @@ Den minste fellesnevneren for 4 og 6 er 12. Gang alle ledd med 12.
 $$12 \cdot \frac{x}{4} - 12 \cdot \frac{x}{6} = 12 \cdot 3 \;\Rightarrow\; 3x - 2x = 36 \;\Rightarrow\; x = 36$$
 Prøve: $\frac{36}{4} - \frac{36}{6} = 9 - 6 = 3$.
 
+##### Svar
+løsninger: 36
+
 #### b)
 Løs $$\frac{2x + 1}{3} = \frac{x + 5}{2}$$
 
@@ -177,3 +192,119 @@ Gang begge sider med 6. Husk at brøkstreken virker som en parentes.
 ##### Løsning
 $$2(2x + 1) = 3(x + 5) \;\Rightarrow\; 4x + 2 = 3x + 15 \;\Rightarrow\; x = 13$$
 Prøve: $\frac{27}{3} = 9$ og $\frac{18}{2} = 9$.
+
+##### Svar
+løsninger: 13
+
+## Flervalg
+### flervalg-1
+- regel: samme-operasjon-pa-begge-sider
+
+Løs $x - 6 = 15$.
+
+- [x] $x = 21$
+  Riktig. Legg til $6$ på begge sider: $x = 15 + 6 = 21$. Prøve: $21 - 6 = 15$.
+- [ ] $x = 9$
+  Du har trukket fra $6$ i stedet for å legge til. For å fjerne $-6$ legger du til $6$ på begge sider.
+- [ ] $x = 90$
+  Du har ganget $15$ med $6$. Det står $x - 6$, så du skal legge til $6$.
+- [ ] $x = 2{,}5$
+  Du har delt $15$ på $6$. Det står ikke $6x$, men $x - 6$. Legg til $6$ på begge sider.
+
+### flervalg-2
+- regel: samme-operasjon-pa-begge-sider
+
+Løs $3x + 6 = 27$.
+
+- [x] $x = 7$
+  Riktig. Trekk fra $6$: $3x = 21$. Del på $3$: $x = 7$. Prøve: $3 \cdot 7 + 6 = 27$.
+- [ ] $x = 11$
+  Du har lagt til $6$ i stedet for å trekke fra, og fått $3x = 33$. For å fjerne $+6$ trekker du fra $6$.
+- [ ] $x = 63$
+  Du har ganget med $3$ i stedet for å dele. $3x = 21$ gir $x = \frac{21}{3} = 7$.
+- [ ] $x = 18$
+  Du har trukket fra $3$ i stedet for å dele. $3x$ betyr $3 \cdot x$, så du deler på $3$.
+
+### flervalg-3
+- regel: x-pa-begge-sider
+
+Løs $5x + 2 = x + 14$.
+
+- [x] $x = 3$
+  Riktig. Trekk fra $x$: $4x + 2 = 14$. Trekk fra $2$: $4x = 12$. Del på $4$: $x = 3$.
+- [ ] $x = 2$
+  Du har lagt til $x$ i stedet for å trekke fra, og fått $6x = 12$. Tenk «trekk fra $x$ på begge sider».
+- [ ] $x = 4$
+  Du har flyttet $2$ over uten å bytte fortegn og fått $4x = 16$. Trekk fra $2$ på begge sider: $4x = 12$.
+- [ ] $x = 8$
+  Du har trukket fra $4$ i stedet for å dele. $4x = 12$ gir $x = \frac{12}{4} = 3$.
+
+### flervalg-4
+- regel: x-pa-begge-sider
+
+Løs $7x - 4 = 3x + 8$.
+
+- [x] $x = 3$
+  Riktig. Trekk fra $3x$: $4x - 4 = 8$. Legg til $4$: $4x = 12$. Del på $4$: $x = 3$.
+- [ ] $x = 1{,}2$
+  Du har lagt til $3x$ i stedet for å trekke fra, og fått $10x = 12$. Trekk fra $3x$ på begge sider.
+- [ ] $x = 1$
+  Du har flyttet $-4$ over uten å bytte fortegn og fått $4x = 4$. Legg til $4$ på begge sider: $4x = 12$.
+- [ ] $x = 8$
+  Du har trukket fra $4$ i stedet for å dele. $4x = 12$ gir $x = 3$.
+
+### flervalg-5
+- regel: parentes
+
+Løs $4(x + 3) = 32$.
+
+- [x] $x = 5$
+  Riktig. $4x + 12 = 32$ gir $4x = 20$ og $x = 5$. Prøve: $4(5 + 3) = 32$.
+- [ ] $x = 7{,}25$
+  Du har bare ganget det første leddet og fått $4x + 3 = 32$. Tallet foran parentesen ganges med begge leddene: $4x + 12$.
+- [ ] $x = 11$
+  Du har lagt til $12$ i stedet for å trekke fra, og fått $4x = 44$. Trekk fra $12$ på begge sider.
+- [ ] $x = 20$
+  Du har glemt å dele på $4$ til slutt. $4x = 20$ gir $x = 5$.
+
+### flervalg-6
+- regel: parentes
+
+Løs $12 - (x - 3) = 7$.
+
+- [x] $x = 8$
+  Riktig. Minus foran parentesen bytter fortegn på begge leddene: $12 - x + 3 = 7$, altså $15 - x = 7$ og $x = 8$.
+- [ ] $x = 2$
+  Du har bare byttet fortegn på $x$ og fått $12 - x - 3 = 7$. Også $-3$ bytter fortegn og blir $+3$.
+- [ ] $x = -8$
+  Du har glemt fortegnet til slutt. $15 - x = 7$ gir $-x = -8$, altså $x = 8$.
+- [ ] $x = -2$
+  Du har fjernet parentesen uten å bytte fortegn og fått $12 + x - 3 = 7$. Minus foran parentesen bytter fortegn på alle leddene inni.
+
+### flervalg-7
+- regel: broker
+
+Løs $\frac{x}{4} + 3 = 7$.
+
+- [x] $x = 16$
+  Riktig. Gang alle ledd med $4$: $x + 12 = 28$, så $x = 16$. Prøve: $\frac{16}{4} + 3 = 7$.
+- [ ] $x = 25$
+  Du har glemt å gange $3$ med $4$ og fått $x + 3 = 28$. Alle ledd skal ganges, også de som ikke er brøker.
+- [ ] $x = 1$
+  Du har delt på $4$ i stedet for å gange. $\frac{x}{4} = 4$ gir $x = 4 \cdot 4 = 16$.
+- [ ] $x = 40$
+  Du har lagt til $3$ i stedet for å trekke fra, og fått $\frac{x}{4} = 10$. Trekk fra $3$ på begge sider: $\frac{x}{4} = 4$.
+
+### flervalg-8
+- regel: broker
+
+Løs $\frac{x}{2} + \frac{x}{5} = 14$.
+
+- [x] $x = 20$
+  Riktig. Gang alle ledd med fellesnevneren $10$: $5x + 2x = 140$, så $7x = 140$ og $x = 20$.
+- [ ] $x = 2$
+  Du har glemt å gange høyre side med $10$ og fått $7x = 14$. Alle ledd på begge sider skal ganges.
+- [ ] $x = 49$
+  Du har lagt sammen nevnerne og fått $\frac{2x}{7} = 14$. Brøker med ulike nevnere legges ikke sammen slik. Gang med fellesnevneren $10$.
+- [ ] $x = 140$
+  Du har glemt å dele på $7$ til slutt. $7x = 140$ gir $x = 20$.

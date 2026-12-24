@@ -122,6 +122,7 @@ Når du låner penger, betaler du renter i tillegg til selve lånet. Med seriel�
 ## Øvingsoppgaver
 ### oving-4: Serielån
 - nivå: middels
+- regel: avdrag-pa-serielan, renter-for-en-termin, terminbelop
 
 #### a)
 Et serielån på 120 000 kroner skal betales ned med like store årlige avdrag over 5 år. Renten er 6 % per år. Hva blir terminbeløpet det første og det andre året?
@@ -135,8 +136,13 @@ $$\text{avdrag} = \frac{120\,000}{5} = 24\,000$$
 
 År 2: restgjeld $96\,000$, renter $96\,000 \cdot 0{,}06 = 5760$, terminbeløp $24\,000 + 5760 = 29\,760$ kroner.
 
+##### Svar
+[år 1] tall: 31200
+[år 2] tall: 29760
+
 ### oving-5: Ubetalt kredittkortgjeld
 - nivå: vanskelig
+- regel: gjeld-med-fast-manedsrente, effektiv-arsrente-fra-manedsrente
 
 #### a)
 Siri har 15 000 kroner i kredittkortgjeld. Månedsrenten er 1,9 %. Hvor stor er gjelden etter ett år hvis hun ikke betaler noe?
@@ -148,6 +154,9 @@ Vekstfaktoren per måned er $1{,}019$. Den brukes 12 ganger.
 $$G_{12} = 15\,000 \cdot 1{,}019^{12} \approx 18\,801$$
 Gjelden er omtrent 18 800 kroner.
 
+##### Svar
+tall: 18801 ± 5
+
 #### b)
 Hva er den effektive årsrenten? Sammenlign med et forbrukslån med 14 % effektiv rente.
 
@@ -157,3 +166,91 @@ Bruk regelen for effektiv årsrente fra månedsrente.
 ##### Løsning
 $$1{,}019^{12} - 1 \approx 0{,}253$$
 Den effektive årsrenten er omtrent 25,3 %, nesten dobbelt så høy som forbrukslånet. Gjelden bør betales ned så raskt som mulig, eller flyttes til et billigere lån.
+
+##### Svar
+tall: 25,3 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: avdrag-pa-serielan
+
+Et serielån på 180 000 kroner skal betales ned med månedlige terminer over 5 år. Hvor stort er hvert avdrag?
+
+- [x] 3000 kroner
+  Riktig. Det er $5 \cdot 12 = 60$ terminer, og $\frac{180\,000}{60} = 3000$.
+- [ ] 36 000 kroner
+  Du har delt på antall år. Terminene er månedlige, så du må dele på 60 terminer.
+- [ ] 15 000 kroner
+  Du har delt på 12. Lånet går over 5 år, altså $5 \cdot 12 = 60$ måneder.
+- [ ] Det kan ikke bestemmes uten renten.
+  Avdraget i et serielån avhenger ikke av renten. Det er bare rentedelen av terminbeløpet som gjør det.
+
+### flervalg-2
+- regel: renter-for-en-termin
+
+Et serielån på 80 000 kroner har årlige avdrag på 20 000 kroner. Renten er 4 % per år. Hvor mye er rentene i år 2?
+
+- [x] 2400 kroner
+  Riktig. Etter første avdrag er restgjelden $60\,000$ kroner, og $60\,000 \cdot 0{,}04 = 2400$.
+- [ ] 3200 kroner
+  Du har regnet rentene av det opprinnelige lånet. Rentene regnes av restgjelden, som nå er $60\,000$ kroner.
+- [ ] 800 kroner
+  Du har regnet rentene av avdraget. Rentene regnes av hele restgjelden.
+- [ ] 22 400 kroner
+  Det er terminbeløpet, avdrag pluss renter. Spørsmålet gjelder bare rentene.
+
+### flervalg-3
+- regel: terminbelop
+
+Et serielån på 80 000 kroner har årlige avdrag på 20 000 kroner og 4 % rente per år. Hva blir terminbeløpet det første året?
+
+- [x] 23 200 kroner
+  Riktig. Rentene er $80\,000 \cdot 0{,}04 = 3200$, og terminbeløpet er $20\,000 + 3200 = 23\,200$.
+- [ ] 3200 kroner
+  Det er bare rentene. Terminbeløpet er avdrag pluss renter.
+- [ ] 20 000 kroner
+  Det er bare avdraget. Rentene kommer i tillegg.
+- [ ] 20 800 kroner
+  Du har regnet rentene av avdraget. Det første året regnes rentene av hele lånet, $80\,000$ kroner.
+
+### flervalg-4
+- regel: terminbelop
+
+Hvorfor blir terminbeløpet i et serielån mindre for hver termin?
+
+- [x] Rentene regnes av en restgjeld som blir mindre.
+  Riktig. Avdraget er fast, men restgjelden går ned, så rentene og dermed terminbeløpet synker.
+- [ ] Avdraget blir mindre for hver termin.
+  I et serielån er alle avdragene like store. Det er rentene som synker.
+- [ ] Renten i prosent går ned for hver termin.
+  Renteprosenten kan være den samme hele tiden. Rentene i kroner synker fordi restgjelden blir mindre.
+- [ ] Terminbeløpet er like stort hver gang i et serielån.
+  Det gjelder et annuitetslån. I et serielån er det avdraget som er likt.
+
+### flervalg-5
+- regel: gjeld-med-fast-manedsrente
+
+Du har 5000 kroner i kredittkortgjeld med 2 % månedsrente og betaler ingenting i 6 måneder. Omtrent hvor stor er gjelden da?
+
+- [x] 5631 kroner
+  Riktig. $5000 \cdot 1{,}02^6 \approx 5631$.
+- [ ] 5600 kroner
+  Du har regnet $6 \cdot 2 = 12$ % og ganget med $1{,}12$. Da kommer ikke renters rente med. Bruk $1{,}02^6$.
+- [ ] 14 930 kroner
+  Du har brukt vekstfaktoren $1{,}2$, som er 20 %. 2 % gir $1{,}02$.
+- [ ] 5100 kroner
+  Det er gjelden etter én måned. Etter 6 måneder brukes vekstfaktoren seks ganger.
+
+### flervalg-6
+- regel: effektiv-arsrente-fra-manedsrente
+
+Månedsrenten på et kredittkort er 1 %. Omtrent hvor stor er den effektive årsrenten?
+
+- [x] $12{,}7$ %
+  Riktig. $1{,}01^{12} - 1 \approx 0{,}127$, som er $12{,}7$ %.
+- [ ] 12 %
+  Du har ganget månedsrenten med 12. Da kommer ikke renters rente med.
+- [ ] $112{,}7$ %
+  Du har glemt å trekke fra 1. $1{,}01^{12} \approx 1{,}127$ er vekstfaktoren, ikke renten.
+- [ ] $0{,}13$ %
+  Du har glemt å gange med 100. $0{,}127$ som prosent er $12{,}7$ %.

@@ -147,6 +147,7 @@ To figurer er formlike når de har samme form: de samsvarende vinklene er like s
 ## Øvingsoppgaver
 ### oving-3: Avstand på kart
 - nivå: lett
+- regel: malestokk
 
 #### a)
 Et turkart har målestokk 1 : 25 000. Avstanden mellom to hytter er 6,4 cm på kartet. Hvor langt er det mellom hyttene i virkeligheten?
@@ -157,8 +158,12 @@ Et turkart har målestokk 1 : 25 000. Avstanden mellom to hytter er 6,4 cm på k
 ##### Løsning
 $$6{,}4 \cdot 25\,000 \text{ cm} = 160\,000 \text{ cm} = 1600 \text{ m} = 1{,}6 \text{ km}$$
 
+##### Svar
+[km] tall: 1,6
+
 ### oving-4: Høyden på et tre
 - nivå: middels
+- regel: formlike-trekanter
 
 #### a)
 En pinne som er 1,5 m høy, kaster en skygge på 2 m. Samtidig kaster et tre en skygge på 14 m. Hvor høyt er treet?
@@ -169,3 +174,105 @@ Sola står like høyt for pinnen og treet, så trekantene er formlike. Sett opp 
 ##### Løsning
 $$\frac{h}{14} = \frac{1{,}5}{2} \quad\Rightarrow\quad h = \frac{1{,}5 \cdot 14}{2} = 10{,}5$$
 Treet er 10,5 m høyt.
+
+##### Svar
+tall: 10,5
+
+## Flervalg
+### flervalg-1
+- regel: formlike-figurer
+
+Et rektangel er 3 cm ganger 5 cm. Et formlikt rektangel har kortside 7,5 cm. Hvor lang er langsiden?
+
+- [x] 12,5 cm
+  Riktig. $k = \frac{7{,}5}{3} = 2{,}5$, og langsiden blir $5 \cdot 2{,}5 = 12{,}5$ cm.
+- [ ] 9,5 cm
+  Du har lagt til 4,5 cm, slik kortsiden økte. I formlike figurer ganger du alle sidene med samme tall, $k = 2{,}5$.
+- [ ] 4,5 cm
+  Du har snudd forholdet, $7{,}5 \cdot \frac{3}{5}$. Langsiden kan ikke være kortere enn kortsiden på 7,5 cm.
+- [ ] 37,5 cm
+  Du har ganget 7,5 med 5. Finn først $k = \frac{7{,}5}{3}$, og gang langsiden med $k$.
+
+### flervalg-2
+- regel: formlike-figurer, formlike-trekanter
+
+Trekant $DEF$ er formlik med trekant $ABC$. $AB = 8$ cm og $BC = 12$ cm. Siden $DE = 6$ cm svarer til $AB$. Hvor lang er $EF$?
+
+- [x] 9 cm
+  Riktig. $\frac{EF}{12} = \frac{6}{8}$, så $EF = \frac{6 \cdot 12}{8} = 9$ cm.
+- [ ] 16 cm
+  Du har snudd det ene forholdet, $\frac{EF}{12} = \frac{8}{6}$. Trekant $DEF$ er den minste, så $EF$ må være kortere enn 12 cm.
+- [ ] 10 cm
+  Du har trukket fra 2 cm, slik $AB$ ble 2 cm kortere. I formlike trekanter ganger du med samme tall, $k = \frac{6}{8} = 0{,}75$.
+- [ ] 72 cm
+  Du har ganget $DE$ med $BC$ uten å dele på $AB$. Riktig er $EF = \frac{6 \cdot 12}{8}$.
+
+### flervalg-3
+- regel: formlike-trekanter
+
+Hvilken opplysning er nok til at to trekanter er formlike?
+
+- [x] To vinkler i den ene trekanten er like store som to vinkler i den andre.
+  Riktig. Da er også den tredje vinkelen lik, fordi vinkelsummen er $180^\circ$ i begge.
+- [ ] Begge trekantene har en vinkel på $90^\circ$.
+  Ett par like vinkler er ikke nok. To rettvinklede trekanter kan ha helt ulik form.
+- [ ] Begge trekantene har en side på 5 cm.
+  En lik side sier ingenting om formen. Det er vinklene som avgjør om trekanter er formlike.
+- [ ] Begge trekantene har samme areal.
+  To trekanter kan ha samme areal og ulik form, for eksempel en lav og bred og en høy og smal.
+
+### flervalg-4
+- regel: malestokk
+
+Et kart har målestokk 1 : 50 000. Avstanden mellom to steder er 3 cm på kartet. Hvor langt er det i virkeligheten?
+
+- [x] 1500 m
+  Riktig. $3 \cdot 50\,000 = 150\,000$ cm. Det er 100 cm i 1 m, så det blir 1500 m.
+- [ ] 15 000 m
+  Du har delt 150 000 cm på 10. Det er 100 cm i 1 m.
+- [ ] 150 m
+  Du har delt 150 000 cm på 1000. Det er 100 cm i 1 m.
+- [ ] 16 667 m
+  Du har delt 50 000 på 3. På kartet er alt 50 000 ganger mindre, så du ganger: $3 \cdot 50\,000$ cm.
+
+### flervalg-5
+- regel: malestokk
+
+Et klasserom er 9 m langt. Hvor langt blir det på en tegning i målestokk 1 : 50?
+
+- [x] 18 cm
+  Riktig. 9 m er 900 cm, og $\frac{900}{50} = 18$ cm.
+- [ ] 450 m
+  Du har ganget med 50. På tegningen er alt 50 ganger mindre, så du deler.
+- [ ] 0,18 cm
+  $\frac{9}{50} = 0{,}18$, men det er i meter. 0,18 m er 18 cm.
+- [ ] 1,8 cm
+  Du har regnet 1 m som 10 cm. Det er 100 cm i 1 m, så 9 m er 900 cm.
+
+### flervalg-6
+- regel: areal-i-formlike-figurer
+
+Alle sidene i en trekant blir 3 ganger så lange. Arealet var 5 cm². Hva blir det nye arealet?
+
+- [x] 45 cm²
+  Riktig. Arealet ganges med $k^2 = 3^2 = 9$, og $9 \cdot 5 = 45$ cm².
+- [ ] 15 cm²
+  Du har ganget arealet med $k = 3$. Areal har to lengder i seg, så det ganges med $k^2 = 9$.
+- [ ] 135 cm²
+  Du har ganget med $k^3 = 27$. Det gjelder volum. Areal ganges med $k^2$.
+- [ ] 8 cm²
+  Du har lagt til 3. Når sidene ganges med $k$, ganges arealet med $k^2$.
+
+### flervalg-7
+- regel: areal-i-formlike-figurer, malestokk
+
+En tomt er 6 cm² på et kart med målestokk 1 : 1000. Hvor stor er tomta i virkeligheten?
+
+- [x] 600 m²
+  Riktig. Arealet ganges med $1000^2$: $6 \cdot 1\,000\,000 = 6\,000\,000$ cm². 1 m² er 10 000 cm², så det blir 600 m².
+- [ ] 0,6 m²
+  Du har ganget arealet med 1000. Areal ganges med $k^2 = 1000^2$, ikke med $k$.
+- [ ] 60 000 m²
+  Du har regnet 1 m² som 100 cm². En kvadratmeter er $100 \cdot 100 = 10\,000$ cm².
+- [ ] 600 000 m²
+  Du har ganget med $1000^3$. Det gjelder volum. Areal ganges med $k^2 = 1000^2$.

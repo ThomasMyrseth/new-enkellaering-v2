@@ -127,6 +127,7 @@ Når en figur eller en tallfølge vokser etter et fast mønster, kan du finne en
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V25_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1P_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: kvadrattall
 
 #### a)
 Figurer er laget av små kvadrater. Hver figur består av et stort kvadrat bygd av små kvadrater, og i tillegg ett lite kvadrat midt på hver av de fire sidene. Figur 1 har 5 små kvadrater, figur 2 har 8, og figur 3 har 13.
@@ -140,6 +141,9 @@ Hvor mange små kvadrater er det i det store kvadratet i figur $n$?
 Det store kvadratet i figur 5 har $5 \cdot 5 = 25$ små kvadrater. Med de fire ekstra blir det
 $$25 + 4 = 29$$
 
+##### Svar
+tall: 29
+
 #### b)
 Lag en formel for antallet små kvadrater i figur $n$.
 
@@ -150,6 +154,9 @@ Skriv antallet som det store kvadratet pluss de fire ekstra.
 $$A_n = n^2 + 4$$
 Sjekk: $1 + 4 = 5$, $4 + 4 = 8$ og $9 + 4 = 13$.
 
+##### Svar
+uttrykk: n^2 + 4
+
 ### eksamen-4: Formel for en tallfølge
 - eksamen: 1P vår 2026
 - dato: 2026-05-19
@@ -159,6 +166,7 @@ Sjekk: $1 + 4 = 5$, $4 + 4 = 8$ og $9 + 4 = 13$.
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1P_2026_V%C3%A5r_LK20_L%C3%98SNING
+- regel: kvadrattall
 
 #### a)
 Jonas arbeider med tallfølgen $2, 5, 10, 17, 26, \ldots$ Han ser et mønster og skriver
@@ -171,6 +179,9 @@ For tall nummer $n$ ganger Jonas $n - 1$ med $n + 1$.
 ##### Løsning
 $$7 \cdot 9 + 2 = 63 + 2 = 65$$
 
+##### Svar
+tall: 65
+
 #### b)
 Sett opp en formel for tall nummer $n$ i tallfølgen.
 
@@ -180,9 +191,13 @@ Bruk mønsteret fra a), og forenkle gjerne uttrykket.
 ##### Løsning
 $$a_n = (n - 1) \cdot (n + 1) + 2 = n^2 - 1 + 2 = n^2 + 1$$
 
+##### Svar
+uttrykk: n^2 + 1
+
 ## Øvingsoppgaver
 ### oving-3: Trekanttall
 - nivå: vanskelig
+- regel: trekanttall
 
 #### a)
 Trekanttallene er $1, 3, 6, 10, \ldots$ Tall nummer $n$ er $T_n = \frac{n \cdot (n + 1)}{2}$. Finn trekanttall nummer 20.
@@ -193,6 +208,9 @@ Sett inn $n = 20$.
 ##### Løsning
 $$T_{20} = \frac{20 \cdot 21}{2} = 210$$
 
+##### Svar
+tall: 210
+
 #### b)
 Hvilket nummer har trekanttallet 465?
 
@@ -202,3 +220,91 @@ Løs likningen $\frac{n \cdot (n + 1)}{2} = 465$, for eksempel med CAS eller ved
 ##### Løsning
 $$\frac{n \cdot (n + 1)}{2} = 465 \quad\Rightarrow\quad n \cdot (n + 1) = 930$$
 $30 \cdot 31 = 930$, så $n = 30$. (Den andre løsningen, $n = -31$, gir ikke mening.)
+
+##### Svar
+tall: 30
+
+## Flervalg
+### flervalg-1
+- regel: lineaert-monster
+
+Et mønster har tallene $4, 7, 10, 13, \ldots$ Hvilken formel gir tall nummer $n$?
+
+- [x] $a_n = 3n + 1$
+  Riktig. $a_n = 4 + (n - 1) \cdot 3 = 3n + 1$. Sjekk: $n = 1$ gir 4, og $n = 2$ gir 7.
+- [ ] $a_n = 3n + 4$
+  Du har brukt det første tallet som konstantledd. Da gir $n = 1$ tallet 7. Det er $n - 1$ steg fra tall nummer 1.
+- [ ] $a_n = 4n + 3$
+  Du har byttet om tallene. Det er økningen, 3, som ganges med $n$.
+- [ ] $a_n = n + 3$
+  Mønsteret øker med 3 for hvert steg, ikke med 1. $n + 3$ gir 4, 5, 6, …
+
+### flervalg-2
+- regel: lineaert-monster
+
+Et mønster har tallene $5, 9, 13, 17, \ldots$ Hva er tall nummer 20?
+
+- [x] 81
+  Riktig. $a_{20} = 5 + (20 - 1) \cdot 4 = 5 + 76 = 81$.
+- [ ] 85
+  Du har ganget med $n$ i stedet for $n - 1$. Fra tall nummer 1 til tall nummer 20 er det 19 steg.
+- [ ] 80
+  Du har regnet $20 \cdot 4$ og glemt starttallet. Formelen er $a_n = 4n + 1$.
+- [ ] 100
+  Du har ganget det første tallet med 20. Mønsteret øker med 4 for hvert steg.
+
+### flervalg-3
+- regel: kvadrattall
+
+Hva er kvadrattall nummer 9?
+
+- [x] 81
+  Riktig. $K_9 = 9^2 = 81$.
+- [ ] 18
+  Du har regnet $2n$ i stedet for $n^2$. $9^2 = 9 \cdot 9$.
+- [ ] 11
+  Du har regnet $n + 2$. Kvadrattallet er $n \cdot n$.
+- [ ] 90
+  Det er rektangeltall nummer 9, $9 \cdot 10$. Kvadrattallet er $9 \cdot 9$.
+
+### flervalg-4
+- regel: rektangeltall
+
+Hva er rektangeltall nummer 7?
+
+- [x] 56
+  Riktig. $R_7 = 7 \cdot 8 = 56$.
+- [ ] 49
+  Du har regnet $n \cdot n$ og glemt at den ene siden er én rute lengre.
+- [ ] 28
+  Du har delt på 2. Da får du trekanttallet. Rektangeltallet er $n \cdot (n + 1)$.
+- [ ] 64
+  Du har regnet $(n + 1)^2$. Bare den ene siden er én rute lengre: $7 \cdot 8$.
+
+### flervalg-5
+- regel: trekanttall
+
+Hva er trekanttall nummer 10?
+
+- [x] 55
+  Riktig. $T_{10} = \frac{10 \cdot 11}{2} = \frac{110}{2} = 55$.
+- [ ] 110
+  Du har glemt å dele på 2. Da får du rektangeltallet, som er dobbelt så stort.
+- [ ] 50
+  Du har regnet $\frac{n \cdot n}{2}$. Formelen er $\frac{n \cdot (n + 1)}{2}$.
+- [ ] 100
+  Det er kvadrattallet $10^2$. Trekanttallet er $\frac{10 \cdot 11}{2}$.
+
+### flervalg-6
+- regel: kvadrattall
+
+Tallfølgen er $2, 5, 10, 17, \ldots$ Hvilken formel gir tall nummer $n$?
+
+- [x] $a_n = n^2 + 1$
+  Riktig. Differansene er 3, 5, 7, så formelen har et ledd med $n^2$. Sjekk: $1 + 1 = 2$, $4 + 1 = 5$, $9 + 1 = 10$.
+- [ ] $a_n = 3n - 1$
+  Du har antatt et lineært mønster ut fra den første differansen. Differansene øker, så formelen må ha et ledd med $n^2$. $3n - 1$ gir 8 for $n = 3$.
+- [ ] $a_n = n^2 + 2$
+  Du har brukt det første tallet som konstantledd. Da gir $n = 1$ tallet 3, ikke 2.
+- [ ] $a_n = 2n^2$
+  $2n^2$ gir riktig første tall, men $n = 2$ gir 8, ikke 5. Sjekk formelen med flere verdier av $n$.

@@ -103,6 +103,7 @@ To størrelser $x$ og $y$ er proporsjonale når $y = kx$. Dobler du $x$, dobles 
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: konstant-forhold, proporsjonalitet
 
 #### a)
 En kiosk har plakatene «3 for 45», «6 for 90» og «10 for 150» for den samme sjokoladen. Er antall sjokolader du kjøper og prisen du betaler for hver sjokolade proporsjonale størrelser? Begrunn svaret.
@@ -122,6 +123,7 @@ Prisen per sjokolade er $\frac{45}{3} = \frac{90}{6} = \frac{150}{10} = 15$ kron
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 24
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: proporsjonalitet, konstant-forhold
 
 #### a)
 En sjampo selges i flere størrelser. Flasken på 400 ml koster 76 kroner. Hva skulle en kanne på 1,5 liter og en reiseflaske på 150 ml kostet hvis pris og mengde var proporsjonale?
@@ -134,6 +136,10 @@ $$k = \frac{76}{400} = 0{,}19 \text{ kroner per ml}$$
 $$1500 \cdot 0{,}19 = 285 \qquad 150 \cdot 0{,}19 = 28{,}50$$
 Kannen skulle kostet 285 kroner, og reiseflasken 28,50 kroner.
 
+##### Svar
+[kanne 1,5 liter] tall: 285
+[reiseflaske 150 ml] tall: 28,5
+
 ### eksamen-3: Pris for ost
 - eksamen: 2P-Y vår 2026
 - dato: 2026-05-21
@@ -143,6 +149,7 @@ Kannen skulle kostet 285 kroner, og reiseflasken 28,50 kroner.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v26-LK20.pdf
 - side: 6
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: proporsjonalitet
 
 #### a)
 En butikk selger ost i ulike pakker. 1 kg ost koster 140 kroner. Hva skulle 1,2 kg og 350 g kostet hvis pris og vekt var proporsjonale?
@@ -154,9 +161,14 @@ Gjør gram om til kilogram, og gang med 140.
 $$1{,}2 \cdot 140 = 168 \qquad 0{,}35 \cdot 140 = 49$$
 1,2 kg skulle kostet 168 kroner, og 350 g skulle kostet 49 kroner.
 
+##### Svar
+[1,2 kg] tall: 168
+[350 g] tall: 49
+
 ## Øvingsoppgaver
 ### oving-1: Er tabellen proporsjonal?
 - nivå: lett
+- regel: konstant-forhold
 
 #### a)
 Avgjør om $x$ og $y$ er proporsjonale, og finn i så fall $k$.
@@ -171,3 +183,105 @@ Regn ut $\frac{y}{x}$ for hver kolonne.
 ##### Løsning
 $$\frac{7}{2} = 3{,}5 \qquad \frac{17{,}5}{5} = 3{,}5 \qquad \frac{28}{8} = 3{,}5$$
 Forholdet er konstant, så $x$ og $y$ er proporsjonale med $k = 3{,}5$, altså $y = 3{,}5x$.
+
+##### Svar
+[k] tall: 3,5
+
+## Flervalg
+### flervalg-1
+- regel: proporsjonalitet
+
+Epler koster 30 kroner per kilo. Hva koster $2{,}5$ kg epler?
+
+- [x] 75 kroner
+  Riktig. Prisen er $y = 30x$, så $y = 30 \cdot 2{,}5 = 75$.
+- [ ] 32,50 kroner
+  Du har lagt sammen $30 + 2{,}5$. Hvert kilo koster 30 kroner, så du ganger: $30 \cdot 2{,}5$.
+- [ ] 12 kroner
+  Du har delt 30 på $2{,}5$. Prisen per kilo skal ganges med antall kilo: $30 \cdot 2{,}5$.
+- [ ] 750 kroner
+  Kommaet har havnet feil. $30 \cdot 2{,}5 = 75$. Sjekk: $2{,}5$ kg bør koste litt under $3 \cdot 30 = 90$ kroner.
+
+### flervalg-2
+- regel: proporsjonalitet
+
+Hvilken av sammenhengene er proporsjonal?
+
+- [x] Prisen for $x$ liter bensin når literen koster 20 kroner
+  Riktig. $y = 20x$. Null liter koster null kroner, og dobbelt så mange liter koster dobbelt så mye.
+- [ ] Taxiprisen med 50 kroner i startavgift og 15 kroner per km
+  Startavgiften er et fast beløp. Da er $y = 15x + 50$, og 0 km koster 50 kroner, ikke 0.
+- [ ] Et treningskort som koster 300 kroner i måneden uansett hvor ofte du trener
+  Prisen endrer seg ikke med antall treninger. Dobbelt så mange treninger gir ikke dobbel pris.
+- [ ] Strøm med 40 kroner i fastledd per måned og 1 krone per kWh
+  Fastleddet er et fast beløp. Da er $y = x + 40$, og grafen går ikke gjennom $(0, 0)$.
+
+### flervalg-3
+- regel: konstant-forhold
+
+En bil kjører 180 km på 2 timer med jevn fart. Hva er proporsjonalitetskonstanten $k$ når $y$ er strekning og $x$ er tid?
+
+- [x] 90 km per time
+  Riktig. $k = \frac{y}{x} = \frac{180}{2} = 90$.
+- [ ] 360 km per time
+  Du har ganget strekning og tid. Fart er strekning delt på tid: $\frac{180}{2}$.
+- [ ] Omtrent $0{,}011$ km per time
+  Du har regnet $\frac{x}{y} = \frac{2}{180}$. Med $y$ som strekning er $k = \frac{y}{x} = \frac{180}{2}$.
+- [ ] 178 km per time
+  Du har trukket fra $180 - 2$. Forholdet finner du ved å dele: $\frac{180}{2} = 90$.
+
+### flervalg-4
+- regel: konstant-forhold
+
+Hvilken tabell viser to proporsjonale størrelser?
+
+- [x] $x$: 1, 2, 4 og $y$: 3, 6, 12
+  Riktig. $\frac{3}{1} = \frac{6}{2} = \frac{12}{4} = 3$. Forholdet er konstant, så $y = 3x$.
+- [ ] $x$: 1, 2, 4 og $y$: 3, 5, 9
+  Her er $\frac{3}{1} = 3$, men $\frac{5}{2} = 2{,}5$. At $y$ øker når $x$ øker, er ikke nok.
+- [ ] $x$: 1, 2, 4 og $y$: 3, 6, 10
+  De to første passer med $k = 3$, men $\frac{10}{4} = 2{,}5$. Sjekk alle parene.
+- [ ] $x$: 1, 2, 4 og $y$: 4, 8, 12
+  Her er $\frac{4}{1} = \frac{8}{2} = 4$, men $\frac{12}{4} = 3$. Forholdet må være likt for alle parene.
+
+### flervalg-5
+- regel: graf
+
+Hvilken graf viser at to størrelser er proporsjonale?
+
+- [x] En rett linje gjennom $(0, 0)$
+  Riktig. Grafen til $y = kx$ er rett, og $x = 0$ gir $y = 0$.
+- [ ] En rett linje gjennom $(0, 50)$
+  Linjen er rett, men den går ikke gjennom origo. Da er det et fast beløp i tillegg, $y = kx + 50$.
+- [ ] En kurve gjennom $(0, 0)$ som blir brattere og brattere
+  Grafen må være en rett linje. En kurve betyr at hver ny enhet ikke gir like mye.
+- [ ] En vannrett linje
+  En vannrett linje betyr at $y$ ikke endrer seg når $x$ endrer seg. Da er $y$ ikke proporsjonal med $x$.
+
+### flervalg-6
+- regel: graf, konstant-forhold
+
+Grafen til en proporsjonal sammenheng går gjennom $(0, 0)$ og $(4, 60)$. Hva er $k$?
+
+- [x] $15$
+  Riktig. $k = \frac{y}{x} = \frac{60}{4} = 15$. Stigningstallet er 15.
+- [ ] $240$
+  Du har ganget $4 \cdot 60$. Stigningstallet er $\frac{y}{x} = \frac{60}{4}$.
+- [ ] $64$
+  Du har lagt sammen koordinatene. Del $y$ på $x$: $\frac{60}{4} = 15$.
+- [ ] Omtrent $0{,}067$
+  Du har regnet $\frac{x}{y} = \frac{4}{60}$. Stigningstallet er $\frac{y}{x} = \frac{60}{4}$.
+
+### flervalg-7
+- regel: proporsjonalitet
+
+Kjøttdeig koster 120 kroner per kilo. Hva koster 400 g?
+
+- [x] 48 kroner
+  Riktig. $400\text{ g} = 0{,}4$ kg, og $0{,}4 \cdot 120 = 48$.
+- [ ] 48 000 kroner
+  Du har ganget med 400 uten å gjøre gram om til kilo. $400\text{ g} = 0{,}4$ kg.
+- [ ] $0{,}30$ kroner
+  Du har delt 120 på 400. Gjør om til kilo og gang: $0{,}4 \cdot 120$.
+- [ ] 520 kroner
+  Du har lagt sammen $400 + 120$. Pris per kilo ganger antall kilo: $0{,}4 \cdot 120$.

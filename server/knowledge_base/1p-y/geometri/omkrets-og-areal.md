@@ -91,6 +91,7 @@ Omkrets er lengden rundt en figur, og areal er hvor stor flate figuren dekker. D
 ## Øvingsoppgaver
 ### oving-1: Gulv og lister
 - nivå: lett
+- regel: rektangel
 
 #### a)
 Et rektangulært rom er 4,5 m langt og 3,2 m bredt. Hvor mange kvadratmeter gulv skal legges, og hvor mange meter list trengs rundt hele rommet?
@@ -102,8 +103,13 @@ Areal er lengde ganger bredde. Omkretsen er summen av alle sidene.
 $$A = 4{,}5 \cdot 3{,}2 = 14{,}4 \text{ m}^2$$
 $$O = 2 \cdot 4{,}5 + 2 \cdot 3{,}2 = 15{,}4 \text{ m}$$
 
+##### Svar
+[gulv (m²)] tall: 14,4
+[list (m)] tall: 15,4
+
 ### oving-2: Rundt bord
 - nivå: middels
+- regel: sirkel
 
 #### a)
 Et rundt bord har diameter 1,2 m. Hvor stort er arealet av bordplata, og hvor lang kantlist trengs rundt den?
@@ -113,3 +119,92 @@ Radius er halve diameteren.
 
 ##### Løsning
 $$r = 0{,}6 \qquad A = \pi \cdot 0{,}6^2 \approx 1{,}13 \text{ m}^2 \qquad O = 2 \pi \cdot 0{,}6 \approx 3{,}77 \text{ m}$$
+
+##### Svar
+[areal (m²)] tall: 1,13 ± 0,01
+[kantlist (m)] tall: 3,77 ± 0,01
+
+## Flervalg
+### flervalg-1
+- regel: rektangel
+
+En terrasse er 5 m lang og 3,5 m bred. Hvor stort er arealet?
+
+- [x] 17,5 m²
+  Riktig. $A = l \cdot b = 5 \cdot 3{,}5 = 17{,}5$ m².
+- [ ] 17 m²
+  Det er omkretsen, $2 \cdot 5 + 2 \cdot 3{,}5 = 17$ m. Arealet er lengde ganger bredde.
+- [ ] 8,5 m²
+  Du har lagt sammen lengden og bredden. Arealet er $5 \cdot 3{,}5$.
+- [ ] 35 m²
+  Du har ganget med 2. Arealet av et rektangel er bare $l \cdot b$.
+
+### flervalg-2
+- regel: rektangel
+
+Et rom er 4 m langt og 2,5 m bredt. Hvor mange meter list trengs rundt hele rommet?
+
+- [x] 13 m
+  Riktig. $O = 2 \cdot 4 + 2 \cdot 2{,}5 = 8 + 5 = 13$ m.
+- [ ] 10 m
+  Det er arealet, $4 \cdot 2{,}5 = 10$ m². Lista går rundt rommet, så du trenger omkretsen.
+- [ ] 6,5 m
+  Du har tatt med bare én lang og én kort side. Et rektangel har to av hver: $2l + 2b$.
+- [ ] 26 m
+  Du har doblet omkretsen. $2 \cdot 4 + 2 \cdot 2{,}5 = 13$ m tar allerede med alle fire sidene.
+
+### flervalg-3
+- regel: trekant
+
+Gavlen på en bod er en trekant med grunnlinje 6 m og høyde 2 m. De skrå sidene er omtrent 3,6 m. Hvor stort er arealet av gavlen?
+
+- [x] 6 m²
+  Riktig. $A = \frac{g \cdot h}{2} = \frac{6 \cdot 2}{2} = 6$ m².
+- [ ] 12 m²
+  Du har glemt å dele på 2. Trekanten er halvparten av et rektangel med samme grunnlinje og høyde.
+- [ ] 10,8 m²
+  Du har brukt den skrå siden som høyde. Høyden står vinkelrett på grunnlinjen og er 2 m.
+- [ ] 21,6 m²
+  Du har brukt den skrå siden som høyde og glemt å dele på 2. Riktig er $\frac{6 \cdot 2}{2}$.
+
+### flervalg-4
+- regel: trapes
+
+Endeveggen på et skur har form som et trapes. Den er 2,6 m høy på den ene siden og 1,8 m på den andre, og 4 m bred. Takkanten er 4,1 m på skrå. Hvor stort er arealet av veggen?
+
+- [x] 8,8 m²
+  Riktig. De parallelle sidene er 2,6 m og 1,8 m, og høyden mellom dem er 4 m: $\frac{(2{,}6 + 1{,}8) \cdot 4}{2} = 8{,}8$ m².
+- [ ] 17,6 m²
+  Du har glemt å dele på 2. Formelen tar gjennomsnittet av de parallelle sidene.
+- [ ] 9,02 m²
+  Du har brukt den skrå takkanten, 4,1 m, som høyde. Høyden er avstanden mellom de parallelle sidene, målt vinkelrett: 4 m.
+- [ ] 10,4 m²
+  Du har brukt bare den lengste siden, $2{,}6 \cdot 4$. Bruk gjennomsnittet av begge de parallelle sidene.
+
+### flervalg-5
+- regel: sirkel
+
+En rund bordplate har diameter 80 cm. Hvor stort er arealet, omtrent?
+
+- [x] 5027 cm²
+  Riktig. Radius er 40 cm: $A = \pi \cdot 40^2 \approx 5027$ cm².
+- [ ] 20 106 cm²
+  Du har brukt diameteren som radius. Da blir arealet fire ganger for stort. Radius er halve diameteren.
+- [ ] 251 cm²
+  Det er omkretsen, $2\pi \cdot 40 \approx 251$ cm. Arealet er $\pi r^2$.
+- [ ] 15 791 cm²
+  Du har regnet $(\pi \cdot 40)^2$. Bare radius skal opphøyes i andre: $\pi \cdot 40^2$.
+
+### flervalg-6
+- regel: sirkel
+
+Et rundt blomsterbed har radius 2,5 m. Hvor mange meter kantstein trengs rundt bedet, omtrent?
+
+- [x] 15,7 m
+  Riktig. $O = 2\pi r = 2\pi \cdot 2{,}5 \approx 15{,}7$ m.
+- [ ] 19,6 m
+  Det er arealet, $\pi \cdot 2{,}5^2 \approx 19{,}6$ m². Kantsteinen går rundt, så du trenger omkretsen.
+- [ ] 7,9 m
+  Du har glemt 2-tallet og regnet $\pi \cdot 2{,}5$. Omkretsen er $2\pi r$.
+- [ ] 31,4 m
+  Du har brukt diameteren, 5 m, som radius. Omkretsen er $2\pi \cdot 2{,}5$.

@@ -146,6 +146,7 @@ Når vi deler et polynom $P(x)$ på $x - a$, får vi en kvotient og en rest. Er 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: divisjon-med-rest, faktorsetningen
 
 #### a)
 Jonas påstår at to ulike polynomdivisjoner begge viser at
@@ -162,9 +163,13 @@ Divisjon på $2x^2 + 5x + 2$ gir på samme måte kvotienten $x - 3$ og rest 0.
 
 Når divisjonen går opp med rest 0, er $P(x) = \text{divisor} \cdot \text{kvotient}$. Begge divisjonene gir derfor $2x^3 - x^2 - 13x - 6 = (2x^2 + 5x + 2)(x - 3)$.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-1: Divisjon som går opp
 - nivå: lett
+- regel: divisjon-med-rest
 
 #### a)
 Utfør polynomdivisjonen $$(x^3 + x^2 - 10x + 8) : (x - 1)$$
@@ -176,8 +181,12 @@ Start med $x^3 : x = x^2$. Multipliser $x^2$ med $x - 1$ og trekk fra.
 $$(x^3 + x^2 - 10x + 8) : (x - 1) = x^2 + 2x - 8$$
 Kontroll: $(x - 1)(x^2 + 2x - 8) = x^3 + 2x^2 - 8x - x^2 - 2x + 8 = x^3 + x^2 - 10x + 8$.
 
+##### Svar
+uttrykk: x^2 + 2x - 8
+
 ### oving-2: Divisjon med rest
 - nivå: middels
+- regel: divisjon-med-rest, restsetningen, omskriving-av-en-brok
 
 #### a)
 Utfør divisjonen $(2x^3 + x^2 - 4x + 5) : (x + 2)$, og skriv svaret på formen $Q(x) + \frac{R}{x + 2}$.
@@ -188,3 +197,91 @@ Kontroller resten med restsetningen: regn ut $P(-2)$.
 ##### Løsning
 $$(2x^3 + x^2 - 4x + 5) : (x + 2) = 2x^2 - 3x + 2 + \frac{1}{x + 2}$$
 Restsetningen: $P(-2) = -16 + 4 + 8 + 5 = 1$, som stemmer med resten.
+
+##### Svar
+uttrykk: 2x^2 - 3x + 2 + 1/(x + 2)
+
+## Flervalg
+### flervalg-1
+- regel: restsetningen
+
+Hva er resten når $P(x) = 2x^3 - x^2 + 3x - 4$ deles på $x + 1$?
+
+- [x] $-10$
+  Riktig. $x + 1 = x - (-1)$, så resten er $P(-1) = -2 - 1 - 3 - 4 = -10$.
+- [ ] $0$
+  Du har regnet ut $P(1) = 2 - 1 + 3 - 4 = 0$. Ved divisjon med $x + 1$ setter du inn $x = -1$.
+- [ ] $-4$
+  $-4$ er konstantleddet. Resten er $P(-1)$, og da bidrar alle leddene.
+- [ ] $-8$
+  Du har regnet $(-1)^2 = -1$. Men $(-1)^2 = 1$, så $-(-1)^2 = -1$, og $P(-1) = -2 - 1 - 3 - 4 = -10$.
+
+### flervalg-2
+- regel: faktorsetningen
+
+Bestem $k$ slik at $x + 2$ er en faktor i $P(x) = x^3 + kx^2 - 4$.
+
+- [x] $k = 3$
+  Riktig. Faktoren $x + 2$ gir $P(-2) = 0$: $-8 + 4k - 4 = 0$, så $4k = 12$ og $k = 3$.
+- [ ] $k = -1$
+  Du har satt inn $x = 2$: $8 + 4k - 4 = 0$. Faktoren $x + 2$ er null for $x = -2$.
+- [ ] $k = -3$
+  Du har regnet $(-2)^2 = -4$. Men $(-2)^2 = 4$, så leddet blir $4k$.
+- [ ] $k = 1$
+  Du har mistet minustegnet foran 4: $-8 + 4k + 4 = 0$. Riktig er $-8 + 4k - 4 = 0$.
+
+### flervalg-3
+- regel: divisjon-med-rest
+
+Utfør divisjonen $(x^2 + 5x + 9) : (x + 2)$. Hva er kvotienten $Q(x)$ og resten $R$?
+
+- [x] $Q(x) = x + 3$ og $R = 3$
+  Riktig. $x^2 + 5x - (x^2 + 2x) = 3x$, og $3x + 9 - (3x + 6) = 3$. Kontroll: $(x + 2)(x + 3) + 3 = x^2 + 5x + 9$.
+- [ ] $Q(x) = x + 7$ og $R = -5$
+  Du har glemt å bytte fortegn når du trakk fra $x^2 + 2x$. $5x - 2x = 3x$, ikke $7x$.
+- [ ] $Q(x) = x + 3$ og $R = 0$
+  Divisjonen går ikke opp. Restsetningen gir $P(-2) = 4 - 10 + 9 = 3$.
+- [ ] $Q(x) = x + 3$ og $R = -3$
+  Du har trukket fra i feil rekkefølge. Det er $9 - 6 = 3$ som blir igjen.
+
+### flervalg-4
+- regel: divisjon-med-rest
+
+Utfør divisjonen $(x^3 - 5x + 3) : (x - 1)$.
+
+- [x] $Q(x) = x^2 + x - 4$ og $R = -1$
+  Riktig. Skriv $x^3 + 0x^2 - 5x + 3$. Kontroll: $(x - 1)(x^2 + x - 4) - 1 = x^3 - 5x + 3$, og $P(1) = 1 - 5 + 3 = -1$.
+- [ ] $Q(x) = x^2 - 4$ og $R = -1$
+  Du har trukket $-x^2$ fra $-5x$ fordi $x^2$-kolonnen mangler. Skriv $0x^2$, så blir $0x^2 - (-x^2) = x^2$, og neste ledd i kvotienten er $x$.
+- [ ] $Q(x) = x^2 - x - 4$ og $R = 7$
+  Det er divisjonen med $x + 1$. Med $x - 1$ er resten $P(1) = -1$.
+- [ ] $Q(x) = x^2 + x - 4$ og $R = 0$
+  Kvotienten er riktig, men divisjonen går ikke opp. $P(1) = -1$, så resten er $-1$.
+
+### flervalg-5
+- regel: omskriving-av-en-brok
+
+Skriv $\frac{x^2 - x + 4}{x - 2}$ på formen $Q(x) + \frac{R}{x - 2}$.
+
+- [x] $x + 1 + \frac{6}{x - 2}$
+  Riktig. $x^2 - x + 4 = (x - 2)(x + 1) + 6$. Del begge sider på $x - 2$.
+- [ ] $x + 1 + 6$
+  Resten må også deles på divisoren. Riktig er $+\frac{6}{x - 2}$.
+- [ ] $x - 3 - \frac{2}{x - 2}$
+  Fortegnsfeil i første subtraksjon. $-x - (-2x) = x$, ikke $-3x$.
+- [ ] $x + 1$
+  Du har glemt resten. $(x - 2)(x + 1) = x^2 - x - 2$, så det mangler $6$.
+
+### flervalg-6
+- regel: restsetningen, faktorsetningen
+
+Går divisjonen $(x^3 - 3x^2 + 4) : (x - 2)$ opp?
+
+- [x] Ja, resten er 0.
+  Riktig. $P(2) = 8 - 12 + 4 = 0$, så $x - 2$ er en faktor.
+- [ ] Nei, resten er $-16$.
+  Du har satt inn $x = -2$. Ved divisjon med $x - 2$ er resten $P(2)$.
+- [ ] Nei, resten er 4.
+  4 er konstantleddet. Resten er $P(2) = 0$.
+- [ ] Det kan vi ikke vite uten å dividere.
+  Restsetningen gir resten direkte: $R = P(2) = 0$.

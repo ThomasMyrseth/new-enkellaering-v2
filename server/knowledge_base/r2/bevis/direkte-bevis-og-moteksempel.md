@@ -107,6 +107,7 @@ Et direkte bevis starter med det som er gitt og kommer fram til påstanden med g
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: nyttig-regel-for-vektorer, direkte-bevis
 
 #### a)
 **Påstand:** Dersom $|\vec{p}| = |\vec{q}|$, er $\vec{p} + \vec{q}$ ortogonal på $\vec{p} - \vec{q}$.
@@ -134,6 +135,7 @@ Når $|\vec{p}| = |\vec{q}|$, er dette $0$. Skalarproduktet er null, så vektore
 ## Øvingsoppgaver
 ### oving-3: Sum av to oddetall
 - nivå: lett
+- regel: direkte-bevis
 
 #### a)
 Bevis at summen av to oddetall alltid er et partall.
@@ -147,6 +149,7 @@ Summen er 2 ganger et heltall, altså et partall.
 
 ### oving-4: Finn et moteksempel
 - nivå: middels
+- regel: moteksempel
 
 #### a)
 **Påstand:** $n^2 + n + 41$ er et primtall for alle naturlige tall $n$. Vis at påstanden er usann.
@@ -158,3 +161,88 @@ Prøv en $n$ som gjør at alle leddene har en felles faktor 41.
 For $n = 40$ er
 $$40^2 + 40 + 41 = 40(40 + 1) + 41 = 41 \cdot 40 + 41 = 41^2 = 1681$$
 1681 er delelig med 41, så det er ikke et primtall. Ett moteksempel er nok: påstanden er usann.
+
+## Flervalg
+### flervalg-1
+- regel: direkte-bevis
+
+Hvilket av disse er et gyldig bevis for at produktet av to oddetall er et oddetall?
+
+- [x] $(2m + 1)(2n + 1) = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1$, der $m$ og $n$ er heltall.
+  Riktig. Produktet er 2 ganger et heltall pluss 1, altså et oddetall. Beviset gjelder for alle par av oddetall.
+- [ ] $3 \cdot 5 = 15$ og $7 \cdot 9 = 63$, og begge er oddetall.
+  Eksempler er ikke et bevis. De viser bare at påstanden stemmer i to tilfeller.
+- [ ] $(2m + 1)(2m + 1) = 4m^2 + 4m + 1 = 2(2m^2 + 2m) + 1$
+  Du har brukt samme bokstav for begge tallene. Da har du bare bevist påstanden for et oddetall ganget med seg selv.
+- [ ] Anta at $(2m + 1)(2n + 1)$ er et oddetall. Da er det lik $2k + 1$, og påstanden stemmer.
+  Du har antatt det du skal bevise. Et direkte bevis starter med antakelsen og regner seg fram til påstanden.
+
+### flervalg-2
+- regel: direkte-bevis
+
+Hvordan skriver du et vilkårlig partall og et vilkårlig oddetall i et bevis?
+
+- [x] $2m$ og $2n + 1$, der $m$ og $n$ er heltall.
+  Riktig. Med to ulike bokstaver kan tallene være hvilke som helst partall og oddetall.
+- [ ] $2$ og $3$
+  Det er konkrete tall. Et bevis med konkrete tall gjelder bare for de tallene.
+- [ ] $2m$ og $2m + 1$, der $m$ er et heltall.
+  Med samme bokstav er oddetallet alltid tallet rett etter partallet. Da har du ikke dekket alle tilfeller.
+- [ ] $m$ og $m + 1$, der $m$ er et heltall.
+  $m$ er ikke nødvendigvis et partall. Et partall må ha faktoren 2: $2m$.
+
+### flervalg-3
+- regel: moteksempel
+
+**Påstand:** Dersom $a^2 > b^2$, er $a > b$. Hvilket valg er et moteksempel?
+
+- [x] $a = -3$ og $b = 1$
+  Riktig. $a^2 = 9 > 1 = b^2$, så antakelsen er oppfylt. Men $-3 < 1$, så konklusjonen feiler.
+- [ ] $a = 3$ og $b = 1$
+  Her stemmer påstanden: $9 > 1$ og $3 > 1$. Et moteksempel må gjøre konklusjonen usann.
+- [ ] $a = 1$ og $b = -3$
+  Antakelsen er ikke oppfylt, fordi $1 > 9$ er usant. Et moteksempel må oppfylle «dersom»-delen.
+- [ ] $a = 2$ og $b = 2$
+  Antakelsen er ikke oppfylt, fordi $4 > 4$ er usant.
+
+### flervalg-4
+- regel: moteksempel
+
+**Påstand:** $2^n + 1$ er et primtall for alle naturlige tall $n$. Hvilken $n$ gir et moteksempel?
+
+- [x] $n = 3$
+  Riktig. $2^3 + 1 = 9 = 3 \cdot 3$, som ikke er et primtall. Ett moteksempel er nok.
+- [ ] $n = 1$
+  $2^1 + 1 = 3$ er et primtall. Her stemmer påstanden.
+- [ ] $n = 2$
+  $2^2 + 1 = 5$ er et primtall. Her stemmer påstanden.
+- [ ] $n = 4$
+  $2^4 + 1 = 17$ er et primtall. Her stemmer påstanden.
+
+### flervalg-5
+- regel: nyttig-regel-for-vektorer
+
+$\vec{p} = [2, 1, 2]$ og $\vec{q} = [1, 0, 1]$. Hva er $(\vec{p} + \vec{q}) \cdot (\vec{p} - \vec{q})$?
+
+- [x] $7$
+  Riktig. $|\vec{p}|^2 - |\vec{q}|^2 = 9 - 2 = 7$. Kontroll: $[3, 1, 3] \cdot [1, 1, 1] = 7$.
+- [ ] $11$
+  Du har lagt sammen kvadratene. Regelen er $|\vec{p}|^2 - |\vec{q}|^2$, med minus.
+- [ ] $3 - \sqrt{2}$
+  Du har brukt lengdene uten å kvadrere dem. Regelen gir $|\vec{p}|^2 - |\vec{q}|^2$.
+- [ ] $19$
+  Det er $(\vec{p} + \vec{q}) \cdot (\vec{p} + \vec{q})$. Med $\vec{p} - \vec{q}$ i den andre parentesen faller kryssleddene bort.
+
+### flervalg-6
+- regel: nyttig-regel-for-vektorer
+
+$|\vec{p}| = 4$ og $|\vec{q}| = 3$. Hva er $(\vec{p} + \vec{q}) \cdot (\vec{p} - \vec{q})$?
+
+- [x] $7$
+  Riktig. $|\vec{p}|^2 - |\vec{q}|^2 = 16 - 9 = 7$.
+- [ ] $1$
+  Du har trukket fra lengdene uten å kvadrere. Regelen er $|\vec{p}|^2 - |\vec{q}|^2$.
+- [ ] $25$
+  Du har lagt sammen kvadratene. Kryssleddene faller bort, og det står minus foran $|\vec{q}|^2$.
+- [ ] $0$
+  Skalarproduktet er bare 0 når $|\vec{p}| = |\vec{q}|$. Her er lengdene ulike.

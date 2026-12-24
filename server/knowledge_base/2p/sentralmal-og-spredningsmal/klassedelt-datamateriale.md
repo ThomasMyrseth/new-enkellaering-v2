@@ -121,6 +121,7 @@ Når data er gruppert i klasser, kjenner vi ikke de enkelte verdiene. Vi kan lik
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: klassemidtpunkt, gjennomsnitt, median
 
 #### a)
 Tabellen viser alderen til de 100 medlemmene i et kor.
@@ -151,6 +152,7 @@ Antakelsen er at alderen er jevnt fordelt innenfor hver klasse.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V23_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2023_V%C3%A5r_L%C3%98SNING
+- regel: klassemidtpunkt, gjennomsnitt, median
 
 #### a)
 Tabellen viser årslønnen til de 100 ansatte i en bedrift, i tusen kroner.
@@ -175,6 +177,10 @@ Ansatt nummer 50 er den 40. av de 45 i klassen $[400, 500)$:
 $$400 + \frac{40}{45} \cdot 100 \approx 489$$
 Gjennomsnittet er omtrent 542 500 kroner, og medianen er omtrent 489 000 kroner.
 
+##### Svar
+[gjennomsnitt (tusen kr)] tall: 542,5
+[median (tusen kr)] tall: 489 ± 1
+
 #### b)
 Hvilket sentralmål beskriver lønnsnivået best? Argumenter.
 
@@ -187,6 +193,7 @@ Medianen beskriver lønnsnivået best. De fem lønnene i den øverste klassen tr
 ## Øvingsoppgaver
 ### oving-4: Skjermtid i en klasse
 - nivå: vanskelig
+- regel: klassemidtpunkt, gjennomsnitt, median
 
 #### a)
 Tabellen viser hvor mange timer 25 elever brukte på skjerm en lørdag.
@@ -208,3 +215,118 @@ $$\bar{x} \approx \frac{1 \cdot 4 + 3 \cdot 9 + 5 \cdot 8 + 8 \cdot 4}{25} = \fr
 De 4 første er under 2 timer, og de 13 første er under 4 timer. Elev nummer 13 er altså den siste i klassen $[2, 4)$, så medianen er omtrent 4 timer.
 
 Gjennomsnittet er omtrent 4,1 timer, og medianen er omtrent 4 timer.
+
+##### Svar
+[gjennomsnitt (timer)] tall: 4,12 ± 0,05
+[median (timer)] tall: 4 ± 0,15
+
+## Flervalg
+### flervalg-1
+- regel: klassemidtpunkt
+
+Hva er klassemidtpunktet i klassen $[30, 50\rangle$?
+
+- [x] 40
+  Riktig. $m = \frac{30 + 50}{2} = 40$.
+- [ ] 35
+  Du har antatt at klassen er 10 bred. Klassen $[30, 50\rangle$ er 20 bred, så midtpunktet er $\frac{30 + 50}{2}$.
+- [ ] 30
+  30 er den nedre grensen. Midtpunktet ligger midt mellom grensene.
+- [ ] 20
+  20 er klassebredden, $50 - 30$. Midtpunktet er $\frac{a + b}{2}$.
+
+### flervalg-2
+- regel: gjennomsnitt, klassemidtpunkt
+
+Tabellen viser reisetiden til skolen for 20 elever.
+
+| Minutter | Antall |
+|---|---|
+| $[0, 10\rangle$ | 6 |
+| $[10, 20\rangle$ | 10 |
+| $[20, 40\rangle$ | 4 |
+
+Omtrent hvor lang er den gjennomsnittlige reisetiden?
+
+- [x] 15 minutter
+  Riktig. $\bar{x} \approx \frac{5 \cdot 6 + 15 \cdot 10 + 30 \cdot 4}{20} = \frac{300}{20} = 15$.
+- [ ] 100 minutter
+  Du har delt på antall klasser, 3. Del på antall elever, 20.
+- [ ] 9 minutter
+  Du har brukt de nedre grensene i stedet for midtpunktene. Hver klasse representeres av midtpunktet.
+- [ ] 300 minutter
+  300 er summen av $m \cdot f$. Du må dele på antall elever, 20.
+
+### flervalg-3
+- regel: gjennomsnitt, klassemidtpunkt
+
+Tabellen viser alderen til de 100 medlemmene i et kor.
+
+| Alder | Antall |
+|---|---|
+| $[10, 20\rangle$ | 30 |
+| $[20, 30\rangle$ | 40 |
+| $[30, 50\rangle$ | 20 |
+| $[50, 70\rangle$ | 10 |
+
+Omtrent hva er gjennomsnittsalderen?
+
+- [x] $28{,}5$ år
+  Riktig. Midtpunktene er 15, 25, 40 og 60: $\frac{15 \cdot 30 + 25 \cdot 40 + 40 \cdot 20 + 60 \cdot 10}{100} = \frac{2850}{100} = 28{,}5$.
+- [ ] 27 år
+  Du har brukt midtpunktene 35 og 55 for de to siste klassene, som om alle klassene var 10 brede. Riktige midtpunkter er 40 og 60.
+- [ ] 22 år
+  Du har brukt de nedre grensene. Hver klasse representeres av midtpunktet.
+- [ ] $712{,}5$ år
+  Du har delt på antall klasser, 4. Del på antall medlemmer, 100.
+
+### flervalg-4
+- regel: median
+
+Reisetiden for 20 elever: 6 elever i $[0, 10\rangle$, 10 elever i $[10, 20\rangle$ og 4 elever i $[20, 40\rangle$ minutter. Omtrent hva er medianen?
+
+- [x] 14 minutter
+  Riktig. $\frac{n}{2} = 10$. De kumulative frekvensene er 6, 16 og 20, så medianen ligger i $[10, 20\rangle$. Du må 4 av 10 elever inn i klassen: $10 + \frac{4}{10} \cdot 10 = 14$.
+- [ ] 15 minutter
+  15 er midtpunktet i medianklassen. Regn lineært inne i klassen for å finne medianen.
+- [ ] 10 minutter
+  10 er den nedre grensen i medianklassen. Du må også gå 4 av de 10 elevene inn i klassen.
+- [ ] 16 minutter
+  16 er den kumulative frekvensen etter klassen $[10, 20\rangle$. Det er et antall elever, ikke en tid.
+
+### flervalg-5
+- regel: median
+
+Tabellen viser hvor lang tid 20 personer brukte på en løype.
+
+| Minutter | Antall |
+|---|---|
+| $[0, 10\rangle$ | 3 |
+| $[10, 20\rangle$ | 5 |
+| $[20, 40\rangle$ | 8 |
+| $[40, 60\rangle$ | 4 |
+
+Omtrent hva er medianen?
+
+- [x] 25 minutter
+  Riktig. De kumulative frekvensene er 3, 8, 16 og 20. Person nummer 10 er i $[20, 40\rangle$, 2 av 8 inn i klassen: $20 + \frac{2}{8} \cdot 20 = 25$.
+- [ ] 30 minutter
+  30 er midtpunktet i medianklassen. Regn lineært inne i klassen.
+- [ ] $22{,}5$ minutter
+  Du har brukt klassebredden 10. Klassen $[20, 40\rangle$ er 20 bred: $20 + \frac{2}{8} \cdot 20$.
+- [ ] 16 minutter
+  16 er den kumulative frekvensen etter medianklassen. Det er et antall personer, ikke en tid.
+
+### flervalg-6
+- regel: klassemidtpunkt, gjennomsnitt
+
+Hvilken antakelse gjør du når du anslår gjennomsnittet ut fra en klassedelt tabell?
+
+- [x] At verdiene er jevnt fordelt innenfor hver klasse
+  Riktig. Da kan midtpunktet representere alle verdiene i klassen.
+- [ ] At alle i en klasse har verdien til den nedre grensen
+  Da blir anslaget for lavt. Med jevn fordeling bruker du midtpunktet.
+- [ ] At alle klassene er like brede
+  Klassene kan ha ulik bredde. Du regner ut midtpunktet for hver klasse for seg.
+- [ ] At det er like mange observasjoner i hver klasse
+  Antallet i hver klasse står i tabellen og brukes som frekvensen $f_i$. Det trenger du ikke anta.

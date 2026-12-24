@@ -120,6 +120,7 @@ En modell er en forenkling av virkeligheten. Den gjelder ofte bare for noen verd
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del2.pdf
 - side: 7
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_26
+- regel: definisjonsomrade
 
 #### a)
 Elevrådet arrangerer en konsert for å tjene penger til en skoletur. De bruker modellen
@@ -132,6 +133,9 @@ Regn ut $O(180)$.
 ##### Løsning
 $$O(180) = 150 \cdot 180 - 18\,000 = 27\,000 - 18\,000 = 9000$$
 Overskuddet blir 9 000 kroner.
+
+##### Svar
+[overskudd (kr)] tall: 9000
 
 #### b)
 Det viser seg at lokalet bare har plass til 160 personer, og elevrådet trenger et overskudd på minst 15 000 kroner.
@@ -163,6 +167,7 @@ Begge forslagene gir nok overskudd bare hvis nesten alle billettene blir solgt. 
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 21
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_25
+- regel: avvik-mellom-data-og-modell, ekstrapolering
 
 #### a)
 Et skolekorps hadde 64 medlemmer i 2021, 58 i 2022, 53 i 2023 og 46 i 2024. Kari lager modellen
@@ -190,6 +195,7 @@ Modellen gir null medlemmer rundt 2032. Det er langt utenfor de fire årene med 
 ## Øvingsoppgaver
 ### oving-3: Velg definisjonsområde
 - nivå: middels
+- regel: definisjonsomrade
 
 #### a)
 Et basseng med 45 000 liter vann tømmes med 1 500 liter per minutt. Lag en modell for vannmengden $V(t)$ etter $t$ minutter, og bestem et passende definisjonsområde.
@@ -202,8 +208,13 @@ $$V(t) = 45\,000 - 1500t$$
 $$45\,000 - 1500t = 0 \quad\Rightarrow\quad t = 30$$
 Definisjonsområdet er $0 \leq t \leq 30$. Etter 30 minutter er bassenget tomt, og modellen ville gitt negative verdier.
 
+##### Svar
+[V(t)] uttrykk: 45000 - 1500t
+[tomt etter (minutter)] tall: 30
+
 ### oving-4: Følgere på nett
 - nivå: vanskelig
+- regel: ekstrapolering
 
 #### a)
 En ny konto på sosiale medier hadde 200 følgere i uke 0, 260 i uke 1, 338 i uke 2 og 439 i uke 3. Vis at en eksponentiell modell passer, og lag modellen.
@@ -216,6 +227,9 @@ $$\frac{260}{200} = 1{,}3, \qquad \frac{338}{260} = 1{,}3, \qquad \frac{439}{338
 Antallet ganges med omtrent 1,3 hver uke, så en eksponentiell modell passer:
 $$F(x) = 200 \cdot 1{,}3^x$$
 
+##### Svar
+uttrykk: 200 * 1,3^x
+
 #### b)
 Hva sier modellen om antall følgere etter 20 uker? Vurder om modellen er gyldig så langt fram.
 
@@ -225,3 +239,105 @@ Regn ut $F(20)$, og tenk på hvor mange som kan være interessert i kontoen.
 ##### Løsning
 $$F(20) = 200 \cdot 1{,}3^{20} \approx 38\,000$$
 Modellen bygger på bare fire uker med data. Vekst på 30 % hver uke kan ikke fortsette lenge, fordi antallet mulige følgere er begrenset og interessen ofte avtar. Modellen er neppe gyldig så langt fram, og svaret bør bare brukes som et grovt anslag.
+
+##### Svar
+[følgere etter 20 uker] tall: 38000 ± 100
+
+## Flervalg
+### flervalg-1
+- regel: definisjonsomrade
+
+En kinosal har $150$ seter, og en billett koster $120$ kr. Inntekten er $I(x) = 120x$ når $x$ billetter blir solgt. Hvilket definisjonsområde passer?
+
+- [x] $[0,\ 150]$
+  Riktig. Kinoen kan selge fra $0$ billetter og opp til antall seter.
+- [ ] $[0,\ 120]$
+  $120$ er billettprisen. Grensen for $x$ er antall seter, $150$.
+- [ ] $[0,\ 18\,000]$
+  $18\,000$ kr er den største inntekten, altså en $I$-verdi. Definisjonsområdet gjelder $x$, antall billetter.
+- [ ] Alle tall
+  Modellen gir ikke mening for negative $x$ eller for flere billetter enn det er seter.
+
+### flervalg-2
+- regel: definisjonsomrade
+
+En mobil har $B(t) = 100 - 8t$ prosent strøm igjen etter $t$ timer. Modellen gjelder til batteriet er tomt. Hva er den største $t$ i definisjonsområdet?
+
+- [x] $t = 12{,}5$
+  Riktig. $100 - 8t = 0$ gir $t = \frac{100}{8} = 12{,}5$. Etter det ville modellen gitt negativ strøm.
+- [ ] $t = 8$
+  $8$ er hvor mange prosentpoeng batteriet taper per time. Finn når $B(t) = 0$.
+- [ ] $t = 100$
+  $100$ er startverdien i prosent. Med $t = 100$ gir modellen $-700$ prosent, som er umulig.
+- [ ] $t = 0{,}08$
+  Du har regnet $\frac{8}{100}$. Løs $100 - 8t = 0$, som gir $t = \frac{100}{8}$.
+
+### flervalg-3
+- regel: definisjonsomrade
+
+En modell bygger på data fra 2016 til 2024, og $x$ er antall år etter 2016. Hvilket definisjonsområde passer med dataene?
+
+- [x] $[0,\ 8]$
+  Riktig. 2016 gir $x = 0$, og 2024 gir $x = 2024 - 2016 = 8$.
+- [ ] $[0,\ 9]$
+  Du har telt antall år med data, som er $9$. Men $x$ er antall år etter 2016, så 2024 gir $x = 8$.
+- [ ] $[2016,\ 2024]$
+  Det er årstallene. $x$ er antall år etter 2016, så den starter på $0$.
+- [ ] $[1,\ 8]$
+  2016 er selve startåret, og da er $x = 0$.
+
+### flervalg-4
+- regel: ekstrapolering
+
+Modellen $H(x) = 6x + 115$ gir høyden i cm til et barn $x$ år etter fylte $6$ år. Den bygger på målinger fra $6$ til $10$ år, altså $0 \le x \le 4$. Hvilken utregning er en ekstrapolering?
+
+- [x] $H(30)$
+  Riktig. $x = 30$ ligger langt utenfor dataene. Modellen gir $295$ cm, som er urimelig, fordi mennesker slutter å vokse.
+- [ ] $H(2)$
+  $x = 2$ ligger innenfor dataene, mellom $0$ og $4$. Det er ikke ekstrapolering.
+- [ ] $H(4)$
+  $x = 4$ er den siste målingen. Å ekstrapolere er å gå utenfor dataene, altså $x > 4$.
+- [ ] $H(0)$
+  $x = 0$ er den første målingen og ligger innenfor dataene.
+
+### flervalg-5
+- regel: ekstrapolering
+
+En skole har $E(x) = -15x + 300$ elever $x$ år fra nå, ifølge en modell laget av data fra de siste fire årene. Når gir modellen $0$ elever?
+
+- [x] Om $20$ år
+  Riktig. $-15x + 300 = 0$ gir $x = 20$. Det er langt utenfor dataene, så svaret er bare et usikkert anslag. Nedgangen kan flate ut.
+- [ ] Om $285$ år
+  Du har regnet $300 - 15$. Det er antall elever etter ett år. Løs $-15x + 300 = 0$.
+- [ ] Om $4500$ år
+  Du har ganget $300$ med $15$. Løs likningen: $15x = 300$ gir $x = 20$.
+- [ ] Om $0{,}05$ år
+  Du har regnet $\frac{15}{300}$. Det er $300$ som skal deles på $15$.
+
+### flervalg-6
+- regel: avvik-mellom-data-og-modell
+
+Modellen $S(t) = 8t - 120$ gir antall solgte is en dag med $t$ grader. En dag med $22$ grader solgte kiosken $51$ is. Hva er avviket?
+
+- [x] $-5$
+  Riktig. $S(22) = 176 - 120 = 56$. Avviket er målt verdi minus modellverdi: $51 - 56 = -5$. Modellen ga litt for høy verdi.
+- [ ] $5$
+  Du har trukket fra i feil rekkefølge: $56 - 51$. Avvik er målt verdi minus modellverdi.
+- [ ] $-125$
+  Du har glemt $-120$ i modellen og brukt $8 \cdot 22 = 176$. Modellverdien er $176 - 120 = 56$.
+- [ ] $107$
+  Du har lagt sammen målt verdi og modellverdi. Avviket er differansen: $51 - 56$.
+
+### flervalg-7
+- regel: avvik-mellom-data-og-modell
+
+Avvikene mellom data og en lineær modell er $0, 0, 4, 13$ og $27$. Hva tyder det på?
+
+- [x] Avvikene er systematiske, så modellen bør endres
+  Riktig. Avvikene har samme fortegn og vokser jevnt. Det tyder på feil type modell, for eksempel at en eksponentiell modell passer bedre.
+- [ ] Modellen passer perfekt
+  En perfekt modell ville gitt avvik nær $0$ hele veien. Her blir avvikene større og større.
+- [ ] Avvikene er små og tilfeldige
+  Tilfeldige avvik skifter fortegn og varierer uten mønster. Disse vokser jevnt.
+- [ ] Modellen gir for høye verdier
+  Positivt avvik betyr at målt verdi er større enn modellverdien. Modellen gir altså for lave verdier.

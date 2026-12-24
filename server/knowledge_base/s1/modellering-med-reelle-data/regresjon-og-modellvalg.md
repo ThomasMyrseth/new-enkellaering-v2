@@ -121,6 +121,7 @@ Regresjon gir den funksjonen av valgt type som passer best til dataene. Valget a
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V23_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/S1_2023_V%C3%A5r_LK20_L%C3%98SNING
+- regel: gjennomsnittlig-arlig-vekstfaktor, eksponentiell-modell
 
 #### a)
 Tabellen viser månedsleia for en hybel noen år.
@@ -137,6 +138,9 @@ Det er 12 år. Bruk $b = \left(\frac{6050}{4200}\right)^{\frac{1}{12}}$.
 ##### Løsning
 $$b = \left(\frac{6050}{4200}\right)^{\frac{1}{12}} \approx 1{,}0309$$
 Leia har i gjennomsnitt økt med omtrent 3,1 % per år.
+
+##### Svar
+tall: 3,1 ± 0,05
 
 #### b)
 Bruk tabellen til å lage en eksponentiell modell $g$ for leia $x$ år etter 2012.
@@ -158,9 +162,13 @@ Fra 2024 til 2030 er det 6 år. Løs $6050 \cdot b^6 = 6800$.
 $$b = \left(\frac{6800}{6050}\right)^{\frac{1}{6}} \approx 1{,}0197$$
 Leia kan øke med høyst omtrent 2,0 % per år.
 
+##### Svar
+tall: 2,0 ± 0,05
+
 ## Øvingsoppgaver
 ### oving-1: Tolk en modell med nedgang
 - nivå: lett
+- regel: eksponentiell-modell
 
 #### a)
 Antall abonnenter på et ukeblad er $N(t) = 1200 \cdot 0{,}92^t$, der $t$ er år etter 2020. Hva betyr tallene 1200 og 0,92? Hvor mange abonnenter er det i 2025 ifølge modellen?
@@ -172,8 +180,13 @@ $N(0)$ er startverdien. En vekstfaktor under 1 betyr nedgang.
 1200 er antall abonnenter i 2020. Vekstfaktoren 0,92 betyr at antallet synker med 8 % per år.
 $$N(5) = 1200 \cdot 0{,}92^5 \approx 791$$
 
+##### Svar
+[Nedgang per år (%)] tall: 8
+[Abonnenter i 2025] tall: 791 ± 1
+
 ### oving-2: Lineær eller eksponentiell prognose
 - nivå: middels
+- regel: lineaer-modell, eksponentiell-modell
 
 #### a)
 En kommune har 3000 innbyggere over 80 år. Én prognose sier at tallet øker med 150 per år, en annen at det øker med 5 % per år. Sammenlign prognosene om 10 år, og forklar hvorfor de spriker mer jo lenger fram vi ser.
@@ -184,3 +197,92 @@ Lineær modell: $3000 + 150t$. Eksponentiell modell: $3000 \cdot 1{,}05^t$.
 ##### Løsning
 $$3000 + 150 \cdot 10 = 4500, \qquad 3000 \cdot 1{,}05^{10} \approx 4887$$
 Det første året gir begge en økning på 150. Den eksponentielle modellen øker med 5 % av et stadig større tall, så økningen per år vokser, mens den lineære holder seg på 150.
+
+##### Svar
+[Lineær prognose] tall: 4500
+[Eksponentiell prognose] tall: 4887 ± 1
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-modell
+
+Antall elever på en skole er $f(x) = 15x + 320$, der $x$ er år etter 2020. Hva betyr tallet 15?
+
+- [x] Antallet øker med 15 elever per år.
+  Riktig. I en lineær modell er $a$ den faste økningen per år.
+- [ ] Antallet øker med 15 % per år.
+  $a = 15$ er en fast økning i antall, ikke en prosent. Fast prosentvis økning gir en eksponentiell modell.
+- [ ] Skolen hadde 15 elever i 2020.
+  Antallet i 2020 er $f(0) = 320$. Det er konstantleddet $b$.
+- [ ] Skolen får 320 elever etter 15 år.
+  15 er ikke et antall år. $f(15) = 15 \cdot 15 + 320 = 545$.
+
+### flervalg-2
+- regel: eksponentiell-modell
+
+Antall abonnenter er $N(t) = 1500 \cdot 0{,}92^t$. Hva forteller vekstfaktoren 0,92?
+
+- [x] Antallet synker med 8 % per år.
+  Riktig. $p = (0{,}92 - 1) \cdot 100 = -8$, altså en nedgang på 8 %.
+- [ ] Antallet synker med 92 % per år.
+  Du har glemt å trekke fra 1. Med 92 % nedgang ville vekstfaktoren vært 0,08.
+- [ ] Antallet synker med 0,92 % per år.
+  0,92 er en vekstfaktor, ikke en prosent. Trekk fra 1, og gang med 100.
+- [ ] Antallet øker med 92 % per år.
+  En vekstfaktor under 1 betyr nedgang. Økning på 92 % ville gitt vekstfaktoren 1,92.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+En by har 5000 innbyggere, og folketallet øker med 4 % per år. Hvilken modell gir folketallet $x$ år senere?
+
+- [x] $f(x) = 5000 \cdot 1{,}04^x$
+  Riktig. Fast prosentvis vekst gir en eksponentiell modell med vekstfaktor $1 + \frac{4}{100} = 1{,}04$.
+- [ ] $f(x) = 5000 \cdot 0{,}04^x$
+  Du har brukt prosenten som vekstfaktor. Vekstfaktoren er $1 + 0{,}04$. Med $0{,}04^x$ ville folketallet nesten forsvunnet etter ett år.
+- [ ] $f(x) = 5000 \cdot 1{,}4^x$
+  $1{,}4$ betyr 40 % vekst. 4 % gir vekstfaktoren $1{,}04$.
+- [ ] $f(x) = 5000 + 200x$
+  Det er en lineær modell med 200 flere hvert år. Med fast prosent blir økningen større for hvert år.
+
+### flervalg-4
+- regel: potensmodell
+
+Hvilken av funksjonene er en potensmodell?
+
+- [x] $f(x) = 3 \cdot x^{1{,}5}$
+  Riktig. Variabelen står i grunntallet, og eksponenten er et fast tall: $a \cdot x^b$.
+- [ ] $f(x) = 3 \cdot 1{,}5^x$
+  Her står variabelen i eksponenten. Det er en eksponentiell modell, $a \cdot b^x$.
+- [ ] $f(x) = 1{,}5x + 3$
+  Det er en lineær modell.
+- [ ] $f(x) = 3 \cdot e^{1{,}5x}$
+  Variabelen står i eksponenten, så det er en eksponentiell modell.
+
+### flervalg-5
+- regel: gjennomsnittlig-arlig-vekstfaktor
+
+Et tall økte fra 800 i 2015 til 1200 i 2020. Hva var den gjennomsnittlige årlige prosentvise økningen?
+
+- [x] Omtrent 8,4 %
+  Riktig. $b = \left(\frac{1200}{800}\right)^{\frac{1}{5}} = 1{,}5^{\frac{1}{5}} \approx 1{,}084$.
+- [ ] 10 %
+  Du har delt 50 % på 5 år. Det regner som om veksten var lineær. Bruk vekstfaktoren $1{,}5^{\frac{1}{5}}$.
+- [ ] 50 %
+  Det er den samlede økningen over fem år, ikke per år.
+- [ ] Omtrent 7,0 %
+  Du har talt seks år. Fra 2015 til 2020 er det $2020 - 2015 = 5$ år.
+
+### flervalg-6
+- regel: eksponentiell-modell
+
+Leia er modellert ved $g(x) = 4193 \cdot 1{,}031^x$, der $x$ er år etter 2012. Hvilket uttrykk gir leia i 2030 ifølge modellen?
+
+- [x] $g(18)$
+  Riktig. $x$ er år etter 2012, så 2030 gir $x = 2030 - 2012 = 18$.
+- [ ] $g(2030)$
+  $x$ er ikke årstallet. Regn om: $x = 2030 - 2012$.
+- [ ] $g(19)$
+  Du har talt årstallene. Avstanden fra 2012 til 2030 er 18 år.
+- [ ] $g(30)$
+  Startåret er 2012, ikke 2000. $x = 2030 - 2012 = 18$.

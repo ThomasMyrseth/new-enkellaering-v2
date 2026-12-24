@@ -125,6 +125,7 @@ Når en størrelse endres med samme prosent hver periode, ganges den med den sam
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v25.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_25
+- regel: eksponentialfunksjon, verdi-etter-n-perioder
 
 #### a)
 Sara setter 15 000 kroner på en sparekonto. Hun regner ut hvor mange kroner hun har på kontoen etter $x$ år med funksjonen
@@ -149,6 +150,9 @@ Regn ut $f(12)$ med kalkulator eller CAS.
 $$f(12) = 15\,000 \cdot 1{,}035^{12} \approx 22\,666$$
 Etter 12 år har Sara omtrent 22 666 kroner på kontoen.
 
+##### Svar
+[kroner etter 12 år] tall: 22666 ± 1
+
 ### eksamen-3: Dobling eller fast beløp?
 - eksamen: 10. trinn vår 2023
 - dato: 2023-05-22
@@ -157,6 +161,7 @@ Etter 12 år har Sara omtrent 22 666 kroner på kontoen.
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v23_del2.pdf
 - side: 8
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_utrinn_V%C3%A5r_23
+- regel: dobling-hver-periode
 
 #### a)
 Bestemor gir Emil to valg. Valg A: 50 000 kroner i dag. Valg B: en sparegris med 1 krone i dag, der beløpet blir doblet ved slutten av hver dag i 16 dager.
@@ -171,9 +176,13 @@ Etter $x$ dager har Emil $f(x) = 1 \cdot 2^x$ kroner.
 $$f(15) = 2^{15} = 32\,768, \qquad f(16) = 2^{16} = 65\,536$$
 Etter 16 dager har Emil 65 536 kroner, som er mer enn 50 000 kroner. Dobling lønner seg best. Legg merke til at beløpet bare er 32 768 kroner dagen før: hele 32 768 kroner kommer den siste dagen.
 
+##### Svar
+[valg B etter 16 dager (kr)] tall: 65536
+
 ## Øvingsoppgaver
 ### oving-3: Verditap på bil
 - nivå: middels
+- regel: verdi-etter-n-perioder, vekst-eller-nedgang
 
 #### a)
 En bil koster 280 000 kroner og taper 15 % av verdien hvert år. Hva er bilen verdt etter 4 år?
@@ -185,8 +194,12 @@ Vekstfaktoren ved 15 % nedgang er 0,85.
 $$280\,000 \cdot 0{,}85^4 \approx 146\,162$$
 Bilen er verdt omtrent 146 000 kroner etter 4 år.
 
+##### Svar
+[verdi etter 4 år (kr)] tall: 146162 ± 200
+
 ### oving-4: Når er beløpet doblet?
 - nivå: vanskelig
+- regel: verdi-etter-n-perioder
 
 #### a)
 Du setter 10 000 kroner i banken med 6 % rente per år. Etter hvor mange hele år er beløpet mer enn doblet?
@@ -198,8 +211,12 @@ Finn den minste $n$ der $1{,}06^n > 2$. Prøv deg fram med kalkulator, eller bru
 $$1{,}06^{11} \approx 1{,}898, \qquad 1{,}06^{12} \approx 2{,}012$$
 Etter 12 år er beløpet mer enn doblet: $10\,000 \cdot 1{,}06^{12} \approx 20\,122$ kroner.
 
+##### Svar
+[år] tall: 12
+
 ### oving-5: Les av uttrykket
 - nivå: lett
+- regel: eksponentialfunksjon, vekst-eller-nedgang
 
 #### a)
 Antall elever i en skolekrets er gitt ved $f(x) = 800 \cdot 0{,}9^x$, der $x$ er antall år fra nå. Hvor mange elever er det nå, og hvor mange prosent synker elevtallet med per år? Regn ut $f(2)$.
@@ -210,3 +227,121 @@ Startverdien er tallet foran potensen. Vekstfaktoren $0{,}9 = 1 - 0{,}1$.
 ##### Løsning
 Det er 800 elever nå, og elevtallet synker med 10 % per år.
 $$f(2) = 800 \cdot 0{,}9^2 = 800 \cdot 0{,}81 = 648$$
+
+##### Svar
+[elever nå] tall: 800
+[nedgang per år (%)] tall: 10
+[f(2)] tall: 648
+
+## Flervalg
+### flervalg-1
+- regel: eksponentialfunksjon
+
+Funksjonen er $f(x) = 4000 \cdot 1{,}05^x$. Regn ut $f(2)$.
+
+- [x] $4410$
+  Riktig. Potensen først: $1{,}05^2 = 1{,}1025$. Så $4000 \cdot 1{,}1025 = 4410$.
+- [ ] $4400$
+  Du har lagt til $200$ to ganger, som ved lineær vekst. Andre gang er det $5$ % av $4200$, altså $210$.
+- [ ] $8400$
+  Du har regnet $4000 \cdot 1{,}05 \cdot 2$. Eksponenten betyr at du ganger med $1{,}05$ to ganger.
+- [ ] $17\,640\,000$
+  Du har regnet $(4000 \cdot 1{,}05)^2$. Bare $1{,}05$ skal opphøyes.
+
+### flervalg-2
+- regel: eksponentialfunksjon
+
+En kommune har $2000$ innbyggere, og folketallet øker med $3$ % per år. Hvilken modell gir folketallet etter $x$ år?
+
+- [x] $2000 \cdot 1{,}03^x$
+  Riktig. Startverdien er $2000$, og $3$ % vekst gir vekstfaktoren $1{,}03$.
+- [ ] $2000 \cdot 1{,}3^x$
+  $1{,}3$ betyr $30$ % vekst. $3$ % gir $1{,}03$.
+- [ ] $2000 \cdot 0{,}03^x$
+  $0{,}03$ er bare økningen. Med den som vekstfaktor ville folketallet nesten forsvunnet etter ett år.
+- [ ] $2000 + 60x$
+  Det er en lineær modell, der folketallet øker med $60$ hvert år. Med fast prosent blir økningen større for hvert år.
+
+### flervalg-3
+- regel: vekst-eller-nedgang
+
+Hvilken funksjon beskriver en nedgang?
+
+- [x] $500 \cdot 0{,}8^x$
+  Riktig. Vekstfaktoren $0{,}8$ ligger mellom $0$ og $1$, så verdien blir mindre for hver periode.
+- [ ] $500 \cdot 1{,}2^x$
+  $1{,}2 > 1$ gir vekst på $20$ % per periode.
+- [ ] $500 \cdot 1{,}08^x$
+  $1{,}08 > 1$ gir vekst på $8$ % per periode.
+- [ ] $0{,}5 \cdot 3^x$
+  Startverdien er liten, men vekstfaktoren $3 > 1$ gir vekst. Det er vekstfaktoren som avgjør.
+
+### flervalg-4
+- regel: vekst-eller-nedgang
+
+Hva betyr vekstfaktoren $0{,}92$?
+
+- [x] En nedgang på $8$ % per periode
+  Riktig. $1 - 0{,}92 = 0{,}08$, altså $8$ % nedgang. Det er $92$ % igjen etter hver periode.
+- [ ] En nedgang på $92$ % per periode
+  $0{,}92$ er den delen som er igjen. Nedgangen er $1 - 0{,}92 = 0{,}08$.
+- [ ] En vekst på $8$ % per periode
+  En vekstfaktor under $1$ betyr nedgang. Vekst på $8$ % gir $1{,}08$.
+- [ ] En vekst på $92$ % per periode
+  Vekst på $92$ % ville gitt vekstfaktoren $1{,}92$. $0{,}92$ er under $1$, så det er nedgang.
+
+### flervalg-5
+- regel: verdi-etter-n-perioder
+
+En bil koster $200\,000$ kr og taper $10$ % av verdien hvert år. Hva er den verdt etter $3$ år?
+
+- [x] $145\,800$ kr
+  Riktig. $200\,000 \cdot 0{,}9^3 = 200\,000 \cdot 0{,}729 = 145\,800$ kr.
+- [ ] $140\,000$ kr
+  Du har trukket fra $20\,000$ kr hvert år. Hvert år taper bilen $10$ % av verdien den har da, og tapet blir mindre.
+- [ ] $540\,000$ kr
+  Du har regnet $200\,000 \cdot 0{,}9 \cdot 3$. Vekstfaktoren skal opphøyes i $3$, ikke ganges med $3$.
+- [ ] $200$ kr
+  Du har brukt $0{,}1$ som vekstfaktor. Den delen som er igjen hvert år, er $0{,}9$.
+
+### flervalg-6
+- regel: eksponentialfunksjon
+
+Sara har $f(x) = 15\,000 \cdot 1{,}035^x$ kroner på kontoen etter $x$ år. Hvor mange prosent rente får hun per år?
+
+- [x] $3{,}5$ %
+  Riktig. Vekstfaktoren er $1{,}035$, og $1{,}035 - 1 = 0{,}035$, altså $3{,}5$ %.
+- [ ] $35$ %
+  $35$ % ville gitt vekstfaktoren $1{,}35$. Desimalene etter komma gir prosenten: $0{,}035 = 3{,}5$ %.
+- [ ] $103{,}5$ %
+  $103{,}5$ % er hvor mye hun har etter ett år i forhold til starten. Renten er $103{,}5 - 100 = 3{,}5$ %.
+- [ ] $1{,}035$ %
+  $1{,}035$ er vekstfaktoren, ikke prosenten. Trekk fra $1$ og gang med $100$.
+
+### flervalg-7
+- regel: dobling-hver-periode
+
+En bakteriekultur har $30$ bakterier og dobles hver time. Hvor mange bakterier er det etter $5$ timer?
+
+- [x] $960$
+  Riktig. $30 \cdot 2^5 = 30 \cdot 32 = 960$.
+- [ ] $300$
+  Du har regnet $30 \cdot 2 \cdot 5$, som om veksten er lineær. Doblingen skjer på det nye antallet hver gang.
+- [ ] $480$
+  Du har regnet $30 \cdot 2^4$. Etter $5$ timer er antallet doblet $5$ ganger.
+- [ ] $1920$
+  Du har regnet $30 \cdot 2^6$. Etter $5$ timer er antallet doblet $5$ ganger, ikke $6$.
+
+### flervalg-8
+- regel: dobling-hver-periode
+
+En sparegris har $1$ krone, og beløpet dobles hver dag. Etter hvor mange dager er det første gang over $1000$ kroner?
+
+- [x] $10$ dager
+  Riktig. $2^9 = 512$ og $2^{10} = 1024$. Etter $10$ dager er beløpet over $1000$ kr.
+- [ ] $9$ dager
+  Etter $9$ dager er det $2^9 = 512$ kr. Det er ikke over $1000$ kr ennå.
+- [ ] $500$ dager
+  Du har regnet som om beløpet øker med $2$ kr per dag. Ved dobling ganges beløpet med $2$ hver dag.
+- [ ] $11$ dager
+  Etter $11$ dager er det $2048$ kr, men allerede etter $10$ dager er det $1024$ kr, som er over $1000$.

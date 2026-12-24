@@ -98,6 +98,7 @@ En rasjonal funksjon er en brøk med polynomer i teller og nevner. Grafen har of
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: vertikal-asymptote, horisontal-asymptote-for-frac-ax-b-cx-d
 
 #### a)
 En funksjon $f$ er gitt ved $$f(x) = \frac{6x + 4}{3x - 6}$$ Bestem likningene for eventuelle asymptoter til grafen til $f$.
@@ -110,6 +111,10 @@ Nevneren er 0 for $x = 2$, og telleren er $6 \cdot 2 + 4 = 16 \neq 0$. Vertikal 
 
 Når $x$ blir stor, nærmer $f(x)$ seg $\frac{6}{3} = 2$. Horisontal asymptote: $y = 2$.
 
+##### Svar
+[vertikal asymptote] tall: 2
+[horisontal asymptote] tall: 2
+
 ### eksamen-5: Lag en rasjonal funksjon
 - eksamen: 1T høst 2024
 - dato: 2024-11-20
@@ -119,6 +124,7 @@ Når $x$ blir stor, nærmer $f(x)$ seg $\frac{6}{3} = 2$. Horisontal asymptote: 
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: vertikal-asymptote, horisontal-asymptote-for-frac-ax-b-cx-d, nullpunkt
 
 #### a)
 En rasjonal funksjon $f$ har asymptotene $x = -1$ og $y = 3$, og nullpunktet $x = 2$. Bestem et mulig funksjonsuttrykk, og forklar hvordan du tenkte.
@@ -133,9 +139,13 @@ Nevneren bestemmer den vertikale asymptoten og telleren nullpunktet. Velg koeffi
 
 $$f(x) = \frac{3(x - 2)}{x + 1} = \frac{3x - 6}{x + 1}$$
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-2: Asymptoter, nullpunkt og skjæring med y-aksen
 - nivå: middels
+- regel: vertikal-asymptote, horisontal-asymptote-for-frac-ax-b-cx-d, nullpunkt
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = \frac{2x - 4}{x + 1}$. Finn asymptotene, nullpunktet og skjæringspunktet med $y$-aksen.
@@ -149,8 +159,15 @@ Se på nevneren, telleren og $f(0)$ hver for seg.
 - Nullpunkt: $2x - 4 = 0$ gir $x = 2$.
 - Skjæring med $y$-aksen: $f(0) = \frac{-4}{1} = -4$, altså $(0, -4)$.
 
+##### Svar
+[vertikal asymptote] tall: -1
+[horisontal asymptote] tall: 2
+[nullpunkt] tall: 2
+[f(0)] tall: -4
+
 ### oving-3: To vertikale asymptoter eller ingen
 - nivå: vanskelig
+- regel: vertikal-asymptote
 
 #### a)
 Finn et mulig uttrykk for en rasjonal funksjon $f$ med vertikale asymptoter $x = -2$ og $x = 2$, horisontal asymptote $y = 0$ og $f(0) = -1$.
@@ -162,6 +179,9 @@ Bruk nevneren $(x - 2)(x + 2) = x^2 - 4$ og en konstant teller.
 Prøv $f(x) = \frac{a}{x^2 - 4}$. Nevneren har høyere grad enn telleren, så $y = 0$ er horisontal asymptote.
 $$f(0) = \frac{a}{-4} = -1 \quad\Rightarrow\quad a = 4, \qquad f(x) = \frac{4}{x^2 - 4}$$
 
+##### Svar
+tekst
+
 #### b)
 Finn et mulig uttrykk for en rasjonal funksjon $g$ uten vertikale asymptoter, med horisontal asymptote $y = 0$ og $g(0) = 2$.
 
@@ -171,3 +191,91 @@ Velg en nevner som aldri er 0.
 ##### Løsning
 $x^2 + 1 \geq 1$ for alle $x$, så $g(x) = \frac{a}{x^2 + 1}$ har ingen vertikal asymptote. $g(0) = a = 2$ gir
 $$g(x) = \frac{2}{x^2 + 1}$$
+
+##### Svar
+tekst
+
+## Flervalg
+### flervalg-1
+- regel: vertikal-asymptote
+
+Hva er den vertikale asymptoten til grafen til $f(x) = \frac{x + 4}{2x - 6}$?
+
+- [x] $x = 3$
+  Riktig. Nevneren $2x - 6 = 0$ gir $x = 3$, og telleren er $3 + 4 = 7 \neq 0$ der.
+- [ ] $x = -4$
+  Der er telleren 0, så $x = -4$ er et nullpunkt. Den vertikale asymptoten finner du der nevneren er 0.
+- [ ] $x = -3$
+  Fortegnsfeil. $2x - 6 = 0$ gir $2x = 6$, altså $x = 3$.
+- [ ] $y = \frac{1}{2}$
+  Det er den horisontale asymptoten, $y = \frac{1}{2}$. En vertikal asymptote har likningen $x = a$.
+
+### flervalg-2
+- regel: horisontal-asymptote-for-frac-ax-b-cx-d
+
+Hva er den horisontale asymptoten til grafen til $f(x) = \frac{6x - 3}{2x + 1}$?
+
+- [x] $y = 3$
+  Riktig. $y = \frac{a}{c} = \frac{6}{2} = 3$.
+- [ ] $y = -3$
+  Du har brukt konstantleddene, $\frac{-3}{1}$. Det er $f(0)$, altså skjæringen med $y$-aksen. For store $x$ er det $x$-leddene som teller.
+- [ ] $y = \frac{1}{3}$
+  Du har snudd brøken. Telleren sitt $x$-ledd står øverst: $\frac{6}{2} = 3$.
+- [ ] $x = -\frac{1}{2}$
+  Det er den vertikale asymptoten, der nevneren $2x + 1$ er 0. Den horisontale har likningen $y = \frac{a}{c}$.
+
+### flervalg-3
+- regel: horisontal-asymptote-for-frac-ax-b-cx-d
+
+Hva er den horisontale asymptoten til grafen til $f(x) = \frac{3 - 2x}{x + 1}$?
+
+- [x] $y = -2$
+  Riktig. $x$-leddet i telleren er $-2x$, så $y = \frac{-2}{1} = -2$.
+- [ ] $y = 3$
+  Du har brukt konstantleddene, $\frac{3}{1}$. Det er $f(0)$. Når $x$ blir stor, er det $x$-leddene $-2x$ og $x$ som bestemmer.
+- [ ] $y = 2$
+  Du har mistet fortegnet. Koeffisienten foran $x$ i telleren er $-2$.
+- [ ] $x = -1$
+  Det er den vertikale asymptoten. Den horisontale har likningen $y = k$.
+
+### flervalg-4
+- regel: nullpunkt
+
+Hvilke nullpunkter har $f(x) = \frac{x^2 - 9}{x - 3}$?
+
+- [x] Bare $x = -3$
+  Riktig. Telleren $(x - 3)(x + 3)$ er 0 for $x = 3$ og $x = -3$. Men for $x = 3$ er også nevneren 0, så $f$ er ikke definert der. For $x = -3$ er nevneren $-6 \neq 0$.
+- [ ] $x = 3$ og $x = -3$
+  For $x = 3$ er nevneren 0, så $f(3)$ finnes ikke. Et nullpunkt krever at nevneren ikke er 0.
+- [ ] Bare $x = 3$
+  Nevneren er 0 for $x = 3$, så $f$ er ikke definert der. Nullpunktet er $x = -3$.
+- [ ] $x = 9$
+  $x^2 - 9 = 0$ gir $x^2 = 9$, og da er $x = 3$ eller $x = -3$. Du har glemt å ta kvadratroten.
+
+### flervalg-5
+- regel: vertikal-asymptote
+
+Hvilke vertikale asymptoter har grafen til $f(x) = \frac{x^2 - 1}{x^2 - x}$?
+
+- [x] Bare $x = 0$
+  Riktig. $f(x) = \frac{(x - 1)(x + 1)}{x(x - 1)} = \frac{x + 1}{x}$ for $x \neq 1$. I $x = 1$ har grafen et hull, ikke en asymptote.
+- [ ] $x = 0$ og $x = 1$
+  Nevneren er 0 i begge, men i $x = 1$ er også telleren 0. Faktoren $x - 1$ forkortes bort, og der blir det et hull i grafen.
+- [ ] $x = 1$ og $x = -1$
+  Der er telleren 0. Vertikale asymptoter finner du der nevneren er 0 og telleren ikke er det.
+- [ ] Ingen
+  Nevneren er 0 for $x = 0$, og telleren er $-1 \neq 0$ der. Da er $x = 0$ en vertikal asymptote.
+
+### flervalg-6
+- regel: vertikal-asymptote
+
+Hvilke vertikale asymptoter har grafen til $f(x) = \frac{5}{x^2 + 4}$?
+
+- [x] Ingen
+  Riktig. $x^2 + 4 \geq 4$ for alle $x$, så nevneren er aldri 0.
+- [ ] $x = -2$ og $x = 2$
+  $x^2 + 4 = 0$ gir $x^2 = -4$, som ikke har noen løsning. Det er $x^2 - 4$ som er 0 for $x = \pm 2$.
+- [ ] $x = -4$
+  Du har løst $x + 4 = 0$. Nevneren er $x^2 + 4$, og den er aldri 0.
+- [ ] $y = 0$
+  $y = 0$ er den horisontale asymptoten, fordi nevneren har høyere grad enn telleren. Spørsmålet gjelder vertikale asymptoter.

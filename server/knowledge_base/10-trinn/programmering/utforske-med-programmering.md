@@ -160,6 +160,7 @@ Et program kan sjekke tusenvis av tilfeller på et øyeblikk: mange terningkast,
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v23_del2.pdf
 - side: 7
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_utrinn_V%C3%A5r_23
+- regel: ett-terningkast, relativ-frekvens
 
 #### a)
 Petter undersøker hvor ofte summen av to terninger blir 7. Han skriver dette programmet:
@@ -196,6 +197,9 @@ Det er 36 mulige utfall med to terninger. Tell parene med sum 7.
 Parene (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) og (6, 1) gir sum 7.
 $$P(\text{sum } 7) = \frac{6}{36} = \frac{1}{6} \approx 0{,}167$$
 
+##### Svar
+uttrykk: 1/6
+
 #### c)
 Hvilken verdi for `antall_kast` vil du anbefale Petter å velge hvis han vil sjekke at programmet gir et svar nær den teoretiske sannsynligheten? Begrunn svaret.
 
@@ -208,6 +212,7 @@ Petter bør velge et stort tall, for eksempel 10 000 eller 100 000. Med få kast
 ## Øvingsoppgaver
 ### oving-3: Finn mønsteret med et program
 - nivå: middels
+- regel: sum-av-tallene-fra-1-til-n
 
 #### a)
 Hva skriver programmet ut?
@@ -235,6 +240,7 @@ $2n - 1$ er oddetall nummer $n$. Programmet viste mønsteret, og algebraen bevis
 
 ### oving-4: Når passerer sparingen 30 000 kroner?
 - nivå: vanskelig
+- regel: vekst-ar-for-ar
 
 #### a)
 Du setter inn 20 000 kroner med 4,5 % rente per år. Skriv et program som finner hvor mange hele år det tar før beløpet er mer enn 30 000 kroner, og finn svaret.
@@ -255,3 +261,126 @@ print(år, round(kapital))
 ```
 Programmet skriver ut at det tar 10 år. Kontroll:
 $$20\,000 \cdot 1{,}045^9 \approx 29\,722, \qquad 20\,000 \cdot 1{,}045^{10} \approx 31\,059$$
+
+##### Svar
+[år] tall: 10
+
+## Flervalg
+### flervalg-1
+- regel: ett-terningkast
+
+Hvilke tall kan `random.randint(1, 6)` gi?
+
+- [x] $1, 2, 3, 4, 5$ og $6$
+  Riktig. I `randint` er begge endepunktene med, så det fungerer som en vanlig terning.
+- [ ] $1, 2, 3, 4$ og $5$
+  Du har tenkt som i `range(1, 6)`, der sluttallet ikke er med. I `randint` er $6$ med.
+- [ ] $0, 1, 2, 3, 4, 5$ og $6$
+  `randint(1, 6)` starter på $1$, ikke på $0$.
+- [ ] $0, 1, 2, 3, 4$ og $5$
+  Det er tallene i `range(6)`. `randint(1, 6)` gir tallene fra og med $1$ til og med $6$.
+
+### flervalg-2
+- regel: ett-terningkast
+
+Du kaster én vanlig terning. Hva er sannsynligheten for å få et tall som er større enn $4$?
+
+- [x] $\frac{1}{3}$
+  Riktig. $5$ og $6$ er større enn $4$. Det er $2$ av $6$ utfall: $\frac{2}{6} = \frac{1}{3}$.
+- [ ] $\frac{1}{6}$
+  Du har bare telt ett utfall. Både $5$ og $6$ er større enn $4$.
+- [ ] $\frac{2}{3}$
+  $\frac{4}{6} = \frac{2}{3}$ er sannsynligheten for $4$ eller mindre. Spørsmålet gjelder større enn $4$.
+- [ ] $\frac{1}{2}$
+  Du har tatt med $4$. «Større enn $4$» betyr $5$ og $6$, altså $\frac{2}{6}$.
+
+### flervalg-3
+- regel: relativ-frekvens
+
+Et program kaster en terning $500$ ganger og får $90$ seksere. Hva er den relative frekvensen av seksere?
+
+- [x] $0{,}18$
+  Riktig. $\frac{k}{n} = \frac{90}{500} = 0{,}18$. Det er nær sannsynligheten $\frac{1}{6} \approx 0{,}167$, men ikke lik.
+- [ ] $5{,}56$
+  Du har delt antall forsøk på antall seksere: $\frac{500}{90}$. Relativ frekvens er $\frac{k}{n}$.
+- [ ] $0{,}167$
+  $0{,}167$ er den teoretiske sannsynligheten. Den relative frekvensen regner du ut fra forsøkene: $\frac{90}{500}$.
+- [ ] $90$
+  $90$ er antall seksere. Relativ frekvens er andelen, så du må dele på antall kast.
+
+### flervalg-4
+- regel: relativ-frekvens
+
+Et program anslår sannsynligheten for en sekser. Hvilket valg gir trolig svaret nærmest $\frac{1}{6}$?
+
+- [x] $60\,000$ kast
+  Riktig. Store talls lov: med mange forsøk kommer den relative frekvensen nær sannsynligheten.
+- [ ] $60$ kast
+  Med $60$ kast kan svaret variere mye fra gang til gang, for eksempel mellom $0{,}13$ og $0{,}20$.
+- [ ] $6$ kast
+  Med bare $6$ kast er det vanlig å få ingen eller flere seksere. Svaret blir svært usikkert.
+- [ ] Alle gir nøyaktig $\frac{1}{6}$
+  Tilfeldige forsøk gir nesten aldri nøyaktig det forventede tallet. Svaret varierer fra kjøring til kjøring.
+
+### flervalg-5
+- regel: sum-av-tallene-fra-1-til-n
+
+Hva er $1 + 2 + 3 + \dots + 50$?
+
+- [x] $1275$
+  Riktig. $\frac{n(n + 1)}{2} = \frac{50 \cdot 51}{2} = 1275$.
+- [ ] $2550$
+  Du har glemt å dele på $2$. $50 \cdot 51 = 2550$ er det dobbelte av summen.
+- [ ] $1225$
+  Det er summen fra $1$ til $49$, som en løkke med `range(1, 50)` gir. Da kommer ikke $50$ med.
+- [ ] $1250$
+  Du har regnet $\frac{50 \cdot 50}{2}$. Formelen er $\frac{n(n + 1)}{2}$.
+
+### flervalg-6
+- regel: sum-av-tallene-fra-1-til-n
+
+Et program skal regne ut $1 + 2 + \dots + 100$ med en løkke. Hva skal stå i `for i in ...:`?
+
+- [x] `range(1, 101)`
+  Riktig. Sluttallet er ikke med, så du må skrive $101$ for å få med $100$. Summen blir $5050$.
+- [ ] `range(1, 100)`
+  Da kommer ikke $100$ med, og summen blir $4950$.
+- [ ] `range(100)`
+  Den gir $0, 1, \dots, 99$. Tallet $100$ kommer ikke med, og summen blir $4950$.
+- [ ] `range(0, 100)`
+  Det er det samme som `range(100)`: $0$ til $99$. Summen blir $4950$.
+
+### flervalg-7
+- regel: vekst-ar-for-ar
+
+Kapitalen skal øke med $3$ % hvert år. Hvilken linje skal stå i løkka?
+
+- [x] `kapital = kapital * 1.03`
+  Riktig. En økning på $3$ % gir vekstfaktoren $1{,}03$. Python bruker punktum som desimaltegn.
+- [ ] `kapital = kapital * 0.03`
+  Da blir kapitalen bare $3$ % av det den var. Vekstfaktoren ved økning er $1 + 0{,}03$.
+- [ ] `kapital = kapital * 3`
+  Da blir kapitalen tre ganger så stor hvert år, som er $200$ % økning.
+- [ ] `kapital = kapital * 1.3`
+  $1{,}3$ betyr $30$ % økning. $3$ % gir $1{,}03$.
+
+### flervalg-8
+- regel: vekst-ar-for-ar
+
+Hva skriver programmet ut?
+
+```python
+kapital = 5000
+for år in range(2):
+    kapital = kapital * 1.04
+print(round(kapital))
+```
+
+- [x] $5408$
+  Riktig. Løkka går to ganger: $5000 \cdot 1{,}04^2 = 5408$.
+- [ ] $5400$
+  Du har lagt til $200$ kr to ganger, som ved lineær vekst. Andre runde er det $4$ % av $5200$, altså $208$ kr.
+- [ ] $5200$
+  Du har bare regnet én runde. `range(2)` gir to runder, med $0$ og $1$.
+- [ ] $5624$
+  Du har regnet tre runder. `range(2)` gir $0$ og $1$, altså to runder.

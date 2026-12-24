@@ -107,6 +107,7 @@ Et sentralmål er ett tall som beskriver et typisk midtpunkt i et datasett. Gjen
 ## Øvingsoppgaver
 ### oving-4: Finn sentralmålene
 - nivå: lett
+- regel: gjennomsnitt, median, typetall, variasjonsbredde
 
 #### a)
 Ni elever fikk disse poengsummene på en prøve: 3, 8, 6, 9, 8, 5, 10, 8, 6. Finn gjennomsnitt, median, typetall og variasjonsbredde.
@@ -119,8 +120,15 @@ Sortert: 3, 5, 6, 6, 8, 8, 8, 9, 10.
 $$\text{gjennomsnitt} = \frac{63}{9} = 7$$
 Medianen er 8, typetallet er 8, og variasjonsbredden er $10 - 3 = 7$.
 
+##### Svar
+[gjennomsnitt] tall: 7
+[median] tall: 8
+[typetall] tall: 8
+[variasjonsbredde] tall: 7
+
 ### oving-5: Lønn i en liten bedrift
 - nivå: middels
+- regel: gjennomsnitt, median
 
 #### a)
 Seks ansatte har disse månedslønnene i kroner: 32 000, 34 000, 35 000, 36 000, 38 000 og 150 000 (sjefen). Finn gjennomsnitt og median. Hvilket sentralmål beskriver en vanlig lønn best?
@@ -133,8 +141,13 @@ $$\text{gjennomsnitt} = \frac{325\,000}{6} \approx 54\,167$$
 $$\text{median} = \frac{35\,000 + 36\,000}{2} = 35\,500$$
 Medianen beskriver en vanlig lønn best. Gjennomsnittet blir dratt opp av sjefens høye lønn, og fem av seks tjener mindre enn gjennomsnittet.
 
+##### Svar
+[gjennomsnitt (kr)] tall: 54167 ± 1
+[median (kr)] tall: 35500
+
 ### oving-6: Finn det manglende tallet
 - nivå: vanskelig
+- regel: gjennomsnitt
 
 #### a)
 Fem tall har gjennomsnitt 12. Fire av tallene er 8, 15, 10 og 14. Hva er det femte tallet?
@@ -146,6 +159,9 @@ Gjennomsnitt 12 for fem tall betyr at summen er $5 \cdot 12$.
 Summen må være $5 \cdot 12 = 60$. De fire tallene har sum $8 + 15 + 10 + 14 = 47$, så det femte tallet er
 $$60 - 47 = 13$$
 
+##### Svar
+tall: 13
+
 #### b)
 Et sjette tall legges til, og gjennomsnittet blir 13. Hva er det sjette tallet?
 
@@ -154,3 +170,119 @@ Hva må summen av seks tall være når gjennomsnittet er 13?
 
 ##### Løsning
 Summen må være $6 \cdot 13 = 78$. Det sjette tallet er $78 - 60 = 18$.
+
+##### Svar
+tall: 18
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnitt
+
+Fem elever løp $60$ meter på $9$, $11$, $10$, $12$ og $8$ sekunder. Hva er gjennomsnittet?
+
+- [x] $10$ sekunder
+  Riktig. $\frac{9 + 11 + 10 + 12 + 8}{5} = \frac{50}{5} = 10$.
+- [ ] $50$ sekunder
+  Det er summen. Del på antall verdier: $\frac{50}{5} = 10$.
+- [ ] $12{,}5$ sekunder
+  Du har delt på $4$. Det er fem elever, så du deler på $5$.
+- [ ] $4$ sekunder
+  Det er variasjonsbredden, $12 - 8$. Gjennomsnittet er summen delt på antallet: $\frac{50}{5} = 10$.
+
+### flervalg-2
+- regel: gjennomsnitt
+
+Fire venner fikk $4$, $0$, $6$ og $2$ mål i en turnering. Hva er gjennomsnittet?
+
+- [x] $3$ mål
+  Riktig. $\frac{4 + 0 + 6 + 2}{4} = \frac{12}{4} = 3$.
+- [ ] $4$ mål
+  Du har delt på $3$ og glemt den som fikk $0$. Et $0$ er også en verdi, så du deler på $4$.
+- [ ] $12$ mål
+  Det er summen. Del på antall venner: $\frac{12}{4} = 3$.
+- [ ] $6$ mål
+  Det er variasjonsbredden, $6 - 0$. Gjennomsnittet er summen delt på antallet: $3$.
+
+### flervalg-3
+- regel: median
+
+Hva er medianen av $4$, $1$, $7$, $3$ og $9$?
+
+- [x] $4$
+  Riktig. Sortert: $1$, $3$, $4$, $7$, $9$. Den midterste er $4$.
+- [ ] $7$
+  $7$ står i midten av den usorterte listen. Sorter først: $1$, $3$, $4$, $7$, $9$.
+- [ ] $4{,}8$
+  Det er gjennomsnittet, $\frac{24}{5}$. Medianen er den midterste verdien når tallene er sortert.
+- [ ] $8$
+  Det er variasjonsbredden, $9 - 1$. Medianen er den midterste verdien: $4$.
+
+### flervalg-4
+- regel: median
+
+Hva er medianen av $2$, $9$, $3$ og $7$?
+
+- [x] $5$
+  Riktig. Sortert: $2$, $3$, $7$, $9$. De to midterste er $3$ og $7$, og $\frac{3 + 7}{2} = 5$.
+- [ ] $3$
+  Du har tatt bare én av de to midterste. Med et partall antall verdier tar du gjennomsnittet av begge: $\frac{3 + 7}{2} = 5$.
+- [ ] $6$
+  Du har brukt de to midterste i den usorterte listen, $9$ og $3$. Sorter først: $2$, $3$, $7$, $9$.
+- [ ] $5{,}25$
+  Det er gjennomsnittet av alle fire, $\frac{21}{4}$. Medianen bruker bare de to midterste.
+
+### flervalg-5
+- regel: typetall
+
+Skostørrelsene i en gruppe er $37$, $38$, $38$, $39$, $38$, $40$ og $37$. Hva er typetallet?
+
+- [x] $38$
+  Riktig. $38$ kommer tre ganger, oftere enn de andre.
+- [ ] $3$
+  Det er hvor mange ganger typetallet kommer. Typetallet er selve verdien: $38$.
+- [ ] $37$
+  $37$ kommer to ganger, men $38$ kommer tre ganger.
+- [ ] $38{,}1$
+  Det er gjennomsnittet, $\frac{267}{7} \approx 38{,}1$. Typetallet er verdien som kommer flest ganger.
+
+### flervalg-6
+- regel: typetall
+
+$24$ elever svarte på hva som er favorittfargen deres. Hvilket sentralmål kan du bruke?
+
+- [x] Typetall
+  Riktig. Farger er kategorier. Du kan telle dem, og typetallet er fargen flest valgte.
+- [ ] Gjennomsnitt
+  Du kan ikke legge sammen «blå» og «rød». Derfor kan du ikke regne gjennomsnitt av farger.
+- [ ] Median
+  Du kan ikke sortere farger fra minst til størst. Derfor finnes det ingen median.
+- [ ] Variasjonsbredde
+  Variasjonsbredde er et spredningsmål, ikke et sentralmål. Det krever tall du kan trekke fra hverandre.
+
+### flervalg-7
+- regel: variasjonsbredde
+
+Temperaturen en uke var $4$, $7$, $2$, $9$, $6$, $5$ og $3$ grader. Hva er variasjonsbredden?
+
+- [x] $7$ grader
+  Riktig. Største verdi er $9$ og minste er $2$: $9 - 2 = 7$.
+- [ ] $-1$ grader
+  Du har trukket den første verdien fra den siste: $3 - 4$. Finn den største og den minste: $9 - 2 = 7$.
+- [ ] $11$ grader
+  Du har lagt sammen $9$ og $2$. Variasjonsbredden er største minus minste: $9 - 2 = 7$.
+- [ ] $9$ grader
+  Det er den største verdien. Trekk fra den minste: $9 - 2 = 7$.
+
+### flervalg-8
+- regel: variasjonsbredde
+
+Den laveste temperaturen en uke var $-3$ grader, og den høyeste var $5$ grader. Hva er variasjonsbredden?
+
+- [x] $8$ grader
+  Riktig. $5 - (-3) = 5 + 3 = 8$.
+- [ ] $2$ grader
+  Du har regnet $5 - 3$ og glemt at $-3$ er negativt. $5 - (-3) = 8$.
+- [ ] $-8$ grader
+  Du har regnet minste minus største. Variasjonsbredden er største minus minste, og den er aldri negativ.
+- [ ] $-2$ grader
+  Du har regnet $3 - 5$ uten minustegnet foran $3$. Variasjonsbredden er største minus minste: $5 - (-3) = 8$.

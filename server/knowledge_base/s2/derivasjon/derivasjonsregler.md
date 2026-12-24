@@ -151,6 +151,7 @@ Med noen få regler kan vi derivere alle funksjonene i S2: polynomer, $e^x$, $\l
 ## Øvingsoppgaver
 ### oving-1: Deriver en sum av funksjoner
 - nivå: lett
+- regel: eksponentialfunksjoner, logaritmen, potensregelen
 
 #### a)
 Deriver $f(x) = 3e^{2x} - 4\ln x + x^3$, $x > 0$.
@@ -161,8 +162,12 @@ Deriver ledd for ledd. Bruk $\left(e^{kx}\right)' = k\,e^{kx}$ på det første l
 ##### Løsning
 $$f'(x) = 3 \cdot 2e^{2x} - 4 \cdot \frac{1}{x} + 3x^2 = 6e^{2x} - \frac{4}{x} + 3x^2$$
 
+##### Svar
+uttrykk: 6e^(2x) - 4/x + 3x^2
+
 ### oving-2: Produktregel og kjerneregel
 - nivå: middels
+- regel: produktregelen, kjerneregelen, eksponentialfunksjoner, logaritmen
 
 #### a)
 Deriver $g(x) = x^2 e^{-x}$ og faktoriser svaret.
@@ -173,6 +178,10 @@ Bruk produktregelen med $u = x^2$ og $v = e^{-x}$. Husk at $\left(e^{-x}\right)'
 ##### Løsning
 $$g'(x) = 2x \cdot e^{-x} + x^2 \cdot \left(-e^{-x}\right) = \left(2x - x^2\right)e^{-x} = x(2 - x)e^{-x}$$
 
+##### Svar
+uttrykk: x(2 - x)e^(-x)
+form: faktorisert
+
 #### b)
 Deriver $h(x) = \ln\left(x^2 + 1\right)$.
 
@@ -181,3 +190,119 @@ Kjernen er $u = x^2 + 1$, og $(\ln u)' = \frac{1}{u} \cdot u'$.
 
 ##### Løsning
 $$h'(x) = \frac{1}{x^2 + 1} \cdot 2x = \frac{2x}{x^2 + 1}$$
+
+##### Svar
+uttrykk: 2x/(x^2 + 1)
+
+## Flervalg
+### flervalg-1
+- regel: potensregelen
+
+Deriver $f(x) = 2x^3 - 5x + 7$.
+
+- [x] $f'(x) = 6x^2 - 5$
+  Riktig. $\left(2x^3\right)' = 2 \cdot 3x^2 = 6x^2$, $(-5x)' = -5$, og konstanten $7$ forsvinner.
+- [ ] $f'(x) = 6x^2 + 2$
+  Du har latt konstanten $7$ stå igjen og lagt den til $-5$. Den deriverte av en konstant er $0$.
+- [ ] $f'(x) = 6x^3 - 5$
+  Du har flyttet eksponenten ned, men glemt å trekke $1$ fra den. $\left(x^3\right)' = 3x^2$.
+- [ ] $f'(x) = 2x^2 - 5$
+  Du har trukket $1$ fra eksponenten, men glemt å gange med den. $\left(2x^3\right)' = 2 \cdot 3x^2 = 6x^2$.
+
+### flervalg-2
+- regel: potensregelen
+
+Deriver $f(x) = 4\sqrt{x}$, der $x > 0$.
+
+- [x] $f'(x) = \frac{2}{\sqrt{x}}$
+  Riktig. $4\sqrt{x} = 4x^{\frac{1}{2}}$ gir $4 \cdot \frac{1}{2}x^{-\frac{1}{2}} = 2x^{-\frac{1}{2}} = \frac{2}{\sqrt{x}}$.
+- [ ] $f'(x) = 2\sqrt{x}$
+  Du har ganget med $\frac{1}{2}$, men glemt å trekke $1$ fra eksponenten. Den nye eksponenten er $\frac{1}{2} - 1 = -\frac{1}{2}$.
+- [ ] $f'(x) = \frac{8}{3}x^{\frac{3}{2}}$
+  Du har lagt til $1$ i eksponenten og delt på den nye. Det er integrasjon. Ved derivasjon trekker du fra $1$.
+- [ ] $f'(x) = \frac{1}{2\sqrt{x}}$
+  Det er den deriverte av $\sqrt{x}$. Du har glemt faktoren $4$ foran, og den blir stående.
+
+### flervalg-3
+- regel: eksponentialfunksjoner
+
+Deriver $f(x) = 3e^{2x}$.
+
+- [x] $f'(x) = 6e^{2x}$
+  Riktig. $\left(e^{kx}\right)' = k\,e^{kx}$ med $k = 2$, så $f'(x) = 3 \cdot 2e^{2x} = 6e^{2x}$.
+- [ ] $f'(x) = 3e^{2x}$
+  Bare $e^x$ er sin egen deriverte. Med $e^{2x}$ må du gange med $k = 2$.
+- [ ] $f'(x) = 6x\,e^{2x - 1}$
+  Du har brukt potensregelen. Den gjelder ikke når $x$ står i eksponenten.
+- [ ] $f'(x) = 6x\,e^{2x}$
+  Du har ganget med hele eksponenten $2x$. Du skal gange med den deriverte av eksponenten, som er $2$.
+
+### flervalg-4
+- regel: eksponentialfunksjoner
+
+Et beløp vokser som $B(t) = 1000 \cdot 1{,}05^t$. Hva er $B'(t)$?
+
+- [x] $B'(t) = 1000 \cdot 1{,}05^t \cdot \ln 1{,}05$
+  Riktig. $\left(a^t\right)' = a^t \ln a$ med $a = 1{,}05$.
+- [ ] $B'(t) = 1000t \cdot 1{,}05^{t - 1}$
+  Du har brukt potensregelen. Her står $t$ i eksponenten, så du må bruke $\left(a^t\right)' = a^t \ln a$.
+- [ ] $B'(t) = 1000 \cdot 1{,}05^t$
+  Bare $e^t$ er sin egen deriverte. For et annet grunntall må du gange med $\ln a$.
+- [ ] $B'(t) = 1000 \cdot 1{,}05^t \cdot 0{,}05$
+  Du har ganget med vekstraten $0{,}05$. Riktig faktor er $\ln 1{,}05 \approx 0{,}0488$.
+
+### flervalg-5
+- regel: kjerneregelen
+
+Deriver $f(x) = \left(x^2 + 3\right)^4$.
+
+- [x] $f'(x) = 8x\left(x^2 + 3\right)^3$
+  Riktig. Kjernen $u = x^2 + 3$ har $u' = 2x$, så $f'(x) = 4\left(x^2 + 3\right)^3 \cdot 2x$.
+- [ ] $f'(x) = 4\left(x^2 + 3\right)^3$
+  Du har glemt å gange med den deriverte av kjernen, $u' = 2x$.
+- [ ] $f'(x) = 4(2x)^3$
+  Du har byttet ut kjernen med den deriverte av kjernen. Kjernen skal stå urørt inni, og så ganger du med $u' = 2x$.
+- [ ] $f'(x) = 8x\left(x^2 + 3\right)^4$
+  Du har glemt å trekke $1$ fra eksponenten. Den ytre deriverte er $4u^3$.
+
+### flervalg-6
+- regel: logaritmen, kjerneregelen
+
+Deriver $f(x) = \ln\left(x^2 + 4\right)$.
+
+- [x] $f'(x) = \frac{2x}{x^2 + 4}$
+  Riktig. $(\ln u)' = \frac{u'}{u}$ med $u = x^2 + 4$ og $u' = 2x$.
+- [ ] $f'(x) = \frac{1}{x^2 + 4}$
+  Du har glemt å gange med den deriverte av kjernen, $u' = 2x$.
+- [ ] $f'(x) = \frac{1}{2x}$
+  Du har delt på den deriverte av kjernen. Riktig er å dele den deriverte av kjernen på kjernen selv: $\frac{u'}{u}$.
+- [ ] $f'(x) = \frac{2}{x}$
+  Du har delt opp $\ln\left(x^2 + 4\right)$ som $\ln x^2 + \ln 4$. Logaritmen av en sum kan ikke deles opp slik. Bruk kjerneregelen.
+
+### flervalg-7
+- regel: produktregelen, kjerneregelen
+
+Deriver $f(x) = x\,e^{2x}$.
+
+- [x] $f'(x) = (1 + 2x)\,e^{2x}$
+  Riktig. $u = x$ og $v = e^{2x}$ gir $1 \cdot e^{2x} + x \cdot 2e^{2x} = (1 + 2x)\,e^{2x}$.
+- [ ] $f'(x) = 2e^{2x}$
+  Du har ganget de deriverte: $u' \cdot v' = 1 \cdot 2e^{2x}$. Produktregelen er $u' \cdot v + u \cdot v'$.
+- [ ] $f'(x) = 2x\,e^{2x}$
+  Du har bare tatt med $u \cdot v'$. Leddet $u' \cdot v = e^{2x}$ mangler.
+- [ ] $f'(x) = e^{2x}$
+  Du har bare tatt med $u' \cdot v$. Leddet $u \cdot v' = 2x\,e^{2x}$ mangler.
+
+### flervalg-8
+- regel: brokregelen
+
+Deriver $f(x) = \frac{3x}{x + 2}$.
+
+- [x] $f'(x) = \frac{6}{(x + 2)^2}$
+  Riktig. $\frac{3(x + 2) - 3x \cdot 1}{(x + 2)^2} = \frac{6}{(x + 2)^2}$.
+- [ ] $f'(x) = -\frac{6}{(x + 2)^2}$
+  Du har byttet rekkefølgen i telleren. Start med $u' \cdot v$: $3(x + 2) - 3x \cdot 1$.
+- [ ] $f'(x) = 3$
+  Du har delt de deriverte på hverandre, $\frac{u'}{v'} = \frac{3}{1}$. Bruk brøkregelen.
+- [ ] $f'(x) = \frac{6}{x + 2}$
+  Du har glemt å kvadrere nevneren. Den skal være $v^2 = (x + 2)^2$.

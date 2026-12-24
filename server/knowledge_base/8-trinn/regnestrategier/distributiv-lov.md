@@ -117,6 +117,7 @@ Den distributive loven sier at vi kan gange et tall med hvert ledd i en parentes
 ## Øvingsoppgaver
 ### oving-3: Del opp tallet
 - nivå: lett
+- regel: hoderegning
 
 #### a)
 Regn ut i hodet ved å dele opp ett av tallene: $6 \cdot 47$ og $9 \cdot 199$.
@@ -128,8 +129,13 @@ $47 = 40 + 7$ og $199 = 200 - 1$.
 $$6 \cdot 47 = 6 \cdot 40 + 6 \cdot 7 = 240 + 42 = 282$$
 $$9 \cdot 199 = 9 \cdot 200 - 9 \cdot 1 = 1800 - 9 = 1791$$
 
+##### Svar
+[6 · 47] tall: 282
+[9 · 199] tall: 1791
+
 ### oving-4: Felles faktor
 - nivå: middels
+- regel: felles-faktor-utenfor
 
 #### a)
 Regn ut smart: $17 \cdot 36 + 17 \cdot 64$ og $23 \cdot 12 - 23 \cdot 2$.
@@ -141,8 +147,13 @@ Hvilken faktor finnes i begge leddene? Sett den utenfor en parentes.
 $$17 \cdot 36 + 17 \cdot 64 = 17 \cdot (36 + 64) = 17 \cdot 100 = 1700$$
 $$23 \cdot 12 - 23 \cdot 2 = 23 \cdot (12 - 2) = 23 \cdot 10 = 230$$
 
+##### Svar
+[17 · 36 + 17 · 64] tall: 1700
+[23 · 12 − 23 · 2] tall: 230
+
 ### oving-5: Forklar strategien
 - nivå: vanskelig
+- regel: distributiv-lov, med-minus
 
 #### a)
 Regn ut $25 \cdot 48$ på to ulike måter, og forklar hvilke egenskaper du bruker.
@@ -154,6 +165,9 @@ Prøv å skrive 48 som $4 \cdot 12$, eller som $50 - 2$.
 Med assosiativ lov: $$25 \cdot 48 = 25 \cdot (4 \cdot 12) = (25 \cdot 4) \cdot 12 = 100 \cdot 12 = 1200$$
 Med distributiv lov: $$25 \cdot 48 = 25 \cdot (50 - 2) = 1250 - 50 = 1200$$
 
+##### Svar
+tall: 1200
+
 #### b)
 Regn ut $(15 - 1) \cdot (15 + 1)$ ved å bruke den distributive loven to ganger. Sammenlign med $15^2$.
 
@@ -163,3 +177,105 @@ Gang $15$ med hele parentesen $(15 + 1)$, og gang deretter $-1$ med hele parente
 ##### Løsning
 $$(15 - 1) \cdot (15 + 1) = 15 \cdot 15 + 15 \cdot 1 - 1 \cdot 15 - 1 \cdot 1 = 225 + 15 - 15 - 1 = 224$$
 Svaret er $15^2 - 1$. Altså er $14 \cdot 16 = 224$, én mindre enn $15^2 = 225$.
+
+##### Svar
+tall: 224
+
+## Flervalg
+### flervalg-1
+- regel: distributiv-lov
+
+Regn ut $6 \cdot (10 + 4)$ ved å gange hvert ledd for seg.
+
+- [x] $84$
+  Riktig. $6 \cdot 10 + 6 \cdot 4 = 60 + 24 = 84$. Det stemmer med $6 \cdot 14 = 84$.
+- [ ] $64$
+  Du har bare ganget det første leddet: $60 + 4$. Også $4$ skal ganges med $6$.
+- [ ] $20$
+  Du har lagt sammen alle tallene. $6$ skal ganges med hele parentesen.
+- [ ] $240$
+  Du har ganget alle tallene: $6 \cdot 10 \cdot 4$. Gang $6$ med hvert ledd, og legg så sammen.
+
+### flervalg-2
+- regel: distributiv-lov
+
+Gang ut $5(2x + 3)$.
+
+- [x] $10x + 15$
+  Riktig. $5 \cdot 2x + 5 \cdot 3 = 10x + 15$.
+- [ ] $10x + 3$
+  Du har bare ganget det første leddet. Begge leddene i parentesen skal ganges med $5$.
+- [ ] $2x + 15$
+  Du har bare ganget det andre leddet. Også $2x$ skal ganges med $5$.
+- [ ] $7x + 8$
+  Du har lagt $5$ til hvert ledd i stedet for å gange.
+
+### flervalg-3
+- regel: med-minus
+
+Regn ut $8 \cdot (30 - 2)$ ved å gange hvert ledd for seg.
+
+- [x] $224$
+  Riktig. $8 \cdot 30 - 8 \cdot 2 = 240 - 16 = 224$.
+- [ ] $238$
+  Du har glemt å gange $2$ med $8$: $240 - 2$. Det som trekkes fra, skal også ganges.
+- [ ] $256$
+  Du har lagt til i stedet for å trekke fra: $240 + 16$. Minus i parentesen blir minus også etter gangingen.
+- [ ] $36$
+  Du har lagt sammen tallene i stedet for å gange. $8 \cdot (30 - 2) = 8 \cdot 28 = 224$.
+
+### flervalg-4
+- regel: hoderegning
+
+Regn ut $6 \cdot 99$ i hodet.
+
+- [x] $594$
+  Riktig. $6 \cdot (100 - 1) = 600 - 6 = 594$.
+- [ ] $599$
+  Du har trukket fra $1$ i stedet for $6 \cdot 1$. Du har tatt $6$ ganger for mye, så du trekker fra $6$.
+- [ ] $606$
+  Du har lagt til $6$. $99$ er $100 - 1$, så du skal trekke fra: $600 - 6$.
+- [ ] $105$
+  Du har lagt sammen $6$ og $99$. Det står gangetegn.
+
+### flervalg-5
+- regel: hoderegning
+
+Regn ut $7 \cdot 48$ ved å dele opp $48$ i tiere og enere.
+
+- [x] $336$
+  Riktig. $7 \cdot (40 + 8) = 280 + 56 = 336$.
+- [ ] $288$
+  Du har glemt å gange $8$ med $7$: $280 + 8$. Begge delene skal ganges.
+- [ ] $55$
+  Du har lagt sammen $7$ og $48$. Det står gangetegn.
+- [ ] $84$
+  Du har brukt $4$ i stedet for $40$: $7 \cdot 4 + 7 \cdot 8$. $48 = 40 + 8$, så du regner $7 \cdot 40 = 280$.
+
+### flervalg-6
+- regel: felles-faktor-utenfor
+
+Regn ut $25 \cdot 17 + 25 \cdot 3$ smart.
+
+- [x] $500$
+  Riktig. $25$ står i begge leddene: $25 \cdot (17 + 3) = 25 \cdot 20 = 500$.
+- [ ] $425$
+  Du har glemt det andre leddet. $25 \cdot 17 = 425$, og $25 \cdot 3 = 75$ kommer i tillegg.
+- [ ] $45$
+  Du har lagt sammen $25$, $17$ og $3$. Sett $25$ utenfor en parentes: $25 \cdot (17 + 3)$.
+- [ ] $1000$
+  Du har tatt med $25$ to ganger: $25 \cdot 2 \cdot 20$. Faktoren settes utenfor parentesen bare én gang.
+
+### flervalg-7
+- regel: felles-faktor-utenfor
+
+Sett en felles faktor utenfor: $6x + 18$.
+
+- [x] $6(x + 3)$
+  Riktig. $18 = 6 \cdot 3$, så $6x + 18 = 6(x + 3)$. Sjekk: $6(x + 3) = 6x + 18$.
+- [ ] $6(x + 18)$
+  Du har ikke tatt $6$ ut av $18$. Ganger du ut, får du $6x + 108$.
+- [ ] $6x(1 + 3)$
+  $x$ er ikke en faktor i $18$. Ganger du ut, får du $6x + 18x = 24x$.
+- [ ] $3(x + 6)$
+  Ganger du ut, får du $3x + 18$, ikke $6x + 18$. Faktoren må gå opp i begge leddene på samme måte.

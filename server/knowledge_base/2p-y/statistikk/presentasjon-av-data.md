@@ -99,6 +99,7 @@ Eksamen i 2P-Y har ofte en åpen oppgave der du skal presentere et datasett for 
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 21
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: prosentvis-endring, andel-av-en-helhet, endring-i-andel
 
 #### a)
 Tabellen viser antall lærlinger i fylke A, i fylke B og i hele landet.
@@ -141,6 +142,7 @@ Tenk på utvikling over tid, sammenligning av kategorier og deler av en helhet.
 
 ### oving-4: Prosent eller prosentpoeng?
 - nivå: vanskelig
+- regel: endring-i-andel, prosentvis-endring
 
 #### a)
 I en elevundersøkelse svarte 28 % at de leste nyheter hver dag i 2020. I 2025 var andelen 42 %. Beskriv endringen både i prosentpoeng og i prosent. Hvorfor er det viktig å skille mellom dem i en presentasjon?
@@ -152,3 +154,102 @@ Prosentpoeng er differansen. Prosent sammenligner differansen med 28.
 Andelen økte med $42 - 28 = 14$ prosentpoeng.
 $$\frac{14}{28} \cdot 100\,\% = 50\,\%$$
 Andelen økte altså med 50 %. Det er viktig å skille, fordi «økte med 14 %» ville gitt et feil og mye mindre inntrykk av endringen.
+
+## Flervalg
+### flervalg-1
+- regel: prosentvis-endring
+
+En kommune hadde 1800 elever i 2020 og 2070 elever i 2025. Hva er den prosentvise endringen?
+
+- [x] En økning på 15 %
+  Riktig. $\frac{2070 - 1800}{1800} \cdot 100\,\% = \frac{270}{1800} \cdot 100\,\% = 15\,\%$.
+- [ ] En økning på omtrent 13 %
+  Du har delt på den nye verdien, 2070. Utgangspunktet er alltid den gamle verdien, 1800.
+- [ ] En økning på 115 %
+  Du har delt ny verdi på gammel verdi. Det gir 115 % av det gamle, altså en økning på 15 %.
+- [ ] En økning på 270 %
+  270 er økningen i antall elever. Del på den gamle verdien for å få prosent: $\frac{270}{1800}$.
+
+### flervalg-2
+- regel: prosentvis-endring
+
+Klubb A gikk fra 1000 til 1200 medlemmer. Klubb B gikk fra 5000 til 5500 medlemmer. Hvilken klubb vokste mest i prosent?
+
+- [x] Klubb A, med 20 %
+  Riktig. A: $\frac{200}{1000} \cdot 100\,\% = 20\,\%$. B: $\frac{500}{5000} \cdot 100\,\% = 10\,\%$.
+- [ ] Klubb B, fordi den fikk 500 nye medlemmer
+  500 er flest i antall, men klubb B var mye større fra før. Sammenlign med utgangspunktet: B vokste 10 %.
+- [ ] Begge vokste like mye
+  Økningene i antall er ulike, og prosentene er 20 % og 10 %. Regn ut prosenten for hver klubb.
+- [ ] Klubb B, med 10 %
+  B vokste med 10 %, men A vokste med 20 %. Klubb A vokste altså mest i prosent.
+
+### flervalg-3
+- regel: andel-av-en-helhet
+
+En skole har 800 elever, og 200 av dem går på yrkesfag. Hvor stor andel går på yrkesfag?
+
+- [x] 25 %
+  Riktig. $\frac{200}{800} \cdot 100\,\% = 25\,\%$.
+- [ ] 400 %
+  Du har byttet om teller og nevner. Delen står i telleren: $\frac{200}{800}$.
+- [ ] Omtrent 33,3 %
+  Du har delt på de 600 andre elevene. Helheten er hele skolen, 800 elever.
+- [ ] 0,25 %
+  Du har glemt å gange med $100\,\%$. Andelen $0{,}25$ er 25 %.
+
+### flervalg-4
+- regel: andel-av-en-helhet
+
+Et fylke har 2340 av landets 45 000 lærlinger. Hvor stor andel av landets lærlinger har fylket?
+
+- [x] 5,2 %
+  Riktig. $\frac{2340}{45\,000} \cdot 100\,\% = 5{,}2\,\%$.
+- [ ] Omtrent 19,2 %
+  Du har regnet $\frac{45\,000}{2340}$ og byttet om teller og nevner. Delen, fylket, står i telleren.
+- [ ] 52 %
+  Kommaet har havnet feil. $\frac{2340}{45\,000} = 0{,}052$, og det er 5,2 %.
+- [ ] 0,052 %
+  Du har glemt å gange med $100\,\%$. Andelen $0{,}052$ er 5,2 %.
+
+### flervalg-5
+- regel: endring-i-andel
+
+Andelen elbiler blant nye biler var 64 % ett år og 82 % året etter. Hvordan bør endringen beskrives?
+
+- [x] Andelen økte med 18 prosentpoeng.
+  Riktig. Endring i andel er differansen, $82 - 64 = 18$, og den oppgis i prosentpoeng.
+- [ ] Andelen økte med 18 %.
+  18 er differansen mellom to prosenttall. Den heter prosentpoeng. 18 % ville bety 18 % av 64 %.
+- [ ] Andelen økte med omtrent 28 prosentpoeng.
+  Omtrent 28 er den prosentvise økningen, $\frac{18}{64} \cdot 100\,\%$. Det heter prosent, ikke prosentpoeng.
+- [ ] Andelen økte med 82 %.
+  82 % er den nye andelen. Endringen er differansen, $82 - 64 = 18$ prosentpoeng.
+
+### flervalg-6
+- regel: endring-i-andel, prosentvis-endring
+
+Andelen som sykler til jobben gikk fra 20 % til 25 %. Hvor mange prosent økte andelen med?
+
+- [x] 25 %
+  Riktig. Økningen er 5 prosentpoeng, og $\frac{5}{20} \cdot 100\,\% = 25\,\%$.
+- [ ] 5 %
+  5 er økningen i prosentpoeng. Den prosentvise økningen sammenligner 5 med den gamle andelen, 20.
+- [ ] 20 %
+  Du har delt på den nye andelen, $\frac{5}{25}$. Del på den gamle andelen, 20.
+- [ ] 125 %
+  Du har delt ny andel på gammel andel. Det gir 125 % av det gamle, altså en økning på 25 %.
+
+### flervalg-7
+- regel: andel-av-en-helhet
+
+I en klasse på 30 elever har 12 deltidsjobb. 9 av dem er jenter. Hvor stor andel av klassen er jenter med deltidsjobb?
+
+- [x] 30 %
+  Riktig. Helheten er klassen: $\frac{9}{30} \cdot 100\,\% = 30\,\%$.
+- [ ] 75 %
+  Du har brukt feil helhet. $\frac{9}{12}$ er andelen jenter blant dem med jobb. Spørsmålet gjelder hele klassen.
+- [ ] 40 %
+  40 % er andelen av klassen som har deltidsjobb, $\frac{12}{30}$. Du skal bare telle jentene med jobb.
+- [ ] Omtrent 333 %
+  Du har byttet om teller og nevner. Delen står i telleren: $\frac{9}{30}$.

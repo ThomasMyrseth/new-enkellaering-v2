@@ -71,6 +71,8 @@ from server_routes.task import task_bp
 from server_routes.help import help_bp
 from server_routes.waitlist import waitlist_bp
 from server_routes.pensum import pensum_bp
+from server_routes.kurs import kurs_bp
+from server_routes.kurs_practice import kurs_practice_bp
 
 
 app.register_blueprint(auth_bp, url_prefix="")
@@ -88,6 +90,8 @@ app.register_blueprint(task_bp, url_prefix="/task")
 app.register_blueprint(help_bp, url_prefix="")
 app.register_blueprint(waitlist_bp, url_prefix="")
 app.register_blueprint(pensum_bp)  # url_prefix="/pensum" is set on the blueprint
+app.register_blueprint(kurs_bp)  # url_prefix="/kurs" is set on the blueprint
+app.register_blueprint(kurs_practice_bp)  # also /kurs: catalog, lessons, answers, progress
 
 
 
@@ -99,7 +103,12 @@ from server_routes.config import token_required
 
 # Initialize Firebase Admin SDK
 cred = credentials.Certificate("firebase_service_account.json")
-initialize_app(cred)
+# Local dev only: with FIREBASE_AUTH_EMULATOR_HOST set, firebase_admin sends every auth call to the
+# Auth emulator, and tokens must carry the emulator's demo project id (see docs/local-dev.md).
+if os.environ.get("FIREBASE_AUTH_EMULATOR_HOST"):
+    initialize_app(cred, {"projectId": os.environ.get("FIREBASE_EMULATOR_PROJECT", "demo-enkellaering")})
+else:
+    initialize_app(cred)
 
 
 @app.route('/hello', methods=["GET"])

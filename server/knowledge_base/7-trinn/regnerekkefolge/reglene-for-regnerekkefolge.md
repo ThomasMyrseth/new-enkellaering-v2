@@ -115,6 +115,7 @@ Når et regnestykke har flere regnearter, må alle regne i samme rekkefølge for
 ## Øvingsoppgaver
 ### oving-1: Regn ut
 - nivå: lett
+- regel: rekkefolgen, parentes-forst
 
 #### a)
 Regn ut $5 + 4 \cdot 3$, $(5 + 4) \cdot 3$ og $18 - 6 : 2$.
@@ -127,8 +128,14 @@ $$5 + 4 \cdot 3 = 5 + 12 = 17$$
 $$(5 + 4) \cdot 3 = 9 \cdot 3 = 27$$
 $$18 - 6 : 2 = 18 - 3 = 15$$
 
+##### Svar
+[5 + 4 · 3] tall: 17
+[(5 + 4) · 3] tall: 27
+[18 − 6 : 2] tall: 15
+
 ### oving-2: Finn feilen
 - nivå: middels
+- regel: rekkefolgen, lik-rang-regnes-fra-venstre
 
 #### a)
 Emil regnet ut $30 - 4 \cdot 5 + 2$ og fikk $132$. Hva gjorde han feil? Regn ut riktig svar.
@@ -139,3 +146,119 @@ Prøv å regne fra venstre mot høyre uten å tenke på regnerekkefølgen. Får 
 ##### Løsning
 Emil regnet fra venstre mot høyre: $30 - 4 = 26$, $26 \cdot 5 = 130$ og $130 + 2 = 132$. Ganging skal komme før minus:
 $$30 - 4 \cdot 5 + 2 = 30 - 20 + 2 = 12$$
+
+##### Svar
+[riktig svar] tall: 12
+
+## Flervalg
+### flervalg-1
+- regel: rekkefolgen
+
+Regn ut $2 + 3 \cdot 4$.
+
+- [x] $14$
+  Riktig. Gang først: $3 \cdot 4 = 12$. Så $2 + 12 = 14$.
+- [ ] $20$
+  Du har regnet fra venstre: $2 + 3 = 5$ og $5 \cdot 4 = 20$. Ganging kommer før pluss.
+- [ ] $24$
+  Du har ganget alle tallene: $2 \cdot 3 \cdot 4$. Det står pluss mellom $2$ og $3$.
+- [ ] $9$
+  Du har lagt sammen alle tallene. Det står gangetegn mellom $3$ og $4$: $2 + 12 = 14$.
+
+### flervalg-2
+- regel: rekkefolgen
+
+Regn ut $20 - 8 : 4$.
+
+- [x] $18$
+  Riktig. Del først: $8 : 4 = 2$. Så $20 - 2 = 18$.
+- [ ] $3$
+  Du har regnet fra venstre: $20 - 8 = 12$ og $12 : 4 = 3$. Deling kommer før minus.
+- [ ] $2$
+  Du har bare regnet $8 : 4$. Husk å trekke svaret fra $20$: $20 - 2 = 18$.
+- [ ] $12$
+  Du har glemt $: 4$. Del først: $8 : 4 = 2$, og så $20 - 2 = 18$.
+
+### flervalg-3
+- regel: parentes-forst
+
+Fire venner kjøper hver en brus til $25$ kr og en bolle til $15$ kr. Hvilket uttrykk viser hva de betaler til sammen?
+
+- [x] $(25 + 15) \cdot 4$
+  Riktig. Hver betaler $25 + 15 = 40$ kr. Parentesen gjør at du legger sammen først: $40 \cdot 4 = 160$ kr.
+- [ ] $25 + 15 \cdot 4$
+  Uten parentes ganges bare bollene med $4$: $25 + 60 = 85$. Da får bare én venn brus.
+- [ ] $25 \cdot 4 + 15$
+  Her ganges bare brusen med $4$: $100 + 15 = 115$. Da får bare én venn bolle.
+- [ ] $25 + 15 + 4$
+  Her legges antallet til prisen: $44$. Fire venner betyr at summen skal ganges med $4$.
+
+### flervalg-4
+- regel: parentes-forst
+
+Regn ut $6 + (9 - 4) \cdot 3$.
+
+- [x] $21$
+  Riktig. Parentes først: $9 - 4 = 5$. Så $5 \cdot 3 = 15$, og $6 + 15 = 21$.
+- [ ] $33$
+  Du har regnet $6 + 5$ før du ganget: $11 \cdot 3$. Etter parentesen kommer ganging før pluss.
+- [ ] $3$
+  Du har sett bort fra parentesen: $6 + 9 - 4 \cdot 3 = 3$. Parentesen skal regnes ut først.
+- [ ] $14$
+  Du har lagt til $3$ i stedet for å gange: $6 + 5 + 3$. Det står gangetegn: $5 \cdot 3 = 15$.
+
+### flervalg-5
+- regel: brokstreken-virker-som-en-parentes
+
+Regn ut $\frac{12 + 6}{3}$.
+
+- [x] $6$
+  Riktig. Telleren først: $12 + 6 = 18$. Så $\frac{18}{3} = 6$.
+- [ ] $14$
+  Du har delt bare $6$ på $3$: $12 + 2 = 14$. Brøkstreken virker som en parentes rundt hele telleren.
+- [ ] $18$
+  Du har regnet ut telleren, men glemt å dele på $3$.
+- [ ] $54$
+  Du har ganget med $3$. Brøkstreken betyr «delt på»: $18 : 3 = 6$.
+
+### flervalg-6
+- regel: brokstreken-virker-som-en-parentes
+
+Tre venner har $12$, $6$ og $9$ kr. Gjennomsnittet er $\frac{12 + 6 + 9}{3}$. Hva er gjennomsnittet?
+
+- [x] $9$ kr
+  Riktig. $12 + 6 + 9 = 27$, og $\frac{27}{3} = 9$.
+- [ ] $21$ kr
+  Du har delt bare $9$ på $3$: $12 + 6 + 3 = 21$. Hele telleren skal deles på $3$.
+- [ ] $27$ kr
+  Det er summen. Del på $3$: $\frac{27}{3} = 9$.
+- [ ] $13{,}5$ kr
+  Du har delt på $2$. Det er tre venner, så du deler på $3$.
+
+### flervalg-7
+- regel: lik-rang-regnes-fra-venstre
+
+Regn ut $20 - 8 + 2$.
+
+- [x] $14$
+  Riktig. Pluss og minus har lik rang, så du regner fra venstre: $20 - 8 = 12$ og $12 + 2 = 14$.
+- [ ] $10$
+  Du har regnet $8 + 2$ først og fått $20 - 10$. Minustegnet hører bare til $8$. Regn fra venstre.
+- [ ] $30$
+  Du har lagt sammen alle tallene. Det står minus foran $8$.
+- [ ] $26$
+  Du har lagt til $8$ og trukket fra $2$. Det er omvendt: $20 - 8 + 2 = 14$.
+
+### flervalg-8
+- regel: lik-rang-regnes-fra-venstre
+
+Regn ut $24 : 4 \cdot 2$.
+
+- [x] $12$
+  Riktig. Ganging og deling har lik rang, så du regner fra venstre: $24 : 4 = 6$ og $6 \cdot 2 = 12$.
+- [ ] $3$
+  Du har ganget først: $24 : 8 = 3$. Ganging og deling er like sterke, så du regner fra venstre.
+- [ ] $48$
+  Du har ganget $24$ med $2$ og glemt $: 4$. Regn fra venstre: $6 \cdot 2 = 12$.
+- [ ] $4$
+  Du har lagt sammen $4 + 2$ og regnet $24 : 6$. Det står gangetegn: $24 : 4 \cdot 2 = 12$.

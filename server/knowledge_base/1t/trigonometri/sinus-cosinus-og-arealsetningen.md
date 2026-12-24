@@ -1,6 +1,8 @@
 ---
 tittel: Sinus-, cosinus- og arealsetningen
 rekkefølge: 2
+video-sinussetningen: https://www.youtube.com/watch?v=2eHAqCeJX1g
+video-cosinussetningen: https://www.youtube.com/watch?v=9iXow24ax2U
 ---
 I en vilkårlig trekant $ABC$ står siden $a$ motsatt vinkel $A$, $b$ motsatt $B$ og $c$ motsatt $C$. Tre setninger lar oss regne ut sider, vinkler og areal uten rett vinkel.
 
@@ -126,6 +128,7 @@ I en vilkårlig trekant $ABC$ står siden $a$ motsatt vinkel $A$, $b$ motsatt $B
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: arealsetningen, cosinussetningen
 
 #### a)
 En likesidet trekant har sider med lengde 4. Høyden deler den i to like rettvinklede trekanter. Bruk dette til å vise at $\sin 30^\circ = \cos 60^\circ = \frac{1}{2}$.
@@ -137,6 +140,9 @@ I hver halvdel er hypotenusen 4, og den korteste kateten er halve grunnlinjen. H
 Hver halvdel har vinklene $30^\circ$, $60^\circ$ og $90^\circ$, hypotenus 4 og korteste katet 2. Den korteste kateten står motsatt $30^\circ$ og ligger inntil $60^\circ$:
 $$\sin 30^\circ = \frac{2}{4} = \frac{1}{2}, \qquad \cos 60^\circ = \frac{2}{4} = \frac{1}{2}$$
 
+##### Svar
+tekst
+
 #### b)
 I trekant $ABC$ er $AB = 8$, $AC = 5$ og $\angle A = 30^\circ$. Bestem arealet av trekanten.
 
@@ -145,6 +151,9 @@ Bruk arealsetningen med vinkelen mellom de to kjente sidene.
 
 ##### Løsning
 $$T = \frac{1}{2} \cdot 8 \cdot 5 \cdot \sin 30^\circ = 20 \cdot \frac{1}{2} = 10$$
+
+##### Svar
+tall: 10
 
 #### c)
 I trekant $PQR$ er $PQ = 5$, $PR = 8$ og $\angle P = 60^\circ$. Bestem lengden av siden $QR$.
@@ -156,6 +165,9 @@ Bruk cosinussetningen. $\cos 60^\circ = \frac{1}{2}$.
 $$QR^2 = 5^2 + 8^2 - 2 \cdot 5 \cdot 8 \cdot \cos 60^\circ = 25 + 64 - 40 = 49$$
 $$QR = 7$$
 
+##### Svar
+tall: 7
+
 ### eksamen-6: Sider ut fra areal og en stump vinkel
 - eksamen: 1T vår 2024
 - dato: 2024-05-23
@@ -165,6 +177,7 @@ $$QR = 7$$
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: arealsetningen, cosinussetningen
 
 #### a)
 I trekant $ABC$ er $AB = 6$, $\angle A = 120^\circ$ og arealet $9\sqrt{3}$. Bestem lengdene av $AC$ og $BC$ eksakt.
@@ -177,9 +190,14 @@ $$\frac{1}{2} \cdot 6 \cdot AC \cdot \frac{\sqrt{3}}{2} = 9\sqrt{3} \quad\Righta
 $$BC^2 = 6^2 + 6^2 - 2 \cdot 6 \cdot 6 \cdot \left(-\frac{1}{2}\right) = 36 + 36 + 36 = 108$$
 $$BC = \sqrt{108} = 6\sqrt{3}$$
 
+##### Svar
+[AC] tall: 6
+[BC] uttrykk: 6sqrt(3)
+
 ## Øvingsoppgaver
 ### oving-2: Bruk sinussetningen
 - nivå: middels
+- regel: sinussetningen
 
 #### a)
 I trekant $ABC$ er $\angle A = 40^\circ$, $\angle B = 75^\circ$ og $a = 8$. Finn $b$ og $\angle C$.
@@ -191,8 +209,13 @@ Vinkelsummen er $180^\circ$. Bruk $\frac{b}{\sin B} = \frac{a}{\sin A}$.
 $$\angle C = 180^\circ - 40^\circ - 75^\circ = 65^\circ$$
 $$b = \frac{8 \cdot \sin 75^\circ}{\sin 40^\circ} \approx 12{,}0$$
 
+##### Svar
+[b] tall: 12,0 ± 0,1
+[vinkel C] tall: 65
+
 ### oving-3: Begrunn arealsetningen
 - nivå: middels
+- regel: arealsetningen
 
 #### a)
 Tegn en trekant $ABC$ med spiss vinkel $A$, og la $h$ være høyden fra $C$ ned på siden $c = AB$. Vis at arealet er $T = \frac{1}{2} \cdot b \cdot c \cdot \sin A$.
@@ -205,3 +228,91 @@ I den rettvinklede trekanten med hypotenus $AC = b$ er $h$ motstående katet til
 $$\sin A = \frac{h}{b} \quad\Rightarrow\quad h = b \cdot \sin A$$
 Arealet av en trekant er grunnlinje ganger høyde delt på 2:
 $$T = \frac{1}{2} \cdot c \cdot h = \frac{1}{2} \cdot b \cdot c \cdot \sin A$$
+
+##### Svar
+tekst
+
+## Flervalg
+### flervalg-1
+- regel: arealsetningen
+
+En trekant har sidene 5 og 8, og vinkelen mellom dem er $150^\circ$. Hva er arealet?
+
+- [x] $10$
+  Riktig. $T = \frac{1}{2} \cdot 5 \cdot 8 \cdot \sin 150^\circ = 20 \cdot \frac{1}{2} = 10$, fordi $\sin 150^\circ = \sin 30^\circ = \frac{1}{2}$.
+- [ ] $20$
+  Du har glemt faktoren $\frac{1}{2}$. Arealet er grunnlinje ganger høyde delt på 2: $\frac{1}{2} \cdot 5 \cdot 8 \cdot \frac{1}{2} = 10$.
+- [ ] $-10$
+  Du har regnet $\sin 150^\circ = -\frac{1}{2}$. Sinus er positiv for stumpe vinkler, og et areal kan aldri være negativt.
+- [ ] $-10\sqrt{3}$
+  Du har brukt $\cos 150^\circ = -\frac{\sqrt{3}}{2}$. Arealsetningen bruker sinus: $\frac{1}{2} \cdot 5 \cdot 8 \cdot \sin 150^\circ = 10$.
+
+### flervalg-2
+- regel: arealsetningen
+
+I trekant $ABC$ er arealet 12, $AC = 4$ og $\angle A = 30^\circ$. Hvor lang er $AB$?
+
+- [x] $AB = 12$
+  Riktig. $\frac{1}{2} \cdot 4 \cdot AB \cdot \sin 30^\circ = 12$ gir $AB = 12$, fordi $\frac{1}{2} \cdot 4 \cdot \frac{1}{2} = 1$.
+- [ ] $AB = 6$
+  Du har glemt faktoren $\frac{1}{2}$ i arealsetningen. Da får du $4 \cdot AB \cdot \frac{1}{2} = 12$, men det riktige er $\frac{1}{2} \cdot 4 \cdot AB \cdot \frac{1}{2} = 12$.
+- [ ] $AB = 4\sqrt{3}$
+  Du har brukt $\cos 30^\circ = \frac{\sqrt{3}}{2}$ i stedet for $\sin 30^\circ = \frac{1}{2}$.
+- [ ] $AB = 3$
+  Du har delt arealet på $AC$ uten å ta med $\frac{1}{2}$ og $\sin 30^\circ$. Sett opp hele arealsetningen og løs for $AB$.
+
+### flervalg-3
+- regel: sinussetningen
+
+I trekant $ABC$ er $\angle A = 30^\circ$, $\angle B = 45^\circ$ og $a = 6$. Hvor lang er $b$?
+
+- [x] $b = 6\sqrt{2}$
+  Riktig. $\frac{b}{\sin 45^\circ} = \frac{6}{\sin 30^\circ}$ gir $b = \frac{6 \cdot \frac{\sqrt{2}}{2}}{\frac{1}{2}} = 6\sqrt{2}$.
+- [ ] $b = 3\sqrt{2}$
+  Du har satt $b$ sammen med $\sin A$ og $a$ sammen med $\sin B$. $b$ hører til $B$: $\frac{b}{\sin B} = \frac{a}{\sin A}$.
+- [ ] $b = 2\sqrt{6}$
+  Du har brukt $\cos 30^\circ = \frac{\sqrt{3}}{2}$ i stedet for $\sin 30^\circ = \frac{1}{2}$ i nevneren.
+- [ ] $b = 3\sqrt{6} + 3\sqrt{2}$
+  Det er siden $c$, motsatt $\angle C = 105^\circ$. Spørsmålet gjelder $b$, som står motsatt $\angle B = 45^\circ$.
+
+### flervalg-4
+- regel: sinussetningen
+
+I trekant $ABC$ er $\angle A = 40^\circ$, $\angle C = 75^\circ$ og $a = 8$. Hvilken likning gir siden $c$?
+
+- [x] $\frac{c}{\sin 75^\circ} = \frac{8}{\sin 40^\circ}$
+  Riktig. $c$ står motsatt $C = 75^\circ$, og $a = 8$ står motsatt $A = 40^\circ$. Det gir $c = \frac{8 \cdot \sin 75^\circ}{\sin 40^\circ} \approx 12{,}0$.
+- [ ] $\frac{c}{\sin 40^\circ} = \frac{8}{\sin 75^\circ}$
+  Du har byttet om vinklene. Hver side skal stå sammen med vinkelen motsatt seg: $c$ med $C$ og $a$ med $A$.
+- [ ] $\frac{c}{\sin 65^\circ} = \frac{8}{\sin 40^\circ}$
+  $65^\circ$ er vinkel $B$, som står motsatt $b$. Siden $c$ hører til $C = 75^\circ$.
+- [ ] $\frac{c}{\sin 75^\circ} = \frac{8}{\sin 65^\circ}$
+  $a = 8$ står motsatt $A = 40^\circ$, ikke motsatt $B = 65^\circ$.
+
+### flervalg-5
+- regel: cosinussetningen
+
+I trekant $ABC$ er $b = 3$, $c = 5$ og $\angle A = 60^\circ$. Hvor lang er $a$?
+
+- [x] $a = \sqrt{19}$
+  Riktig. $a^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \frac{1}{2} = 34 - 15 = 19$, så $a = \sqrt{19} \approx 4{,}36$.
+- [ ] $a = \sqrt{2}$
+  Du har regnet $(b^2 + c^2 - 2bc) \cdot \cos A = (34 - 30) \cdot \frac{1}{2} = 2$. Regn ut $2bc \cdot \cos A = 15$ for seg, og trekk det fra $b^2 + c^2 = 34$.
+- [ ] $a = 7$
+  Du har lagt til $2bc \cdot \cos A$ i stedet for å trekke det fra. $34 + 15 = 49$ ville passet for $A = 120^\circ$, der $\cos A = -\frac{1}{2}$.
+- [ ] $a = 19$
+  $19$ er $a^2$. Ta kvadratroten til slutt: $a = \sqrt{19}$.
+
+### flervalg-6
+- regel: cosinussetningen
+
+En trekant har sidene $a = 7$, $b = 3$ og $c = 5$. Hvor stor er vinkel $A$?
+
+- [x] $A = 120^\circ$
+  Riktig. $49 = 9 + 25 - 30 \cos A$ gir $30 \cos A = -15$, så $\cos A = -\frac{1}{2}$ og $A = 120^\circ$.
+- [ ] $A = 60^\circ$
+  Du har mistet fortegnet. $49 - 34 = 15 = -30 \cos A$, så $\cos A = -\frac{1}{2}$. Vinkelen er stump, fordi $a$ er lengre enn i en rettvinklet trekant.
+- [ ] $A = 180^\circ$
+  Du har glemt 2-tallet i $2bc$. Da får du $49 = 34 - 15 \cos A$ og $\cos A = -1$. Med $2bc = 30$ blir $\cos A = -\frac{1}{2}$.
+- [ ] Det finnes ingen slik trekant.
+  Du har regnet $(b^2 + c^2 - 2bc) \cdot \cos A = 4 \cos A = 49$, som gir $\cos A > 1$. Regn ut $2bc \cdot \cos A$ for seg: $49 = 34 - 30 \cos A$.

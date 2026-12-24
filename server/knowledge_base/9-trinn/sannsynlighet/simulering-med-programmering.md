@@ -124,6 +124,7 @@ Med et program kan vi gjennomføre tusenvis av tilfeldige forsøk på et øyebli
 ## Øvingsoppgaver
 ### oving-5: Les simuleringen
 - nivå: middels
+- regel: tilfeldig-heltall-i-python, anslag-fra-simulering
 
 #### a)
 Forklar hva programmet nedenfor regner ut, og omtrent hvilket tall det skriver ut.
@@ -151,8 +152,12 @@ Teoretisk er det 6 like par av 36 mulige:
 $$P(\text{like}) = \frac{6}{36} = \frac{1}{6} \approx 0{,}17$$
 Programmet skriver ut et tall nær 0,17, men litt forskjellig fra gang til gang.
 
+##### Svar
+tall: 0,17 ± 0,01
+
 ### oving-6: Lag en simulering
 - nivå: vanskelig
+- regel: tilfeldig-heltall-i-python, anslag-fra-simulering
 
 #### a)
 Skriv et program som simulerer 10 000 kast med tre mynter og finner andelen kast med minst to kron. Hvilket svar bør programmet gi?
@@ -175,3 +180,105 @@ print(treff / 10000)
 Teoretisk: Det er $2^3 = 8$ like sannsynlige utfall. Fire av dem har minst to kron (KKM, KMK, MKK, KKK).
 $$P(\text{minst to kron}) = \frac{4}{8} = \frac{1}{2}$$
 Programmet bør gi et tall nær 0,5.
+
+##### Svar
+tall: 0,5 ± 0,01
+
+## Flervalg
+### flervalg-1
+- regel: tilfeldig-heltall-i-python
+
+Hvilke tall kan `random.randint(1, 6)` gi?
+
+- [x] 1, 2, 3, 4, 5 og 6
+  Riktig. `randint(a, b)` tar med både $a$ og $b$.
+- [ ] 1, 2, 3, 4 og 5
+  Du tenker på `range(1, 6)`, som stopper før 6. `randint(1, 6)` kan også gi 6.
+- [ ] 0, 1, 2, 3, 4 og 5
+  `randint(1, 6)` begynner på 1, ikke på 0.
+- [ ] Alle desimaltall mellom 1 og 6
+  `randint` gir bare hele tall.
+
+### flervalg-2
+- regel: tilfeldig-heltall-i-python
+
+Hvor mange ulike tall kan `random.randint(0, 9)` gi?
+
+- [x] 10
+  Riktig. Tallene er 0, 1, 2, … , 9. Både 0 og 9 er med, så det er 10 tall.
+- [ ] 9
+  Du har glemt at begge endene er med. Fra 0 til 9 er det 10 tall.
+- [ ] 8
+  Du har tatt bort både 0 og 9. `randint` tar med begge endene.
+- [ ] 11
+  Tallene går fra 0 til 9, ikke til 10. Det er 10 tall.
+
+### flervalg-3
+- regel: anslag-fra-simulering
+
+Et program kaster to terninger 4000 ganger. Summen blir 7 i 690 av kastene. Hva er anslaget for sannsynligheten for sum 7?
+
+- [x] 0,17
+  Riktig. $\frac{690}{4000} \approx 0{,}17$. Det er nær den teoretiske verdien $\frac{1}{6}$.
+- [ ] 0,21
+  Du har delt på antall ganger summen ikke ble 7, $\frac{690}{3310}$. Nevneren er alle gjentakelsene, 4000.
+- [ ] 5,80
+  Du har delt antall gjentakelser på antall treff. En sannsynlighet er aldri over 1.
+- [ ] 0,69
+  Du har delt på 1000. Programmet kastet 4000 ganger, så du deler på 4000.
+
+### flervalg-4
+- regel: anslag-fra-simulering
+
+Den teoretiske sannsynligheten for en hendelse er $\frac{1}{6} \approx 0{,}167$. Ola kjører en simulering med 100 gjentakelser og får 0,21. Kari kjører med 100 000 gjentakelser og får 0,1668. Hvilken påstand stemmer?
+
+- [x] Flere gjentakelser gir som regel et anslag nærmere den teoretiske verdien.
+  Riktig. Karis anslag ligger mye nærmere $\frac{1}{6}$, fordi hun har mange flere gjentakelser.
+- [ ] Ola har gjort en feil i programmet.
+  Ikke nødvendigvis. Med bare 100 gjentakelser kan anslaget bomme mye av ren tilfeldighet.
+- [ ] Karis anslag er feil, fordi det ikke er nøyaktig $\frac{1}{6}$.
+  En simulering gir et anslag, ikke et nøyaktig svar. 0,1668 er svært nær 0,167.
+- [ ] Antall gjentakelser spiller ingen rolle.
+  Det spiller stor rolle. Jo flere gjentakelser, desto nærmere kommer anslaget som regel den teoretiske verdien.
+
+### flervalg-5
+- regel: forventet-antall
+
+Du kaster en terning 300 ganger. Hvor mange seksere forventer du?
+
+- [x] 50
+  Riktig. $300 \cdot \frac{1}{6} = 50$.
+- [ ] 1800
+  Du har ganget med 6. Sannsynligheten for sekser er $\frac{1}{6}$, så du deler på 6.
+- [ ] 250
+  Det er forventet antall kast som ikke er sekser, $300 \cdot \frac{5}{6}$.
+- [ ] 30
+  Du har regnet $\frac{1}{6}$ som 0,1. Riktig er $\frac{1}{6} \approx 0{,}167$, og $300 \cdot \frac{1}{6} = 50$.
+
+### flervalg-6
+- regel: forventet-antall
+
+Sannsynligheten for at et frø spirer, er 0,8. Du sår 250 frø. Hvor mange forventer du spirer?
+
+- [x] 200
+  Riktig. $250 \cdot 0{,}8 = 200$.
+- [ ] 50
+  Det er forventet antall frø som ikke spirer, $250 \cdot 0{,}2$.
+- [ ] 312,5
+  Du har delt på 0,8. Forventet antall er antall forsøk ganger sannsynligheten.
+- [ ] 0,0032
+  Du har delt sannsynligheten på antall frø. Gang i stedet: $250 \cdot 0{,}8$.
+
+### flervalg-7
+- regel: forventet-antall
+
+Du kaster en mynt 100 ganger og får 46 kron. Hva kan du si om det?
+
+- [x] Det er helt vanlig. Forventet antall er 50, men det er et omtrentlig tall.
+  Riktig. $100 \cdot \frac{1}{2} = 50$ er det du får i snitt, ikke det du får hver gang.
+- [ ] Mynten må være skjev, fordi du ikke fikk 50 kron.
+  Du kan ikke vente nøyaktig 50. Forventet antall er omtrentlig, og 46 er nær 50.
+- [ ] De neste kastene må gi flere kron, så det jevner seg ut.
+  Mynten husker ingenting. Hvert nytt kast har sannsynlighet $\frac{1}{2}$ for kron.
+- [ ] Du har telt feil, fordi forventet antall alltid er det du får.
+  Forventet antall er et snitt over mange runder. I én runde med 100 kast får du sjelden nøyaktig 50.

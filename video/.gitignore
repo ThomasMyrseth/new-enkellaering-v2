@@ -1,0 +1,6 @@
+media/
+voice_cache/
+__pycache__/
+youtube_client_secret.json
+youtube_token.json
+client_secret*.json

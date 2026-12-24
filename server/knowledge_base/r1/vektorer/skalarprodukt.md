@@ -106,6 +106,7 @@ Skalarproduktet av to vektorer er et tall. Det knytter sammen koordinatene, leng
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: ortogonale-vektorer, lengde, skalarprodukt-pa-koordinatform
 
 #### a)
 Gitt punktene $A(2, 1)$, $B(6, 4)$ og $C(-2, a)$. Bestem $a$ slik at $\angle BAC = 90^{\circ}$.
@@ -117,6 +118,9 @@ $\overrightarrow{AB} \cdot \overrightarrow{AC} = 0$.
 $$\overrightarrow{AB} = [4, 3] \qquad \overrightarrow{AC} = [-4, a - 1]$$
 $$-16 + 3(a - 1) = 0 \quad\Rightarrow\quad a = \frac{19}{3}$$
 
+##### Svar
+løsninger: 19/3
+
 #### b)
 Bestem $a$ slik at $\left|\overrightarrow{AB}\right| = \left|\overrightarrow{AC}\right|$.
 
@@ -127,6 +131,9 @@ Kvadrer begge lengdene.
 $$\left|\overrightarrow{AB}\right|^2 = 16 + 9 = 25 \qquad \left|\overrightarrow{AC}\right|^2 = 16 + (a - 1)^2$$
 $$(a - 1)^2 = 9 \quad\Rightarrow\quad a = 4 \;\text{eller}\; a = -2$$
 
+##### Svar
+løsninger: 4; -2
+
 ### eksamen-4: Punkt med parameter
 - eksamen: R1 vår 2024
 - dato: 2024-05-24
@@ -136,6 +143,7 @@ $$(a - 1)^2 = 9 \quad\Rightarrow\quad a = 4 \;\text{eller}\; a = -2$$
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R1_2024_V%C3%A5r_L%C3%98SNING
+- regel: ortogonale-vektorer, skalarprodukt-pa-koordinatform
 
 #### a)
 Gitt punktene $A(1, 2)$, $B(5, 4)$ og $C(2 + t, 3t)$ der $t \in \mathbb{R}$. Bestem $t$ slik at $A$, $B$ og $C$ ligger på en rett linje.
@@ -146,6 +154,9 @@ $\overrightarrow{AC}$ må være parallell med $\overrightarrow{AB}$.
 ##### Løsning
 $$\overrightarrow{AB} = [4, 2] \qquad \overrightarrow{AC} = [1 + t,\; 3t - 2]$$
 $$(1 + t) \cdot 2 - 4(3t - 2) = 0 \quad\Rightarrow\quad 10 - 10t = 0 \quad\Rightarrow\quad t = 1$$
+
+##### Svar
+løsninger: 1
 
 #### b)
 Bestem $t$ slik at $A$, $B$ og $C$ danner en trekant der $\angle C = 90^{\circ}$.
@@ -159,9 +170,13 @@ $$(-1 - t)(3 - t) + (2 - 3t)(4 - 3t) = 10t^2 - 20t + 5 = 0$$
 $$t^2 - 2t + \frac{1}{2} = 0 \quad\Rightarrow\quad t = 1 \pm \frac{\sqrt{2}}{2}$$
 Ingen av verdiene er $t = 1$, så punktene danner en trekant.
 
+##### Svar
+løsninger: 1 + sqrt(2)/2; 1 - sqrt(2)/2
+
 ## Øvingsoppgaver
 ### oving-3: Vinkel mellom vektorer
 - nivå: middels
+- regel: skalarprodukt-og-vinkel
 
 #### a)
 Finn vinkelen mellom $\vec{u} = [1, 2]$ og $\vec{v} = [3, 1]$.
@@ -172,8 +187,12 @@ $\cos v = \frac{\vec{u} \cdot \vec{v}}{|\vec{u}|\,|\vec{v}|}$.
 ##### Løsning
 $$\cos v = \frac{3 + 2}{\sqrt{5} \cdot \sqrt{10}} = \frac{5}{\sqrt{50}} = \frac{1}{\sqrt{2}} \quad\Rightarrow\quad v = 45^{\circ}$$
 
+##### Svar
+tall: 45
+
 ### oving-4: Nærmeste punkt på en linje
 - nivå: vanskelig
+- regel: ortogonale-vektorer, skalarprodukt-pa-koordinatform
 
 #### a)
 En linje går gjennom $A(1, 2)$ og har retningsvektor $\vec{r} = [2, 1]$. Finn punktet $P$ på linja som ligger nærmest $Q(6, 1)$, og avstanden $|PQ|$.
@@ -186,3 +205,93 @@ $$\overrightarrow{PQ} = [5 - 2t,\; -1 - t]$$
 $$\overrightarrow{PQ} \cdot [2, 1] = 10 - 4t - 1 - t = 9 - 5t = 0 \quad\Rightarrow\quad t = \frac{9}{5}$$
 $$P = \left(\frac{23}{5}, \frac{19}{5}\right) \qquad \overrightarrow{PQ} = \left[\frac{7}{5}, -\frac{14}{5}\right]$$
 $$|PQ| = \frac{7}{5}\sqrt{1 + 4} = \frac{7\sqrt{5}}{5}$$
+
+##### Svar
+[P, x-koordinat] tall: 4,6
+[P, y-koordinat] tall: 3,8
+[avstanden PQ] uttrykk: 7sqrt(5)/5
+
+## Flervalg
+### flervalg-1
+- regel: skalarprodukt-pa-koordinatform
+
+Regn ut $[3, -2] \cdot [4, 5]$.
+
+- [x] $2$
+  Riktig. $3 \cdot 4 + (-2) \cdot 5 = 12 - 10 = 2$.
+- [ ] $[12, -10]$
+  Skalarproduktet er et tall, ikke en vektor. Legg sammen produktene: $12 + (-10) = 2$.
+- [ ] $22$
+  Fortegnsfeil. $(-2) \cdot 5 = -10$, så summen er $12 - 10$.
+- [ ] $7$
+  Du har ganget på kryss, $3 \cdot 5 + (-2) \cdot 4$. Gang førstekoordinat med førstekoordinat og andrekoordinat med andrekoordinat.
+
+### flervalg-2
+- regel: skalarprodukt-og-vinkel
+
+Hva er vinkelen mellom $\vec{u} = [2, 0]$ og $\vec{v} = \left[1, \sqrt{3}\right]$?
+
+- [x] $60^{\circ}$
+  Riktig. $\cos v = \frac{2 \cdot 1 + 0}{2 \cdot 2} = \frac{1}{2}$, så $v = 60^{\circ}$.
+- [ ] $30^{\circ}$
+  $30^{\circ}$ har $\sin v = \frac{1}{2}$. Formelen gir $\cos v = \frac{1}{2}$, og det svarer til $60^{\circ}$.
+- [ ] $120^{\circ}$
+  $\cos 120^{\circ} = -\frac{1}{2}$. Skalarproduktet er positivt, så vinkelen er spiss.
+- [ ] $0{,}5^{\circ}$
+  $0{,}5$ er verdien av $\cos v$, ikke vinkelen. Finn vinkelen med $\cos^{-1}$.
+
+### flervalg-3
+- regel: skalarprodukt-og-vinkel
+
+To vektorer har $\vec{u} \cdot \vec{v} = -6$. Hva vet du om vinkelen mellom dem?
+
+- [x] Den er stump, mellom $90^{\circ}$ og $180^{\circ}$.
+  Riktig. $|\vec{u}|\,|\vec{v}| > 0$, så $\cos v$ har samme fortegn som skalarproduktet. $\cos v < 0$ gir stump vinkel.
+- [ ] Den er negativ.
+  Vinkelen mellom to vektorer er alltid mellom $0^{\circ}$ og $180^{\circ}$. Et negativt skalarprodukt gir en stump vinkel.
+- [ ] Den er spiss.
+  Et positivt skalarprodukt gir spiss vinkel. Her er det negativt.
+- [ ] Den er $90^{\circ}$.
+  Rett vinkel gir skalarprodukt 0, ikke $-6$.
+
+### flervalg-4
+- regel: ortogonale-vektorer
+
+For hvilken $k$ står $[k, 3]$ vinkelrett på $[2, -4]$?
+
+- [x] $k = 6$
+  Riktig. $[k, 3] \cdot [2, -4] = 2k - 12 = 0$ gir $k = 6$.
+- [ ] $k = -6$
+  Fortegnsfeil. $3 \cdot (-4) = -12$, så $2k - 12 = 0$ og $k = 6$.
+- [ ] $k = -\frac{3}{2}$
+  Du har gjort vektorene parallelle i stedet for vinkelrette. Vinkelrett betyr skalarprodukt 0.
+- [ ] $k = 12$
+  Du har glemt å dele på 2. $2k = 12$ gir $k = 6$.
+
+### flervalg-5
+- regel: lengde
+
+$|\vec{a}| = 3$, $|\vec{b}| = 4$ og $\vec{a} \cdot \vec{b} = 0$. Hva er $\left|\vec{a} + \vec{b}\right|$?
+
+- [x] $5$
+  Riktig. $\left|\vec{a} + \vec{b}\right|^2 = \vec{a} \cdot \vec{a} + 2\,\vec{a} \cdot \vec{b} + \vec{b} \cdot \vec{b} = 9 + 0 + 16 = 25$.
+- [ ] $7$
+  $\left|\vec{a} + \vec{b}\right| = |\vec{a}| + |\vec{b}|$ gjelder bare når vektorene har samme retning. Her står de vinkelrett.
+- [ ] $25$
+  $25$ er $\left|\vec{a} + \vec{b}\right|^2$. Ta kvadratroten til slutt.
+- [ ] $1$
+  Du har trukket fra lengdene. Regn ut $\left(\vec{a} + \vec{b}\right) \cdot \left(\vec{a} + \vec{b}\right)$ og ta kvadratroten.
+
+### flervalg-6
+- regel: lengde
+
+$|\vec{a}| = 2$, $|\vec{b}| = 3$ og $\vec{a} \cdot \vec{b} = 3$. Hva er $\left|\vec{a} + \vec{b}\right|$?
+
+- [x] $\sqrt{19}$
+  Riktig. $\left|\vec{a} + \vec{b}\right|^2 = 4 + 2 \cdot 3 + 9 = 19$.
+- [ ] $5$
+  $|\vec{a}| + |\vec{b}|$ gjelder bare når vektorene har samme retning. Bruk $\left|\vec{a} + \vec{b}\right|^2 = \vec{a} \cdot \vec{a} + 2\,\vec{a} \cdot \vec{b} + \vec{b} \cdot \vec{b}$.
+- [ ] $\sqrt{13}$
+  Du har glemt leddet $2\,\vec{a} \cdot \vec{b}$. Det er bare 0 når vektorene står vinkelrett.
+- [ ] $4$
+  Du har glemt faktoren 2 i $2\,\vec{a} \cdot \vec{b}$. Det gir $4 + 3 + 9 = 16$ i stedet for $4 + 6 + 9 = 19$.

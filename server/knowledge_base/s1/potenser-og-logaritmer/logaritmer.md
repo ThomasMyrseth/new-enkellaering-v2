@@ -131,6 +131,7 @@ Logaritmen svarer på spørsmålet «hvilken eksponent?». $\lg x$ er den ekspon
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: definisjon, produkt, brok, potens, logaritme-med-annet-grunntall
 
 #### a)
 Sorter tallene i stigende rekkefølge, og begrunn svaret: $$\log_3 9, \qquad e^{2\ln 1}, \qquad \lg 20, \qquad \sqrt{3}$$
@@ -155,6 +156,9 @@ Del opp hver logaritme med produkt-, brøk- og potensregelen. $\lg 1000 = 3$.
 ##### Løsning
 $$\big(2\lg a + \lg b\big) - \big(\lg a - 2\lg b\big) + \big(3 + \lg b\big) = \lg a + 4\lg b + 3$$
 
+##### Svar
+uttrykk: lg(a) + 4lg(b) + 3
+
 ### eksamen-3: Lydstyrke i desibel
 - eksamen: S1 vår 2023
 - dato: 2023-05-23
@@ -163,6 +167,7 @@ $$\big(2\lg a + \lg b\big) - \big(\lg a - 2\lg b\big) + \big(3 + \lg b\big) = \l
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V23_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S1_2023_V%C3%A5r_LK20_L%C3%98SNING
+- regel: definisjon, potens, brok
 
 #### a)
 Lydstyrken $L$ (dB) og lydintensiteten $I$ (W per m²) henger sammen ved $$L = 120 + 10 \cdot \lg I$$ Bestem lydintensiteten når lydstyrken er 100 dB.
@@ -174,6 +179,9 @@ Løs for $\lg I$, og bruk at $10^{\lg I} = I$.
 $$120 + 10\lg I = 100 \quad\Rightarrow\quad \lg I = -2 \quad\Rightarrow\quad I = 10^{-2} = 0{,}01$$
 Lydintensiteten er 0,01 W per m².
 
+##### Svar
+tall: 0,01
+
 #### b)
 Hvor mange prosent øker lydintensiteten når lydstyrken øker med 3 dB?
 
@@ -182,6 +190,9 @@ Når $L$ øker med 3, øker $\lg I$ med $0{,}3$. Hva skjer da med $I$?
 
 ##### Løsning
 $\lg I$ øker med $0{,}3$, så $I$ multipliseres med $10^{0{,}3} \approx 1{,}995$. Lydintensiteten øker med omtrent 99,5 %, altså nesten en dobling.
+
+##### Svar
+tall: 99,5 ± 0,1
 
 #### c)
 Lydintensiteten fra en høyttaler avtar med avstanden $r$ slik at $I = \frac{E}{4\pi r^2}$, der $E$ er en konstant. Lydstyrken er 120 dB i avstanden 20 m. Bestem den minste avstanden der lydstyrken er lavere enn 100 dB.
@@ -193,9 +204,13 @@ Når $r$ multipliseres med $k$, deles $I$ på $k^2$, og $L$ synker med $10 \cdot
 $$L(r) = 120 - 20\lg\left(\frac{r}{20}\right) < 100 \quad\Rightarrow\quad \lg\left(\frac{r}{20}\right) > 1 \quad\Rightarrow\quad r > 200$$
 Lydstyrken er under 100 dB når avstanden er mer enn 200 m.
 
+##### Svar
+tall: 200
+
 ## Øvingsoppgaver
 ### oving-2: Logaritmeregler og pH
 - nivå: middels
+- regel: potens, produkt, definisjon
 
 #### a)
 Skriv som én logaritme: $2\ln x + \ln\left(x^2\right) - \ln\left(x^3\right)$, der $x > 0$.
@@ -205,6 +220,9 @@ Bruk potensregelen på hvert ledd først.
 
 ##### Løsning
 $$2\ln x + 2\ln x - 3\ln x = \ln x$$
+
+##### Svar
+uttrykk: ln(x)
 
 #### b)
 pH i en løsning er $\text{pH} = -\lg c$, der $c$ er konsentrasjonen av hydrogenioner. Finn pH når $c = 0{,}001$, og forklar hva som skjer med pH når $c$ blir 100 ganger så stor.
@@ -216,3 +234,106 @@ $0{,}001 = 10^{-3}$. Bruk produktregelen på $\lg(100c)$.
 $$\text{pH} = -\lg 10^{-3} = 3$$
 $$-\lg(100c) = -\lg 100 - \lg c = -2 - \lg c$$
 pH synker med 2 når konsentrasjonen blir 100 ganger så stor. Løsningen blir surere.
+
+##### Svar
+[pH] tall: 3
+[Endring i pH] tall: -2
+
+## Flervalg
+### flervalg-1
+- regel: definisjon
+
+Hva er $\lg 0{,}001$?
+
+- [x] $-3$
+  Riktig. $0{,}001 = 10^{-3}$, og $\lg x$ er eksponenten du må opphøye 10 i for å få $x$.
+- [ ] $3$
+  Du har glemt fortegnet. $10^3 = 1000$, mens $0{,}001 = \frac{1}{1000} = 10^{-3}$.
+- [ ] $-2$
+  Du har talt nullene etter kommaet. Tell heller plassene: $0{,}001 = 10^{-3}$, så $\lg 0{,}001 = -3$.
+- [ ] Logaritmen finnes ikke.
+  Det er bare $\lg 0$ og logaritmen av negative tall som ikke finnes. $0{,}001 > 0$, så $\lg 0{,}001 = -3$.
+
+### flervalg-2
+- regel: definisjon
+
+Regn ut $e^{\ln 5} + \ln 1$.
+
+- [x] $5$
+  Riktig. $e^{\ln 5} = 5$ etter definisjonen, og $\ln 1 = 0$ fordi $e^0 = 1$.
+- [ ] $6$
+  Du har brukt $\ln 1 = 1$. Men $e^0 = 1$, så $\ln 1 = 0$. Det er $\ln e$ som er 1.
+- [ ] $\ln 5$
+  $e$ og $\ln$ opphever hverandre: $e^{\ln 5} = 5$. Du trenger ikke ta logaritmen en gang til.
+- [ ] $e^5$
+  Du har byttet om. $e^{\ln 5}$ er tallet som $\ln$ ble tatt av, altså 5, ikke $e^5$.
+
+### flervalg-3
+- regel: produkt
+
+Regn ut $\lg 2 + \lg 50$ uten hjelpemidler.
+
+- [x] $2$
+  Riktig. $\lg 2 + \lg 50 = \lg(2 \cdot 50) = \lg 100 = 2$.
+- [ ] $\lg 52$
+  En sum av logaritmer blir logaritmen av et produkt, ikke av en sum: $\lg 2 + \lg 50 = \lg(2 \cdot 50)$.
+- [ ] $100$
+  Du har funnet $\lg 100$, men stoppet før du regnet den ut. $\lg 100 = 2$ fordi $10^2 = 100$.
+- [ ] $\lg 2 \cdot \lg 50$
+  Produktregelen gjør et produkt inni til en sum utenfor. Den gjør ikke en sum av logaritmer til et produkt av logaritmer.
+
+### flervalg-4
+- regel: brok
+
+Regn ut $\lg 500 - \lg 5$ uten hjelpemidler.
+
+- [x] $2$
+  Riktig. $\lg 500 - \lg 5 = \lg\frac{500}{5} = \lg 100 = 2$.
+- [ ] $\lg 495$
+  En differanse av logaritmer blir logaritmen av en brøk, ikke av en differanse: $\lg\frac{500}{5}$.
+- [ ] $\frac{\lg 500}{\lg 5}$
+  Du har delt logaritmene på hverandre. Brøkregelen sier $\lg\frac{a}{b} = \lg a - \lg b$, så differansen er $\lg\frac{500}{5}$.
+- [ ] $100$
+  Du har funnet $\lg 100$, men ikke regnet den ut. $\lg 100 = 2$.
+
+### flervalg-5
+- regel: potens
+
+Regn ut $\lg 100^3$.
+
+- [x] $6$
+  Riktig. $\lg 100^3 = 3 \cdot \lg 100 = 3 \cdot 2 = 6$.
+- [ ] $8$
+  Du har regnet $(\lg 100)^3 = 2^3$. Eksponenten står på tallet inni logaritmen, så den flyttes ned foran: $3 \cdot \lg 100$.
+- [ ] $3$
+  Du har brukt $\lg 100 = 1$. Det er $\lg 10$ som er 1. $\lg 100 = 2$, så svaret er $3 \cdot 2$.
+- [ ] $300$
+  Du har ganget 3 med 100 i stedet for med $\lg 100$. Regelen er $\lg a^n = n \cdot \lg a$.
+
+### flervalg-6
+- regel: logaritme-med-annet-grunntall
+
+Hva er $\log_3 81 = \frac{\lg 81}{\lg 3}$?
+
+- [x] $4$
+  Riktig. $3^4 = 81$, så $\log_3 81 = 4$. Kalkulatoren gir det samme: $\frac{\lg 81}{\lg 3} = 4$.
+- [ ] $\lg 27$
+  Du har skrevet $\frac{\lg 81}{\lg 3}$ som $\lg\frac{81}{3}$. Det er ulike tall: $\lg 27 \approx 1{,}43$.
+- [ ] $27$
+  Du har delt 81 på 3. $\log_3 81$ spør hvilken eksponent som gir 81, og $3^4 = 81$.
+- [ ] $3$
+  $3^3 = 27$, ikke 81. Du trenger én faktor 3 til: $3^4 = 81$.
+
+### flervalg-7
+- regel: produkt, brok
+
+Hvilken likhet gjelder for alle $x > 0$?
+
+- [x] $\lg x + \lg 2 = \lg(2x)$
+  Riktig. En sum av logaritmer kan samles til logaritmen av et produkt.
+- [ ] $\lg(x + 2) = \lg x + \lg 2$
+  Logaritmen av en sum kan ikke deles opp. Sjekk med $x = 3$: $\lg 5 \approx 0{,}70$, men $\lg 3 + \lg 2 = \lg 6 \approx 0{,}78$.
+- [ ] $\lg(2x) = \lg 2 \cdot \lg x$
+  Produktet inni blir en sum utenfor, ikke et produkt: $\lg(2x) = \lg 2 + \lg x$.
+- [ ] $\lg\frac{x}{2} = \frac{\lg x}{\lg 2}$
+  En brøk inni blir en differanse utenfor: $\lg\frac{x}{2} = \lg x - \lg 2$.

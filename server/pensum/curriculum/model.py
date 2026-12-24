@@ -9,6 +9,8 @@ from dataclasses import dataclass
 STAGES = ("7. trinn", "8. trinn", "9. trinn", "10. trinn", "VG1", "VG2", "VG3")
 TASK_KINDS = ("eksamen", "oving")
 LEVELS = ("lett", "middels", "vanskelig")
+ANSWER_KINDS = ("tall", "uttrykk", "løsninger", "tekst")
+ANSWER_FORMS = ("faktorisert",)  # `form:` under an `uttrykk:` answer
 
 
 @dataclass(frozen=True)
@@ -26,11 +28,23 @@ class ExamSource:
 
 
 @dataclass(frozen=True)
+class Answer:
+    """One line of a part's `##### Svar` block. Raw strings: the parser never evaluates math."""
+
+    kind: str  # one of ANSWER_KINDS
+    value: str  # "2,5", "2x(x-3)", "-2; 4"; "" for tekst (self-check only)
+    tolerance: str | None = None  # tall only: "0,01" from "2,5 ± 0,01"
+    form: str | None = None  # uttrykk only: one of ANSWER_FORMS
+    label: str | None = None  # `[x] tall: -2`: names the answer box; any label makes the part's lines ordered
+
+
+@dataclass(frozen=True)
 class TaskPart:
     label: str  # "a)"
     prompt_md: str
     hint_md: str
     solution_md: str
+    answers: tuple[Answer, ...] = ()  # never sent by the public Pensumhjelp routes
 
 
 @dataclass(frozen=True)
@@ -41,6 +55,24 @@ class Task:
     level: str | None  # practice tasks only
     source: ExamSource | None  # exam tasks only
     parts: tuple[TaskPart, ...]
+    rule_ids: tuple[str, ...] = ()  # from `- regel: <id>[, <id>]`; ids of the topic's rules
+
+
+@dataclass(frozen=True)
+class McOption:
+    text_md: str
+    correct: bool
+    explanation_md: str
+
+
+@dataclass(frozen=True)
+class McQuestion:
+    """A multiple-choice question from a topic's `## Flervalg` section: 4 options, exactly one correct."""
+
+    id: str
+    rule_ids: tuple[str, ...]
+    stem_md: str
+    options: tuple[McOption, ...]
 
 
 @dataclass(frozen=True)
@@ -49,6 +81,7 @@ class RuleItem:
 
     id: str  # slug of the label, unique within the topic
     label_md: str  # "Delvis integrasjon"; may hold inline math ($n$)
+    video_url: str | None = None  # YouTube explainer, from the topic's `video-<id>` frontmatter key
 
 
 @dataclass(frozen=True)
@@ -60,8 +93,9 @@ class Topic:
     rules_md: str
     key_points_md: str
     tasks: tuple[Task, ...]
-    body_md: str  # the whole file body, for the AI's read_doc tool
+    body_md: str  # the file body without `##### Svar` blocks and `## Flervalg`, for read_doc and search
     rules: tuple[RuleItem, ...] = ()
+    mc_questions: tuple[McQuestion, ...] = ()  # never sent by the public Pensumhjelp routes
 
     def task(self, task_id: str) -> Task | None:
         return next((t for t in self.tasks if t.id == task_id), None)

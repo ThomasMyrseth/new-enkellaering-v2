@@ -1,6 +1,7 @@
 ---
 tittel: Andregradsfunksjoner
 rekkefølge: 1
+video-toppunktform: https://www.youtube.com/watch?v=7_0MoEYDsMs
 ---
 Grafen til en andregradsfunksjon er en parabel. Den er symmetrisk om en loddrett linje gjennom topp- eller bunnpunktet, midt mellom nullpunktene.
 
@@ -144,6 +145,7 @@ Grafen til en andregradsfunksjon er en parabel. Den er symmetrisk om en loddrett
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: nullpunktform
 
 #### a)
 Grafen til en andregradsfunksjon $f$ skjærer $x$-aksen i $(-2, 0)$ og $(5, 0)$ og $y$-aksen i $(0, 20)$. Bestem $f(x)$.
@@ -155,6 +157,9 @@ Start med nullpunktformen $f(x) = a(x + 2)(x - 5)$, og bruk $f(0) = 20$ til å f
 $$f(0) = a \cdot 2 \cdot (-5) = -10a = 20 \quad\Rightarrow\quad a = -2$$
 $$f(x) = -2(x + 2)(x - 5) = -2x^2 + 6x + 20$$
 
+##### Svar
+uttrykk: -2x^2 + 6x + 20
+
 #### b)
 Løs ulikheten $f(x) > 12$.
 
@@ -165,6 +170,9 @@ Flytt 12 over, del på $-2$ (husk å snu tegnet) og faktoriser.
 $$-2x^2 + 6x + 20 > 12 \quad\Rightarrow\quad -2x^2 + 6x + 8 > 0 \quad\Rightarrow\quad x^2 - 3x - 4 < 0$$
 $$(x - 4)(x + 1) < 0 \quad\Rightarrow\quad -1 < x < 4$$
 
+##### Svar
+tekst
+
 ### eksamen-2: Bunnpunktet fra nullpunktformen
 - eksamen: 1T høst 2024
 - dato: 2024-11-20
@@ -174,6 +182,7 @@ $$(x - 4)(x + 1) < 0 \quad\Rightarrow\quad -1 < x < 4$$
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: nullpunktform, symmetrilinje
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = (x + 5)(x - 1)$. Bestem koordinatene til bunnpunktet på grafen til $f$.
@@ -186,6 +195,10 @@ Nullpunktene er $x = -5$ og $x = 1$. Symmetrilinjen er $x = \frac{-5 + 1}{2} = -
 $$f(-2) = 3 \cdot (-3) = -9$$
 Bunnpunktet er $(-2, -9)$.
 
+##### Svar
+[x] tall: -2
+[y] tall: -9
+
 ### eksamen-3: Andregradsfunksjon med ett nullpunkt
 - eksamen: 1T vår 2025
 - dato: 2025-05-21
@@ -195,6 +208,7 @@ Bunnpunktet er $(-2, -9)$.
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V25_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2025_v%C3%A5r_LK20_L%C3%98SNING
+- regel: toppunktform
 
 #### a)
 En andregradsfunksjon har nøyaktig ett nullpunkt, og grafen skjærer $y$-aksen i $(0, 4)$. Bestem et mulig funksjonsuttrykk.
@@ -207,9 +221,13 @@ Vi velger $a = 1$. Da må $p^2 = 4$, for eksempel $p = 2$:
 $$f(x) = (x - 2)^2 = x^2 - 4x + 4$$
 Kontroll: $f(0) = 4$, og $f(x) = 0$ bare for $x = 2$. Også for eksempel $(x + 2)^2$ eller $4(x - 1)^2$ er riktige svar.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-1: Finn bunnpunktet
 - nivå: lett
+- regel: symmetrilinje
 
 #### a)
 Finn bunnpunktet på grafen til $f(x) = x^2 - 6x + 5$.
@@ -220,3 +238,92 @@ Bruk $x = -\frac{b}{2a}$.
 ##### Løsning
 $$x = -\frac{-6}{2 \cdot 1} = 3, \qquad f(3) = 9 - 18 + 5 = -4$$
 Bunnpunktet er $(3, -4)$.
+
+##### Svar
+[x] tall: 3
+[y] tall: -4
+
+## Flervalg
+### flervalg-1
+- regel: standardform
+
+Funksjonen $f$ er gitt ved $f(x) = 4 - 3x - x^2$. Hva er $a$, $b$ og $c$ når $f$ skrives på standardform $ax^2 + bx + c$?
+
+- [x] $a = -1$, $b = -3$ og $c = 4$
+  Riktig. Sorter leddene etter potens: $f(x) = -x^2 - 3x + 4$.
+- [ ] $a = 4$, $b = -3$ og $c = -1$
+  Du har lest tallene i den rekkefølgen de står. $a$ er koeffisienten foran $x^2$, og den er $-1$. Konstantleddet $c$ er $4$.
+- [ ] $a = -1$, $b = 3$ og $c = 4$
+  Fortegnsfeil i $b$. Leddet er $-3x$, så $b = -3$.
+- [ ] $a = 1$, $b = -3$ og $c = 4$
+  Du har mistet minustegnet foran $x^2$. Leddet er $-x^2$, så $a = -1$.
+
+### flervalg-2
+- regel: symmetrilinje
+
+Hva er symmetrilinjen til grafen til $f(x) = 2x^2 + 12x + 7$?
+
+- [x] $x = -3$
+  Riktig. $x = -\frac{b}{2a} = -\frac{12}{2 \cdot 2} = -3$.
+- [ ] $x = 3$
+  Du har mistet minustegnet i formelen. $-\frac{12}{4} = -3$.
+- [ ] $x = -6$
+  Du har delt på $a$ i stedet for $2a$. Nevneren er $2 \cdot 2 = 4$.
+- [ ] $x = -\frac{1}{3}$
+  Du har snudd brøken. Formelen er $-\frac{b}{2a}$, ikke $-\frac{2a}{b}$.
+
+### flervalg-3
+- regel: symmetrilinje, toppunktform
+
+Finn bunnpunktet på grafen til $f(x) = x^2 - 4x + 7$.
+
+- [x] $(2, 3)$
+  Riktig. $x = -\frac{-4}{2 \cdot 1} = 2$ og $f(2) = 4 - 8 + 7 = 3$.
+- [ ] $(-2, 19)$
+  Du har mistet et minustegn: $-\frac{-4}{2} = 2$, ikke $-2$. Sjekk: $f(-2) = 19$ er større enn $f(2) = 3$, så $(-2, 19)$ kan ikke være bunnpunktet.
+- [ ] $(2, 7)$
+  $x$-verdien er riktig, men $7$ er $f(0)$. Regn ut $f(2) = 4 - 8 + 7 = 3$.
+- [ ] $(4, 7)$
+  Du har delt på $a$ i stedet for $2a$ og fått $x = 4$. Riktig er $x = \frac{4}{2} = 2$.
+
+### flervalg-4
+- regel: nullpunktform
+
+En andregradsfunksjon har nullpunktene $x = -1$ og $x = 4$, og grafen skjærer $y$-aksen i $(0, 8)$. Hva er $f(x)$?
+
+- [x] $f(x) = -2(x + 1)(x - 4)$
+  Riktig. $f(x) = a(x + 1)(x - 4)$ gir $f(0) = a \cdot 1 \cdot (-4) = -4a = 8$, så $a = -2$.
+- [ ] $f(x) = (x + 1)(x - 4)$
+  Du har glemt $a$. Denne funksjonen har $f(0) = -4$, ikke $8$.
+- [ ] $f(x) = -2(x - 1)(x + 4)$
+  Fortegnene i parentesene er byttet. Nullpunktet $x = -1$ gir faktoren $(x + 1)$, og $x = 4$ gir $(x - 4)$.
+- [ ] $f(x) = 2(x + 1)(x - 4)$
+  Du har mistet fortegnet til $-4$ i $f(0)$. $a \cdot 1 \cdot (-4) = -4a = 8$ gir $a = -2$, ikke $2$.
+
+### flervalg-5
+- regel: toppunktform
+
+Hva er ekstremalpunktet til grafen til $f(x) = -(x + 3)^2 + 1$?
+
+- [x] Toppunktet $(-3, 1)$
+  Riktig. $f(x) = a(x - p)^2 + q$ med $a = -1$, $p = -3$ og $q = 1$. Siden $a < 0$, er det et toppunkt.
+- [ ] Toppunktet $(3, 1)$
+  Feil fortegn på $p$. $(x + 3)^2 = (x - (-3))^2$, så $p = -3$.
+- [ ] Bunnpunktet $(-3, 1)$
+  Punktet er riktig, men $a = -1 < 0$ gir et toppunkt. $-(x + 3)^2$ er aldri positivt, så $f(x) \leq 1$.
+- [ ] Toppunktet $(1, -3)$
+  Du har byttet om koordinatene. $x$-koordinaten er $p = -3$, og $y$-koordinaten er $q = 1$.
+
+### flervalg-6
+- regel: toppunktform, standardform
+
+Hvor skjærer grafen til $f(x) = 2(x - 2)^2 - 2$ $y$-aksen?
+
+- [x] $(0, 6)$
+  Riktig. $f(0) = 2 \cdot (-2)^2 - 2 = 8 - 2 = 6$.
+- [ ] $(0, -2)$
+  Det siste tallet er skjæringen med $y$-aksen bare i standardformen. Her må du regne ut $f(0)$.
+- [ ] $(0, 2)$
+  Du har glemt faktoren $2$ foran parentesen: $(-2)^2 - 2 = 2$. Riktig er $2 \cdot 4 - 2 = 6$.
+- [ ] $(0, -10)$
+  Du har regnet $(-2)^2 = -4$. Men $(-2)^2 = 4$, så $f(0) = 8 - 2 = 6$.

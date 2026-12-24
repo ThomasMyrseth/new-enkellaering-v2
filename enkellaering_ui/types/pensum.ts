@@ -49,7 +49,8 @@ export type Topic = {
     tasks: TaskSummary[];
 };
 
-export type RuleItem = { id: string; label: string };
+/** `video_url` is a YouTube explainer for the rule, or null. Older backends omit it. */
+export type RuleItem = { id: string; label: string; video_url?: string | null };
 
 /** A rule picked in «Registrer time», as sent to /upload-new-class. */
 export type RulePick = { subject_id: string; chapter_id: string; topic_id: string; rule_id: string };

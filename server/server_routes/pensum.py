@@ -9,7 +9,7 @@ from dataclasses import asdict
 from flask import Blueprint, Response, jsonify, request
 
 from pensum import container
-from pensum.curriculum.model import STAGES, Chapter, Subject, Task, Topic
+from pensum.curriculum.model import STAGES, Chapter, Subject, Task, TaskPart, Topic
 from pensum.tutoring.domain.chat import (
     AssistantUnavailable,
     Chat,
@@ -74,6 +74,11 @@ def _task_summary(s: Subject, c: Chapter, t: Topic, k: Task) -> dict:
     }
 
 
+def _part(p: TaskPart) -> dict:
+    # explicit fields, not asdict: `answers` (and anything added to TaskPart later) must not go public
+    return {"label": p.label, "prompt_md": p.prompt_md, "hint_md": p.hint_md, "solution_md": p.solution_md}
+
+
 def _topic(s: Subject, c: Chapter, t: Topic) -> dict:
     return {
         "id": t.id,
@@ -82,7 +87,7 @@ def _topic(s: Subject, c: Chapter, t: Topic) -> dict:
         "intro_md": t.intro_md,
         "rules_md": t.rules_md,
         "key_points_md": t.key_points_md,
-        "rules": [{"id": r.id, "label": r.label_md} for r in t.rules],
+        "rules": [{"id": r.id, "label": r.label_md, "video_url": r.video_url} for r in t.rules],
         "tasks": [_task_summary(s, c, t, k) for k in t.tasks],
     }
 
@@ -196,7 +201,7 @@ def task(subject_id: str, chapter_id: str, topic_id: str, task_id: str):
             "topic": {"id": t.id, "title": t.title},
             "task": {
                 **_task_summary(s, c, t, k),
-                "parts": [asdict(p) for p in k.parts],
+                "parts": [_part(p) for p in k.parts],
                 "siblings": [_task_summary(s, c, t2, k2) for t2 in c.topics for k2 in t2.tasks if k2.id != k.id],
             },
         }

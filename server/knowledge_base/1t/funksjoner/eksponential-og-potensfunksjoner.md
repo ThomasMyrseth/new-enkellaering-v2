@@ -110,6 +110,7 @@ I en eksponentialfunksjon står $x$ i eksponenten, og størrelsen endrer seg med
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: eksponentialfunksjon, vekstfaktor
 
 #### a)
 Antall abonnenter på papirutgaven av en lokalavis $x$ år etter 2012 er gitt ved $$P(x) = 2400 \cdot 0{,}9^x + 400$$ Vis på to ulike måter hvor mange som abonnerte på papirutgaven i 2012.
@@ -122,6 +123,9 @@ Regning: $P(0) = 2400 \cdot 0{,}9^0 + 400 = 2400 + 400 = 2800$.
 
 Grafisk: tegn $P$ og les av skjæringen med $y$-aksen, som er $(0, 2800)$. I 2012 abonnerte 2800 personer på papirutgaven.
 
+##### Svar
+tall: 2800
+
 #### b)
 I 2018 abonnerte 800 personer på den digitale utgaven. Antallet økte med 8 % hvert år fra 2018 til 2025. Hvilket år var det for første gang flere abonnenter på den digitale utgaven enn på papirutgaven?
 
@@ -132,9 +136,13 @@ Med $x$ år etter 2012 er den digitale modellen $D(x) = 800 \cdot 1{,}08^{x - 6}
 $$D(10) \approx 1088 < P(10) \approx 1237, \qquad D(11) \approx 1175 > P(11) \approx 1153$$
 Det første året med flere digitale abonnenter er $x = 11$, altså 2023.
 
+##### Svar
+tall: 2023
+
 ## Øvingsoppgaver
 ### oving-4: Verdifall på en bil
 - nivå: lett
+- regel: eksponentialfunksjon, vekstfaktor
 
 #### a)
 En bil koster 250 000 kr og taper 12 % av verdien hvert år. Lag en modell for verdien etter $x$ år, og finn verdien etter 5 år.
@@ -146,8 +154,13 @@ Vekstfaktoren er $1 - \frac{12}{100}$.
 $$V(x) = 250\,000 \cdot 0{,}88^x, \qquad V(5) = 250\,000 \cdot 0{,}88^5 \approx 131\,933$$
 Bilen er verdt omtrent 132 000 kr etter 5 år.
 
+##### Svar
+[modell] uttrykk: 250000 * 0,88^x
+[verdi etter 5 år] tall: 131933 ± 100
+
 ### oving-5: Potensfunksjon og dobling
 - nivå: middels
+- regel: potensfunksjon, nar-x-dobles-i-en-potensfunksjon
 
 #### a)
 En potensfunksjon er gitt ved $f(x) = 2x^{1{,}5}$. Regn ut $f(4)$, og finn hvor mange ganger større funksjonsverdien blir når $x$ dobles.
@@ -159,3 +172,92 @@ $4^{1{,}5} = 4 \cdot \sqrt{4}$. Bruk $f(2x) = 2^b \cdot f(x)$.
 $$f(4) = 2 \cdot 4^{1{,}5} = 2 \cdot 8 = 16$$
 $$f(2x) = 2 \cdot (2x)^{1{,}5} = 2^{1{,}5} \cdot f(x) \approx 2{,}83 \cdot f(x)$$
 Funksjonsverdien blir omtrent 2,83 ganger så stor.
+
+##### Svar
+[f(4)] tall: 16
+[ganger større] tall: 2,83 ± 0,01
+
+## Flervalg
+### flervalg-1
+- regel: vekstfaktor
+
+En størrelse øker med 5 % per år. Hva er vekstfaktoren?
+
+- [x] $1{,}05$
+  Riktig. $b = 1 + \frac{5}{100} = 1{,}05$.
+- [ ] $1{,}5$
+  Det er en økning på 50 %. 5 % er $\frac{5}{100} = 0{,}05$, så $b = 1 + 0{,}05 = 1{,}05$.
+- [ ] $0{,}05$
+  Du har bare tatt med økningen. Du har det du hadde (100 %) pluss 5 %, så $b = 1{,}05$.
+- [ ] $0{,}95$
+  Det er vekstfaktoren for en nedgang på 5 %. Ved økning legger du til: $b = 1 + 0{,}05$.
+
+### flervalg-2
+- regel: eksponentialfunksjon, vekstfaktor
+
+En båt koster 300 000 kr og taper 12 % av verdien hvert år. Hvilken modell gir verdien etter $x$ år?
+
+- [x] $V(x) = 300\,000 \cdot 0{,}88^x$
+  Riktig. Startverdien er $a = 300\,000$, og vekstfaktoren ved 12 % nedgang er $b = 1 - \frac{12}{100} = 0{,}88$.
+- [ ] $V(x) = 300\,000 \cdot 0{,}12^x$
+  Med $b = 0{,}12$ er bare 12 % av verdien igjen etter ett år. Ved en nedgang på 12 % er 88 % igjen, så $b = 0{,}88$.
+- [ ] $V(x) = 300\,000 \cdot 1{,}12^x$
+  Det er en økning på 12 % per år. Ved nedgang trekker du fra: $b = 1 - 0{,}12$.
+- [ ] $V(x) = 300\,000 - 36\,000x$
+  Dette er en lineær modell der verdien synker med det samme beløpet hvert år. Verdien synker med samme prosent, og det gir $a \cdot b^x$.
+
+### flervalg-3
+- regel: eksponentialfunksjon
+
+8000 kr står i banken med 3 % rente per år. Hvor mye står på kontoen etter 6 år?
+
+- [x] Omtrent 9552 kr
+  Riktig. $8000 \cdot 1{,}03^6 \approx 8000 \cdot 1{,}194 \approx 9552$.
+- [ ] 9440 kr
+  Du har brukt en lineær modell, $8000 + 240 \cdot 6$. Den tar ikke med renters rente.
+- [ ] Omtrent 38 614 kr
+  Du har brukt vekstfaktoren $1{,}3$. 3 % gir $1 + \frac{3}{100} = 1{,}03$.
+- [ ] 49 440 kr
+  Du har ganget med 6 i stedet for å opphøye i 6: $8000 \cdot 1{,}03 \cdot 6$. Riktig er $8000 \cdot 1{,}03^6$.
+
+### flervalg-4
+- regel: potensfunksjon, eksponentialfunksjon
+
+Funksjonene er gitt ved $f(x) = x^3$ og $g(x) = 3^x$. Hva er $f(4)$ og $g(4)$?
+
+- [x] $f(4) = 64$ og $g(4) = 81$
+  Riktig. $f(4) = 4^3 = 64$ og $g(4) = 3^4 = 81$.
+- [ ] $f(4) = 81$ og $g(4) = 64$
+  Du har blandet sammen potensfunksjonen og eksponentialfunksjonen. I $x^3$ står $x$ i grunntallet, så $f(4) = 4^3$.
+- [ ] $f(4) = 12$ og $g(4) = 12$
+  Du har ganget i stedet for å opphøye. $4^3 = 4 \cdot 4 \cdot 4 = 64$, og $3^4 = 3 \cdot 3 \cdot 3 \cdot 3 = 81$.
+- [ ] $f(4) = 64$ og $g(4) = 12$
+  $f(4)$ er riktig, men $g(4) = 3^4 = 81$. $3 \cdot 4 = 12$ er ikke en potens.
+
+### flervalg-5
+- regel: nar-x-dobles-i-en-potensfunksjon
+
+Funksjonen $f$ er gitt ved $f(x) = 5x^3$. Hvor mange ganger større blir $f(x)$ når $x$ dobles?
+
+- [x] 8 ganger
+  Riktig. $f(2x) = 5 \cdot (2x)^3 = 2^3 \cdot 5x^3 = 8 \cdot f(x)$.
+- [ ] 2 ganger
+  Dobling av $x$ dobler $f(x)$ bare når eksponenten er 1. Her er faktoren $2^3 = 8$.
+- [ ] 6 ganger
+  Du har regnet $2 \cdot 3$ i stedet for $2^3$. Faktoren er $2^b = 2^3 = 8$.
+- [ ] 40 ganger
+  $40 = 5 \cdot 2^3$ er $f(2)$, ikke faktoren. Konstanten $5$ står i både $f(2x)$ og $f(x)$ og forkortes bort, så faktoren er $2^3 = 8$.
+
+### flervalg-6
+- regel: eksponentialfunksjon
+
+Te kjøles etter modellen $T(x) = 60 \cdot 0{,}85^x + 20$, der $x$ er minutter. Hva er starttemperaturen, og hvilken temperatur nærmer teen seg?
+
+- [x] Starttemperaturen er 80 grader, og teen nærmer seg 20 grader.
+  Riktig. $T(0) = 60 \cdot 1 + 20 = 80$. Når $x$ blir stor, går $0{,}85^x$ mot 0, så $T(x)$ nærmer seg 20.
+- [ ] Starttemperaturen er 60 grader, og teen nærmer seg 20 grader.
+  $a$ er ikke startverdien når modellen har et konstantledd. $T(0) = a + k = 60 + 20 = 80$.
+- [ ] Starttemperaturen er 80 grader, og teen nærmer seg 0 grader.
+  Leddet $60 \cdot 0{,}85^x$ går mot 0, men $+20$ blir stående. Asymptoten er $y = 20$.
+- [ ] Starttemperaturen er 20 grader, og teen nærmer seg 80 grader.
+  Du har byttet om tallene. $T(0) = 80$, og med $b = 0{,}85 < 1$ synker temperaturen mot 20.

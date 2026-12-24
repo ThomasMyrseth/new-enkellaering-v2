@@ -77,6 +77,7 @@ Når du kjenner to sider og vinkelen mellom dem, kan du finne arealet av trekant
 ## Øvingsoppgaver
 ### oving-5: Areal av en tomt
 - nivå: vanskelig
+- regel: arealsetningen
 
 #### a)
 En trekantet tomt har to sider på 40 m og 55 m. Vinkelen mellom dem er $70^\circ$. Hvor stort er arealet av tomta?
@@ -87,3 +88,77 @@ Bruk arealsetningen med $a = 40$, $b = 55$ og $C = 70^\circ$.
 ##### Løsning
 $$A = \frac{1}{2} \cdot 40 \cdot 55 \cdot \sin 70^\circ \approx 1034$$
 Tomta er omtrent 1034 m².
+
+##### Svar
+tall: 1034 ± 1
+
+## Flervalg
+### flervalg-1
+- regel: areal-med-grunnlinje-og-hoyde
+
+En gavl er en trekant med grunnlinje 9 m og høyde 4 m. Den ene skrå siden er 5 m. Hvor stort er arealet?
+
+- [x] 18 m²
+  Riktig. $A = \frac{9 \cdot 4}{2} = 18$ m².
+- [ ] 36 m²
+  Du har glemt å dele på 2. Trekanten er halvparten av et rektangel med samme grunnlinje og høyde.
+- [ ] 22,5 m²
+  Du har brukt den skrå siden som høyde. Høyden står vinkelrett på grunnlinjen og er 4 m.
+- [ ] 13 m²
+  Du har lagt sammen grunnlinjen og høyden. Arealet er $\frac{g \cdot h}{2}$.
+
+### flervalg-2
+- regel: arealsetningen
+
+En trekant har sidene 8 m og 5 m, og vinkelen mellom dem er $30^\circ$. Hvor stort er arealet?
+
+- [x] 10 m²
+  Riktig. $A = \frac{1}{2} \cdot 8 \cdot 5 \cdot \sin 30^\circ = \frac{1}{2} \cdot 40 \cdot 0{,}5 = 10$ m².
+- [ ] 20 m²
+  Du har glemt $\frac{1}{2}$ i arealsetningen.
+- [ ] −19,76 m²
+  Kalkulatoren står i radianer. Et areal kan ikke være negativt. Sett kalkulatoren i grader.
+- [ ] 17,32 m²
+  Du har brukt cosinus. Arealsetningen bruker sinus til vinkelen mellom sidene.
+
+### flervalg-3
+- regel: arealsetningen
+
+En trekantet tomt har to sider på 30 m og 45 m. Vinkelen mellom dem er $60^\circ$. Hvor stort er arealet, omtrent?
+
+- [x] 585 m²
+  Riktig. $A = \frac{1}{2} \cdot 30 \cdot 45 \cdot \sin 60^\circ \approx 585$ m².
+- [ ] 1169 m²
+  Du har glemt $\frac{1}{2}$. Arealet er halvparten av $30 \cdot 45 \cdot \sin 60^\circ$.
+- [ ] 338 m²
+  Du har brukt cosinus. Arealsetningen bruker $\sin C$.
+- [ ] 675 m²
+  Du har glemt $\sin 60^\circ$. Uten sinus regner du som om vinkelen var $90^\circ$.
+
+### flervalg-4
+- regel: hoyden-fra-en-side-og-en-vinkel
+
+I en trekant er siden $b = 6$ m, og vinkelen $C = 50^\circ$. Hvor stor er høyden $h$ ned på siden $a$, omtrent?
+
+- [x] 4,60 m
+  Riktig. $h = b \cdot \sin C = 6 \cdot \sin 50^\circ \approx 4{,}60$ m.
+- [ ] 3,86 m
+  Du har brukt cosinus. Høyden ligger rett overfor vinkelen $C$, så det er sinus.
+- [ ] 7,15 m
+  Du har brukt tangens. Siden $b$ er hypotenusen i den lille trekanten, så du bruker sinus.
+- [ ] 7,83 m
+  Du har delt på $\sin 50^\circ$. Høyden er en katet, så den må være kortere enn $b$.
+
+### flervalg-5
+- regel: hoyden-fra-en-side-og-en-vinkel, areal-med-grunnlinje-og-hoyde
+
+En trekantet takflate har grunnlinje 10 m. Den skrå siden er 6 m og danner $40^\circ$ med grunnlinjen. Hvor stort er arealet, omtrent?
+
+- [x] 19,3 m²
+  Riktig. Høyden er $6 \cdot \sin 40^\circ \approx 3{,}86$ m, og $A = \frac{10 \cdot 3{,}86}{2} \approx 19{,}3$ m².
+- [ ] 38,6 m²
+  Du har glemt å dele på 2.
+- [ ] 23,0 m²
+  Du har regnet høyden med cosinus. Høyden ligger rett overfor vinkelen, så den er $6 \cdot \sin 40^\circ$.
+- [ ] 30 m²
+  Du har brukt den skrå siden som høyde. Regn ut høyden med sinus først.

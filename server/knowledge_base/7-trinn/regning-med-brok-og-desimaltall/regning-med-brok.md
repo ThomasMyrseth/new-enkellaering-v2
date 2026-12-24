@@ -115,6 +115,7 @@ På 7. trinn legger eleven sammen og trekker fra brøker, og finner en brøkdel 
 ## Øvingsoppgaver
 ### oving-1: Legg sammen brøker
 - nivå: lett
+- regel: samme-nevner, ulik-nevner
 
 #### a)
 Regn ut $$\frac{2}{7} + \frac{3}{7}$$
@@ -125,6 +126,9 @@ Nevneren er den samme. Legg sammen tellerne.
 ##### Løsning
 $$\frac{2}{7} + \frac{3}{7} = \frac{5}{7}$$
 
+##### Svar
+uttrykk: 5/7
+
 #### b)
 Regn ut $$\frac{1}{4} + \frac{3}{8}$$
 
@@ -134,8 +138,12 @@ Utvid $\frac{1}{4}$ til åttedeler.
 ##### Løsning
 $$\frac{1}{4} + \frac{3}{8} = \frac{2}{8} + \frac{3}{8} = \frac{5}{8}$$
 
+##### Svar
+uttrykk: 5/8
+
 ### oving-2: Hvor mye pizza er igjen?
 - nivå: middels
+- regel: ulik-nevner
 
 #### a)
 Anna spiser $\frac{1}{3}$ av en pizza, og Bo spiser $\frac{1}{4}$. Hvor stor del av pizzaen er igjen til Cecilie?
@@ -146,3 +154,119 @@ Hele pizzaen er $1$. Bruk fellesnevner 12.
 ##### Løsning
 $$1 - \frac{1}{3} - \frac{1}{4} = \frac{12}{12} - \frac{4}{12} - \frac{3}{12} = \frac{5}{12}$$
 Cecilie får $\frac{5}{12}$ av pizzaen.
+
+##### Svar
+uttrykk: 5/12
+
+## Flervalg
+### flervalg-1
+- regel: samme-nevner
+
+Regn ut $\frac{3}{8} + \frac{2}{8}$.
+
+- [x] $\frac{5}{8}$
+  Riktig. Nevneren er den samme, så du legger sammen tellerne: $\frac{3 + 2}{8} = \frac{5}{8}$.
+- [ ] $\frac{5}{16}$
+  Du har lagt sammen nevnerne også. Bitene er fortsatt åttedeler, så nevneren blir $8$.
+- [ ] $\frac{6}{64}$
+  Du har ganget i stedet for å legge sammen. Legg sammen tellerne og behold nevneren: $\frac{5}{8}$.
+- [ ] $\frac{1}{8}$
+  Du har trukket fra. Det står pluss: $\frac{3 + 2}{8} = \frac{5}{8}$.
+
+### flervalg-2
+- regel: samme-nevner
+
+Regn ut $\frac{7}{9} - \frac{4}{9}$. Forkort svaret så mye som mulig.
+
+- [x] $\frac{1}{3}$
+  Riktig. $\frac{7 - 4}{9} = \frac{3}{9}$. Del teller og nevner på $3$: $\frac{1}{3}$.
+- [ ] $\frac{3}{9}$
+  Regningen er riktig, men svaret kan forkortes. Del teller og nevner på $3$: $\frac{1}{3}$.
+- [ ] $\frac{11}{9}$
+  Du har lagt sammen. Det står minus: $\frac{7 - 4}{9} = \frac{3}{9}$.
+- [ ] $\frac{3}{18}$
+  Du har lagt sammen nevnerne. Nevneren blir den samme: $\frac{3}{9} = \frac{1}{3}$.
+
+### flervalg-3
+- regel: ulik-nevner
+
+Regn ut $\frac{1}{2} + \frac{1}{3}$.
+
+- [x] $\frac{5}{6}$
+  Riktig. Fellesnevner $6$: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.
+- [ ] $\frac{2}{5}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. $\frac{2}{5}$ er mindre enn $\frac{1}{2}$, så det kan ikke stemme.
+- [ ] $\frac{2}{6}$
+  Du har gjort nevnerne like, men glemt å utvide tellerne. $\frac{1}{2} = \frac{3}{6}$ og $\frac{1}{3} = \frac{2}{6}$.
+- [ ] $\frac{1}{6}$
+  Du har ganget brøkene. Det står pluss: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.
+
+### flervalg-4
+- regel: ulik-nevner
+
+Regn ut $\frac{1}{4} + \frac{3}{8}$.
+
+- [x] $\frac{5}{8}$
+  Riktig. Utvid $\frac{1}{4}$ til $\frac{2}{8}$: $\frac{2}{8} + \frac{3}{8} = \frac{5}{8}$.
+- [ ] $\frac{4}{12}$
+  Du har lagt sammen tellerne og nevnerne hver for seg. Gjør nevnerne like først: $\frac{1}{4} = \frac{2}{8}$.
+- [ ] $\frac{4}{8}$
+  Du har gjort om nevneren til $8$, men glemt å gange telleren med $2$. $\frac{1}{4} = \frac{2}{8}$.
+- [ ] $\frac{3}{32}$
+  Du har ganget brøkene. Det står pluss: $\frac{2}{8} + \frac{3}{8} = \frac{5}{8}$.
+
+### flervalg-5
+- regel: ulik-nevner
+
+Anna spiser $\frac{1}{3}$ av en pizza, og Bo spiser $\frac{1}{4}$. Hvor stor del av pizzaen er igjen?
+
+- [x] $\frac{5}{12}$
+  Riktig. $1 - \frac{1}{3} - \frac{1}{4} = \frac{12}{12} - \frac{4}{12} - \frac{3}{12} = \frac{5}{12}$.
+- [ ] $\frac{7}{12}$
+  Det er delen Anna og Bo spiste. Spørsmålet gjelder resten: $1 - \frac{7}{12} = \frac{5}{12}$.
+- [ ] $\frac{5}{7}$
+  Du har regnet $\frac{1}{3} + \frac{1}{4} = \frac{2}{7}$. Nevnerne skal ikke legges sammen. Bruk fellesnevner $12$.
+- [ ] $\frac{1}{12}$
+  Du har trukket $\frac{1}{4}$ fra $\frac{1}{3}$. Begge brøkene skal trekkes fra hele pizzaen, $1$.
+
+### flervalg-6
+- regel: helt-tall-ganger-brok
+
+Regn ut $3 \cdot \frac{2}{5}$.
+
+- [x] $\frac{6}{5}$
+  Riktig. Gang bare telleren: $\frac{3 \cdot 2}{5} = \frac{6}{5}$. Det er det samme som $\frac{2}{5} + \frac{2}{5} + \frac{2}{5}$.
+- [ ] $\frac{6}{15}$
+  Du har ganget både teller og nevner med $3$. Da utvider du bare brøken, og verdien blir den samme som $\frac{2}{5}$.
+- [ ] $\frac{2}{15}$
+  Du har ganget nevneren med $3$. Da blir brøken mindre. Gang telleren: $\frac{6}{5}$.
+- [ ] $\frac{5}{5}$
+  Du har lagt $3$ til telleren. Gange er gjentatt pluss: $\frac{2}{5} + \frac{2}{5} + \frac{2}{5} = \frac{6}{5}$.
+
+### flervalg-7
+- regel: brokdel-av-et-tall
+
+Hva er $\frac{3}{4}$ av $20$?
+
+- [x] $15$
+  Riktig. Del på nevneren: $20 : 4 = 5$. Gang med telleren: $5 \cdot 3 = 15$.
+- [ ] $26{,}67$
+  Du har delt på telleren og ganget med nevneren: $(20 : 3) \cdot 4$. $\frac{3}{4}$ er mindre enn $1$, så svaret må være under $20$.
+- [ ] $5$
+  Det er én firedel. Du skal ta tre av dem: $3 \cdot 5 = 15$.
+- [ ] $60$
+  Du har ganget med telleren og glemt å dele på nevneren. Del på $4$ også: $60 : 4 = 15$.
+
+### flervalg-8
+- regel: brokdel-av-et-tall
+
+Hva er $\frac{2}{5}$ av $35$ kr?
+
+- [x] $14$ kr
+  Riktig. $35 : 5 = 7$, og $7 \cdot 2 = 14$.
+- [ ] $7$ kr
+  Det er én femdel. Telleren er $2$, så du tar to femdeler: $2 \cdot 7 = 14$.
+- [ ] $87{,}5$ kr
+  Du har delt på telleren og ganget med nevneren: $(35 : 2) \cdot 5$. Del på $5$ og gang med $2$.
+- [ ] $70$ kr
+  Du har ganget med $2$ og glemt å dele på $5$. $70 : 5 = 14$.

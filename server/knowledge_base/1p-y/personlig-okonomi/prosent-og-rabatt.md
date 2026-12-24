@@ -98,6 +98,7 @@ Prosent brukes overalt i økonomi: rabatter, prisøkninger, merverdiavgift og re
 ## Øvingsoppgaver
 ### oving-1: Rabatt på arbeidsklær
 - nivå: lett
+- regel: vekstfaktor, ny-pris
 
 #### a)
 En arbeidsbukse koster 899 kroner. Den selges med 30 % rabatt. Hva blir prisen?
@@ -109,8 +110,12 @@ Med 30 % rabatt betaler du 70 % av prisen.
 $$899 \cdot 0{,}70 = 629{,}30$$
 Buksa koster 629,30 kroner.
 
+##### Svar
+tall: 629,30
+
 ### oving-2: Pris uten merverdiavgift
 - nivå: middels
+- regel: pris-uten-merverdiavgift
 
 #### a)
 En drill koster 3750 kroner med 25 % merverdiavgift. Hva er prisen uten mva, og hvor mye er merverdiavgiften?
@@ -121,3 +126,106 @@ Del prisen med mva på $1{,}25$.
 ##### Løsning
 $$\frac{3750}{1{,}25} = 3000$$
 Prisen uten mva er 3000 kroner, og merverdiavgiften er $3750 - 3000 = 750$ kroner.
+
+##### Svar
+[uten mva] tall: 3000
+[mva] tall: 750
+
+## Flervalg
+### flervalg-1
+- regel: prosentdel
+
+En verktøykasse koster 3200 kroner, og du får 15 % rabatt. Hvor stor er rabatten?
+
+- [x] 480 kroner
+  Riktig. $\frac{15}{100} \cdot 3200 = 0{,}15 \cdot 3200 = 480$.
+- [ ] 48 000 kroner
+  Du har ganget med 15 i stedet for 0,15. Da blir rabatten større enn hele prisen.
+- [ ] 2720 kroner
+  Det er prisen etter rabatt, $3200 - 480$. Spørsmålet gjelder selve rabatten.
+- [ ] 213,33 kroner
+  Du har delt 3200 på 15. 15 % er $\frac{15}{100}$, så du ganger med 0,15.
+
+### flervalg-2
+- regel: prosentdel
+
+En lærling jobbet 180 timer en måned, og 45 av dem var overtid. Hvor mange prosent av timene var overtid?
+
+- [x] 25 %
+  Riktig. $\frac{45}{180} \cdot 100 = 25$ %.
+- [ ] 400 %
+  Du har delt helheten på delen. Delen står i telleren: $\frac{45}{180}$.
+- [ ] 0,25 %
+  Du har glemt å gange med 100. $\frac{45}{180} = 0{,}25$, som er 25 %.
+- [ ] 45 %
+  Du har brukt antall timer som prosent. 45 er antall timer, ikke andelen av de 180.
+
+### flervalg-3
+- regel: vekstfaktor
+
+En vare selges med 35 % rabatt. Hva er vekstfaktoren?
+
+- [x] 0,65
+  Riktig. $V = 1 - \frac{35}{100} = 1 - 0{,}35 = 0{,}65$. Du betaler 65 % av prisen.
+- [ ] 0,35
+  0,35 er rabatten, ikke det du betaler. Vekstfaktoren er $1 - 0{,}35$.
+- [ ] 1,35
+  Det er vekstfaktoren for 35 % økning. Ved rabatt trekker du fra: $1 - 0{,}35$.
+- [ ] 0,965
+  Du har skrevet 35 % som 0,035. 35 % er 0,35, så $V = 1 - 0{,}35 = 0{,}65$.
+
+### flervalg-4
+- regel: ny-pris
+
+Et par vernesko koster 1200 kroner. De selges med 25 % rabatt. Hva blir den nye prisen?
+
+- [x] 900 kroner
+  Riktig. $1200 \cdot 0{,}75 = 900$.
+- [ ] 300 kroner
+  Du har ganget med 0,25. Da får du rabatten, ikke prisen du skal betale.
+- [ ] 1500 kroner
+  Du har brukt vekstfaktoren for økning, 1,25. Ved rabatt er vekstfaktoren $1 - 0{,}25 = 0{,}75$.
+- [ ] 1175 kroner
+  Du har trukket fra 25 kroner i stedet for 25 %. 25 % av 1200 er 300 kroner.
+
+### flervalg-5
+- regel: ny-pris, vekstfaktor
+
+En jakke koster 1360 kroner etter 15 % rabatt. Hva kostet den før rabatten?
+
+- [x] 1600 kroner
+  Riktig. Gå baklengs og del på vekstfaktoren: $\frac{1360}{0{,}85} = 1600$.
+- [ ] 1564 kroner
+  Du har lagt 15 % til den nye prisen. Rabatten var 15 % av den gamle prisen, så du må dele på 0,85.
+- [ ] 1156 kroner
+  Du har trukket 15 % fra en gang til. Den gamle prisen er høyere: $\frac{1360}{0{,}85}$.
+- [ ] 9066,67 kroner
+  Du har delt på 0,15. Du betalte 85 % av den gamle prisen, så del på 0,85.
+
+### flervalg-6
+- regel: ny-pris
+
+En vare koster 1000 kroner. Prisen øker først med 20 %, og så settes den ned med 20 %. Hva blir prisen?
+
+- [x] 960 kroner
+  Riktig. $1000 \cdot 1{,}2 \cdot 0{,}8 = 960$. Nedgangen regnes av den høyere prisen, så den blir større enn økningen.
+- [ ] 1000 kroner
+  Økningen og nedgangen er ikke like store i kroner. $1000 \cdot 1{,}2 = 1200$, og 20 % av 1200 er 240 kroner.
+- [ ] 640 kroner
+  Du har brukt 0,8 to ganger. En økning på 20 % gir vekstfaktoren 1,2.
+- [ ] 1200 kroner
+  Du har glemt nedgangen. Gang med begge vekstfaktorene: $1000 \cdot 1{,}2 \cdot 0{,}8$.
+
+### flervalg-7
+- regel: pris-uten-merverdiavgift
+
+En vinkelsliper koster 1500 kroner med 25 % mva. Hva er prisen uten mva?
+
+- [x] 1200 kroner
+  Riktig. $\frac{1500}{1{,}25} = 1200$. Sjekk: $1200 \cdot 1{,}25 = 1500$.
+- [ ] 1125 kroner
+  Du har trukket 25 % fra prisen med mva. Mva er 25 % av prisen uten mva, så du deler på 1,25. Sjekk: $1125 \cdot 1{,}25 = 1406{,}25$.
+- [ ] 1875 kroner
+  Du har lagt mva på en pris som allerede har mva. Del på 1,25 for å fjerne den.
+- [ ] 375 kroner
+  Du har regnet 25 % av prisen med mva. Prisen uten mva er $\frac{1500}{1{,}25}$.

@@ -110,6 +110,7 @@ Frekvenstabeller viser hvor ofte hver verdi forekommer. Relativ frekvens gjør a
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v23-LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2PY_2023_v%C3%A5r_L%C3%98SNING_LK20
+- regel: relativ-frekvens, kumulativ-frekvens
 
 #### a)
 Noen elever har undersøkt hvor mange søsken elevene i klassen har. Den relative frekvensen for to søsken er 0,35, og den kumulative frekvensen for to søsken er 19. Forklar hva de to tallene betyr.
@@ -131,6 +132,9 @@ Ingen har null søsken, og $3 + 2 = 5$ elever har ett søsken. Da har $19 - 5 = 
 $$n = \frac{14}{0{,}35} = 40$$
 Det er 40 elever i klassen.
 
+##### Svar
+tall: 40
+
 ### eksamen-4: Treningstimer i et idrettslag
 - eksamen: 2P-Y vår 2025
 - dato: 2025-05-19
@@ -140,6 +144,7 @@ Det er 40 elever i klassen.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: gjennomsnitt-i-klassedelt-materiale
 
 #### a)
 Tabellen viser hvor mange timer de 50 medlemmene i et idrettslag trener per uke.
@@ -165,6 +170,7 @@ Antakelsen er at treningstimene er jevnt fordelt innenfor hver klasse.
 ## Øvingsoppgaver
 ### oving-2: Fra frekvens til relativ frekvens
 - nivå: middels
+- regel: relativ-frekvens, kumulativ-frekvens
 
 #### a)
 I en undersøkelse av 80 husstander hadde 12 ingen bil, 44 én bil, 20 to biler og 4 tre biler. Lag en tabell med relativ frekvens og kumulativ frekvens.
@@ -181,3 +187,126 @@ Del hver frekvens på 80. Summer frekvensene fortløpende.
 | 3 | 4 | 0,05 | 80 |
 
 De relative frekvensene summerer seg til 1.
+
+##### Svar
+[relativ frekvens, 0 biler] tall: 0,15
+[relativ frekvens, 1 bil] tall: 0,55
+[relativ frekvens, 2 biler] tall: 0,25
+[relativ frekvens, 3 biler] tall: 0,05
+[kumulativ frekvens, 0 biler] tall: 12
+[kumulativ frekvens, 1 bil] tall: 56
+[kumulativ frekvens, 2 biler] tall: 76
+[kumulativ frekvens, 3 biler] tall: 80
+
+## Flervalg
+### flervalg-1
+- regel: relativ-frekvens
+
+I en undersøkelse av 200 elever går 50 til skolen. Hva er den relative frekvensen for å gå?
+
+- [x] $0{,}25$
+  Riktig. $\frac{50}{200} = 0{,}25$, altså 25 % av elevene.
+- [ ] $4$
+  Du har byttet om teller og nevner. Frekvensen står i telleren: $\frac{50}{200}$. Relativ frekvens er aldri større enn 1.
+- [ ] $50$
+  50 er frekvensen. Den relative frekvensen er frekvensen delt på antall observasjoner: $\frac{50}{200}$.
+- [ ] Omtrent $0{,}33$
+  Du har delt på de 150 som ikke går. Nevneren er alltid antall observasjoner til sammen, 200.
+
+### flervalg-2
+- regel: relativ-frekvens
+
+En tabell har fire verdier. Tre av de relative frekvensene er $0{,}2$, $0{,}35$ og $0{,}3$. Hva er den fjerde?
+
+- [x] $0{,}15$
+  Riktig. De relative frekvensene summerer seg til 1: $1 - (0{,}2 + 0{,}35 + 0{,}3) = 0{,}15$.
+- [ ] $0{,}85$
+  $0{,}85$ er summen av de tre du kjenner. Den fjerde er det som mangler opp til 1.
+- [ ] $0{,}25$
+  Du har antatt at alle fire er like store. Summen skal være 1, så den fjerde er $1 - 0{,}85$.
+- [ ] $15$
+  15 er prosenten. Den relative frekvensen er et tall mellom 0 og 1, altså $0{,}15$.
+
+### flervalg-3
+- regel: relativ-frekvens
+
+En klasse har 40 elever. Den relative frekvensen for elever med tre søsken er $0{,}15$. Hvor mange elever har tre søsken?
+
+- [x] 6
+  Riktig. $0{,}15 \cdot 40 = 6$.
+- [ ] $0{,}003\,75$
+  Du har delt $0{,}15$ på 40. Antallet er relativ frekvens ganget med totalen: $0{,}15 \cdot 40$.
+- [ ] Omtrent 266,7
+  Du har delt 40 på $0{,}15$. Det gir mer enn hele klassen. Gang i stedet: $0{,}15 \cdot 40$.
+- [ ] 15
+  15 er prosenten, ikke antallet. 15 % av 40 elever er $0{,}15 \cdot 40 = 6$.
+
+### flervalg-4
+- regel: kumulativ-frekvens
+
+I 20 kamper ble det scoret 0, 1, 2 og 3 mål med frekvensene 5, 8, 4 og 3. Hva er den kumulative frekvensen for 1 mål?
+
+- [x] 13
+  Riktig. Kampene med 1 mål eller færre: $5 + 8 = 13$.
+- [ ] 8
+  8 er bare frekvensen for 1 mål. Den kumulative frekvensen tar med verdiene under også: $5 + 8$.
+- [ ] 7
+  Du har telt kampene med mer enn 1 mål, $4 + 3$. Kumulativ frekvens teller «1 eller færre».
+- [ ] 20
+  20 er den kumulative frekvensen for 3 mål, altså alle kampene. For 1 mål tar du med 0 og 1 mål.
+
+### flervalg-5
+- regel: kumulativ-frekvens
+
+Den kumulative frekvensen for to søsken er 19 i en klasse. Hva betyr det?
+
+- [x] 19 elever har to søsken eller færre.
+  Riktig. Kumulativ frekvens teller alle observasjoner opp til og med verdien.
+- [ ] 19 elever har nøyaktig to søsken.
+  Det er frekvensen. Den kumulative frekvensen tar med dem som har færre søsken også.
+- [ ] 19 elever har mer enn to søsken.
+  Kumulativ frekvens teller verdiene opp til og med 2, ikke over.
+- [ ] 19 % av elevene har to søsken.
+  Kumulativ frekvens er et antall, ikke en prosent. Den teller elevene med to søsken eller færre.
+
+### flervalg-6
+- regel: kumulativ-frekvens
+
+De kumulative frekvensene for 0, 1, 2 og 3 mål er 4, 11, 17 og 20. Hvor mange kamper endte med nøyaktig 2 mål?
+
+- [x] 6
+  Riktig. Frekvensen er differansen mellom to kumulative frekvenser: $17 - 11 = 6$.
+- [ ] 17
+  17 er den kumulative frekvensen. Den teller også kampene med 0 og 1 mål. Trekk fra 11.
+- [ ] 28
+  Du har lagt sammen $11 + 17$. Frekvensen for 2 mål er differansen: $17 - 11$.
+- [ ] 3
+  Du har regnet $20 - 17$. Det er frekvensen for 3 mål. For 2 mål er det $17 - 11$.
+
+### flervalg-7
+- regel: gjennomsnitt-i-klassedelt-materiale
+
+Hva er klassemidtpunktet til klassen $[10, 20\rangle$?
+
+- [x] 15
+  Riktig. Klassemidtpunktet er gjennomsnittet av klassegrensene: $\frac{10 + 20}{2} = 15$.
+- [ ] 10
+  10 er den nedre klassegrensen. Midtpunktet ligger midt mellom grensene: $\frac{10 + 20}{2}$.
+- [ ] 20
+  20 er den øvre klassegrensen. Midtpunktet ligger midt mellom grensene: $\frac{10 + 20}{2}$.
+- [ ] 30
+  Du har lagt sammen grensene, men glemt å dele på 2.
+
+### flervalg-8
+- regel: gjennomsnitt-i-klassedelt-materiale
+
+Reisetiden til 20 elever er delt i klassene $[0, 10\rangle$, $[10, 20\rangle$ og $[20, 30\rangle$ minutter med frekvensene 4, 10 og 6. Omtrent hva er gjennomsnittet?
+
+- [x] 16 minutter
+  Riktig. $\bar{x} \approx \frac{5 \cdot 4 + 15 \cdot 10 + 25 \cdot 6}{20} = \frac{320}{20} = 16$.
+- [ ] Omtrent 106,7 minutter
+  Du har delt på antall klasser, 3. Del på antall elever, 20.
+- [ ] 11 minutter
+  Du har brukt den nedre klassegrensen. Bruk klassemidtpunktene 5, 15 og 25.
+- [ ] Omtrent 6,7 minutter
+  Du har tatt gjennomsnittet av frekvensene, $\frac{20}{3}$. Gang hvert klassemidtpunkt med frekvensen først.

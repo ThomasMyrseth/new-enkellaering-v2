@@ -124,6 +124,7 @@ Når testobservatoren er et gjennomsnitt eller en andel fra et stort utvalg, er 
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/S2_2025_v%C3%A5r_L%C3%98SNING
+- regel: test-av-forventning, p-verdi
 
 #### a)
 Et gammelt batteri varer i gjennomsnitt 40 timer, med standardavvik 5 timer. En produsent mener et nytt batteri varer lenger, og vil teste 25 batterier. Sett opp nullhypotese og alternativ hypotese.
@@ -154,6 +155,7 @@ P-verdien er mindre enn 0,05, så vi forkaster $H_0$. Det er grunnlag for å si 
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H26.pdf
 - side: 24
 - løsningsforslag: https://matematikk.net/side/S2_2026_h%C3%B8st_L%C3%98SNING
+- regel: test-av-andel, p-verdi, kritisk-verdi
 
 #### a)
 Et parti fikk 12,0 % ved forrige valg. En kommentator tror oppslutningen har økt. Sett opp hypoteser, og forklar hvorfor vi kan bruke normaltilnærming når 1000 personer blir spurt.
@@ -187,9 +189,13 @@ $$\hat p > 0{,}12 + 1{,}645 \cdot \sqrt{\frac{0{,}12 \cdot 0{,}88}{2500}} \appro
 $$0{,}1307 \cdot 2500 \approx 326{,}7$$
 Minst 327 av de 2500 må svare partiet.
 
+##### Svar
+tall: 327
+
 ## Øvingsoppgaver
 ### oving-3: Fylles posene for lett?
 - nivå: vanskelig
+- regel: test-av-forventning, p-verdi, kritisk-verdi
 
 #### a)
 En maskin skal fylle 500 g i hver pose. Fyllmengden er normalfordelt med standardavvik 6 g. En kontrollør veier 16 poser og får gjennomsnitt 496,5 g. Test med signifikansnivå 5 % om maskinen fyller for lite.
@@ -211,3 +217,105 @@ Forkast når $z < -1{,}645$. Løs $\frac{\bar x - 500}{1{,}5} = -1{,}645$.
 ##### Løsning
 $$\bar x = 500 - 1{,}645 \cdot 1{,}5 \approx 497{,}5$$
 Med gjennomsnitt under omtrent 497,5 g forkaster vi $H_0$.
+
+##### Svar
+tall: 497,5 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: test-av-forventning
+
+En maskin skal ha gjennomsnitt $\mu_0 = 50$, med $\sigma = 8$. Du måler 16 enheter og får $\bar x = 53$. Hva er $z$?
+
+- [x] $1{,}5$
+  Riktig. $z = \frac{53 - 50}{\frac{8}{\sqrt{16}}} = \frac{3}{2} = 1{,}5$.
+- [ ] $0{,}375$
+  Du har delt på $\sigma = 8$. Gjennomsnittet har standardavvik $\frac{\sigma}{\sqrt{n}} = \frac{8}{4} = 2$.
+- [ ] $6$
+  Du har delt $\sigma$ på $n$ i stedet for $\sqrt{n}$. Standardavviket til gjennomsnittet er $\frac{8}{\sqrt{16}} = 2$.
+- [ ] $-1{,}5$
+  Du har byttet rekkefølgen i telleren. Det er $\bar x - \mu_0 = 53 - 50$.
+
+### flervalg-2
+- regel: test-av-andel
+
+Du tester $H_0\colon p = 0{,}5$. I en måling med 400 personer svarer 220 ja. Hva er $z$?
+
+- [x] $2$
+  Riktig. $\hat p = 0{,}55$ og $z = \frac{0{,}55 - 0{,}5}{\sqrt{\frac{0{,}5 \cdot 0{,}5}{400}}} = \frac{0{,}05}{0{,}025} = 2$.
+- [ ] Omtrent $2{,}01$
+  Du har brukt $\hat p = 0{,}55$ under rottegnet. Fordelingen skal være den under $H_0$, så bruk $p_0 = 0{,}5$.
+- [ ] $0{,}1$
+  Du har glemt å dele på $n = 400$ under rottegnet. Standardavviket til andelen er $\sqrt{\frac{0{,}25}{400}} = 0{,}025$.
+- [ ] $80$
+  Du har glemt rottegnet. Nevneren er $\sqrt{\frac{0{,}25}{400}} = 0{,}025$, ikke $\frac{0{,}25}{400}$.
+
+### flervalg-3
+- regel: p-verdi
+
+I en test oppover får du $z = 1{,}5$. Tabellen gir $G(1{,}5) = 0{,}9332$. Hva er p-verdien?
+
+- [x] $0{,}0668$
+  Riktig. Ved en test oppover er p-verdien arealet til høyre: $1 - G(1{,}5) = 1 - 0{,}9332 = 0{,}0668$.
+- [ ] $0{,}9332$
+  Det er arealet til venstre for $z$. En p-verdi nær 1 i en test oppover er tegn på at du har tatt feil hale.
+- [ ] $0{,}1336$
+  Du har doblet arealet, som i en tosidig test. Testen er ensidig, så p-verdien er $1 - G(1{,}5)$.
+- [ ] $0{,}4332$
+  Det er arealet mellom $0$ og $1{,}5$. P-verdien er hele halen til høyre for $z$.
+
+### flervalg-4
+- regel: p-verdi
+
+I en test nedover får du $z = -2$. Tabellen gir $G(-2) = 0{,}0228$. Hva er p-verdien?
+
+- [x] $0{,}0228$
+  Riktig. Ved en test nedover er p-verdien arealet til venstre, $P(Z \leq -2) = G(-2)$.
+- [ ] $0{,}9772$
+  Du har brukt $1 - G(z)$, som gjelder en test oppover. Ved en test nedover bruker du $G(z)$ direkte.
+- [ ] $0{,}0456$
+  Du har doblet arealet, som i en tosidig test. Testen er ensidig.
+- [ ] $0{,}4772$
+  Det er arealet mellom $-2$ og $0$. P-verdien er hele halen til venstre for $z$.
+
+### flervalg-5
+- regel: kritisk-verdi
+
+Du gjør en ensidig test oppover med signifikansnivå 5 %. Hvor stor må $z$ være for at du skal forkaste $H_0$?
+
+- [x] $z > 1{,}645$
+  Riktig. $G(1{,}645) \approx 0{,}95$, så arealet til høyre for $1{,}645$ er 5 %.
+- [ ] $z > 1{,}96$
+  $1{,}96$ er den kritiske verdien for en tosidig test. En ensidig test på 5 % nivå bruker $1{,}645$.
+- [ ] $z > 0{,}95$
+  $0{,}95$ er et areal, $G(1{,}645)$, ikke en $z$-verdi.
+- [ ] $z < -1{,}645$
+  Det gjelder en test nedover. Ved en test oppover forkaster du når $z > 1{,}645$.
+
+### flervalg-6
+- regel: kritisk-verdi, test-av-forventning
+
+Du tester $H_0\colon \mu = 200$ mot $H_1\colon \mu > 200$ med $\sigma = 10$ og $n = 25$, på 5 % nivå. Hva er det minste gjennomsnittet som gir forkastning?
+
+- [x] $\bar x > 203{,}29$
+  Riktig. Gjennomsnittet har standardavvik $\frac{10}{\sqrt{25}} = 2$, så grensen er $200 + 1{,}645 \cdot 2 = 203{,}29$.
+- [ ] $\bar x > 203{,}92$
+  Du har brukt $1{,}96$, som gjelder en tosidig test. En ensidig test på 5 % nivå bruker $1{,}645$.
+- [ ] $\bar x > 216{,}45$
+  Du har brukt $\sigma = 10$ i stedet for $\frac{\sigma}{\sqrt{n}} = 2$. Gjennomsnittet av 25 målinger varierer mye mindre enn én måling.
+- [ ] $\bar x < 196{,}71$
+  Det er grensen for en test nedover. Her mistenker vi at $\mu$ er større enn 200.
+
+### flervalg-7
+- regel: kritisk-verdi, p-verdi
+
+I en ensidig test oppover på 5 % nivå får du $z = 1{,}75$. Hva er riktig?
+
+- [x] Vi forkaster $H_0$, fordi $1{,}75 > 1{,}645$.
+  Riktig. $z$ er over den kritiske verdien. P-verdien er $1 - G(1{,}75) \approx 0{,}040$, som også er under $0{,}05$.
+- [ ] Vi forkaster ikke $H_0$, fordi $1{,}75 < 1{,}96$.
+  $1{,}96$ gjelder en tosidig test. En ensidig test på 5 % nivå bruker $1{,}645$.
+- [ ] Vi forkaster ikke $H_0$, fordi p-verdien er $G(1{,}75) \approx 0{,}96$.
+  Det er feil hale. Ved en test oppover er p-verdien $1 - G(1{,}75) \approx 0{,}040$.
+- [ ] Det er 1,75 % sannsynlighet for at $H_0$ er sann.
+  $z$ er ikke en sannsynlighet. Og selv p-verdien sier ikke hvor sannsynlig $H_0$ er.

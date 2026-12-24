@@ -100,6 +100,7 @@ En funksjon er kontinuerlig i $a$ når grafen henger sammen der. Den er deriverb
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: kontinuerlig-i, deriverbar-i
 
 #### a)
 Funksjonen $f$ er gitt ved
@@ -132,6 +133,7 @@ $f$ er kontinuerlig, og den deriverte er 3 fra begge sider. Altså er $f$ derive
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: kontinuerlig-i, deriverbar-i
 
 #### a)
 En funksjon $f$ er kontinuerlig og deriverbar for alle $x \in \mathbb{R}$:
@@ -148,9 +150,13 @@ Med $p(x) = ax^3 + bx^2 + cx + d$ gir CAS
 $$a = \frac{7}{4} \qquad b = -1 \qquad c = -\frac{13}{4} \qquad d = \frac{3}{2}$$
 $$p(x) = \frac{7}{4}x^3 - x^2 - \frac{13}{4}x + \frac{3}{2}$$
 
+##### Svar
+uttrykk: (7/4)x^3 - x^2 - (13/4)x + 3/2
+
 ## Øvingsoppgaver
 ### oving-4: Absoluttverdi i et punkt
 - nivå: lett
+- regel: kontinuerlig-i, deriverbar-i, deriverbar-gir-kontinuerlig
 
 #### a)
 Er $f(x) = |x - 2|$ kontinuerlig i $x = 2$? Er den deriverbar der?
@@ -163,6 +169,7 @@ Begge delene går mot $0 = f(2)$, så $f$ er kontinuerlig i $x = 2$. Den deriver
 
 ### oving-5: Bestem konstantene
 - nivå: middels
+- regel: kontinuerlig-i, deriverbar-i
 
 #### a)
 Bestem $a$ og $b$ slik at $f$ blir deriverbar for alle $x$:
@@ -174,3 +181,95 @@ Kontinuitet i $x = 1$ gir én likning, og like deriverte gir en til.
 ##### Løsning
 $$\text{Kontinuitet: } a + b = 1^2 + 1 = 2 \qquad \text{Deriverbarhet: } a = 2 \cdot 1 = 2$$
 $$a = 2, \quad b = 0$$
+
+##### Svar
+[a] tall: 2
+[b] tall: 0
+
+## Flervalg
+### flervalg-1
+- regel: kontinuerlig-i
+
+For hvilken verdi av $k$ er $f$ kontinuerlig i $x = 2$?
+$$f(x) = \begin{cases} kx + 1, & x < 2 \\ x^2 - 1, & x \geq 2 \end{cases}$$
+
+- [x] $k = 1$
+  Riktig. Venstre grenseverdi er $2k + 1$, og $f(2) = 4 - 1 = 3$. $2k + 1 = 3$ gir $k = 1$.
+- [ ] $k = 4$
+  Du har satt de deriverte like, $k = 2 \cdot 2$. Det er kravet for deriverbarhet. Kontinuitet krever at funksjonsverdiene møtes.
+- [ ] $k = \frac{3}{2}$
+  Du har glemt $+1$ i venstre del. Venstre grenseverdi er $2k + 1$, ikke $2k$.
+- [ ] $f$ er kontinuerlig for alle $k$.
+  Hver del er kontinuerlig, men i skjøtepunktet må delene møtes. Det skjer bare når $2k + 1 = 3$.
+
+### flervalg-2
+- regel: kontinuerlig-i
+
+Funksjonen er $f(x) = \frac{x^2 - 1}{x - 1}$ for $x \neq 1$ og $f(1) = 3$. Er $f$ kontinuerlig i $x = 1$?
+
+- [x] Nei, fordi $\lim\limits_{x \to 1} f(x) = 2 \neq f(1)$.
+  Riktig. $\frac{(x - 1)(x + 1)}{x - 1} = x + 1 \to 2$ fra begge sider, men $f(1) = 3$. Grenseverdien må være lik funksjonsverdien.
+- [ ] Ja, fordi venstre og høyre grenseverdi er like.
+  Du har glemt å sammenligne med $f(1)$. Begge sider går mot 2, men $f(1) = 3$.
+- [ ] Nei, fordi nevneren er 0 i $x = 1$.
+  Brøken brukes bare for $x \neq 1$. I $x = 1$ er $f$ definert som 3, så $f(1)$ finnes.
+- [ ] Ja, fordi $f(1)$ er definert.
+  At $f(1)$ finnes, er ikke nok. Grenseverdien må også være lik $f(1)$, og her er den 2.
+
+### flervalg-3
+- regel: deriverbar-i
+
+Er $f$ deriverbar i $x = 1$?
+$$f(x) = \begin{cases} x^2, & x < 1 \\ 2x, & x \geq 1 \end{cases}$$
+
+- [x] Nei, fordi $f$ ikke er kontinuerlig i $x = 1$.
+  Riktig. Venstre grenseverdi er $1$, mens $f(1) = 2$. Grafen hopper, så $f$ kan ikke være deriverbar der.
+- [ ] Ja, fordi den deriverte er 2 fra begge sider.
+  Du har sammenlignet de deriverte uten å sjekke kontinuitet først. Delene møtes ikke: $1 \neq 2$.
+- [ ] Nei, fordi den deriverte fra venstre er 1.
+  $(x^2)' = 2x$, som er 2 i $x = 1$. De deriverte er like. Det er kontinuiteten som mangler.
+- [ ] Ja, fordi hver del er deriverbar.
+  Hver del er deriverbar, men i skjøtepunktet må $f$ også være kontinuerlig. Her hopper grafen fra 1 til 2.
+
+### flervalg-4
+- regel: deriverbar-i
+
+Bestem $a$ og $b$ slik at $f$ blir deriverbar for alle $x$:
+$$f(x) = \begin{cases} ax + b, & x < 2 \\ x^2, & x \geq 2 \end{cases}$$
+
+- [x] $a = 4$ og $b = -4$
+  Riktig. Like deriverte: $a = 2 \cdot 2 = 4$. Kontinuitet: $2a + b = 4$, så $b = 4 - 8 = -4$.
+- [ ] $a = 0$ og $b = 4$
+  Du har satt inn $x = 2$ før du deriverte, og derivert tallet 4. Deriver først: $(x^2)' = 2x$, så $a = 4$.
+- [ ] $a = 4$ og $b = 12$
+  Fortegnsfeil i kontinuitetslikningen. $8 + b = 4$ gir $b = -4$.
+- [ ] $a = 2$ og $b = 0$
+  Du har derivert $x^2$ til $x$. Den deriverte er $2x$, som er 4 i $x = 2$.
+
+### flervalg-5
+- regel: deriverbar-gir-kontinuerlig
+
+Hvilket utsagn er riktig for alle funksjoner $f$ og alle $a$?
+
+- [x] Er $f$ deriverbar i $a$, er $f$ kontinuerlig i $a$.
+  Riktig. En funksjon med et brudd i $a$ har ingen tangent der. Deriverbar gir derfor kontinuerlig.
+- [ ] Er $f$ kontinuerlig i $a$, er $f$ deriverbar i $a$.
+  Du har snudd pilen. $|x|$ er kontinuerlig i 0, men har en knekk der og er ikke deriverbar.
+- [ ] Er $f$ ikke deriverbar i $a$, er $f$ ikke kontinuerlig i $a$.
+  Det er det samme som å snu pilen. $|x|$ er ikke deriverbar i 0, men den er kontinuerlig der.
+- [ ] Er $f$ kontinuerlig i $a$, har grafen ingen knekk i $a$.
+  En knekk er nettopp et punkt der $f$ er kontinuerlig, men ikke deriverbar. $|x|$ har en knekk i 0.
+
+### flervalg-6
+- regel: deriverbar-i, deriverbar-gir-kontinuerlig
+
+Hva gjelder for $f(x) = |x + 3|$ i $x = -3$?
+
+- [x] $f$ er kontinuerlig, men ikke deriverbar.
+  Riktig. Begge sider går mot $0 = f(-3)$. Den deriverte er $-1$ fra venstre og $1$ fra høyre, så grafen har en knekk.
+- [ ] $f$ er både kontinuerlig og deriverbar.
+  De deriverte fra hver side er $-1$ og $1$, og de er ikke like. Den symmetriske differansen gir 0, men den skjuler knekken.
+- [ ] $f$ er verken kontinuerlig eller deriverbar.
+  Grafen henger sammen i $x = -3$. Begge sider går mot $0 = f(-3)$, så $f$ er kontinuerlig.
+- [ ] $f$ er deriverbar, men ikke kontinuerlig.
+  Det er umulig. En funksjon som er deriverbar i et punkt, er alltid kontinuerlig der.

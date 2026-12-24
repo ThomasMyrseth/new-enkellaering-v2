@@ -80,6 +80,7 @@ Næringsdeklarasjonen på matvarer oppgir innhold per 100 g. I restaurant- og ma
 ## Øvingsoppgaver
 ### oving-4: Protein i yoghurt
 - nivå: lett
+- regel: innhold-i-en-mengde
 
 #### a)
 En yoghurt inneholder 4,2 g protein per 100 g. Hvor mye protein er det i et beger på 150 g?
@@ -91,8 +92,12 @@ En yoghurt inneholder 4,2 g protein per 100 g. Hvor mye protein er det i et bege
 $$4{,}2 \cdot 1{,}5 = 6{,}3$$
 Det er 6,3 g protein i begeret.
 
+##### Svar
+tall: 6,3
+
 ### oving-5: Energi i en porsjon pasta
 - nivå: vanskelig
+- regel: innhold-i-en-mengde, energienheter, energi-per-porsjon
 
 #### a)
 En pastarett til 4 porsjoner lages av 300 g tørr pasta (360 kcal per 100 g), 200 g kjøttdeig (220 kcal per 100 g) og 400 g tomatsaus (40 kcal per 100 g). Hvor mye energi er det i én porsjon? Oppgi svaret i kcal og kJ.
@@ -104,3 +109,92 @@ Finn energien i hver ingrediens, legg sammen og del på 4. Gang med $4{,}184$ fo
 $$3 \cdot 360 + 2 \cdot 220 + 4 \cdot 40 = 1080 + 440 + 160 = 1680 \text{ kcal}$$
 $$\frac{1680}{4} = 420 \text{ kcal} \qquad 420 \cdot 4{,}184 \approx 1757 \text{ kJ}$$
 Én porsjon gir 420 kcal, som er omtrent 1757 kJ.
+
+##### Svar
+[kcal] tall: 420
+[kJ] tall: 1757 ± 1
+
+## Flervalg
+### flervalg-1
+- regel: innhold-i-en-mengde
+
+En ost har 27 g fett per 100 g. Hvor mye fett er det i 30 g ost?
+
+- [x] 8,1 g
+  Riktig. $\frac{27}{100} \cdot 30 = 8{,}1$ g.
+- [ ] 810 g
+  Du har ganget med 30 uten å dele på 100. Tallet 27 gjelder 100 g, så del på 100 først.
+- [ ] 0,9 g
+  Du har delt 27 på 30. Finn innholdet i 1 g ved å dele på 100, og gang så med 30.
+- [ ] 57 g
+  Du har lagt sammen 27 og 30. Innholdet er $\frac{27}{100} \cdot 30$.
+
+### flervalg-2
+- regel: innhold-i-en-mengde
+
+Du koker 200 g tørr pasta. Deklarasjonen på pakken sier 360 kcal per 100 g. Etter koking veier pastaen 500 g. Hvor mye energi er det i pastaen?
+
+- [x] 720 kcal
+  Riktig. Deklarasjonen gjelder tørr vare, så du bruker tørrvekten: $2 \cdot 360 = 720$ kcal. Vannet gir ingen energi.
+- [ ] 1800 kcal
+  Du har brukt den kokte vekten, $5 \cdot 360$. Tallene på pakken gjelder tørr pasta, så bruk 200 g.
+- [ ] 72 000 kcal
+  Du har ganget 360 med 200 uten å dele på 100. 200 g er 2 ganger 100 g.
+- [ ] 360 kcal
+  Det er energien i 100 g. Du har 200 g tørr pasta, altså 2 ganger så mye.
+
+### flervalg-3
+- regel: energienheter
+
+En lunsj gir 500 kcal. Hvor mange kJ er det?
+
+- [x] 2092 kJ
+  Riktig. 1 kcal er 4,184 kJ, så $500 \cdot 4{,}184 = 2092$ kJ.
+- [ ] 119,5 kJ
+  Du har delt på 4,184. Fra kcal til kJ ganger du. Tallet i kJ er omtrent fire ganger tallet i kcal.
+- [ ] 500 kJ
+  kcal og kJ er ulike enheter. Gang med 4,184 for å gjøre om.
+- [ ] 20 920 kJ
+  Du har ganget med 41,84. 1 kcal er 4,184 kJ.
+
+### flervalg-4
+- regel: energienheter
+
+Ingrediens A gir 400 kcal, og ingrediens B gir 836,8 kJ. Hvor mange kcal gir de til sammen?
+
+- [x] 600 kcal
+  Riktig. Gjør om B til kcal først: $\frac{836{,}8}{4{,}184} = 200$ kcal. Til sammen $400 + 200 = 600$ kcal.
+- [ ] 1236,8 kcal
+  Du har lagt sammen kcal og kJ direkte. Gjør om B til kcal først.
+- [ ] 3901,2 kcal
+  Du har ganget B med 4,184. Fra kJ til kcal deler du på 4,184.
+- [ ] 200 kcal
+  Det er bare ingrediens B. Legg til de 400 kcal fra A.
+
+### flervalg-5
+- regel: energi-per-porsjon
+
+En gryte til 4 porsjoner lages av 600 g kjøtt (200 kcal per 100 g) og 500 g grønnsaker (40 kcal per 100 g). Hvor mye energi er det i én porsjon?
+
+- [x] 350 kcal
+  Riktig. Hele gryta: $6 \cdot 200 + 5 \cdot 40 = 1200 + 200 = 1400$ kcal. Én porsjon: $\frac{1400}{4} = 350$ kcal.
+- [ ] 1400 kcal
+  Det er energien i hele gryta. Del på antall porsjoner, 4.
+- [ ] 60 kcal
+  Du har lagt sammen tallene per 100 g, $200 + 40$, og delt på 4. Regn ut energien i mengden av hver ingrediens først.
+- [ ] 5600 kcal
+  Du har ganget med 4 porsjoner. Energien i hele gryta skal deles på antall porsjoner.
+
+### flervalg-6
+- regel: energi-per-porsjon
+
+En langpanne med kake gir 3600 kcal og deles i 12 like stykker. Hvor mye energi er det i 2 stykker?
+
+- [x] 600 kcal
+  Riktig. Ett stykke gir $\frac{3600}{12} = 300$ kcal, og 2 stykker gir $2 \cdot 300 = 600$ kcal.
+- [ ] 300 kcal
+  Det er ett stykke. Du skal finne energien i 2 stykker.
+- [ ] 7200 kcal
+  Du har ganget hele kaka med 2. Del på 12 først for å finne ett stykke.
+- [ ] 1800 kcal
+  Du har delt på 2. Del på 12 stykker, og gang så med 2.

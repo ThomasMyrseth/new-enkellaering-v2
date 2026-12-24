@@ -1,6 +1,7 @@
 from db.models.base import Base
 from db.models.classes import Classes
 from db.models.help import HelpQueue, HelpSession, TeacherHelpConfig
+from db.models.learner import KursAttempt, KursEmailLog, KursToken, Learner
 from db.models.misc import (
     AboutMeText,
     AvailableSubject,
@@ -40,4 +41,8 @@ __all__ = [
     "PensumChat",
     "PensumChatMessage",
     "PensumUsage",
+    "Learner",
+    "KursAttempt",
+    "KursEmailLog",
+    "KursToken",
 ]

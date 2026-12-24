@@ -105,6 +105,7 @@ En linje er bestemt av et punkt og en retningsvektor. Hver verdi av parameteren 
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V23_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/R1_2023_V%C3%A5r_L%C3%98SNING
+- regel: naermeste-punkt, parameterframstilling
 
 #### a)
 En linje $\ell$ går gjennom $A(1, -1)$ og $B(3, 3)$. Bestem den eksakte avstanden fra $P(-1, 5)$ til $\ell$.
@@ -116,6 +117,9 @@ Bruk retningsvektoren $[1, 2]$ og et generelt punkt $Q = (1 + t,\; -1 + 2t)$ på
 $$\overrightarrow{QP} = [-2 - t,\; 6 - 2t]$$
 $$\overrightarrow{QP} \cdot [1, 2] = -2 - t + 12 - 4t = 10 - 5t = 0 \quad\Rightarrow\quad t = 2$$
 $$\overrightarrow{QP} = [-4, 2] \qquad \left|\overrightarrow{QP}\right| = \sqrt{20} = 2\sqrt{5}$$
+
+##### Svar
+uttrykk: 2sqrt(5)
 
 #### b)
 Funksjonen $f$ er gitt ved $f(x) = x^2 + 2$. Bestem den eksakte minste avstanden mellom grafen til $f$ og linja $\ell$.
@@ -130,9 +134,13 @@ $$-t + 2(4 - 2t) = 8 - 5t = 0 \quad\Rightarrow\quad t = \frac{8}{5}$$
 $$\left|\left[-\frac{8}{5}, \frac{4}{5}\right]\right| = \frac{\sqrt{64 + 16}}{5} = \frac{4\sqrt{5}}{5}$$
 Grafen og linja skjærer ikke hverandre, fordi $x^2 + 2 = 2x - 3$ ikke har løsning. Den minste avstanden er $\frac{4\sqrt{5}}{5}$.
 
+##### Svar
+uttrykk: 4sqrt(5)/5
+
 ## Øvingsoppgaver
 ### oving-1: Ligger punktet på linja?
 - nivå: lett
+- regel: parameterframstilling
 
 #### a)
 En linje går gjennom $(1, 2)$ og har retningsvektor $[3, -1]$. Skriv en parameterframstilling, og avgjør om $(7, 0)$ ligger på linja.
@@ -146,6 +154,7 @@ $1 + 3t = 7$ gir $t = 2$, og da er $y = 2 - 2 = 0$. Punktet $(7, 0)$ ligger på 
 
 ### oving-2: Skjæringspunkt mellom to linjer
 - nivå: middels
+- regel: parameterframstilling
 
 #### a)
 Finn skjæringspunktet mellom linjene
@@ -160,3 +169,92 @@ Den andre likningen gir $s = 2 - t$. Innsatt i den første:
 $$1 + 2t = -t \quad\Rightarrow\quad t = -\frac{1}{3}$$
 $$x = 1 - \frac{2}{3} = \frac{1}{3} \qquad y = 3 + \frac{1}{3} = \frac{10}{3}$$
 Skjæringspunktet er $\left(\frac{1}{3}, \frac{10}{3}\right)$.
+
+##### Svar
+[x] uttrykk: 1/3
+[y] uttrykk: 10/3
+
+## Flervalg
+### flervalg-1
+- regel: parameterframstilling
+
+Hvilken parameterframstilling gir linja gjennom $A(2, 1)$ og $B(5, 3)$?
+
+- [x] $x = 2 + 3t$, $y = 1 + 2t$
+  Riktig. Retningsvektoren er $\overrightarrow{AB} = [3, 2]$, og linja starter i $A(2, 1)$.
+- [ ] $x = 2 + 5t$, $y = 1 + 3t$
+  Du har brukt koordinatene til $B$ som retningsvektor. Retningsvektoren er $\overrightarrow{AB} = [5 - 2,\; 3 - 1]$.
+- [ ] $x = 3 + 2t$, $y = 2 + t$
+  Du har byttet om punktet og retningsvektoren. Konstantleddene er punktet $(2, 1)$, og tallene foran $t$ er retningsvektoren $[3, 2]$.
+- [ ] $x = 2 + 2t$, $y = 1 + 3t$
+  Du har byttet om koordinatene i retningsvektoren. Endringen i $x$ er 3, og endringen i $y$ er 2.
+
+### flervalg-2
+- regel: parameterframstilling
+
+Linja $\ell$ er gitt ved $x = 1 + 2t$, $y = 4 - t$. Ligger punktet $(5, 3)$ på $\ell$?
+
+- [x] Nei, fordi $t = 2$ fra $x$-likningen gir $y = 2$, ikke 3.
+  Riktig. Samme $t$ må passe i begge likningene. $1 + 2t = 5$ gir $t = 2$, og da er $y = 4 - 2 = 2 \neq 3$.
+- [ ] Ja, fordi $x$-likningen gir $t = 2$.
+  Du har bare sjekket $x$-likningen. Med $t = 2$ blir $y = 2$, ikke 3.
+- [ ] Ja, fordi $y$-likningen gir $t = 1$.
+  Du har bare sjekket $y$-likningen. Med $t = 1$ blir $x = 3$, ikke 5.
+- [ ] Ja, fordi begge likningene har en løsning for $t$.
+  Begge likningene har en løsning, men ikke den samme. $x$ gir $t = 2$ og $y$ gir $t = 1$, så punktet ligger ikke på linja.
+
+### flervalg-3
+- regel: vektorform
+
+Hvilken vektorform beskriver linja gjennom $P_0(3, -1)$ med retningsvektor $\vec{r} = [2, 5]$?
+
+- [x] $\overrightarrow{OP} = [3, -1] + t[2, 5]$
+  Riktig. Start i $\overrightarrow{OP_0} = [3, -1]$, og legg til $t$ ganger retningsvektoren.
+- [ ] $\overrightarrow{OP} = t[2, 5]$
+  Du har glemt $\overrightarrow{OP_0}$. Da går linja gjennom origo, ikke gjennom $(3, -1)$.
+- [ ] $\overrightarrow{OP} = [2, 5] + t[3, -1]$
+  Du har byttet om punktet og retningsvektoren. Det er $\vec{r} = [2, 5]$ som skal ganges med $t$.
+- [ ] $\overrightarrow{OP} = [3, -1] + [2, 5]$
+  Uten $t$ får du bare ett punkt, $(5, 4)$. Parameteren $t$ gjør at $P$ beveger seg langs linja.
+
+### flervalg-4
+- regel: stigningstall
+
+Hva er stigningstallet til linja $x = 1 + 4t$, $y = 2 - 6t$?
+
+- [x] $-\frac{3}{2}$
+  Riktig. Retningsvektoren er $[4, -6]$, og stigningstallet er $\frac{b}{a} = \frac{-6}{4} = -\frac{3}{2}$.
+- [ ] $-\frac{2}{3}$
+  Du har regnet $\frac{a}{b}$. Stigningstallet er endring i $y$ delt på endring i $x$: $\frac{-6}{4}$.
+- [ ] $-6$
+  $-6$ er endringen i $y$ når $t$ øker med 1. Da øker $x$ med 4, så du må dele på 4.
+- [ ] $\frac{3}{2}$
+  Fortegnsfeil. $y$ minker når $x$ øker, så stigningstallet er negativt.
+
+### flervalg-5
+- regel: naermeste-punkt
+
+Linja $\ell$ går gjennom origo og har retningsvektor $[1, 1]$. Hvilket punkt $P$ på $\ell$ ligger nærmest $Q(4, 0)$?
+
+- [x] $(2, 2)$
+  Riktig. Med $P = (t, t)$ er $\overrightarrow{PQ} = [4 - t,\; -t]$. $\overrightarrow{PQ} \cdot [1, 1] = 4 - 2t = 0$ gir $t = 2$.
+- [ ] $(0, 0)$
+  Du har brukt et fast punkt på linja. Bruk et generelt punkt $(t, t)$, og krev $\overrightarrow{PQ} \perp [1, 1]$.
+- [ ] $(4, 4)$
+  Du har glemt andrekoordinaten $-t$ i $\overrightarrow{PQ}$. $[4 - t,\; -t] \cdot [1, 1] = 4 - 2t$, ikke $4 - t$.
+- [ ] $(1, 1)$
+  Det er retningsvektoren som punkt. Finn $t$ fra $\overrightarrow{PQ} \cdot \vec{r} = 0$.
+
+### flervalg-6
+- regel: naermeste-punkt
+
+Hva er avstanden fra $Q(4, 0)$ til linja gjennom origo med retningsvektor $[1, 1]$? Det nærmeste punktet er $P(2, 2)$.
+
+- [x] $2\sqrt{2}$
+  Riktig. $\overrightarrow{PQ} = [2, -2]$, og $\left|\overrightarrow{PQ}\right| = \sqrt{4 + 4} = \sqrt{8} = 2\sqrt{2}$.
+- [ ] $4$
+  Det er avstanden til startpunktet $(0, 0)$. Avstanden til linja er avstanden til det nærmeste punktet.
+- [ ] $8$
+  $8 = \left|\overrightarrow{PQ}\right|^2$. Ta kvadratroten til slutt.
+- [ ] $2$
+  Du har bare tatt med førstekoordinaten. Lengden av $[2, -2]$ er $\sqrt{2^2 + (-2)^2}$.

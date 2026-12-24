@@ -107,6 +107,7 @@ Et primtall er et helt tall større enn 1 som bare kan deles på 1 og seg selv. 
 ## Øvingsoppgaver
 ### oving-1: Finn primtallene
 - nivå: lett
+- regel: primtall, delelig-med-3
 
 #### a)
 Hvilke av tallene $1$, $21$, $29$, $33$, $37$ og $51$ er primtall?
@@ -117,8 +118,12 @@ Prøv å dele hvert tall på 2, 3, 5 og 7. Husk regelen om tverrsum for 3.
 ##### Løsning
 $1$ er ikke et primtall. $21 = 3 \cdot 7$, $33 = 3 \cdot 11$ og $51 = 3 \cdot 17$. Bare $29$ og $37$ er primtall.
 
+##### Svar
+løsninger: 29; 37
+
 ### oving-2: Faktoriser
 - nivå: middels
+- regel: primtallsfaktorisering
 
 #### a)
 Primtallsfaktoriser $84$ og $180$.
@@ -129,3 +134,102 @@ Del med 2 så lenge det går, så med 3, så med 5 og 7.
 ##### Løsning
 $$84 = 2 \cdot 42 = 2 \cdot 2 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7$$
 $$180 = 2 \cdot 90 = 2 \cdot 2 \cdot 45 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^2 \cdot 3^2 \cdot 5$$
+
+## Flervalg
+### flervalg-1
+- regel: primtall
+
+Hvilket av tallene er et primtall?
+
+- [x] $53$
+  Riktig. Verken $2$, $3$, $5$ eller $7$ går opp i $53$, og $8 \cdot 8 = 64$ er større enn $53$. Da finnes det ingen andre delere.
+- [ ] $51$
+  $51 = 3 \cdot 17$. Tverrsummen er $6$, så $3$ går opp. Ikke alle oddetall er primtall.
+- [ ] $57$
+  $57 = 3 \cdot 19$. Tverrsummen er $12$, så $3$ går opp.
+- [ ] $91$
+  $91 = 7 \cdot 13$. Husk å teste $7$ også, ikke bare $2$, $3$ og $5$.
+
+### flervalg-2
+- regel: primtall
+
+Hvor mange primtall er det fra $1$ til $20$?
+
+- [x] $8$
+  Riktig. Primtallene er $2, 3, 5, 7, 11, 13, 17$ og $19$.
+- [ ] $9$
+  Du har tatt med $1$. Et primtall har nøyaktig to ulike delere, og $1$ har bare én.
+- [ ] $7$
+  Du har glemt $2$. $2$ er et primtall, fordi bare $1$ og $2$ går opp. Det er det eneste primtallet som er et partall.
+- [ ] $10$
+  Du har telt alle oddetallene fra $1$ til $19$. Ikke alle oddetall er primtall: $1$, $9$ og $15$ er ikke det. Og $2$ er et primtall.
+
+### flervalg-3
+- regel: primtallsfaktorisering
+
+Hva er primtallsfaktoriseringen av $72$?
+
+- [x] $2^3 \cdot 3^2$
+  Riktig. $72 = 2 \cdot 36 = 2 \cdot 2 \cdot 18 = 2 \cdot 2 \cdot 2 \cdot 9 = 2^3 \cdot 3^2$. Sjekk: $8 \cdot 9 = 72$.
+- [ ] $2^3 \cdot 9$
+  Du har stoppet for tidlig. $9$ er ikke et primtall, fordi $9 = 3 \cdot 3$.
+- [ ] $2^2 \cdot 3^2$
+  Du mangler en $2$-er. Sjekk ved å gange: $4 \cdot 9 = 36$, ikke $72$.
+- [ ] $2^3 \cdot 3$
+  Du mangler en $3$-er. Sjekk ved å gange: $8 \cdot 3 = 24$, ikke $72$.
+
+### flervalg-4
+- regel: primtallsfaktorisering
+
+Hvilket tall har primtallsfaktoriseringen $2^3 \cdot 3 \cdot 5$?
+
+- [x] $120$
+  Riktig. $2^3 = 8$, og $8 \cdot 3 \cdot 5 = 120$.
+- [ ] $90$
+  Du har lest $2^3$ som $2 \cdot 3$. Da får du $2 \cdot 3 \cdot 3 \cdot 5 = 90$. Men $2^3 = 2 \cdot 2 \cdot 2 = 8$.
+- [ ] $30$
+  Du har glemt eksponenten og regnet $2 \cdot 3 \cdot 5$. $2^3$ betyr tre $2$-ere.
+- [ ] $16$
+  Du har lagt sammen $8 + 3 + 5$. Faktorene skal ganges: $8 \cdot 3 \cdot 5 = 120$.
+
+### flervalg-5
+- regel: delelig-med-3
+
+Tallet $52\square$ mangler det siste sifferet. Hvilket siffer gjør tallet delelig med $3$?
+
+- [x] $2$
+  Riktig. $522$ har tverrsum $5 + 2 + 2 = 9$, og $9$ er delelig med $3$. Altså er $522 = 3 \cdot 174$.
+- [ ] $3$
+  Det hjelper ikke at tallet slutter på $3$. $523$ har tverrsum $10$, som ikke er delelig med $3$.
+- [ ] $0$
+  $520$ har tverrsum $7$, som ikke er delelig med $3$. For $3$ er det tverrsummen som teller, ikke det siste sifferet.
+- [ ] $1$
+  $521$ har tverrsum $8$, som ikke er delelig med $3$.
+
+### flervalg-6
+- regel: delelig-med-3
+
+Hvilket tall er delelig med $3$?
+
+- [x] $4572$
+  Riktig. Tverrsummen er $4 + 5 + 7 + 2 = 18$, og $18$ er delelig med $3$. $4572 = 3 \cdot 1524$.
+- [ ] $3125$
+  Det første sifferet avgjør ikke. Tverrsummen er $3 + 1 + 2 + 5 = 11$, som ikke er delelig med $3$.
+- [ ] $2573$
+  Det siste sifferet avgjør ikke for $3$. Tverrsummen er $17$, som ikke er delelig med $3$.
+- [ ] $1003$
+  Tverrsummen er $1 + 0 + 0 + 3 = 4$, som ikke er delelig med $3$.
+
+### flervalg-7
+- regel: delelig-med-2-og-5
+
+Hvilket tall er delelig med både $2$ og $5$?
+
+- [x] $1270$
+  Riktig. Det slutter på $0$. Da er det delelig med både $2$ og $5$, altså med $10$.
+- [ ] $2035$
+  Det slutter på $5$, så det er delelig med $5$. Men $5$ er ikke et partall, så det er ikke delelig med $2$.
+- [ ] $3478$
+  Det slutter på $8$, så det er delelig med $2$. Men for $5$ må det siste sifferet være $0$ eller $5$.
+- [ ] $5102$
+  Det første sifferet er $5$, men det er det siste sifferet som teller. $2$ til slutt gir delelig med $2$, men ikke med $5$.

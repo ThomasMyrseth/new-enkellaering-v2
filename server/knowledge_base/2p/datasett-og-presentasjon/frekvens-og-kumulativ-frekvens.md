@@ -124,6 +124,7 @@ Frekvensen er hvor mange ganger en verdi forekommer. Den relative frekvensen gj�
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: kumulativ-relativ-frekvens, median-fra-et-kumulativt-diagram
 
 #### a)
 Tabellen viser alderen til de 400 beboerne i et borettslag.
@@ -158,6 +159,7 @@ Medianalderen er omtrent 32,5 år. Antakelsen er at alderen er jevnt fordelt inn
 ## Øvingsoppgaver
 ### oving-1: Søsken i klassen
 - nivå: lett
+- regel: relativ-frekvens, kumulativ-frekvens
 
 #### a)
 I en klasse på 25 elever har 5 elever ingen søsken, 10 har ett søsken, 7 har to og 3 har tre søsken. Finn den relative og den kumulative frekvensen for to søsken.
@@ -169,3 +171,112 @@ Relativ frekvens: del på 25. Kumulativ frekvens: legg sammen alle med to søske
 Relativ frekvens: $\frac{7}{25} = 0{,}28$, altså 28 %.
 
 Kumulativ frekvens: $5 + 10 + 7 = 22$. Det betyr at 22 elever har to søsken eller færre.
+
+##### Svar
+[relativ frekvens (desimaltall)] tall: 0,28
+[kumulativ frekvens] tall: 22
+
+## Flervalg
+### flervalg-1
+- regel: relativ-frekvens
+
+40 elever velger favorittidrett blant fire idretter. 14 av dem velger fotball. Hva er den relative frekvensen for fotball?
+
+- [x] $0{,}35$
+  Riktig. $\frac{14}{40} = 0{,}35$, altså 35 %.
+- [ ] $3{,}5$
+  Du har delt på antall idretter, 4. Del på antall elever, $n = 40$.
+- [ ] Omtrent $2{,}86$
+  Du har snudd brøken, $\frac{40}{14}$. En relativ frekvens er aldri større enn 1.
+- [ ] 14
+  14 er frekvensen. Den relative frekvensen er frekvensen delt på $n$.
+
+### flervalg-2
+- regel: kumulativ-frekvens
+
+30 elever fikk disse karakterene på en prøve.
+
+| Karakter | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Frekvens | 2 | 5 | 9 | 8 | 4 | 2 |
+
+Hva er den kumulative frekvensen for karakter 3?
+
+- [x] 16
+  Riktig. $2 + 5 + 9 = 16$. 16 elever fikk 3 eller lavere.
+- [ ] 9
+  9 er bare frekvensen for karakter 3. Den kumulative frekvensen tar med verdiene under også.
+- [ ] 7
+  7 er antallet som fikk lavere enn 3. Karakter 3 skal også med.
+- [ ] 23
+  23 er antallet som fikk 3 eller høyere. Den kumulative frekvensen teller fra den minste verdien og opp.
+
+### flervalg-3
+- regel: kumulativ-relativ-frekvens
+
+I karaktertabellen med 30 elever er den kumulative frekvensen for karakter 4 lik 24. Hva er den kumulative relative frekvensen for karakter 4?
+
+- [x] 80 %
+  Riktig. $\frac{24}{30} \cdot 100\,\% = 80\,\%$. 80 % fikk 4 eller lavere.
+- [ ] Omtrent 26,7 %
+  Du har delt den vanlige frekvensen, 8, på 30. Summer først, og del etterpå.
+- [ ] 24 %
+  Du har skrevet den kumulative frekvensen som prosent. Del på $n = 30$ først.
+- [ ] 20 %
+  20 % er andelen som fikk mer enn 4. Den kumulative relative frekvensen gjelder 4 eller lavere.
+
+### flervalg-4
+- regel: kumulativ-relativ-frekvens
+
+Punktet $(40, 65)$ ligger på et kumulativt diagram over alderen i et borettslag, med prosent på $y$-aksen. Hva betyr punktet?
+
+- [x] 65 % av beboerne er yngre enn 40 år.
+  Riktig. $x$-verdien er en grense, og $y$-verdien er andelen under grensen.
+- [ ] 65 % av beboerne er 40 år.
+  Den kumulative prosenten tar med alle under grensen, ikke bare dem som har akkurat verdien.
+- [ ] 65 % av beboerne er eldre enn 40 år.
+  Det er motsatt. Andelen som er eldre enn 40 år, er $100\,\% - 65\,\% = 35\,\%$.
+- [ ] 40 % av beboerne er yngre enn 65 år.
+  Du har byttet om koordinatene. Den første er alderen, og den andre er prosenten.
+
+### flervalg-5
+- regel: median-fra-et-kumulativt-diagram
+
+Et kumulativt diagram over tid brukt på lekser går rett fra punktet $(30, 20)$ til punktet $(60, 60)$. Tiden er i minutter, og $y$-aksen er i prosent. Omtrent hva er medianen?
+
+- [x] $52{,}5$ minutter
+  Riktig. Kurven stiger 40 prosentpoeng på 30 minutter. Fra 20 til 50 trengs $\frac{30}{40} \cdot 30 = 22{,}5$ minutter, og $30 + 22{,}5 = 52{,}5$.
+- [ ] 45 minutter
+  45 er midt mellom 30 og 60. Medianen er der kurven når 50 %, og det er ikke midt i klassen her.
+- [ ] Omtrent $46{,}7$ minutter
+  Du har lest av $y$-verdien ved $x = 50$. Medianen er $x$-verdien der kurven når $y = 50$.
+- [ ] $22{,}5$ minutter
+  Du har glemt å legge til 30. $22{,}5$ minutter er hvor langt inn i klassen medianen ligger.
+
+### flervalg-6
+- regel: median-fra-et-kumulativt-diagram
+
+Et kumulativt diagram over høyden til en gruppe elever går rett fra $(150, 36)$ til $(160, 68)$. Høyden er i cm, og $y$-aksen er i prosent. Omtrent hva er medianen?
+
+- [x] $154{,}4$ cm
+  Riktig. Kurven stiger $3{,}2$ prosentpoeng per cm. Det mangler $50 - 36 = 14$ prosentpoeng, og $150 + \frac{14}{3{,}2} \approx 154{,}4$.
+- [ ] 155 cm
+  155 er midt mellom 150 og 160. Regn ut hvor langt inn i klassen kurven når 50 %.
+- [ ] $4{,}4$ cm
+  Du har glemt å legge til 150. $4{,}4$ cm er hvor langt inn i klassen medianen ligger.
+- [ ] Omtrent $165{,}6$ cm
+  Du har delt 50 på $3{,}2$. Det er bare $50 - 36 = 14$ prosentpoeng som mangler.
+
+### flervalg-7
+- regel: kumulativ-frekvens
+
+Hvilken rekke kan være kumulative frekvenser?
+
+- [x] 3, 8, 15, 15, 20
+  Riktig. Den kumulative frekvensen øker eller står stille. Et vannrett stykke betyr at en klasse har frekvens 0.
+- [ ] 3, 8, 15, 14, 20
+  Rekka går ned fra 15 til 14. En kumulativ frekvens kan aldri synke.
+- [ ] 3, 5, 7, 2, 3
+  Dette ligner vanlige frekvenser. Kumulative frekvenser summeres og kan ikke gå ned fra 7 til 2.
+- [ ] 20, 15, 8, 3, 0
+  Rekka synker hele veien. Kumulative frekvenser starter lavt og ender på $n$.

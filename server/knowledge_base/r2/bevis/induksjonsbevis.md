@@ -109,6 +109,7 @@ Induksjon viser at en påstand $P(n)$ gjelder for alle naturlige tall. Vi viser 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R2_2024_v%C3%A5r_L%C3%98SNING
+- regel: sum-av-kvadrattall, induksjonsprinsippet
 
 #### a)
 La $S_n$ være summen av de $n$ første kvadrattallene $1^2, 2^2, 3^2, \dots$. Beskriv den rekursive sammenhengen mellom $S_n$ og $S_{n+1}$, og bestem en eksplisitt formel for $S_n$.
@@ -135,6 +136,9 @@ print(S)
 ```
 Programmet skriver ut $22\,140$. Det stemmer med formelen: $\frac{40 \cdot 41 \cdot 81}{6} = 22\,140$.
 
+##### Svar
+[S_40] tall: 22140
+
 #### c)
 Bruk induksjon til å bevise den eksplisitte formelen for $S_n$.
 
@@ -152,6 +156,7 @@ som er formelen med $n = k + 1$. Formelen gjelder for alle $n \geq 1$.
 ## Øvingsoppgaver
 ### oving-1: Summen av oddetall
 - nivå: middels
+- regel: sum-av-oddetall, induksjonsprinsippet
 
 #### a)
 Bevis ved induksjon at $1 + 3 + 5 + \dots + (2n - 1) = n^2$.
@@ -168,6 +173,7 @@ Påstanden gjelder for alle $n \geq 1$.
 
 ### oving-2: Delelighet
 - nivå: vanskelig
+- regel: induksjonsprinsippet
 
 #### a)
 Bevis ved induksjon at $7^n - 1$ er delelig med 6 for alle $n \geq 1$.
@@ -181,3 +187,102 @@ Skriv $7^{k+1} - 1 = 7 \cdot 7^k - 1 = 7\left(7^k - 1\right) + 6$.
 **Induksjonstrinn:** Anta at $7^k - 1 = 6m$ for et heltall $m$. Da er
 $$7^{k+1} - 1 = 7\left(7^k - 1\right) + 6 = 7 \cdot 6m + 6 = 6(7m + 1)$$
 som er delelig med 6. Påstanden gjelder for alle $n \geq 1$.
+
+## Flervalg
+### flervalg-1
+- regel: induksjonsprinsippet
+
+Hva må du vise i induksjonstrinnet?
+
+- [x] At $P(k)$ medfører $P(k + 1)$ for en vilkårlig $k$.
+  Riktig. Du antar $P(k)$ og viser at da gjelder også $P(k + 1)$. Sammen med starten gir det alle $n$.
+- [ ] At $P(k + 1)$ er sann for $k = 1$.
+  Det viser bare $P(2)$. Trinnet må gjelde for en vilkårlig $k$.
+- [ ] At $P(n)$ er sann for alle $n$.
+  Det er det du skal bevise. Antar du det, har du antatt konklusjonen.
+- [ ] At $P(1)$ er sann.
+  Det er starten, ikke induksjonstrinnet. Du trenger begge delene.
+
+### flervalg-2
+- regel: induksjonsprinsippet
+
+En elev vil bevise at $2 + 4 + \dots + 2n = n(n + 1) + 1$. Induksjonstrinnet går opp. Hva er galt?
+
+- [x] Starten feiler: $n = 1$ gir $2 = 3$.
+  Riktig. Uten en sann start velter ingen brikker. Påstanden er faktisk usann for alle $n$.
+- [ ] Induksjonstrinnet feiler.
+  Trinnet går opp: $k(k + 1) + 1 + 2(k + 1) = (k + 1)(k + 2) + 1$. Feilen ligger i starten.
+- [ ] Ingenting. Påstanden er sann.
+  Sjekk $n = 1$: venstre side er 2, høyre side er 3. Påstanden er usann.
+- [ ] Påstanden gjelder fra $n = 2$.
+  $n = 2$ gir $6 = 7$, som også er usant. Påstanden stemmer ikke for noen $n$.
+
+### flervalg-3
+- regel: sum-av-oddetall, induksjonsprinsippet
+
+I induksjonsbeviset for $1 + 3 + \dots + (2n - 1) = n^2$ går du fra $n = k$ til $n = k + 1$. Hvilket ledd legger du til?
+
+- [x] $2k + 1$
+  Riktig. Neste oddetall er $2(k + 1) - 1 = 2k + 1$.
+- [ ] $2k$
+  $2k$ er et partall. Bytt $n$ med $k + 1$ i $2n - 1$: $2(k + 1) - 1 = 2k + 1$.
+- [ ] $2k - 1$
+  Det er det siste leddet i summen for $n = k$. Du skal legge til leddet etter det.
+- [ ] $(k + 1)^2$
+  Det er summen for $n = k + 1$, ikke leddet du legger til.
+
+### flervalg-4
+- regel: sum-av-oddetall
+
+Hva er $1 + 3 + 5 + \dots + 29$?
+
+- [x] $225$
+  Riktig. $2n - 1 = 29$ gir $n = 15$ ledd, så summen er $15^2 = 225$.
+- [ ] $841$
+  Du har kvadrert det siste leddet. Finn først antall ledd fra $2n - 1 = 29$.
+- [ ] $196$
+  Du har brukt $n = 14$. $2n - 1 = 29$ gir $2n = 30$, så $n = 15$.
+- [ ] $900$
+  Du har brukt $n = 30$. Det er bare 15 oddetall fra 1 til 29.
+
+### flervalg-5
+- regel: sum-av-kvadrattall
+
+Hva er $1^2 + 2^2 + \dots + 6^2$?
+
+- [x] $91$
+  Riktig. $\frac{6 \cdot 7 \cdot 13}{6} = 91$.
+- [ ] $546$
+  Du har glemt å dele på 6.
+- [ ] $21$
+  Det er $1 + 2 + \dots + 6$. Du har glemt å kvadrere leddene.
+- [ ] $36$
+  Det er bare det siste leddet, $6^2$.
+
+### flervalg-6
+- regel: sum-av-kvadrattall
+
+Hva er $5^2 + 6^2 + \dots + 10^2$? Du får vite at $1^2 + \dots + 10^2 = 385$.
+
+- [x] $355$
+  Riktig. Trekk fra leddene som mangler: $S_{10} - S_4 = 385 - 30 = 355$.
+- [ ] $330$
+  Du har trukket fra $S_5 = 55$. Da har du også trukket fra $5^2$, som skal være med.
+- [ ] $385$
+  Det er hele summen fra $1^2$. Leddene $1^2$ til $4^2$ skal ikke være med.
+- [ ] $360$
+  Du har bare trukket fra $5^2$. Det er $1^2 + 2^2 + 3^2 + 4^2 = 30$ som skal trekkes fra.
+
+### flervalg-7
+- regel: sum-av-kvadrattall, induksjonsprinsippet
+
+I induksjonsbeviset for summen av kvadrattall er $S_k$ summen for $n = k$. Hva er $S_{k+1}$?
+
+- [x] $S_k + (k + 1)^2$
+  Riktig. Summen av ett ledd til er den gamle summen pluss det nye leddet $(k + 1)^2$.
+- [ ] $S_k + k^2$
+  $k^2$ er allerede med i $S_k$. Det nye leddet er $(k + 1)^2$.
+- [ ] $S_k + (k + 1)$
+  Leddene er kvadrattall. Det nye leddet er $(k + 1)^2$, ikke $k + 1$.
+- [ ] $(k + 1)^2$
+  Det er bare det nye leddet. Du må legge det til den gamle summen $S_k$.

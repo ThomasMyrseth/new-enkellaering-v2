@@ -81,6 +81,7 @@ Når grafen til $f$ dreies $360^{\circ}$ om $x$-aksen, blir hvert tverrsnitt en 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 16
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: volum-av-omdreiningslegeme
 
 #### a)
 Grafen til $f(x) = \sqrt{3x + 1}$ fra $x = 0$ til $x = 5$ dreies $360^{\circ}$ om $x$-aksen. Regn ut volumet av omdreiningslegemet.
@@ -91,6 +92,9 @@ $\big(f(x)\big)^2 = 3x + 1$.
 ##### Løsning
 $$V = \pi\int_0^5 (3x + 1)\,dx = \pi\Big[\frac{3}{2}x^2 + x\Big]_0^5 = \pi\left(\frac{75}{2} + 5\right) = \frac{85\pi}{2}$$
 
+##### Svar
+uttrykk: 85pi/2
+
 ### eksamen-2: Lag en vase med en sinusfunksjon
 - eksamen: R2 vår 2026
 - dato: 2026-05-13
@@ -100,6 +104,7 @@ $$V = \pi\int_0^5 (3x + 1)\,dx = \pi\Big[\frac{3}{2}x^2 + x\Big]_0^5 = \pi\left(
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: volum-av-omdreiningslegeme, hjelpeintegral-over-en-hel-periode
 
 #### a)
 Du skal lage en vase som er 25 cm høy og rommer omtrent 2 L. Vasen skal være smal nederst og øverst og bredest på midten. Lag en funksjon $f(x) = A\sin(cx + \varphi) + d$, $x \in [0, 25]$, som gir denne formen når grafen dreies om $x$-aksen. Begrunn valget av $A$, $c$, $\varphi$ og $d$.
@@ -122,6 +127,7 @@ Radien går fra $2{,}84$ cm nederst og øverst til $6{,}84$ cm på midten, og CA
 ## Øvingsoppgaver
 ### oving-1: Kjegle som omdreiningslegeme
 - nivå: lett
+- regel: volum-av-omdreiningslegeme, kontroll-med-kjente-legemer
 
 #### a)
 Grafen til $f(x) = \frac{1}{2}x$ fra $x = 0$ til $x = 4$ dreies om $x$-aksen. Finn volumet, og kontroller med formelen for volumet av en kjegle.
@@ -133,8 +139,12 @@ $\big(f(x)\big)^2 = \frac{1}{4}x^2$. Kjeglen har høyde 4 og radius $f(4) = 2$.
 $$V = \pi\int_0^4 \frac{1}{4}x^2\,dx = \pi\Big[\frac{x^3}{12}\Big]_0^4 = \frac{64\pi}{12} = \frac{16\pi}{3}$$
 Kjegleformelen gir $\frac{1}{3}\pi \cdot 2^2 \cdot 4 = \frac{16\pi}{3}$. Svarene stemmer.
 
+##### Svar
+uttrykk: 16pi/3
+
 ### oving-2: Volumet av en kule
 - nivå: vanskelig
+- regel: volum-av-omdreiningslegeme, kontroll-med-kjente-legemer
 
 #### a)
 Vis at volumet av en kule med radius $r$ er $\frac{4}{3}\pi r^3$ ved å dreie grafen til $f(x) = \sqrt{r^2 - x^2}$, $x \in [-r, r]$, om $x$-aksen.
@@ -144,3 +154,88 @@ Grafen er en halvsirkel. $\big(f(x)\big)^2 = r^2 - x^2$.
 
 ##### Løsning
 $$V = \pi\int_{-r}^{r} \left(r^2 - x^2\right)dx = \pi\Big[r^2 x - \frac{x^3}{3}\Big]_{-r}^{r} = \pi\left(\frac{2r^3}{3} + \frac{2r^3}{3}\right) = \frac{4}{3}\pi r^3$$
+
+## Flervalg
+### flervalg-1
+- regel: volum-av-omdreiningslegeme
+
+Grafen til $f(x) = \sqrt{x}$ for $x \in [0, 2]$ dreies om $x$-aksen. Hva er volumet?
+
+- [x] $2\pi$
+  Riktig. $V = \pi\int_0^2 x\,dx = \pi\Big[\frac{x^2}{2}\Big]_0^2 = 2\pi$.
+- [ ] $\frac{32\pi}{9}$
+  Du har integrert $f(x)$ først og kvadrert etterpå. Det er $\big(f(x)\big)^2 = x$ som skal integreres.
+- [ ] $\frac{4\sqrt{2}\,\pi}{3}$
+  Du har glemt å kvadrere $f(x)$. Tverrsnittet er en sirkel med areal $\pi\big(f(x)\big)^2$.
+- [ ] $2$
+  Du har glemt faktoren $\pi$.
+
+### flervalg-2
+- regel: volum-av-omdreiningslegeme
+
+Grafen til $f(x) = x + 1$ for $x \in [0, 1]$ dreies om $x$-aksen. Hva er volumet?
+
+- [x] $\frac{7\pi}{3}$
+  Riktig. $\big(f(x)\big)^2 = x^2 + 2x + 1$, så $V = \pi\left(\frac{1}{3} + 1 + 1\right) = \frac{7\pi}{3}$.
+- [ ] $\frac{4\pi}{3}$
+  Du har kvadrert ledd for ledd og fått $x^2 + 1$. Kvadratsetningen gir også leddet $2x$.
+- [ ] $\frac{9\pi}{4}$
+  Du har integrert $f(x)$ først og kvadrert etterpå: $\pi\left(\frac{3}{2}\right)^2$. Integrer $\big(f(x)\big)^2$.
+- [ ] $\frac{7}{3}$
+  Du har glemt faktoren $\pi$.
+
+### flervalg-3
+- regel: kontroll-med-kjente-legemer
+
+Grafen til $f(x) = 2x$ for $x \in [0, 3]$ dreies om $x$-aksen. Legemet er en kjegle. Hva er volumet?
+
+- [x] $36\pi$
+  Riktig. Høyden er $h = 3$ og radien $r = f(3) = 6$, så $V = \frac{1}{3}\pi \cdot 36 \cdot 3 = 36\pi$. Integralet $\pi\int_0^3 4x^2\,dx$ gir det samme.
+- [ ] $108\pi$
+  Du har glemt $\frac{1}{3}$. $\pi r^2 h$ er volumet av en sylinder.
+- [ ] $144\pi$
+  Du har brukt diameteren $12$ som radius. Radien er $f(3) = 6$.
+- [ ] $4\pi$
+  Du har brukt stigningstallet $2$ som radius. Radien er funksjonsverdien i endepunktet, $f(3) = 6$.
+
+### flervalg-4
+- regel: kontroll-med-kjente-legemer
+
+Grafen til $f(x) = \sqrt{9 - x^2}$ for $x \in [-3, 3]$ dreies om $x$-aksen. Hva er volumet?
+
+- [x] $36\pi$
+  Riktig. Legemet er en kule med radius $3$, så $V = \frac{4}{3}\pi \cdot 3^3 = 36\pi$.
+- [ ] $972\pi$
+  Du har brukt $r = 9$. Tallet under roten er $r^2 = 9$, så $r = 3$.
+- [ ] $18\pi$
+  Det er bare halve kulen, fra $0$ til $3$. Intervallet går fra $-3$ til $3$.
+- [ ] $12\pi$
+  Du har brukt $r^2$ i stedet for $r^3$ i kuleformelen: $\frac{4}{3}\pi \cdot 9$.
+
+### flervalg-5
+- regel: hjelpeintegral-over-en-hel-periode
+
+Regn ut $\int_0^{\pi} \sin^2(2x)\,dx$.
+
+- [x] $\frac{\pi}{2}$
+  Riktig. Perioden er $p = \frac{2\pi}{2} = \pi$, så integralet over en hel periode er $\frac{p}{2} = \frac{\pi}{2}$.
+- [ ] $\pi$
+  Du har glemt å dele på 2. Gjennomsnittet av $\sin^2$ over en periode er $\frac{1}{2}$, ikke $1$.
+- [ ] $0$
+  Det gjelder $\int \sin(2x)\,dx$ over en hel periode. $\sin^2(2x) \geq 0$, så integralet er positivt.
+- [ ] $\frac{1}{2}$
+  Det er gjennomsnittsverdien. Gang med lengden av intervallet, $p = \pi$.
+
+### flervalg-6
+- regel: hjelpeintegral-over-en-hel-periode, volum-av-omdreiningslegeme
+
+Grafen til $f(x) = \sin x + 3$ for $x \in [0, 2\pi]$ dreies om $x$-aksen. Hva er volumet?
+
+- [x] $19\pi^2$
+  Riktig. $A = 1$, $d = 3$ og $p = 2\pi$. Kryssleddet faller bort, så $V = \pi\left(1 \cdot \pi + 9 \cdot 2\pi\right) = 19\pi^2$.
+- [ ] $20\pi^2$
+  Du har brukt $\int_0^{2\pi} \sin^2 x\,dx = 2\pi$. Over en hel periode er integralet $\frac{p}{2} = \pi$.
+- [ ] $\pi^2 + 9\pi$
+  Du har glemt å gange $d^2$ med lengden $p = 2\pi$. $\int_0^{2\pi} 9\,dx = 18\pi$.
+- [ ] $19\pi$
+  Du har glemt faktoren $\pi$ foran integralet.

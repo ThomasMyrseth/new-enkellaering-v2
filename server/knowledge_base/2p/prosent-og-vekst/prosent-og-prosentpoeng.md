@@ -151,6 +151,7 @@ Prosent betyr hundredeler. En prosentvis endring sammenligner alltid med verdien
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: finn-det-hele
 
 #### a)
 92 % av medlemmene i et idrettslag svarte på en spørreundersøkelse. 6 medlemmer svarte ikke. Hvor mange medlemmer har idrettslaget?
@@ -163,6 +164,9 @@ $100\,\% - 92\,\% = 8\,\%$ svarte ikke. Da tilsvarer 8 % seks medlemmer:
 $$\text{det hele} = \frac{6}{8} \cdot 100 = 75$$
 Idrettslaget har 75 medlemmer.
 
+##### Svar
+tall: 75
+
 ### eksamen-2: Hvor mye billigere per bolle?
 - eksamen: 2P vår 2024
 - dato: 2024-05-24
@@ -172,6 +176,7 @@ Idrettslaget har 75 medlemmer.
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: prosentvis-endring
 
 #### a)
 Et bakeri selger boller til «3 for 45 kroner» eller «5 for 60 kroner». Hvor mange prosent lavere blir prisen per bolle dersom du kjøper fem i stedet for tre?
@@ -184,9 +189,13 @@ Tre for 45 kroner gir $\frac{45}{3} = 15$ kroner per bolle. Fem for 60 kroner gi
 $$\frac{12 - 15}{15} \cdot 100\,\% = -\frac{3}{15} \cdot 100\,\% = -20\,\%$$
 Prisen per bolle blir 20 % lavere.
 
+##### Svar
+tall: 20
+
 ## Øvingsoppgaver
 ### oving-1: Renten øker
 - nivå: lett
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 Renten på et lån øker fra 4,5 % til 5,4 %. Hvor mange prosentpoeng har renten økt med?
@@ -198,6 +207,9 @@ Prosentpoeng er differansen mellom de to prosenttallene.
 $$5{,}4 - 4{,}5 = 0{,}9$$
 Renten har økt med 0,9 prosentpoeng.
 
+##### Svar
+tall: 0,9
+
 #### b)
 Hvor mange prosent har renten økt med?
 
@@ -208,8 +220,12 @@ Sammenlign økningen med den gamle renten.
 $$\frac{0{,}9}{4{,}5} \cdot 100\,\% = 20\,\%$$
 Renten har økt med 20 %.
 
+##### Svar
+tall: 20
+
 ### oving-2: Oppslutning i en meningsmåling
 - nivå: middels
+- regel: prosentpoeng, prosentvis-endring
 
 #### a)
 Et parti hadde 12 % oppslutning ved valget. En måling viser nå 15 %. En avis skriver at partiet har økt med 3 %. Forklar hva som er feil, og finn den riktige prosentvise økningen.
@@ -220,3 +236,116 @@ Skill mellom endringen i prosentpoeng og den prosentvise endringen.
 ##### Løsning
 Endringen $15 - 12 = 3$ er 3 prosentpoeng, ikke 3 %. Den prosentvise økningen er
 $$\frac{15 - 12}{12} \cdot 100\,\% = 25\,\%$$
+
+## Flervalg
+### flervalg-1
+- regel: prosentdel
+
+12 av 48 elever i en klasse går til skolen. Hvor mange prosent av elevene går til skolen?
+
+- [x] 25 %
+  Riktig. $\frac{12}{48} \cdot 100\,\% = 0{,}25 \cdot 100\,\% = 25\,\%$.
+- [ ] 400 %
+  Du har byttet om teller og nevner, $\frac{48}{12} \cdot 100\,\%$. Delen står over brøkstreken, og det hele står under.
+- [ ] $0{,}25$ %
+  $0{,}25$ er andelen som desimaltall. Du må gange med $100\,\%$ for å få prosent.
+- [ ] 75 %
+  75 % er andelen som ikke går, $\frac{36}{48} \cdot 100\,\%$. Spørsmålet gjelder de 12 som går.
+
+### flervalg-2
+- regel: prosentdel
+
+Hva er 15 % av 640 kroner?
+
+- [x] 96 kroner
+  Riktig. $0{,}15 \cdot 640 = 96$. Overslag: 10 % er 64 og 5 % er 32, til sammen 96.
+- [ ] 9600 kroner
+  Du har ganget med 15 i stedet for $0{,}15$. Husk å dele prosenten på 100 først.
+- [ ] $9{,}6$ kroner
+  Du har flyttet kommaet ett sted for mye. 10 % av 640 er 64, så 15 % må være litt mer enn 64.
+- [ ] 544 kroner
+  544 kroner er det som er igjen når du trekker fra 15 %, $640 - 96$. Spørsmålet spør etter selve delen.
+
+### flervalg-3
+- regel: finn-det-hele
+
+40 % av elevene på en skole sykler til skolen. Det er 120 elever. Hvor mange elever går på skolen?
+
+- [x] 300 elever
+  Riktig. $\frac{120}{40} \cdot 100 = 3 \cdot 100 = 300$. Kontroll: 40 % av 300 er 120.
+- [ ] 48 elever
+  Du har regnet 40 % av 120. Det hele kan ikke være mindre enn en del av seg selv.
+- [ ] 168 elever
+  Du har lagt 40 % av 120 til 120. De 120 elevene er 40 % av det hele, så del på 40 og gang med 100.
+- [ ] 200 elever
+  Du har brukt 60 %, som er de som ikke sykler. De 120 elevene hører til de 40 % som sykler.
+
+### flervalg-4
+- regel: finn-det-hele
+
+90 % av billettene til en konsert er solgt. 50 billetter er ikke solgt. Hvor mange billetter var det til sammen?
+
+- [x] 500 billetter
+  Riktig. 10 % er ikke solgt, og 10 % tilsvarer 50 billetter: $\frac{50}{10} \cdot 100 = 500$.
+- [ ] 56 billetter
+  Du har regnet $\frac{50}{90} \cdot 100 \approx 56$. Da har du blandet prosenten for de solgte med antallet usolgte.
+- [ ] 45 billetter
+  Du har regnet 90 % av 50. De 50 billettene er de 10 % som ikke er solgt.
+- [ ] 450 billetter
+  450 er antallet solgte billetter, $500 - 50$. Spørsmålet spør etter alle billettene.
+
+### flervalg-5
+- regel: prosentvis-endring
+
+Prisen på en genser går fra 400 kroner til 500 kroner. Hvor mange prosent har prisen økt med?
+
+- [x] 25 %
+  Riktig. $\frac{500 - 400}{400} \cdot 100\,\% = \frac{100}{400} \cdot 100\,\% = 25\,\%$.
+- [ ] 20 %
+  Du har delt på den nye prisen, $\frac{100}{500}$. Del alltid på verdien før endringen.
+- [ ] 100 %
+  100 er økningen i kroner. Del økningen på den gamle prisen for å få prosent.
+- [ ] 125 %
+  Den nye prisen er 125 % av den gamle. Økningen er $125\,\% - 100\,\% = 25\,\%$.
+
+### flervalg-6
+- regel: prosentvis-endring
+
+Prisen på genseren settes tilbake fra 500 kroner til 400 kroner. Hvor mange prosent har prisen gått ned med?
+
+- [x] 20 %
+  Riktig. Nå er grunnlaget 500: $\frac{400 - 500}{500} \cdot 100\,\% = -20\,\%$, altså en nedgang på 20 %.
+- [ ] 25 %
+  Du har delt på den nye prisen, 400. Ved nedgangen er verdien før endringen 500 kroner.
+- [ ] 80 %
+  80 % er det som er igjen, $\frac{400}{500}$. Nedgangen er $100\,\% - 80\,\% = 20\,\%$.
+- [ ] 100 %
+  100 er nedgangen i kroner. Del den på 500 for å få prosent.
+
+### flervalg-7
+- regel: prosentpoeng, prosentvis-endring
+
+Oppslutningen til et parti øker fra 6 % til 9 %. Hvilken påstand er riktig?
+
+- [x] Oppslutningen har økt med 3 prosentpoeng, som er 50 %.
+  Riktig. $9 - 6 = 3$ prosentpoeng, og $\frac{3}{6} \cdot 100\,\% = 50\,\%$.
+- [ ] Oppslutningen har økt med 3 %.
+  Økningen er 3 prosentpoeng. I prosent er den $\frac{3}{6} \cdot 100\,\% = 50\,\%$.
+- [ ] Oppslutningen har økt med 3 prosentpoeng, som er 33 %.
+  Du har delt på den nye oppslutningen, $\frac{3}{9}$. Grunnlaget er den gamle oppslutningen, 6 %.
+- [ ] Oppslutningen har økt med 50 prosentpoeng.
+  50 er økningen i prosent. Prosentpoeng er bare differansen, $9 - 6 = 3$.
+
+### flervalg-8
+- regel: prosentpoeng
+
+Renten på et lån går ned fra 5,5 % til 4,0 %. Hvor mange prosentpoeng har renten gått ned med?
+
+- [x] $1{,}5$ prosentpoeng
+  Riktig. Prosentpoeng er differansen: $5{,}5 - 4{,}0 = 1{,}5$.
+- [ ] $27{,}3$ prosentpoeng
+  $27{,}3$ er nedgangen i prosent, $\frac{1{,}5}{5{,}5} \cdot 100$. Prosentpoeng er bare differansen.
+- [ ] $37{,}5$ prosentpoeng
+  Du har regnet $\frac{1{,}5}{4{,}0} \cdot 100$. Det er både feil grunnlag og feil mål. Trekk bare fra.
+- [ ] $9{,}5$ prosentpoeng
+  Du har lagt sammen rentene. Endringen er differansen, $5{,}5 - 4{,}0$.

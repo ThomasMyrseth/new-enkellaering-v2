@@ -126,6 +126,7 @@ I en rettvinklet trekant er sinus, cosinus og tangens forhold mellom sidene. I e
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V23_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2023_v%C3%A5r_LK20_L%C3%98SNING
+- regel: rettvinklet-trekant, den-trigonometriske-identiteten
 
 #### a)
 En rettvinklet trekant har sidene 5, 12 og 13. Vinkelen $u$ ligger mellom siden 12 og hypotenusen. Vis at $(\sin u)^2 + (\cos u)^2 = 1$.
@@ -138,6 +139,9 @@ Motstående katet er 5 og hosliggende er 12:
 $$\sin u = \frac{5}{13}, \qquad \cos u = \frac{12}{13}$$
 $$(\sin u)^2 + (\cos u)^2 = \frac{25}{169} + \frac{144}{169} = \frac{169}{169} = 1$$
 
+##### Svar
+tekst
+
 ### eksamen-2: Produktet av to tangenser
 - eksamen: 1T vår 2024
 - dato: 2024-05-23
@@ -147,6 +151,7 @@ $$(\sin u)^2 + (\cos u)^2 = \frac{25}{169} + \frac{144}{169} = \frac{169}{169} =
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: rettvinklet-trekant
 
 #### a)
 En rettvinklet trekant har katetene 9 og 12 og hypotenusen 15. De spisse vinklene er $u$ (motstående katet 9) og $v$ (motstående katet 12). Vis at $\tan u \cdot \tan v = 1$.
@@ -156,6 +161,9 @@ Den motstående kateten til $u$ er den hosliggende til $v$.
 
 ##### Løsning
 $$\tan u \cdot \tan v = \frac{9}{12} \cdot \frac{12}{9} = 1$$
+
+##### Svar
+tekst
 
 #### b)
 Avgjør om påstanden gjelder for alle rettvinklede trekanter med spisse vinkler $u$ og $v$.
@@ -168,6 +176,9 @@ Med katetene $a$ (motstående til $u$) og $b$ (motstående til $v$) er
 $$\tan u \cdot \tan v = \frac{a}{b} \cdot \frac{b}{a} = 1$$
 Påstanden gjelder for alle rettvinklede trekanter.
 
+##### Svar
+tekst
+
 ### eksamen-3: Tangens i enhetssirkelen
 - eksamen: 1T høst 2024
 - dato: 2024-11-20
@@ -177,6 +188,7 @@ Påstanden gjelder for alle rettvinklede trekanter.
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: enhetssirkelen, supplementvinkler
 
 #### a)
 Punktet $P(0{,}82;\ 0{,}57)$ ligger på enhetssirkelen, og linjen fra origo til $P$ danner vinkelen $35^\circ$ med $x$-aksen. Er $\tan 35^\circ > 1$? Begrunn svaret.
@@ -187,6 +199,9 @@ $\tan v = \frac{\sin v}{\cos v}$, og koordinatene til $P$ er $(\cos 35^\circ, \s
 ##### Løsning
 $$\tan 35^\circ = \frac{0{,}57}{0{,}82}$$
 Telleren er mindre enn nevneren, så $\tan 35^\circ < 1$. Svaret er nei.
+
+##### Svar
+tekst
 
 #### b)
 Er $\tan 145^\circ > 0$? Begrunn svaret.
@@ -199,6 +214,9 @@ Punktet for $145^\circ$ er speilbildet av $P$ om $y$-aksen: $(-0{,}82;\ 0{,}57)$
 $$\tan 145^\circ = \frac{0{,}57}{-0{,}82} < 0$$
 Svaret er nei.
 
+##### Svar
+tekst
+
 ### eksamen-4: Sjekk en formel med en 30-60-90-trekant
 - eksamen: 1T høst 2024
 - dato: 2024-11-20
@@ -208,6 +226,7 @@ Svaret er nei.
 - pdf: https://www.matematikk.net/res/eksamen/1T/oppgave/LK20/1T_H24_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/1T_2024_h%C3%B8st_L%C3%98SNING
+- regel: eksakte-verdier
 
 #### a)
 Kari har funnet formelen $\cos(2u) = (\cos u)^2 - (\sin u)^2$. Bruk en trekant med vinklene $30^\circ$, $60^\circ$ og $90^\circ$ og sidene $1$, $\sqrt{3}$ og $2$ til å vise at formelen stemmer for $u = 30^\circ$.
@@ -220,9 +239,13 @@ $$\cos 30^\circ = \frac{\sqrt{3}}{2}, \qquad \sin 30^\circ = \frac{1}{2}, \qquad
 $$(\cos 30^\circ)^2 - (\sin 30^\circ)^2 = \frac{3}{4} - \frac{1}{4} = \frac{1}{2} = \cos 60^\circ$$
 Formelen stemmer for $u = 30^\circ$.
 
+##### Svar
+tekst
+
 ## Øvingsoppgaver
 ### oving-1: Katetene i en 30-60-90-trekant
 - nivå: lett
+- regel: rettvinklet-trekant, eksakte-verdier
 
 #### a)
 En rettvinklet trekant har hypotenus 10 og en vinkel på $30^\circ$. Finn lengden av katetene eksakt.
@@ -232,3 +255,92 @@ Kateten motstående til $30^\circ$ er $10 \cdot \sin 30^\circ$.
 
 ##### Løsning
 $$10 \cdot \sin 30^\circ = 10 \cdot \frac{1}{2} = 5, \qquad 10 \cdot \cos 30^\circ = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}$$
+
+##### Svar
+[korteste katet] tall: 5
+[lengste katet] uttrykk: 5sqrt(3)
+
+## Flervalg
+### flervalg-1
+- regel: rettvinklet-trekant
+
+En rettvinklet trekant har katetene 5 og 12 og hypotenusen 13. Vinkelen $v$ står motsatt kateten 5. Hva er $\cos v$?
+
+- [x] $\cos v = \frac{12}{13}$
+  Riktig. Kateten 12 ligger inntil $v$, så $\cos v = \frac{\text{hosliggende katet}}{\text{hypotenus}} = \frac{12}{13}$.
+- [ ] $\cos v = \frac{5}{13}$
+  Du har byttet om motstående og hosliggende katet. $\frac{5}{13}$ er $\sin v$, fordi 5 står motsatt $v$.
+- [ ] $\cos v = \frac{12}{5}$
+  Du har delt hosliggende katet på motstående katet. Cosinus deler på hypotenusen: $\frac{12}{13}$.
+- [ ] $\cos v = \frac{5}{12}$
+  Det er $\tan v$, motstående delt på hosliggende. Cosinus er hosliggende delt på hypotenusen: $\frac{12}{13}$.
+
+### flervalg-2
+- regel: rettvinklet-trekant, eksakte-verdier
+
+En stige på 8 m står mot en vegg og danner $60^\circ$ med bakken. Hvor høyt opp på veggen når stigen?
+
+- [x] $4\sqrt{3}$ m
+  Riktig. Høyden er motstående katet til $60^\circ$, og stigen er hypotenusen: $h = 8 \cdot \sin 60^\circ = 8 \cdot \frac{\sqrt{3}}{2} = 4\sqrt{3} \approx 6{,}9$ m.
+- [ ] $4$ m
+  Du har brukt $\cos 60^\circ$. Det gir avstanden fra veggen langs bakken, som er hosliggende katet. Høyden står motsatt vinkelen: $8 \cdot \sin 60^\circ = 4\sqrt{3}$.
+- [ ] $8\sqrt{3}$ m
+  Du har brukt $\tan 60^\circ$. Tangens deler to kateter på hverandre, men her kjenner du hypotenusen. Bruk sinus: $8 \cdot \sin 60^\circ = 4\sqrt{3}$.
+- [ ] $\frac{16\sqrt{3}}{3}$ m
+  Du har delt på $\sin 60^\circ$ i stedet for å gange. $\sin 60^\circ = \frac{h}{8}$ gir $h = 8 \cdot \sin 60^\circ = 4\sqrt{3}$. Høyden kan ikke være lengre enn stigen.
+
+### flervalg-3
+- regel: enhetssirkelen, eksakte-verdier
+
+Hva er koordinatene til punktet $P$ på enhetssirkelen for vinkelen $150^\circ$?
+
+- [x] $P = \left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$
+  Riktig. $P$ er speilbildet av punktet for $30^\circ$, $\left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$, om $y$-aksen. $x$-koordinaten $\cos 150^\circ$ blir negativ, og $y$-koordinaten $\sin 150^\circ$ er den samme.
+- [ ] $P = \left(\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$
+  Du har byttet om koordinatene. Cosinus er $x$-koordinaten og sinus er $y$-koordinaten: $P = (\cos 150^\circ, \sin 150^\circ) = \left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$.
+- [ ] $P = \left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$
+  Det er punktet for $30^\circ$. $150^\circ$ ligger i andre kvadrant, der $x$-koordinaten er negativ.
+- [ ] $P = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$
+  Det er punktet for $120^\circ$. Du har byttet om verdiene for $30^\circ$: $\sin 30^\circ = \frac{1}{2}$ og $\cos 30^\circ = \frac{\sqrt{3}}{2}$.
+
+### flervalg-4
+- regel: den-trigonometriske-identiteten
+
+$v$ er en stump vinkel med $\sin v = \frac{5}{13}$. Hva er $\cos v$?
+
+- [x] $\cos v = -\frac{12}{13}$
+  Riktig. $(\cos v)^2 = 1 - \frac{25}{169} = \frac{144}{169}$, så $\cos v = \pm \frac{12}{13}$. Vinkelen er stump, så cosinus er negativ.
+- [ ] $\cos v = \frac{12}{13}$
+  Du har glemt fortegnet. For en stump vinkel ligger punktet i andre kvadrant, der cosinus er negativ.
+- [ ] $\cos v = \frac{8}{13}$
+  Du har brukt $\sin v + \cos v = 1$. Identiteten gjelder kvadratene: $(\sin v)^2 + (\cos v)^2 = 1$.
+- [ ] $\cos v = -\frac{144}{169}$
+  Du har funnet $(\cos v)^2 = \frac{144}{169}$, men ikke tatt kvadratroten. $\cos v = -\sqrt{\frac{144}{169}} = -\frac{12}{13}$.
+
+### flervalg-5
+- regel: supplementvinkler
+
+Det er oppgitt at $\sin 40^\circ \approx 0{,}643$ og $\cos 40^\circ \approx 0{,}766$. Hva er $\sin 140^\circ$ og $\cos 140^\circ$?
+
+- [x] $\sin 140^\circ \approx 0{,}643$ og $\cos 140^\circ \approx -0{,}766$
+  Riktig. $140^\circ = 180^\circ - 40^\circ$. Supplementvinkler har samme sinus og motsatt cosinus.
+- [ ] $\sin 140^\circ \approx 0{,}643$ og $\cos 140^\circ \approx 0{,}766$
+  Du har brukt $\cos(180^\circ - v) = \cos v$. Cosinus bytter fortegn: $\cos 140^\circ = -\cos 40^\circ \approx -0{,}766$.
+- [ ] $\sin 140^\circ \approx -0{,}643$ og $\cos 140^\circ \approx -0{,}766$
+  Sinus bytter ikke fortegn. Punktet for $140^\circ$ ligger over $x$-aksen, så $\sin 140^\circ = \sin 40^\circ \approx 0{,}643$.
+- [ ] $\sin 140^\circ \approx 0{,}766$ og $\cos 140^\circ \approx -0{,}643$
+  Du har byttet om sinus og cosinus. Speilingen om $y$-aksen beholder $y$-koordinaten, så $\sin 140^\circ = \sin 40^\circ \approx 0{,}643$.
+
+### flervalg-6
+- regel: eksakte-verdier
+
+En trekant har sidene 6 og 8, og vinkelen mellom dem er $30^\circ$. Hva er det eksakte arealet?
+
+- [x] $12$
+  Riktig. $T = \frac{1}{2} \cdot 6 \cdot 8 \cdot \sin 30^\circ = 24 \cdot \frac{1}{2} = 12$.
+- [ ] $12\sqrt{3}$
+  Du har byttet om $\sin 30^\circ$ og $\cos 30^\circ$. $\sin 30^\circ = \frac{1}{2}$ er den minste verdien, fordi $30^\circ$ står motsatt den korteste siden.
+- [ ] $12\sqrt{2}$
+  Du har brukt verdien for $45^\circ$. $\sin 30^\circ = \frac{1}{2}$, ikke $\frac{\sqrt{2}}{2}$.
+- [ ] $24$
+  Du har glemt faktoren $\frac{1}{2}$ i arealsetningen. $T = \frac{1}{2} \cdot 6 \cdot 8 \cdot \frac{1}{2} = 12$.

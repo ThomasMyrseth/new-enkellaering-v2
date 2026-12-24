@@ -100,6 +100,7 @@ To størrelser er omvendt proporsjonale når produktet av dem er konstant: doble
 ## Øvingsoppgaver
 ### oving-5: Dele en premie
 - nivå: lett
+- regel: omvendt-proporsjonale-storrelser, brokfunksjon
 
 #### a)
 En premie på 12 000 kroner skal deles likt mellom $x$ personer. Skriv et uttrykk for hvor mye hver person får, og regn ut beløpet når 4 personer deler.
@@ -111,6 +112,10 @@ Hver person får premien delt på antall personer.
 $$f(x) = \frac{12\,000}{x}, \qquad f(4) = \frac{12\,000}{4} = 3000$$
 Med 4 personer får hver 3000 kroner.
 
+##### Svar
+[uttrykk] uttrykk: 12000/x
+[beløp med 4 personer (kr)] tall: 3000
+
 #### b)
 Hvor mange personer deler premien hvis hver får 1500 kroner?
 
@@ -121,8 +126,12 @@ Løs $\frac{12\,000}{x} = 1500$.
 $$x = \frac{12\,000}{1500} = 8$$
 Det er 8 personer.
 
+##### Svar
+[personer] tall: 8
+
 ### oving-6: Fart og tid
 - nivå: middels
+- regel: omvendt-proporsjonale-storrelser
 
 #### a)
 Tabellen viser hvor lang tid en tur tar med ulik fart.
@@ -140,3 +149,102 @@ Regn ut fart ganger tid for hver kolonne.
 $40 \cdot 3 = 60 \cdot 2 = 80 \cdot 1{,}5 = 120 \cdot 1 = 120$. Produktet er konstant, så størrelsene er omvendt proporsjonale.
 $$t(v) = \frac{120}{v}$$
 Konstanten 120 er lengden av turen i kilometer.
+
+## Flervalg
+### flervalg-1
+- regel: omvendt-proporsjonale-storrelser
+
+Det tar $8$ timer for $3$ personer å male et gjerde. Hvor lang tid tar det for $6$ personer som jobber like fort?
+
+- [x] $4$ timer
+  Riktig. Jobben er $3 \cdot 8 = 24$ timeverk. Med $6$ personer tar den $\frac{24}{6} = 4$ timer. Dobbelt så mange personer gir halv tid.
+- [ ] $16$ timer
+  Du har regnet som om tid og antall personer er proporsjonale. Flere personer gir kortere tid, ikke lengre.
+- [ ] $5$ timer
+  Du har trukket fra $3$ timer fordi det kom $3$ personer til. Produktet $x \cdot y = 24$ skal være fast: $\frac{24}{6} = 4$.
+- [ ] $1{,}33$ timer
+  Du har delt $8$ på $6$. Finn først hele jobben: $3 \cdot 8 = 24$ timeverk. Del så på $6$.
+
+### flervalg-2
+- regel: omvendt-proporsjonale-storrelser
+
+Hvilken tabell viser to størrelser som er omvendt proporsjonale?
+
+- [x] $x$: $1, 2, 4$ og $y$: $12, 6, 3$
+  Riktig. Produktet er $12$ hver gang: $1 \cdot 12 = 2 \cdot 6 = 4 \cdot 3$. Formelen er $y = \frac{12}{x}$.
+- [ ] $x$: $1, 2, 3$ og $y$: $12, 8, 4$
+  $y$ minker når $x$ øker, men produktene er $12$, $16$ og $12$. De er ikke like.
+- [ ] $x$: $1, 2, 4$ og $y$: $3, 6, 12$
+  Her er $\frac{y}{x} = 3$ fast. Det er proporsjonalitet. Ved omvendt proporsjonalitet er produktet fast.
+- [ ] $x$: $2, 4, 6$ og $y$: $10, 8, 6$
+  $y$ synker med $2$ hver gang. Det er en lineær sammenheng. Produktene $20$, $32$ og $36$ er ulike.
+
+### flervalg-3
+- regel: brokfunksjon
+
+Funksjonen er $f(x) = \frac{18}{x}$. Regn ut $f(3)$.
+
+- [x] $6$
+  Riktig. $f(3) = \frac{18}{3} = 6$.
+- [ ] $54$
+  Du har ganget: $18 \cdot 3$. I en brøkfunksjon står $x$ i nevneren, så du deler.
+- [ ] $15$
+  Du har trukket fra: $18 - 3$. Du skal dele $18$ på $3$.
+- [ ] $0{,}17$
+  Du har regnet $\frac{3}{18}$. Det er $18$ som skal deles på $x$.
+
+### flervalg-4
+- regel: brokfunksjon
+
+Funksjonen er $f(x) = \frac{12}{x}$. For hvilken $x$ er $f(x) = 4$?
+
+- [x] $x = 3$
+  Riktig. $\frac{12}{x} = 4$ gir $x = \frac{12}{4} = 3$. Sjekk: $\frac{12}{3} = 4$.
+- [ ] $x = 48$
+  Du har ganget $12$ med $4$. Sjekk: $\frac{12}{48} = 0{,}25$, ikke $4$.
+- [ ] $x = 8$
+  Du har regnet $12 - 4$. Sjekk: $\frac{12}{8} = 1{,}5$, ikke $4$.
+- [ ] $x = 0{,}33$
+  Du har regnet $\frac{4}{12}$. Sjekk: $\frac{12}{0{,}33} \approx 36$, ikke $4$.
+
+### flervalg-5
+- regel: asymptoter
+
+Hvilke linjer er asymptoter for grafen til $f(x) = \frac{5}{x}$?
+
+- [x] $x = 0$ og $y = 0$
+  Riktig. Grafen kommer nærmere og nærmere $y$-aksen ($x = 0$) og $x$-aksen ($y = 0$), men treffer dem aldri. Det gjelder uansett hva $k$ er.
+- [ ] $x = 5$ og $y = 5$
+  Grafen går gjennom $(1, 5)$ og $(5, 1)$, så den treffer begge linjene. En asymptote treffer grafen aldri.
+- [ ] $x = 0$ og $y = 5$
+  $f(1) = 5$, så grafen treffer linjen $y = 5$. Når $x$ blir stor, nærmer $f(x)$ seg $0$, ikke $5$.
+- [ ] Bare $y = 0$
+  Også $x = 0$ er en asymptote. Når $x$ nærmer seg $0$, blir $f(x)$ svært stor, og grafen går langs $y$-aksen.
+
+### flervalg-6
+- regel: asymptoter
+
+Hva skjer med $f(x) = \frac{12}{x}$ når $x$ blir svært stor?
+
+- [x] $f(x)$ kommer nærmere og nærmere $0$, men blir aldri $0$
+  Riktig. $f(100) = 0{,}12$ og $f(1000) = 0{,}012$. Du deler $12$ på et stort tall, og svaret blir lite, men aldri null.
+- [ ] $f(x)$ blir $0$ når $x = 12$
+  $f(12) = \frac{12}{12} = 1$. En brøk med $12$ i telleren blir aldri $0$.
+- [ ] $f(x)$ blir negativ
+  For positive $x$ er $\frac{12}{x}$ alltid positiv. Grafen ligger over $x$-aksen.
+- [ ] $f(x)$ blir større og større
+  Du deler på et større tall, så svaret blir mindre. Det er $kx$ som blir større når $x$ øker.
+
+### flervalg-7
+- regel: omvendt-proporsjonale-storrelser
+
+En premie på $9000$ kr deles likt. Fra $3$ til $6$ personer synker beløpet per person med $1500$ kr. Hvor mye synker beløpet fra $6$ til $9$ personer?
+
+- [x] $500$ kr
+  Riktig. $\frac{9000}{6} = 1500$ kr og $\frac{9000}{9} = 1000$ kr. Beløpet synker med $500$ kr.
+- [ ] $1500$ kr
+  Du har tenkt at beløpet synker like mye hver gang, som i en lineær funksjon. En brøkfunksjon synker saktere og saktere.
+- [ ] $1000$ kr
+  $1000$ kr er det hver person får når de er $9$. Spørsmålet er hvor mye beløpet synker: $1500 - 1000 = 500$ kr.
+- [ ] $3000$ kr
+  $3000$ kr er det hver får når de er $3$. Regn ut beløpet for $6$ og $9$ personer, og trekk fra.

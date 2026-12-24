@@ -149,6 +149,7 @@ rekkefølge: 3
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del1.pdf
 - side: 5
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_10kl_V%C3%A5r_26
+- regel: kvadrattall-og-rektangeltall
 
 #### a)
 Et tallmønster starter slik: 3, 8, 15, 24. Skriv de to neste tallene i mønsteret.
@@ -159,6 +160,10 @@ Se på differansene mellom tallene som står ved siden av hverandre.
 ##### Løsning
 Differansene er 5, 7 og 9. De neste differansene blir 11 og 13:
 $$24 + 11 = 35, \qquad 35 + 13 = 48$$
+
+##### Svar
+[5. tall] tall: 35
+[6. tall] tall: 48
 
 #### b)
 Lag en formel for tall nummer $n$ i mønsteret, og vis at formelen stemmer for tall nummer 4.
@@ -171,6 +176,9 @@ $3 = 1 \cdot 3$, $8 = 2 \cdot 4$, $15 = 3 \cdot 5$, $24 = 4 \cdot 6$. Tall numme
 $$T_n = n(n + 2) = n^2 + 2n$$
 Kontroll: $T_4 = 4 \cdot 6 = 24$. Formelen stemmer.
 
+##### Svar
+uttrykk: n^2 + 2n
+
 ### eksamen-4: Hvorfor blir svaret alltid 9?
 - eksamen: 10. trinn vår 2026
 - dato: 2026-05-26
@@ -179,6 +187,7 @@ Kontroll: $T_4 = 4 \cdot 6 = 24$. Formelen stemmer.
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/MAT0015_26_Del2.pdf
 - side: 8
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_2_10kl_V%C3%A5r_26
+- regel: tosifret-tall
 
 #### a)
 Lina gjør dette:
@@ -198,6 +207,9 @@ Prøv for eksempel med 7 og 2.
 Med 7 og 2: $72 - 27 = 45$ og $7 - 2 = 5$, så
 $$\frac{45}{5} = 9$$
 
+##### Svar
+tall: 9
+
 #### b)
 Generaliser framgangsmåten, og vis at svaret alltid blir 9.
 
@@ -212,6 +224,7 @@ Vi kan dele på $a - b$ fordi sifrene er ulike. Svaret blir derfor 9 uansett hvi
 ## Øvingsoppgaver
 ### oving-6: Fyrstikkmønster
 - nivå: middels
+- regel: lineaert-monster
 
 #### a)
 Med fyrstikker lager Ola en rekke av kvadrater. Ett kvadrat krever 4 fyrstikker, to kvadrater i rekke krever 7, og tre kvadrater krever 10. Lag en formel for antall fyrstikker $F_n$ i figur $n$, og finn $F_{20}$.
@@ -223,6 +236,10 @@ Det første kvadratet krever 4 fyrstikker. Hvor mange nye fyrstikker trengs for 
 Hvert nye kvadrat krever 3 fyrstikker, fordi det deler én side med kvadratet før.
 $$F_n = 4 + 3(n - 1) = 3n + 1, \qquad F_{20} = 3 \cdot 20 + 1 = 61$$
 
+##### Svar
+[formel for F_n] uttrykk: 3n + 1
+[F_20] tall: 61
+
 #### b)
 Hvilken figur bruker 100 fyrstikker?
 
@@ -233,8 +250,12 @@ Løs likningen $3n + 1 = 100$.
 $$3n + 1 = 100 \quad\Rightarrow\quad 3n = 99 \quad\Rightarrow\quad n = 33$$
 Figur 33 bruker 100 fyrstikker.
 
+##### Svar
+[figur nummer] tall: 33
+
 ### oving-7: Bevis med bokstaver
 - nivå: vanskelig
+- regel: pafolgende-heltall
 
 #### a)
 Vis at summen av tre påfølgende heltall alltid er delelig med 3.
@@ -255,3 +276,116 @@ Kall tallene $n$ og $n + 1$, og regn ut $(n + 1)^2 - n^2$ med første kvadratset
 ##### Løsning
 $$(n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1 = n + (n + 1)$$
 Differansen er lik summen av tallene.
+
+## Flervalg
+### flervalg-1
+- regel: partall-og-oddetall
+
+$n$ er et heltall. Hvilket uttrykk er alltid et oddetall?
+
+- [x] $2n + 1$
+  Riktig. $2n$ er alltid et partall, og ett mer enn et partall er et oddetall. Med $n = 4$ får du $9$.
+- [ ] $n + 1$
+  Det er bare et oddetall når $n$ er et partall. Med $n = 3$ får du $4$, som er et partall.
+- [ ] $2n$
+  $2n$ kan deles på $2$, så det er alltid et partall.
+- [ ] $3n$
+  Med $n = 2$ får du $6$, som er et partall. Et oddetall skrives $2n + 1$.
+
+### flervalg-2
+- regel: partall-og-oddetall
+
+Ola vil vise at summen av to oddetall alltid er et partall. Hvilket oppsett gjelder for alle par av oddetall?
+
+- [x] $(2m + 1) + (2n + 1)$
+  Riktig. To ulike bokstaver gir to oddetall som kan være forskjellige. Summen er $2m + 2n + 2 = 2(m + n + 1)$, som er et partall.
+- [ ] $(2n + 1) + (2n + 1)$
+  Med samme bokstav blir de to oddetallene like. Da har du bare vist det for summer som $5 + 5$, ikke for $5 + 7$.
+- [ ] $(2n + 1) + (2n + 3)$
+  Dette er to påfølgende oddetall, som $5$ og $7$. Det dekker ikke par som $3$ og $11$.
+- [ ] $(m + 1) + (n + 1)$
+  $m + 1$ er ikke alltid et oddetall. Med $m = 1$ blir det $2$. Et oddetall skrives $2m + 1$.
+
+### flervalg-3
+- regel: pafolgende-heltall
+
+Summen av tre påfølgende heltall er $72$. Hva er det minste av tallene?
+
+- [x] $23$
+  Riktig. $n + (n + 1) + (n + 2) = 3n + 3 = 72$ gir $3n = 69$ og $n = 23$. Sjekk: $23 + 24 + 25 = 72$.
+- [ ] $24$
+  $\frac{72}{3} = 24$ er det midterste tallet. Det minste er ett mindre: $23$.
+- [ ] $25$
+  $25$ er det største av de tre tallene. Kall det minste $n$ og løs $3n + 3 = 72$.
+- [ ] $22$
+  Du har brukt $n$, $n + 2$ og $n + 4$. Det er påfølgende partall eller oddetall. Påfølgende heltall er $n$, $n + 1$ og $n + 2$.
+
+### flervalg-4
+- regel: lineaert-monster
+
+Mønsteret $4, 7, 10, 13, \dots$ øker med $3$ hver gang. Hva er tall nummer $20$?
+
+- [x] $61$
+  Riktig. $a_{20} = a_1 + (20 - 1) \cdot d = 4 + 19 \cdot 3 = 61$.
+- [ ] $64$
+  Du har brukt $a_1 + n \cdot d = 4 + 20 \cdot 3$. Fra tall nummer $1$ til tall nummer $20$ er det bare $19$ steg.
+- [ ] $60$
+  Du har bare regnet $20 \cdot 3$. Startverdien må være med: formelen er $3n + 1$, så svaret er $61$.
+- [ ] $80$
+  Du har ganget det første tallet med $20$. Mønsteret øker med $3$ hver gang, ikke med $4$.
+
+### flervalg-5
+- regel: lineaert-monster
+
+Hvilken formel gir tall nummer $n$ i mønsteret $6, 11, 16, 21, \dots$?
+
+- [x] $5n + 1$
+  Riktig. Differansen er $5$, og $a_n = 6 + (n - 1) \cdot 5 = 5n + 1$. Sjekk: $n = 1$ gir $6$ og $n = 2$ gir $11$.
+- [ ] $5n + 6$
+  Sjekk med $n = 1$: det gir $11$, men det første tallet er $6$. Du har brukt $a_1 + n \cdot d$.
+- [ ] $6n + 5$
+  Du har byttet om tallene. Tallet foran $n$ skal være differansen $5$. Med $n = 1$ gir formelen $11$.
+- [ ] $5n$
+  Sjekk med $n = 1$: det gir $5$, men det første tallet er $6$. Du mangler konstantleddet $1$.
+
+### flervalg-6
+- regel: kvadrattall-og-rektangeltall
+
+Hva er rektangeltall nummer $6$?
+
+- [x] $42$
+  Riktig. $R_n = n(n + 1)$, så $R_6 = 6 \cdot 7 = 42$.
+- [ ] $37$
+  Du har regnet $6 \cdot 6 + 1$ uten parentes. Det er formelen $n^2 + 1$. Riktig er $6 \cdot (6 + 1) = 42$.
+- [ ] $36$
+  $36 = 6^2$ er kvadrattall nummer $6$. Et rektangeltall har én kolonne mer enn rader: $6 \cdot 7$.
+- [ ] $30$
+  $30 = 5 \cdot 6$ er rektangeltall nummer $5$. Nummer $6$ er $6 \cdot 7 = 42$.
+
+### flervalg-7
+- regel: kvadrattall-og-rektangeltall
+
+Mønsteret er $3, 6, 11, 18, 27, \dots$. Hvilken formel gir tall nummer $n$?
+
+- [x] $n^2 + 2$
+  Riktig. Differansene er $3, 5, 7, 9$, så det er et $n^2$-ledd. Hvert tall er $2$ mer enn et kvadrattall: $1 + 2$, $4 + 2$, $9 + 2$.
+- [ ] $3n$
+  Den passer for $n = 1$ og $n = 2$, men $n = 3$ gir $9$, ikke $11$. Differansene er ikke like, så formelen kan ikke være lineær.
+- [ ] $n^2 + 3$
+  Sjekk med $n = 1$: det gir $4$, men det første tallet er $3$.
+- [ ] $2n + 1$
+  Sjekk med $n = 2$: det gir $5$, men det andre tallet er $6$. Differansene øker, så det må være et $n^2$-ledd.
+
+### flervalg-8
+- regel: tosifret-tall
+
+Et tosifret tall har tierssifferet $a$ og enersifferet $b$. Hvilket uttrykk er tallet?
+
+- [x] $10a + b$
+  Riktig. $a$ tiere og $b$ enere er $10a + b$. Med $a = 4$ og $b = 7$ blir det $47$.
+- [ ] $ab$
+  I algebra betyr $ab$ at $a$ ganges med $b$. Med sifrene $4$ og $7$ gir det $28$, ikke $47$.
+- [ ] $a + b$
+  Det er summen av sifrene. Med $4$ og $7$ blir det $11$, ikke $47$.
+- [ ] $10b + a$
+  Det er tallet med sifrene byttet om. Med $a = 4$ og $b = 7$ gir det $74$.

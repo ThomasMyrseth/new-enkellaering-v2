@@ -130,6 +130,7 @@ Når potensene har samme grunntall, kan vi slå dem sammen ved å regne med eksp
 ## Øvingsoppgaver
 ### oving-3: Skriv som én potens
 - nivå: middels
+- regel: produkt-med-samme-grunntall, kvotient-med-samme-grunntall, potens-av-en-potens
 
 #### a)
 Skriv hvert uttrykk som én potens. Regn ut de to siste. $$5^4 \cdot 5^3 \qquad \frac{3^8}{3^5} \qquad \left(2^3\right)^2$$
@@ -142,8 +143,14 @@ $$5^4 \cdot 5^3 = 5^{4+3} = 5^7$$
 $$\frac{3^8}{3^5} = 3^{8-5} = 3^3 = 27$$
 $$\left(2^3\right)^2 = 2^{3 \cdot 2} = 2^6 = 64$$
 
+##### Svar
+[5^4 · 5^3] uttrykk: 5^7
+[3^8 / 3^5] tall: 27
+[(2^3)^2] tall: 64
+
 ### oving-4: Store tall på standardform
 - nivå: vanskelig
+- regel: standardform
 
 #### a)
 Skriv $45\,000\,000$ på standardform.
@@ -155,6 +162,9 @@ Flytt kommaet til det står ett siffer foran det. Tell hvor mange plasser du fly
 Kommaet flyttes 7 plasser til venstre:
 $$45\,000\,000 = 4{,}5 \cdot 10^7$$
 
+##### Svar
+tall: 45000000
+
 #### b)
 Regn ut og skriv svaret på standardform: $$\left(3 \cdot 10^4\right) \cdot \left(5 \cdot 10^6\right)$$
 
@@ -163,3 +173,119 @@ Gang tallene for seg og tierpotensene for seg. Sjekk at tallet foran er mellom 1
 
 ##### Løsning
 $$\left(3 \cdot 10^4\right) \cdot \left(5 \cdot 10^6\right) = 15 \cdot 10^{10} = 1{,}5 \cdot 10^{11}$$
+
+##### Svar
+tall: 150000000000
+
+## Flervalg
+### flervalg-1
+- regel: produkt-med-samme-grunntall
+
+Skriv $2^3 \cdot 2^4$ som én potens.
+
+- [x] $2^7$
+  Riktig. Grunntallet står, og eksponentene legges sammen: $2^{3+4} = 2^7$.
+- [ ] $2^{12}$
+  Du har ganget eksponentene. Ved ganging av potenser med samme grunntall legger du sammen eksponentene.
+- [ ] $4^7$
+  Du har ganget grunntallene. Grunntallet står som det er: $2^7$.
+- [ ] $4^{12}$
+  Du har ganget både grunntallene og eksponentene. Grunntallet står, og eksponentene legges sammen.
+
+### flervalg-2
+- regel: produkt-med-samme-grunntall
+
+Skriv $5 \cdot 5^3$ som én potens.
+
+- [x] $5^4$
+  Riktig. $5 = 5^1$, så $5^1 \cdot 5^3 = 5^{1+3} = 5^4$.
+- [ ] $5^3$
+  Du har glemt at $5$ alene er $5^1$. Den er også en faktor: $5^{1+3} = 5^4$.
+- [ ] $25^3$
+  Du har ganget grunntallene. Grunntallet står, og eksponentene legges sammen.
+- [ ] $25^4$
+  Du har ganget grunntallene. Grunntallet $5$ står, og svaret er $5^4$.
+
+### flervalg-3
+- regel: kvotient-med-samme-grunntall
+
+Skriv $\frac{3^{10}}{3^5}$ som én potens.
+
+- [x] $3^5$
+  Riktig. Trekk eksponenten i nevneren fra eksponenten i telleren: $3^{10-5} = 3^5$.
+- [ ] $3^2$
+  Du har delt eksponentene: $\frac{10}{5} = 2$. Ved deling trekker du fra: $10 - 5 = 5$.
+- [ ] $1^5$
+  Du har delt grunntallene: $\frac{3}{3} = 1$. Grunntallet står, og eksponentene trekkes fra.
+- [ ] $3^{15}$
+  Du har lagt sammen eksponentene. Det gjør du ved ganging. Ved deling trekker du fra.
+
+### flervalg-4
+- regel: potens-av-en-potens
+
+Skriv $\left(3^2\right)^3$ som én potens.
+
+- [x] $3^6$
+  Riktig. Gang eksponentene: $3^{2 \cdot 3} = 3^6$. Det er tre grupper med to faktorer.
+- [ ] $3^5$
+  Du har lagt sammen eksponentene. Står det en parentes med eksponent utenfor, skal eksponentene ganges.
+- [ ] $3^9$
+  Du har regnet $3^2 = 9$ og brukt det som eksponent. Gang eksponentene: $2 \cdot 3 = 6$.
+- [ ] $6^3$
+  Du har ganget grunntallet med den indre eksponenten. Grunntallet står: $3^{2 \cdot 3}$.
+
+### flervalg-5
+- regel: kvotient-med-samme-grunntall
+
+Skriv $\frac{10^8}{10^2}$ som én potens.
+
+- [x] $10^6$
+  Riktig. $10^{8-2} = 10^6$, altså $1\,000\,000$.
+- [ ] $10^4$
+  Du har delt eksponentene: $\frac{8}{2} = 4$. Ved deling trekker du fra: $8 - 2 = 6$.
+- [ ] $1^6$
+  Du har delt grunntallene: $\frac{10}{10} = 1$. Grunntallet står, så svaret er $10^6$.
+- [ ] $10^{10}$
+  Du har lagt sammen eksponentene. Ved deling trekker du fra.
+
+### flervalg-6
+- regel: standardform
+
+Skriv $6\,200\,000$ på standardform.
+
+- [x] $6{,}2 \cdot 10^6$
+  Riktig. Kommaet flyttes $6$ plasser til venstre, og $6{,}2$ ligger mellom $1$ og $10$.
+- [ ] $62 \cdot 10^5$
+  Verdien er riktig, men $62$ er større enn $10$, så det er ikke standardform.
+- [ ] $6{,}2 \cdot 10^5$
+  Du har telt én plass for lite. Det er $6$ sifre etter $6$-tallet, så eksponenten er $6$.
+- [ ] $6{,}2 \cdot 10^7$
+  Du har telt alle sifrene. Tell bare plassene du flytter kommaet: $6$.
+
+### flervalg-7
+- regel: standardform, produkt-med-samme-grunntall
+
+Regn ut $\left(4 \cdot 10^3\right) \cdot \left(5 \cdot 10^6\right)$ og skriv svaret på standardform.
+
+- [x] $2 \cdot 10^{10}$
+  Riktig. $4 \cdot 5 = 20$ og $10^3 \cdot 10^6 = 10^9$. $20 \cdot 10^9 = 2 \cdot 10^{10}$.
+- [ ] $20 \cdot 10^9$
+  Verdien er riktig, men $20$ er større enn $10$. Flytt kommaet én plass og øk eksponenten med $1$.
+- [ ] $9 \cdot 10^9$
+  Du har lagt sammen $4$ og $5$. Tallene foran skal ganges: $4 \cdot 5 = 20$.
+- [ ] $2 \cdot 10^{18}$
+  Du har ganget eksponentene. Ved ganging av tierpotenser legger du sammen: $10^{3+6} = 10^9$.
+
+### flervalg-8
+- regel: produkt-med-samme-grunntall
+
+Regn ut $2^3 \cdot 3^2$.
+
+- [x] $72$
+  Riktig. Grunntallene er ulike, så du regner ut hver potens: $8 \cdot 9 = 72$.
+- [ ] $7776$
+  Du har ganget grunntallene og lagt sammen eksponentene: $6^5$. Regelen gjelder bare når grunntallet er det samme.
+- [ ] $36$
+  Du har regnet $(2 \cdot 3)^2$. Potensene har ulike eksponenter, så regn ut hver for seg: $8 \cdot 9$.
+- [ ] $17$
+  Du har lagt sammen $8$ og $9$. Det står gangetegn: $8 \cdot 9 = 72$.

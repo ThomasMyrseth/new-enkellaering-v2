@@ -135,6 +135,7 @@ $\lim_{x \to a} f(x) = L$ betyr at $f(x)$ kommer så nær $L$ vi vil når $x$ er
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V25_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2025_V%C3%A5r_L%C3%98SNING
+- regel: sett-inn, typen-frac-0-0
 
 #### a)
 Bestem grenseverdien dersom den eksisterer: $$\lim_{x \to 2} \frac{2(x^2 - 1)}{x - 2}$$
@@ -154,6 +155,9 @@ Skriv nevneren som et konjugatprodukt med $\sqrt{x}$.
 ##### Løsning
 $$\frac{\sqrt{x} - 3}{x - 9} = \frac{\sqrt{x} - 3}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \frac{1}{\sqrt{x} + 3} \;\to\; \frac{1}{6}$$
 
+##### Svar
+uttrykk: 1/6
+
 ### eksamen-2: Faktoriser tredjegradsuttrykk
 - eksamen: S1 vår 2023
 - dato: 2023-05-23
@@ -162,6 +166,7 @@ $$\frac{\sqrt{x} - 3}{x - 9} = \frac{\sqrt{x} - 3}{(\sqrt{x} - 3)(\sqrt{x} + 3)}
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V23_LK20.pdf
 - side: 10
 - løsningsforslag: https://matematikk.net/side/S1_2023_V%C3%A5r_LK20_L%C3%98SNING
+- regel: typen-frac-0-0
 
 #### a)
 Bestem grenseverdien $$\lim_{x \to 3} \frac{x^3 - 27}{x^2 - 9}$$
@@ -173,6 +178,9 @@ Innsetting gir $\frac{0}{0}$. Del $x^3 - 27$ på $x - 3$.
 $$x^3 - 27 = (x - 3)(x^2 + 3x + 9), \qquad x^2 - 9 = (x - 3)(x + 3)$$
 $$\lim_{x \to 3} \frac{x^2 + 3x + 9}{x + 3} = \frac{27}{6} = \frac{9}{2}$$
 
+##### Svar
+tall: 4,5
+
 ### eksamen-3: Grenseverdi når x går mot uendelig
 - eksamen: S1 høst 2024
 - dato: 2024-11-14
@@ -182,6 +190,7 @@ $$\lim_{x \to 3} \frac{x^2 + 3x + 9}{x + 3} = \frac{27}{6} = \frac{9}{2}$$
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: nar-x-to-infty
 
 #### a)
 Finn grenseverdien hvis den eksisterer: $$\lim_{x \to \infty} \frac{3x^2 - 2x + 5}{6x^2 + x}$$
@@ -192,6 +201,9 @@ Del teller og nevner på $x^2$.
 ##### Løsning
 $$\frac{3 - \frac{2}{x} + \frac{5}{x^2}}{6 + \frac{1}{x}} \;\to\; \frac{3}{6} = \frac{1}{2}$$
 
+##### Svar
+tall: 0,5
+
 ### eksamen-4: Grenseverdier for en eksponentialfunksjon
 - eksamen: S1 vår 2024
 - dato: 2024-05-24
@@ -201,6 +213,7 @@ $$\frac{3 - \frac{2}{x} + \frac{5}{x^2}}{6 + \frac{1}{x}} \;\to\; \frac{3}{6} = 
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/S1_2024_V%C3%A5r_L%C3%98SNING
+- regel: eksponentialfunksjoner
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = 3 - e^{2x}$. Bestem $\lim_{x \to \infty} f(x)$ og $\lim_{x \to -\infty} f(x)$ dersom de eksisterer.
@@ -216,6 +229,7 @@ Når $x \to -\infty$, går $e^{2x}$ mot 0, så $$\lim_{x \to -\infty} f(x) = 3$$
 ## Øvingsoppgaver
 ### oving-1: Sett inn
 - nivå: lett
+- regel: sett-inn
 
 #### a)
 Bestem $\lim_{x \to 1} \left(x^2 + 3x\right)$.
@@ -226,8 +240,12 @@ Funksjonen er et polynom. Sett inn $x = 1$.
 ##### Løsning
 $$\lim_{x \to 1} \left(x^2 + 3x\right) = 1 + 3 = 4$$
 
+##### Svar
+tall: 4
+
 ### oving-2: Faktoriser og forkort
 - nivå: middels
+- regel: typen-frac-0-0
 
 #### a)
 Bestem $$\lim_{x \to -2} \frac{x^2 + 5x + 6}{x + 2}$$
@@ -238,8 +256,12 @@ Faktoriser telleren. Én faktor er $x + 2$.
 ##### Løsning
 $$\frac{(x + 2)(x + 3)}{x + 2} = x + 3 \;\to\; 1$$
 
+##### Svar
+tall: 1
+
 ### oving-3: Langtidsverdi i en modell
 - nivå: vanskelig
+- regel: nar-x-to-infty, eksponentialfunksjoner
 
 #### a)
 Antall brukere av en tjeneste (i tusen) er $N(t) = \frac{5 \cdot 2^t}{2^t + 3}$ etter $t$ måneder. Bestem $\lim_{t \to \infty} N(t)$, og tolk svaret.
@@ -250,3 +272,119 @@ Del teller og nevner på $2^t$.
 ##### Løsning
 $$N(t) = \frac{5}{1 + \frac{3}{2^t}} \;\to\; \frac{5}{1 + 0} = 5$$
 På lang sikt nærmer antallet brukere seg 5000. Det er et tak modellen aldri går over.
+
+##### Svar
+tall: 5
+
+## Flervalg
+### flervalg-1
+- regel: sett-inn
+
+Bestem $\lim_{x \to -1} \left(x^2 + 4x\right)$.
+
+- [x] $-3$
+  Riktig. Polynomet er kontinuerlig, så du setter inn: $(-1)^2 + 4 \cdot (-1) = 1 - 4 = -3$.
+- [ ] $-5$
+  Du har regnet $(-1)^2 = -1$. Med parentes blir kvadratet positivt: $(-1)^2 = 1$.
+- [ ] $5$
+  Du har mistet fortegnet i $4x$. Med $x = -1$ er $4x = -4$.
+- [ ] Grenseverdien eksisterer ikke.
+  Et polynom er kontinuerlig overalt, også for negative $x$. Sett inn $x = -1$.
+
+### flervalg-2
+- regel: sett-inn
+
+Bestem $\lim_{x \to 1} \frac{x + 5}{x - 1}$ dersom den eksisterer.
+
+- [x] Grenseverdien eksisterer ikke.
+  Riktig. Telleren går mot 6 og nevneren mot 0. Brøken går mot $+\infty$ fra høyre og mot $-\infty$ fra venstre.
+- [ ] $0$
+  Du har regnet $\frac{6}{0} = 0$. Det er det motsatte: når nevneren går mot 0 og telleren ikke gjør det, vokser brøken over alle grenser.
+- [ ] $6$
+  Du har sett bort fra nevneren. Den går mot 0, så du kan ikke bare sette inn i telleren.
+- [ ] $-5$
+  Du har strøket $x$ mot $x$. Det er ledd, ikke faktorer, og ledd kan ikke strykes i en brøk.
+
+### flervalg-3
+- regel: typen-frac-0-0
+
+Bestem $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.
+
+- [x] $6$
+  Riktig. $\frac{(x - 3)(x + 3)}{x - 3} = x + 3$, som går mot $3 + 3 = 6$.
+- [ ] $1$
+  $\frac{0}{0}$ er ikke 1. Det er et tegn på at du må faktorisere og forkorte før du setter inn.
+- [ ] $0$
+  Telleren går mot 0, men det gjør nevneren også. $\frac{0}{0}$ sier ingenting ennå. Faktoriser telleren.
+- [ ] Grenseverdien eksisterer ikke.
+  $\frac{0}{0}$ betyr ikke at grenseverdien mangler. Faktoriser: $x^2 - 9 = (x - 3)(x + 3)$, og forkort.
+
+### flervalg-4
+- regel: typen-frac-0-0
+
+Bestem $\lim_{x \to 2} \frac{x^2 - x - 2}{x^2 - 4}$.
+
+- [x] $\frac{3}{4}$
+  Riktig. $\frac{(x - 2)(x + 1)}{(x - 2)(x + 2)} = \frac{x + 1}{x + 2}$, som går mot $\frac{3}{4}$.
+- [ ] $\frac{1}{4}$
+  Faktoriseringen av telleren er feil. $(x - 2)(x - 1) = x^2 - 3x + 2$. Riktig er $x^2 - x - 2 = (x - 2)(x + 1)$.
+- [ ] $1$
+  Du har strøket $x^2$ mot $x^2$. Det er ledd, ikke faktorer. Faktoriser teller og nevner først, og forkort hele faktorer.
+- [ ] Grenseverdien eksisterer ikke.
+  Innsetting gir $\frac{0}{0}$, som betyr at $x - 2$ er en faktor oppe og nede. Faktoriser og forkort.
+
+### flervalg-5
+- regel: nar-x-to-infty
+
+Bestem $\lim_{x \to \infty} \frac{4x^2 + x}{2x^2 - 3}$.
+
+- [x] $2$
+  Riktig. Del på $x^2$: $\frac{4 + \frac{1}{x}}{2 - \frac{3}{x^2}} \to \frac{4}{2} = 2$.
+- [ ] $1$
+  Du har skrevet $\frac{\infty}{\infty} = 1$. $\infty$ er ikke et tall. Del teller og nevner på $x^2$.
+- [ ] $4$
+  Du har glemt koeffisienten i nevneren. Forholdet mellom de ledende koeffisientene er $\frac{4}{2}$.
+- [ ] Grenseverdien eksisterer ikke.
+  Både teller og nevner vokser, men like fort. Del på $x^2$, så ser du at brøken går mot $\frac{4}{2}$.
+
+### flervalg-6
+- regel: nar-x-to-infty
+
+Bestem $\lim_{x \to \infty} \frac{3x + 1}{x^2 + 2}$.
+
+- [x] $0$
+  Riktig. Del på $x^2$: $\frac{\frac{3}{x} + \frac{1}{x^2}}{1 + \frac{2}{x^2}} \to \frac{0}{1} = 0$. Nevneren vokser raskest.
+- [ ] $3$
+  Du har delt de første koeffisientene, men potensene er ulike. Del på høyeste potens i nevneren, $x^2$.
+- [ ] $\frac{1}{2}$
+  Du har satt inn $x = 0$. Når $x \to \infty$, er det leddene med høyest potens som bestemmer.
+- [ ] Grenseverdien eksisterer ikke.
+  Telleren vokser, men nevneren vokser raskere. Brøken går derfor mot 0.
+
+### flervalg-7
+- regel: eksponentialfunksjoner
+
+Bestem $\lim_{x \to \infty} \left(4 + 2e^{-3x}\right)$.
+
+- [x] $4$
+  Riktig. $e^{-3x} \to 0$ når $x \to \infty$, så uttrykket går mot $4 + 0 = 4$.
+- [ ] $6$
+  Du har brukt $e^{-3x} \to 1$. Det gjelder bare når $x \to 0$. Når $x \to \infty$, går $e^{-3x}$ mot 0.
+- [ ] Grenseverdien eksisterer ikke, uttrykket går mot $-\infty$.
+  $e^{-3x}$ er alltid positiv. Den går mot 0, ikke mot $-\infty$.
+- [ ] Grenseverdien eksisterer ikke, uttrykket vokser over alle grenser.
+  Du har oversett minuset i eksponenten. $e^{3x}$ vokser, men $e^{-3x} = \frac{1}{e^{3x}}$ går mot 0.
+
+### flervalg-8
+- regel: eksponentialfunksjoner
+
+Bestem $\lim_{x \to -\infty} \frac{6}{2 + e^x}$.
+
+- [x] $3$
+  Riktig. $e^x \to 0$ når $x \to -\infty$, så brøken går mot $\frac{6}{2 + 0} = 3$.
+- [ ] $2$
+  Du har brukt $e^x \to 1$. Når $x \to -\infty$, går $e^x$ mot 0.
+- [ ] $0$
+  Det er grenseverdien når $x \to \infty$. Her går $x$ mot $-\infty$, og da går $e^x$ mot 0.
+- [ ] Grenseverdien eksisterer ikke.
+  Nevneren går mot $2 + 0 = 2$, ikke mot 0. Brøken har derfor en grenseverdi.

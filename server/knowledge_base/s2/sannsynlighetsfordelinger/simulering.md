@@ -166,6 +166,7 @@ Når en sannsynlighet eller forventningsverdi er tung å regne ut, kan vi simule
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_H25_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/S2_2025_h%C3%B8st_L%C3%98SNING
+- regel: forventningsverdi-fra-simulering
 
 #### a)
 Jonas kaster en terning med fire sider (1, 2, 3 og 4) til han får det samme tallet to kast på rad. Kast nummer 1 og 2 er alltid nødvendige. Kast nummer 3 er nødvendig med sannsynlighet $\frac{3}{4}$, kast nummer 4 med sannsynlighet $\left(\frac{3}{4}\right)^2$, og så videre. Forklar at $$1 + 1 + \frac{3}{4} + \left(\frac{3}{4}\right)^2 + \dots$$ gir det forventede antallet kast, og bestem verdien.
@@ -204,9 +205,13 @@ print(total/N)
 ```
 Programmet gir svar nær 12,5. Det stemmer med at forventet antall kast er 5 og hvert kast i snitt gir $2{,}5$: $5 \cdot 2{,}5 = 12{,}5$.
 
+##### Svar
+tall: 12,5 ± 0,1
+
 ## Øvingsoppgaver
 ### oving-2: Simuler summen av to terninger
 - nivå: middels
+- regel: sannsynlighet-fra-simulering
 
 #### a)
 Lag et program som simulerer 100 000 kast med to terninger og anslår sannsynligheten for at summen blir 10 eller mer. Sammenlign med den eksakte sannsynligheten.
@@ -228,3 +233,88 @@ print(treff/N)
 ```
 Programmet gir et svar nær 0,167. Eksakt: summene 10, 11 og 12 kommer på $3 + 2 + 1 = 6$ måter, så
 $$P = \frac{6}{36} = \frac{1}{6} \approx 0{,}167$$
+
+## Flervalg
+### flervalg-1
+- regel: sannsynlighet-fra-simulering
+
+Et simuleringsprogram gjentar et forsøk $N = 80\,000$ ganger, og hendelsen $A$ skjer $41\,600$ ganger. Hva er anslaget for $P(A)$?
+
+- [x] $0{,}52$
+  Riktig. Den relative frekvensen er $\frac{41\,600}{80\,000} = 0{,}52$.
+- [ ] $41\,600$
+  Det er antall treff, ikke en sannsynlighet. Del på antall forsøk $N$.
+- [ ] Omtrent $1{,}92$
+  Du har delt $N$ på antall treff. En sannsynlighet er antall treff delt på $N$, og den kan aldri være over $1$.
+- [ ] $0{,}48$
+  Det er andelen forsøk der $A$ ikke skjer. $P(A)$ er andelen der $A$ skjer.
+
+### flervalg-2
+- regel: forventningsverdi-fra-simulering
+
+Du vil anslå $E(X)$, der $X$ er det største tallet når du kaster to terninger. Hva skal programmet gjøre?
+
+- [x] Legge verdien av $X$ fra hvert forsøk til en sum, og til slutt dele summen på $N$.
+  Riktig. Forventningsverdien er gjennomsnittet av verdiene over mange forsøk.
+- [ ] Telle hvor mange ganger $X = 6$, og dele på $N$.
+  Det anslår sannsynligheten $P(X = 6)$, ikke forventningsverdien. Du må summere verdiene, ikke telle treff.
+- [ ] Skrive ut verdien av $X$ i det siste forsøket.
+  Ett forsøk gir bare én tilfeldig verdi. Forventningsverdien er gjennomsnittet over mange forsøk.
+- [ ] Regne ut $\frac{1 + 6}{2} = 3{,}5$.
+  Det er gjennomsnittet for én terning. Det største av to kast er oftere høyt, så $E(X)$ er større enn $3{,}5$.
+
+### flervalg-3
+- regel: sannsynlighet-fra-simulering
+
+Hvilken Python-kode gir et tilfeldig terningkast? Programmet har `import random` øverst.
+
+- [x] `random.randint(1, 6)`
+  Riktig. `randint(a, b)` gir et heltall fra og med $a$ til og med $b$, så alle seks tallene er like sannsynlige.
+- [ ] `random.randint(0, 6)`
+  Det gir sju mulige verdier, også $0$. En terning har bare tallene $1$ til $6$.
+- [ ] `random.randint(1, 7)`
+  `randint` tar med begge endepunktene. Da kan du også få $7$.
+- [ ] `random.random()*6`
+  Det gir et desimaltall mellom $0$ og $6$, ikke et helt tall fra $1$ til $6$.
+
+### flervalg-4
+- regel: usikkerhet-i-en-simulert-sannsynlighet
+
+En simulering med $N = 10\,000$ forsøk gir $p \approx 0{,}5$. Hva er omtrent standardavviket til det simulerte svaret?
+
+- [x] $0{,}005$
+  Riktig. $\sqrt{\frac{0{,}5 \cdot 0{,}5}{10\,000}} = \sqrt{0{,}000025} = 0{,}005$.
+- [ ] $0{,}000025$
+  Du har glemt å ta kvadratroten. $\frac{p(1 - p)}{N} = 0{,}000025$ er variansen.
+- [ ] $0{,}0025$
+  Du har bare tatt kvadratroten av $N$: $\frac{0{,}25}{100}$. Hele brøken $\frac{p(1 - p)}{N}$ står under rottegnet.
+- [ ] $0{,}01$
+  Det er to standardavvik. Om lag $95\,\%$ av kjøringene havner innenfor $\pm 0{,}01$, men ett standardavvik er $0{,}005$.
+
+### flervalg-5
+- regel: usikkerhet-i-en-simulert-sannsynlighet
+
+Du vil halvere usikkerheten i en simulert sannsynlighet. Hva må du gjøre med antall forsøk $N$?
+
+- [x] Firedoble $N$.
+  Riktig. Usikkerheten er $\sqrt{\frac{p(1 - p)}{N}}$. Med $4N$ blir den $\frac{1}{\sqrt{4}} = \frac{1}{2}$ så stor.
+- [ ] Doble $N$.
+  $N$ står under rottegnet. Dobler du $N$, blir usikkerheten bare $\frac{1}{\sqrt{2}} \approx 0{,}71$ så stor.
+- [ ] Halvere $N$.
+  Færre forsøk gir større usikkerhet, ikke mindre.
+- [ ] Det hjelper ikke å endre $N$.
+  Usikkerheten avhenger av $N$. Flere forsøk gir et sikrere svar.
+
+### flervalg-6
+- regel: usikkerhet-i-en-simulert-sannsynlighet, sannsynlighet-fra-simulering
+
+To kjøringer av et program med $N = 100\,000$ gir $0{,}5183$ og $0{,}5162$. Hvordan bør du oppgi svaret?
+
+- [x] Omtrent $0{,}52$
+  Riktig. Usikkerheten er rundt $0{,}002$, så allerede det tredje desimalet varierer. Det andre desimalet er nokså sikkert.
+- [ ] $0{,}5183$
+  Neste kjøring gir et annet tall. De to siste desimalene er tilfeldig støy, så svaret ser mer presist ut enn det er.
+- [ ] $0{,}51725$
+  Gjennomsnittet av to kjøringer er fortsatt et anslag. Fem desimaler gir inntrykk av en nøyaktighet du ikke har.
+- [ ] Omtrent $0{,}5$
+  Det er for grovt. Usikkerheten er rundt $0{,}002$, så du kan stole på det andre desimalet og oppgi $0{,}52$.

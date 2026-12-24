@@ -99,6 +99,7 @@ Når $f(t)$ er en størrelse som endrer seg med tiden, er $f'(t)$ vekstfarten: h
 - pdf: https://matematikk.net/res/eksamen/S2/LK20/S2_V26_LK20.pdf
 - side: 22
 - løsningsforslag: https://matematikk.net/side/S2_2026_v%C3%A5r_L%C3%98SNING
+- regel: momentan-vekstfart, eksponentiell-modell
 
 #### a)
 Antall millioner bakterier i en kultur $t$ døgn etter at forsøket startet, er $$f(t) = 3{,}1 \cdot e^{0{,}08t + 0{,}5}$$ Bestem $f'(10)$, og løs likningen $f'(t) = 1$. Gi en praktisk tolkning av svarene.
@@ -125,9 +126,14 @@ CAS gir at $f'(t) = g'(t)$ når $t \approx 13{,}8$, og da er $f'(13{,}8) \approx
 
 Etter omtrent 13,8 døgn vokser begge kulturene med omtrent 1,23 millioner bakterier per døgn.
 
+##### Svar
+[t (døgn)] tall: 13,8 ± 0,1
+[vekstfart] tall: 1,23 ± 0,01
+
 ## Øvingsoppgaver
 ### oving-4: Kaffe som avkjøles
 - nivå: middels
+- regel: momentan-vekstfart
 
 #### a)
 Temperaturen i en kopp kaffe er $T(t) = 20 + 70e^{-0{,}05t}$ grader celsius $t$ minutter etter at den ble skjenket. Bestem $T'(10)$, og gi en praktisk tolkning.
@@ -149,3 +155,105 @@ Når synker temperaturen med 1 grad per minutt?
 ##### Løsning
 $$-3{,}5\,e^{-0{,}05t} = -1 \quad\Rightarrow\quad e^{-0{,}05t} = \frac{1}{3{,}5} \quad\Rightarrow\quad t = \frac{\ln 3{,}5}{0{,}05} \approx 25{,}1$$
 Etter omtrent 25 minutter synker temperaturen med 1 grad per minutt.
+
+##### Svar
+tall: 25,1 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: momentan-vekstfart
+
+Det er $f(t) = 0{,}5t^2 + 2t$ liter vann i en tank etter $t$ minutter. Hvor fort øker vannmengden etter 4 minutter?
+
+- [x] $6$ liter per minutt
+  Riktig. $f'(t) = t + 2$, så $f'(4) = 6$.
+- [ ] $16$ liter per minutt
+  $f(4) = 16$ er hvor mye vann det er i tanken, ikke hvor fort mengden øker. Vekstfarten er $f'(4)$.
+- [ ] $6{,}5$ liter per minutt
+  Det er den gjennomsnittlige vekstfarten fra $t = 4$ til $t = 5$. «Etter 4 minutter» spør etter den momentane vekstfarten $f'(4)$.
+- [ ] $4$ liter per minutt
+  Det er den gjennomsnittlige vekstfarten fra $t = 0$ til $t = 4$, $\frac{16 - 0}{4}$. Den momentane vekstfarten er $f'(4) = 6$.
+
+### flervalg-2
+- regel: momentan-vekstfart, eksponentiell-modell
+
+Antall millioner bakterier i en kultur er $f(t) = 2e^{0{,}1t}$, der $t$ er antall døgn. Hva er $f'(0)$, med riktig enhet?
+
+- [x] $0{,}2$ millioner bakterier per døgn
+  Riktig. $f'(t) = 0{,}1 \cdot 2e^{0{,}1t} = 0{,}2e^{0{,}1t}$, så $f'(0) = 0{,}2$. Enheten er enheten til $f$ per enhet av $t$.
+- [ ] $0{,}2$ millioner bakterier
+  Tallet er riktig, men enheten mangler «per døgn». $f'$ sier hvor fort antallet øker, ikke hvor mange bakterier det er.
+- [ ] $2$ millioner bakterier per døgn
+  $f(0) = 2$ er antallet ved start. Vekstfarten er $f'(0) = 0{,}1 \cdot 2 = 0{,}2$.
+- [ ] $0{,}1$ millioner bakterier per døgn
+  $0{,}1$ er den relative vekstfarten $k$. Vekstfarten er $k \cdot f(0) = 0{,}1 \cdot 2 = 0{,}2$.
+
+### flervalg-3
+- regel: eksponentiell-modell
+
+En størrelse følger modellen $f(t) = 500e^{0{,}04t}$. Hvor stor er vekstfarten i det øyeblikket $f(t) = 800$?
+
+- [x] $32$ per tidsenhet
+  Riktig. I en eksponentiell modell er $f'(t) = k \cdot f(t) = 0{,}04 \cdot 800 = 32$. Du trenger ikke å finne $t$.
+- [ ] $20$ per tidsenhet
+  Du har brukt startverdien: $0{,}04 \cdot 500$. Vekstfarten er $k$ ganger verdien akkurat nå, altså $0{,}04 \cdot 800$.
+- [ ] $0{,}04$ per tidsenhet
+  $k = 0{,}04$ er den relative vekstfarten. Vekstfarten er $k \cdot f(t) = 0{,}04 \cdot 800 = 32$.
+- [ ] Omtrent $32{,}7$ per tidsenhet
+  Du har regnet ut økningen over en hel tidsenhet, $800\left(e^{0{,}04} - 1\right)$. Den momentane vekstfarten er $k \cdot f(t) = 32$.
+
+### flervalg-4
+- regel: eksponentiell-modell
+
+En modell er $f(t) = 300e^{0{,}08t}$. Med hvor mange prosent vokser $f$ per tidsenhet?
+
+- [x] Omtrent $8{,}3\,\%$
+  Riktig. Vekstfaktoren er $e^{0{,}08} \approx 1{,}0833$, så veksten er om lag $8{,}3\,\%$ per tidsenhet.
+- [ ] $8\,\%$
+  $k = 0{,}08$ er ikke vekstraten. Vekstfaktoren er $e^{0{,}08} \approx 1{,}0833$, som gir om lag $8{,}3\,\%$.
+- [ ] $0{,}08\,\%$
+  Du har lest $k = 0{,}08$ som prosent. Vekstfaktoren er $e^{0{,}08} \approx 1{,}0833$, som gir om lag $8{,}3\,\%$.
+- [ ] Omtrent $108{,}3\,\%$
+  $1{,}0833$ er vekstfaktoren. Veksten i prosent er $1{,}0833 - 1 = 0{,}0833$, altså om lag $8{,}3\,\%$.
+
+### flervalg-5
+- regel: gjennomsnittlig-vekstfart
+
+Hva er den gjennomsnittlige vekstfarten til $f(t) = t^2 + 3t$ fra $t = 1$ til $t = 4$?
+
+- [x] $8$
+  Riktig. $\frac{f(4) - f(1)}{4 - 1} = \frac{28 - 4}{3} = 8$.
+- [ ] $-8$
+  Du har byttet rekkefølgen bare i telleren. Både teller og nevner skal gå fra $t_1 = 1$ til $t_2 = 4$.
+- [ ] $24$
+  Det er den totale endringen. Du må også dele på tiden, $4 - 1 = 3$.
+- [ ] $11$
+  Det er den momentane vekstfarten $f'(4)$. «Fra $t = 1$ til $t = 4$» spør etter gjennomsnittet over hele intervallet.
+
+### flervalg-6
+- regel: gjennomsnittlig-vekstfart
+
+En størrelse er $f(2) = 50$ og $f(6) = 30$. Hva er den gjennomsnittlige vekstfarten fra $t = 2$ til $t = 6$?
+
+- [x] $-5$ per tidsenhet
+  Riktig. $\frac{30 - 50}{6 - 2} = \frac{-20}{4} = -5$. Størrelsen avtok i snitt med 5 per tidsenhet.
+- [ ] $5$ per tidsenhet
+  Du har mistet fortegnet. Størrelsen gikk ned fra 50 til 30, så vekstfarten er negativ.
+- [ ] $-20$ per tidsenhet
+  Det er den totale endringen. Du må dele på tiden, $6 - 2 = 4$.
+- [ ] $-2{,}5$ per tidsenhet
+  Du har delt på $6 + 2 = 8$. Nevneren er tiden endringen tok, $6 - 2 = 4$.
+
+### flervalg-7
+- regel: momentan-vekstfart, eksponentiell-modell
+
+En størrelse er $f(t) = 200e^{0{,}05t}$. Når vokser den med 15 per tidsenhet?
+
+- [x] Når $t \approx 8{,}1$
+  Riktig. $f'(t) = 10e^{0{,}05t} = 15$ gir $e^{0{,}05t} = 1{,}5$, så $t = \frac{\ln 1{,}5}{0{,}05} \approx 8{,}1$.
+- [ ] Når $t \approx -51{,}8$
+  Du har løst $f(t) = 15$. Det sier når størrelsen er 15. «Vokser med 15» betyr $f'(t) = 15$.
+- [ ] Når $t \approx 114{,}1$
+  Du har glemt faktoren $200$ og brukt $f'(t) = 0{,}05e^{0{,}05t}$. Riktig er $f'(t) = 0{,}05 \cdot 200e^{0{,}05t} = 10e^{0{,}05t}$.
+- [ ] Når $t = 30$
+  Du har glemt logaritmen. Fra $e^{0{,}05t} = 1{,}5$ får du $0{,}05t = \ln 1{,}5$, ikke $0{,}05t = 1{,}5$.

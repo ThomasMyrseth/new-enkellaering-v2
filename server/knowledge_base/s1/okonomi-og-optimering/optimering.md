@@ -109,6 +109,7 @@ I et optimeringsproblem skal en størrelse bli størst eller minst mulig. Vi utt
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_V26_LK20.pdf
 - side: 19
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: lukket-intervall, toppunkt-eller-bunnpunkt
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = 80 \cdot 0{,}75^x$. Rektangelet $ABCD$ har hjørnet $A(a, f(a))$ på grafen, der $a \in [0, 6]$. Punktene $B$ og $C$ har førstekoordinat 6, og punktene $C$ og $D$ har andrekoordinat 100. Uttrykk lengdene $AB$ og $AD$ ved $a$.
@@ -118,6 +119,10 @@ $AB$ er vannrett fra $x = a$ til $x = 6$. $AD$ er loddrett fra $y = f(a)$ til $y
 
 ##### Løsning
 $$AB = 6 - a, \qquad AD = 100 - 80 \cdot 0{,}75^a$$
+
+##### Svar
+[AB] uttrykk: 6 - a
+[AD] uttrykk: 100 - 80*0,75^a
 
 #### b)
 Bruk derivasjon til å bestemme det største arealet rektangelet kan få.
@@ -129,6 +134,9 @@ $T(a) = AB \cdot AD$. Løs $T'(a) = 0$ med CAS, og sammenlign med endepunktene.
 $$T(a) = (6 - a)\left(100 - 80 \cdot 0{,}75^a\right)$$
 CAS gir $T'(a) = 0$ for $a \approx 1{,}92$, og $T(1{,}92) \approx 220{,}1$. I endepunktene er $T(0) = 120$ og $T(6) = 0$. Største areal er omtrent 220.
 
+##### Svar
+tall: 220,1 ± 0,1
+
 ### eksamen-5: Utleie av parkeringsplasser
 - eksamen: S1 høst 2024
 - dato: 2024-11-14
@@ -138,6 +146,7 @@ CAS gir $T'(a) = 0$ for $a \approx 1{,}92$, og $T(1{,}92) \approx 220{,}1$. I en
 - pdf: https://matematikk.net/res/eksamen/S1/LK20/S1_H24_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/S1_2024_H%C3%B8st_L%C3%98SNING
+- regel: pris-som-endres-i-trinn
 
 #### a)
 Henrik leier ut parkeringsplasser for 800 kr per plass per måned, og da er alle plassene utleid. For hver gang han øker prisen med 40 kr, blir én plass mindre utleid. Ved prisen 1280 kr får han samme inntekt som nå. Vis at han har 32 plasser.
@@ -158,9 +167,13 @@ Med $k$ prisøkninger er inntekten $I(k) = (800 + 40k)(32 - k)$.
 $$I'(k) = 40(32 - k) - (800 + 40k) = 480 - 80k = 0 \quad\Rightarrow\quad k = 6$$
 Prisen 1040 kr gir 26 utleide plasser og inntekten $I(6) = 1040 \cdot 26 = 27\,040$ kr.
 
+##### Svar
+tall: 27040
+
 ## Øvingsoppgaver
 ### oving-4: Eske med minst materiale
 - nivå: vanskelig
+- regel: toppunkt-eller-bunnpunkt
 
 #### a)
 En eske uten lokk skal ha kvadratisk bunn med side $x$ dm og volum 32 dm³. Finn målene som gir minst materialforbruk.
@@ -172,3 +185,92 @@ Høyden er $h = \frac{32}{x^2}$. Overflaten er bunnen pluss fire sider: $S = x^2
 $$S(x) = x^2 + 4x \cdot \frac{32}{x^2} = x^2 + \frac{128}{x}$$
 $$S'(x) = 2x - \frac{128}{x^2} = 0 \quad\Rightarrow\quad x^3 = 64 \quad\Rightarrow\quad x = 4$$
 $S'$ skifter fra negativ til positiv, så det er et bunnpunkt. Bunnen blir 4 dm × 4 dm, høyden $h = 2$ dm, og materialforbruket $S(4) = 48$ dm².
+
+##### Svar
+[Side i bunnen (dm)] tall: 4
+[Høyde (dm)] tall: 2
+
+## Flervalg
+### flervalg-1
+- regel: toppunkt-eller-bunnpunkt
+
+Et rektangel har omkrets 40 cm. Sidene er $x$ og $y$. Hva er det største arealet rektangelet kan ha?
+
+- [x] $100$ cm²
+  Riktig. $2x + 2y = 40$ gir $y = 20 - x$. $A(x) = x(20 - x)$ og $A'(x) = 20 - 2x = 0$ gir $x = 10$, så $A = 10 \cdot 10 = 100$.
+- [ ] $400$ cm²
+  Du har brukt $y = 40 - x$. Omkretsen er $2x + 2y = 40$, så $x + y = 20$.
+- [ ] $10$ cm²
+  10 cm er sidelengden $x$ som gir størst areal. Arealet er $A(10) = 100$ cm².
+- [ ] Arealet har ingen største verdi.
+  $A'(x) = 20 - 2x$ skifter fra pluss til minus i $x = 10$, så $A$ har et toppunkt der.
+
+### flervalg-2
+- regel: toppunkt-eller-bunnpunkt
+
+$f(x) = x^3 + 2$ har $f'(x) = 3x^2$, og $f'(0) = 0$. Hva har grafen i $x = 0$?
+
+- [x] Verken toppunkt eller bunnpunkt, fordi $f'$ ikke skifter fortegn.
+  Riktig. $3x^2 \geq 0$ på begge sider, så grafen stiger både før og etter. Det er et terrassepunkt.
+- [ ] Et toppunkt i $(0, 2)$
+  $f'(0) = 0$ er ikke nok. Du må også ha fortegnsskifte, og $3x^2$ er aldri negativ.
+- [ ] Et bunnpunkt i $(0, 2)$
+  For $x < 0$ er $f'(x) > 0$, så grafen synker ikke før $x = 0$. Det er ikke et bunnpunkt.
+- [ ] Et bunnpunkt i $(0, 0)$
+  Du har satt $x = 0$ inn i $f'$. $y$-koordinaten finner du i $f$: $f(0) = 2$. Og punktet er ikke et ekstremalpunkt.
+
+### flervalg-3
+- regel: lukket-intervall
+
+$f(x) = x^3 - 3x$ har $f'(x) = 3x^2 - 3$. Hva er den største verdien til $f$ på intervallet $[0, 3]$?
+
+- [x] $18$
+  Riktig. $f'(x) = 0$ gir $x = \pm 1$, men bare $x = 1$ ligger i intervallet. $f(0) = 0$, $f(1) = -2$ og $f(3) = 18$.
+- [ ] $2$
+  Det er $f(-1)$. $x = -1$ ligger utenfor $[0, 3]$, så du skal ikke ta det med.
+- [ ] $0$
+  Du har glemt endepunktet $x = 3$. Der er $f(3) = 27 - 9 = 18$.
+- [ ] $-2$
+  $f(1) = -2$ er et bunnpunkt, ikke den største verdien. Sammenlign med endepunktene.
+
+### flervalg-4
+- regel: lukket-intervall
+
+$f(x) = x^2 - 4x + 5$. Hva er den minste verdien til $f$ på intervallet $[3, 6]$?
+
+- [x] $2$
+  Riktig. $f'(x) = 2x - 4 = 0$ gir $x = 2$, som ligger utenfor intervallet. Da er minste verdi i et endepunkt: $f(3) = 2$ og $f(6) = 17$.
+- [ ] $1$
+  Det er $f(2)$, men $x = 2$ ligger utenfor $[3, 6]$. Sjekk bare punkter i intervallet.
+- [ ] $17$
+  $f(6) = 17$ er den største verdien på intervallet, ikke den minste.
+- [ ] $5$
+  Det er $f(0)$, og $x = 0$ ligger ikke i intervallet. Regn ut $f$ i endepunktene 3 og 6.
+
+### flervalg-5
+- regel: pris-som-endres-i-trinn
+
+Hvert rom i et hotell leies ut for 600 kr, og da er alle 50 rommene utleid. For hver gang prisen økes med 20 kr, blir ett rom mindre utleid. Hvilket uttrykk gir inntekten etter $k$ prisøkninger?
+
+- [x] $I(k) = (600 + 20k)(50 - k)$
+  Riktig. Prisen øker med 20 kr per trinn, og antallet synker med 1 per trinn.
+- [ ] $I(k) = (600 - 20k)(50 + k)$
+  Fortegnene er byttet. Prisen øker, så den er $600 + 20k$, og antallet synker, så det er $50 - k$.
+- [ ] $I(k) = (600 + 20k)(50 - 20k)$
+  Du har trukket fra prisendringen i antallet. Det blir bare ett rom mindre per trinn: $50 - k$.
+- [ ] $I(k) = (600 + k)(50 - k)$
+  Du har glemt at hvert trinn er 20 kr. Prisen etter $k$ trinn er $600 + 20k$.
+
+### flervalg-6
+- regel: pris-som-endres-i-trinn
+
+Med $I(k) = (600 + 20k)(50 - k)$ er $I'(k) = 400 - 40k$. Hvilken pris gir størst inntekt?
+
+- [x] $800$ kr
+  Riktig. $I'(k) = 0$ gir $k = 10$, og prisen er $600 + 20 \cdot 10 = 800$ kr.
+- [ ] $10$ kr
+  10 er antall prisøkninger $k$, ikke prisen. Regn om: $600 + 20 \cdot 10$.
+- [ ] $32\,000$ kr
+  Det er den største inntekten, $I(10) = 800 \cdot 40$. Oppgaven spør etter prisen.
+- [ ] $1100$ kr
+  Du har brukt $k = 25$, halvparten av 50. Toppunktet finner du der $I'(k) = 0$, altså $k = 10$.

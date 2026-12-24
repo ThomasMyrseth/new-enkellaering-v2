@@ -84,6 +84,7 @@ To størrelser $x$ og $y$ er proporsjonale når $y$ alltid er det samme tallet $
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/MAT1019%20Matematikk%201P%20H26%20pdfx.pdf
 - side: 24
 - løsningsforslag: https://matematikk.net/side/1P_2026_h%C3%B8st_LK20_L%C3%98SNING
+- regel: proporsjonale-storrelser
 
 #### a)
 En butikk selger saft i flasker på 0,33 L og 1 L og i kanner på 5 L. En flaske på 1 L koster 24 kroner.
@@ -98,9 +99,14 @@ Prisen per liter er 24 kroner.
 $$0{,}33 \cdot 24 = 7{,}92 \qquad 5 \cdot 24 = 120$$
 Flasken på 0,33 L skulle kostet 7,92 kroner, og kanna på 5 L skulle kostet 120 kroner.
 
+##### Svar
+[0,33 L] tall: 7,92
+[5 L] tall: 120
+
 ## Øvingsoppgaver
 ### oving-1: Epler i løsvekt
 - nivå: lett
+- regel: proporsjonale-storrelser
 
 #### a)
 4 kg epler koster 100 kroner. Pris og vekt er proporsjonale. Hva koster 7 kg epler?
@@ -111,3 +117,77 @@ Finn prisen for 1 kg først.
 ##### Løsning
 $$k = \frac{100}{4} = 25 \qquad 25 \cdot 7 = 175$$
 7 kg epler koster 175 kroner.
+
+##### Svar
+tall: 175
+
+## Flervalg
+### flervalg-1
+- regel: proporsjonale-storrelser
+
+5 kg poteter koster 60 kroner. Pris og vekt er proporsjonale. Hva koster 8 kg?
+
+- [x] 96 kroner
+  Riktig. $k = \frac{60}{5} = 12$ kroner per kg, og $12 \cdot 8 = 96$.
+- [ ] $0{,}67$ kroner
+  Du har delt vekten på prisen, $\frac{5}{60}$ kg per krone. Prisen per kg er $\frac{60}{5} = 12$.
+- [ ] 63 kroner
+  Du har lagt til 3 kroner fordi vekten øker med 3 kg. Ved proporsjonalitet ganger du med prisen per kg.
+- [ ] 480 kroner
+  Du har ganget 60 med 8. 60 kroner er prisen for 5 kg, ikke for 1 kg.
+
+### flervalg-2
+- regel: proporsjonale-storrelser
+
+Hvilken tabell viser proporsjonale størrelser $x$ og $y$?
+
+- [x] $(1, 4)$, $(2, 8)$, $(3, 12)$
+  Riktig. $\frac{y}{x} = 4$ for alle parene, så $y = 4x$.
+- [ ] $(1, 75)$, $(2, 90)$, $(3, 105)$
+  $y$ øker jevnt, men $\frac{y}{x}$ er 75, 45 og 35. Det er $y = 15x + 60$, en lineær sammenheng med konstantledd.
+- [ ] $(1, 12)$, $(2, 6)$, $(3, 4)$
+  Her er det produktet $x \cdot y = 12$ som er fast. Da er størrelsene omvendt proporsjonale.
+- [ ] $(1, 4)$, $(2, 8)$, $(3, 13)$
+  De to første parene har forholdet 4, men $\frac{13}{3} \neq 4$. Regn ut $\frac{y}{x}$ for alle parene, ikke bare ett.
+
+### flervalg-3
+- regel: proporsjonale-storrelser
+
+Hanna tjener 1560 kroner på 8 timer. Lønna er proporsjonal med antall timer. Hvor mye tjener hun per time?
+
+- [x] 195 kroner
+  Riktig. $k = \frac{1560}{8} = 195$ kroner per time.
+- [ ] $0{,}005$ kroner
+  Du har delt timene på kronene. $\frac{8}{1560}$ er timer per krone, ikke kroner per time.
+- [ ] 12 480 kroner
+  Du har ganget i stedet for å dele. Lønna per time må være mindre enn lønna for 8 timer.
+- [ ] 1552 kroner
+  Du har trukket 8 fra 1560. Lønna per time finner du ved å dele på antall timer.
+
+### flervalg-4
+- regel: graf
+
+Hvilken graf viser to proporsjonale størrelser?
+
+- [x] En rett linje gjennom origo
+  Riktig. $y = kx$ gir en rett linje gjennom $(0, 0)$.
+- [ ] En rett linje som skjærer $y$-aksen i 60
+  En rett linje viser en lineær sammenheng. Den er bare proporsjonal når den går gjennom origo.
+- [ ] En hyperbel som aldri treffer aksene
+  Det er grafen til omvendt proporsjonale størrelser, $y = \frac{k}{x}$.
+- [ ] En kurve som stiger brattere og brattere
+  Ved proporsjonalitet øker $y$ like mye for hver enhet $x$ øker, så grafen er en rett linje.
+
+### flervalg-5
+- regel: graf
+
+En taxi koster 60 kroner i startpris og 15 kroner per kilometer. Er prisen proporsjonal med antall kilometer?
+
+- [x] Nei, fordi grafen til $y = 15x + 60$ ikke går gjennom origo.
+  Riktig. 0 km koster 60 kroner, så forholdet $\frac{y}{x}$ er ikke fast.
+- [ ] Ja, fordi grafen er en rett linje.
+  En rett linje er ikke nok. Linjen må også gå gjennom origo, og her skjærer den $y$-aksen i 60.
+- [ ] Ja, fordi prisen øker når antall kilometer øker.
+  Det gjelder også for $y = 15x + 60$. Sjekk om $\frac{y}{x}$ er fast: 1 km gir 75, og 2 km gir 45 kroner per km.
+- [ ] Nei, fordi grafen er en hyperbel.
+  $y = 15x + 60$ er en rett linje. Den er ikke proporsjonal fordi den ikke går gjennom origo.

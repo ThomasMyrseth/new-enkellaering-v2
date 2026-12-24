@@ -107,6 +107,7 @@ Nyheter, rapporter og nettsider om samfunnet er fulle av tall: prosent, prosentp
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 27
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: innbyggertall-fra-en-rate, rate-per-1000-innbyggere
 
 #### a)
 En kommune publiserer disse tallene. Fødselsraten er antall fødte per 1000 innbyggere.
@@ -138,6 +139,7 @@ Folketallet har økt, mens antall fødte har gått ned. Fødselsraten har derfor
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: renter-for-ett-ar
 
 #### a)
 Amalie leser at hun kan spare inntil 20 000 kroner per år på en sparekonto med 5 % rente per år. Hun skriver programmet nedenfor. Hva vil hun finne ut? Forklar hver linje.
@@ -178,3 +180,102 @@ Skill mellom endring i prosentpoeng og endring i prosent.
 Ledigheten økte med $3{,}0 - 2{,}0 = 1{,}0$ prosentpoeng. Den prosentvise økningen er
 $$\frac{1{,}0}{2{,}0} \cdot 100\,\% = 50\,\%$$
 Overskriften er misvisende. En riktig overskrift er «Arbeidsledigheten har økt med 1 prosentpoeng» eller «Arbeidsledigheten har økt med 50 %».
+
+## Flervalg
+### flervalg-1
+- regel: rate-per-1000-innbyggere
+
+En kommune med 24 000 innbyggere hadde 288 fødte i fjor. Hva var fødselsraten?
+
+- [x] 12 per 1000 innbyggere
+  Riktig. $\frac{288}{24\,000} \cdot 1000 = 12$.
+- [ ] $0{,}012$ per 1000 innbyggere
+  $0{,}012$ er andelen. Du har glemt å gange med 1000.
+- [ ] Omtrent 83,3 per 1000 innbyggere
+  Du har byttet om teller og nevner. Antallet fødte står i telleren: $\frac{288}{24\,000}$.
+- [ ] 1,2 per 1000 innbyggere
+  Du har ganget med 100. Det gir prosent, 1,2 %. En rate per 1000 ganger du med 1000.
+
+### flervalg-2
+- regel: rate-per-1000-innbyggere
+
+Dødsraten i en by er 11 per 1000 innbyggere. Hvor mange prosent av innbyggerne er det?
+
+- [x] 1,1 %
+  Riktig. 11 per 1000 er $\frac{11}{1000} = 0{,}011$, og det er 1,1 %.
+- [ ] 11 %
+  11 % betyr 11 per 100. Her er det 11 per 1000, som er ti ganger mindre.
+- [ ] 0,11 %
+  Du har delt på 10 000. 11 per 1000 er $0{,}011$, og ganger du med $100\,\%$, får du 1,1 %.
+- [ ] 110 %
+  Du har ganget i stedet for å dele. 11 per 1000 er en liten del av innbyggerne, under 100 %.
+
+### flervalg-3
+- regel: innbyggertall-fra-en-rate
+
+En by hadde 900 dødsfall i fjor, og dødsraten var 7,5 per 1000 innbyggere. Hvor mange innbyggere har byen?
+
+- [x] 120 000
+  Riktig. $\frac{900}{7{,}5} \cdot 1000 = 120 \cdot 1000 = 120\,000$.
+- [ ] 6750
+  Du har ganget antallet med raten. Del antallet på raten, og gang med 1000.
+- [ ] 120
+  120 er antall tusen innbyggere. Gang med 1000 for å få innbyggertallet.
+- [ ] Omtrent 8,3
+  Du har delt raten på antallet. Antallet står i telleren: $\frac{900}{7{,}5} \cdot 1000$.
+
+### flervalg-4
+- regel: innbyggertall-fra-en-rate
+
+En kommune hadde 330 fødte, og fødselsraten var 11 per 1000 innbyggere. Hvor mange innbyggere har kommunen?
+
+- [x] 30 000
+  Riktig. $\frac{330}{11} \cdot 1000 = 30 \cdot 1000 = 30\,000$. Sjekk: $\frac{330}{30\,000} \cdot 1000 = 11$.
+- [ ] 3630
+  Du har ganget antallet med raten. Del antallet på raten, og gang med 1000.
+- [ ] 30
+  30 er antall tusen innbyggere. Gang med 1000 for å få innbyggertallet.
+- [ ] 3000
+  Du har ganget med 100. Raten er per 1000 innbyggere, så du ganger med 1000.
+
+### flervalg-5
+- regel: renter-for-ett-ar
+
+Du har 50 000 kroner på en konto med 4 % rente per år. Hvor mye får du i renter det første året?
+
+- [x] 2000 kroner
+  Riktig. $50\,000 \cdot \frac{4}{100} = 2000$.
+- [ ] 200 000 kroner
+  Du har glemt å dele på 100. 4 % er $\frac{4}{100} = 0{,}04$.
+- [ ] 52 000 kroner
+  Det er saldoen etter ett år. Rentene er bare økningen, 2000 kroner.
+- [ ] 20 000 kroner
+  Du har brukt $0{,}4$. 4 % er $\frac{4}{100} = 0{,}04$.
+
+### flervalg-6
+- regel: renter-for-ett-ar
+
+Du setter 25 000 kroner i banken med 3,5 % rente per år. Hvor mye får du i renter det første året?
+
+- [x] 875 kroner
+  Riktig. $25\,000 \cdot \frac{3{,}5}{100} = 25\,000 \cdot 0{,}035 = 875$.
+- [ ] 8750 kroner
+  Du har brukt $0{,}35$. 3,5 % er $\frac{3{,}5}{100} = 0{,}035$.
+- [ ] 87 500 kroner
+  Du har glemt å dele på 100. Sjekk at svaret er rimelig: 3,5 % av 25 000 bør være under 1000 kroner.
+- [ ] 25 875 kroner
+  Det er saldoen etter ett år. Rentene er bare økningen, 875 kroner.
+
+### flervalg-7
+- regel: rate-per-1000-innbyggere
+
+Kommune A har 5000 innbyggere og 60 fødte. Kommune B har 30 000 innbyggere og 300 fødte. Hvilken kommune har høyest fødselsrate?
+
+- [x] Kommune A, med 12 per 1000
+  Riktig. A: $\frac{60}{5000} \cdot 1000 = 12$. B: $\frac{300}{30\,000} \cdot 1000 = 10$.
+- [ ] Kommune B, fordi den har flere fødte
+  B har flest fødte, men også mange flere innbyggere. Sammenlign raten, ikke antallet.
+- [ ] Begge har like høy fødselsrate
+  Ratene er 12 og 10 per 1000. Regn ut raten for hver kommune.
+- [ ] Kommune B, med 12 per 1000
+  Raten for B er $\frac{300}{30\,000} \cdot 1000 = 10$. Det er A som har 12 per 1000.

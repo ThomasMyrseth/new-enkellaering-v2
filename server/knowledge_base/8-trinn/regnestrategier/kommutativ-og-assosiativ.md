@@ -112,6 +112,7 @@ Ved addisjon og multiplikasjon kan vi bytte rekkefølgen på tallene (kommutativ
 ## Øvingsoppgaver
 ### oving-1: Regn smart i hodet
 - nivå: lett
+- regel: kommutativ-lov, assosiativ-lov
 
 #### a)
 Regn ut i hodet: $38 + 57 + 62$, $4 \cdot 13 \cdot 25$ og $5 \cdot 17 \cdot 2$.
@@ -124,8 +125,14 @@ $$38 + 57 + 62 = (38 + 62) + 57 = 100 + 57 = 157$$
 $$4 \cdot 13 \cdot 25 = (4 \cdot 25) \cdot 13 = 100 \cdot 13 = 1300$$
 $$5 \cdot 17 \cdot 2 = (5 \cdot 2) \cdot 17 = 10 \cdot 17 = 170$$
 
+##### Svar
+[38 + 57 + 62] tall: 157
+[4 · 13 · 25] tall: 1300
+[5 · 17 · 2] tall: 170
+
 ### oving-2: Hvilken egenskap?
 - nivå: middels
+- regel: assosiativ-lov, gjelder-ikke-for-minus-og-deling
 
 #### a)
 Lars skriver $(36 + 29) + 1 = 36 + (29 + 1) = 66$. Hvilken egenskap bruker han?
@@ -145,3 +152,92 @@ Regn ut begge sidene hver for seg.
 ##### Løsning
 $$(48 : 8) : 2 = 6 : 2 = 3 \qquad 48 : (8 : 2) = 48 : 4 = 12$$
 Sidene er ulike, så den assosiative loven gjelder ikke for deling.
+
+##### Svar
+[(48 : 8) : 2] tall: 3
+[48 : (8 : 2)] tall: 12
+
+## Flervalg
+### flervalg-1
+- regel: kommutativ-lov
+
+Hvilken likhet viser den kommutative loven?
+
+- [x] $7 + 5 = 5 + 7$
+  Riktig. Den kommutative loven bytter rekkefølgen på tallene. Det går for pluss og ganging.
+- [ ] $(7 + 5) + 3 = 7 + (5 + 3)$
+  Her står tallene i samme rekkefølge, men parentesen er flyttet. Det er den assosiative loven.
+- [ ] $7 \cdot (5 + 3) = 7 \cdot 5 + 7 \cdot 3$
+  Her ganges $7$ med hvert ledd. Det er den distributive loven.
+- [ ] $7 - 5 = 5 - 7$
+  Den likheten er feil: $7 - 5 = 2$, men $5 - 7 = -2$. Loven gjelder ikke for minus.
+
+### flervalg-2
+- regel: assosiativ-lov
+
+Kari skriver $(17 \cdot 5) \cdot 2 = 17 \cdot (5 \cdot 2)$. Hvilken lov bruker hun?
+
+- [x] Den assosiative loven
+  Riktig. Tallene står i samme rekkefølge, men hun flytter parentesen. Da kan hun regne $5 \cdot 2 = 10$ først.
+- [ ] Den kommutative loven
+  Kari bytter ikke rekkefølgen på tallene. Hun flytter bare parentesen.
+- [ ] Den distributive loven
+  Den distributive loven gjelder ganging med en sum, som $a \cdot (b + c)$. Her er det bare ganging.
+- [ ] Ingen, for likheten er feil
+  Begge sidene er $170$: $85 \cdot 2 = 170$ og $17 \cdot 10 = 170$. For ganging kan parentesen flyttes.
+
+### flervalg-3
+- regel: kommutativ-lov, assosiativ-lov
+
+Regn ut $4 \cdot 17 \cdot 25$ smart.
+
+- [x] $1700$
+  Riktig. Bytt om og grupper: $(4 \cdot 25) \cdot 17 = 100 \cdot 17 = 1700$.
+- [ ] $46$
+  Du har lagt sammen tallene. Det står gangetegn mellom alle tallene.
+- [ ] $425$
+  Du har glemt $4$-tallet: $17 \cdot 25 = 425$. Gang med $4$ også.
+- [ ] $170$
+  Du har regnet $4 \cdot 25$ som $10$. $4 \cdot 25 = 100$, så svaret er $100 \cdot 17 = 1700$.
+
+### flervalg-4
+- regel: gjelder-ikke-for-minus-og-deling
+
+Regn ut $20 - (8 - 2)$.
+
+- [x] $14$
+  Riktig. Regn parentesen først: $20 - 6 = 14$.
+- [ ] $10$
+  Du har flyttet parentesen og regnet $(20 - 8) - 2$. Den assosiative loven gjelder ikke for minus.
+- [ ] $30$
+  Du har lagt sammen alle tallene. Regn parentesen først: $8 - 2 = 6$, og så $20 - 6$.
+- [ ] $-14$
+  Du har byttet rekkefølgen og regnet $6 - 20$. Minus har en retning, så rekkefølgen kan ikke byttes.
+
+### flervalg-5
+- regel: gjelder-ikke-for-minus-og-deling
+
+Regn ut $36 : (6 : 2)$.
+
+- [x] $12$
+  Riktig. Regn parentesen først: $6 : 2 = 3$, og $36 : 3 = 12$.
+- [ ] $3$
+  Du har flyttet parentesen og regnet $(36 : 6) : 2$. Den assosiative loven gjelder ikke for deling.
+- [ ] $\frac{1}{12}$
+  Du har byttet rekkefølgen og regnet $3 : 36$. Deling har en retning, så rekkefølgen kan ikke byttes.
+- [ ] $108$
+  Du har ganget med $3$ i stedet for å dele. $36 : 3 = 12$.
+
+### flervalg-6
+- regel: gjelder-ikke-for-minus-og-deling, kommutativ-lov
+
+Regn ut $56 - 19 + 14$.
+
+- [x] $51$
+  Riktig. Skriv minus som pluss et negativt tall: $56 + 14 + (-19) = 70 - 19 = 51$.
+- [ ] $61$
+  Du har flyttet tallene, men latt tegnene bli igjen: $56 - 14 + 19$. Minus hører til $19$ og må flytte med.
+- [ ] $23$
+  Du har regnet $56 - (19 + 14)$. Da trekker du fra $14$ i stedet for å legge til.
+- [ ] $89$
+  Du har lagt sammen alle tallene. $19$ skal trekkes fra.

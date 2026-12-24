@@ -1,0 +1,189 @@
+{
+  "playlists": {
+    "1p": "PLRhtj9t_13VM",
+    "1t": "PLVB_lU_opi1U",
+    "r1": "PLYKxkN9dTioU"
+  },
+  "videos": {
+    "scenes/1p/vekstfaktor/vekstfaktor_ved_okning.py": {
+      "class": "VekstfaktorVedOkning",
+      "subject": "1p",
+      "rule": "vekstfaktor-ved-okning",
+      "topic_file": "server/knowledge_base/1p/prosent/vekstfaktor.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "yWLaOygiCLk",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/andregradslikninger/abc_formelen.py": {
+      "class": "AbcFormelen",
+      "subject": "1t",
+      "rule": "abc-formelen",
+      "topic_file": "server/knowledge_base/1t/likninger-og-ulikheter/andregradslikninger.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "kdEDtamOt5g",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/den-deriverte/potensregelen.py": {
+      "class": "Potensregelen",
+      "subject": "1t",
+      "rule": "potensregelen",
+      "topic_file": "server/knowledge_base/1t/vekstfart-og-derivasjon/den-deriverte.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "Kul1RHwK6pE",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/sinus-cosinus-og-arealsetningen/sinussetningen.py": {
+      "class": "Sinussetningen",
+      "subject": "1t",
+      "rule": "sinussetningen",
+      "topic_file": "server/knowledge_base/1t/trigonometri/sinus-cosinus-og-arealsetningen.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "2eHAqCeJX1g",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/sinus-cosinus-og-arealsetningen/cosinussetningen.py": {
+      "class": "Cosinussetningen",
+      "subject": "1t",
+      "rule": "cosinussetningen",
+      "topic_file": "server/knowledge_base/1t/trigonometri/sinus-cosinus-og-arealsetningen.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "9iXow24ax2U",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/r1/derivasjonsregler/kjerneregelen.py": {
+      "class": "Kjerneregelen",
+      "subject": "r1",
+      "rule": "kjerneregelen",
+      "topic_file": "server/knowledge_base/r1/derivasjon/derivasjonsregler.md",
+      "status": "public",
+      "uploaded": "2026-12-17",
+      "id": "1m64Ble9l7k",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1p/potenser/null_og_negative_eksponenter.py": {
+      "class": "NullOgNegativeEksponenter",
+      "subject": "1p",
+      "rule": "null-og-negative-eksponenter",
+      "topic_file": "server/knowledge_base/1p/tall-og-potenser/potenser.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "iLwMEcL1bgo",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1p/lineaere-funksjoner/lineaer_funksjon.py": {
+      "class": "LineaerFunksjon",
+      "subject": "1p",
+      "rule": "lineaer-funksjon",
+      "topic_file": "server/knowledge_base/1p/funksjoner/lineaere-funksjoner.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "KBEURyPlYCQ",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1p/vekstfaktor/vekstfaktor_ved_nedgang.py": {
+      "class": "VekstfaktorVedNedgang",
+      "subject": "1p",
+      "rule": "vekstfaktor-ved-nedgang",
+      "topic_file": "server/knowledge_base/1p/prosent/vekstfaktor.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "Z1_zsGegtQM",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/andregradsfunksjoner/toppunktform.py": {
+      "class": "Toppunktform",
+      "subject": "1t",
+      "rule": "toppunktform",
+      "topic_file": "server/knowledge_base/1t/funksjoner/andregradsfunksjoner.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "7_0MoEYDsMs",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/andregradslikninger/diskriminanten.py": {
+      "class": "Diskriminanten",
+      "subject": "1t",
+      "rule": "diskriminanten",
+      "topic_file": "server/knowledge_base/1t/likninger-og-ulikheter/andregradslikninger.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "59yK07xz_mQ",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/den-deriverte/tangenten_i_a_f_a.py": {
+      "class": "Tangenten",
+      "subject": "1t",
+      "rule": "tangenten-i-a-f-a",
+      "topic_file": "server/knowledge_base/1t/vekstfart-og-derivasjon/den-deriverte.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "3CSe9_cRIt8",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/gjennomsnittlig-vekstfart/gjennomsnittlig_vekstfart.py": {
+      "class": "GjennomsnittligVekstfart",
+      "subject": "1t",
+      "rule": "gjennomsnittlig-vekstfart",
+      "topic_file": "server/knowledge_base/1t/vekstfart-og-derivasjon/gjennomsnittlig-vekstfart.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "RVWVJjevzaQ",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/drofting-med-derivasjon/voksende_og_avtagende.py": {
+      "class": "VoksendeOgAvtagende",
+      "subject": "1t",
+      "rule": "voksende-og-avtagende",
+      "topic_file": "server/knowledge_base/1t/vekstfart-og-derivasjon/drofting-med-derivasjon.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "G5G3m7GlGy4",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/kvadratsetningene/konjugatsetningen_tredje_kvadratsetning.py": {
+      "class": "Konjugatsetningen",
+      "subject": "1t",
+      "rule": "konjugatsetningen-tredje-kvadratsetning",
+      "topic_file": "server/knowledge_base/1t/algebra/kvadratsetningene.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "S_B--T1bd7E",
+      "in_playlist": true,
+      "linked": true
+    },
+    "scenes/1t/kvadratsetningene/fullstendig_kvadrat.py": {
+      "class": "FullstendigKvadrat",
+      "subject": "1t",
+      "rule": "fullstendig-kvadrat",
+      "topic_file": "server/knowledge_base/1t/algebra/kvadratsetningene.md",
+      "status": "public",
+      "uploaded": "2026-12-22",
+      "id": "BbsOzrotLdQ",
+      "in_playlist": true,
+      "linked": true
+    }
+  },
+  "channel": {
+    "id": "UC3GbD-6y8liue4vtHwhDC6Q",
+    "title": "Enkel Laering"
+  }
+}

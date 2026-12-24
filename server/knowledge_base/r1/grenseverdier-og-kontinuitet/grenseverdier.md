@@ -118,6 +118,7 @@ $\lim_{x \to a} f(x) = L$ betyr at $f(x)$ kommer så nær $L$ vi vil når $x$ ko
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 12
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: sett-inn, kvadratrot
 
 #### a)
 Bestem grenseverdien dersom den eksisterer: $$\lim_{x \to 2} \frac{2\left(x^2 + 1\right)}{x - 2}$$
@@ -139,6 +140,9 @@ Skriv $x - 9 = \left(\sqrt{x} - 3\right)\left(\sqrt{x} + 3\right)$.
 ##### Løsning
 $$\lim_{x \to 9} \frac{\sqrt{x} - 3}{\left(\sqrt{x} - 3\right)\left(\sqrt{x} + 3\right)} = \lim_{x \to 9} \frac{1}{\sqrt{x} + 3} = \frac{1}{3 + 3} = \frac{1}{6}$$
 
+##### Svar
+uttrykk: 1/6
+
 ### eksamen-2: Grenseverdier for en eksponentialfunksjon
 - eksamen: R1 vår 2024
 - dato: 2024-05-24
@@ -148,6 +152,7 @@ $$\lim_{x \to 9} \frac{\sqrt{x} - 3}{\left(\sqrt{x} - 3\right)\left(\sqrt{x} + 3
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V24_LK20.pdf
 - side: 11
 - løsningsforslag: https://matematikk.net/side/R1_2024_V%C3%A5r_L%C3%98SNING
+- regel: eksponentialfunksjoner
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = 3 - e^{x - 2}$, $D_f = \mathbb{R}$. Bestem $\lim_{x \to \infty} f(x)$ og $\lim_{x \to -\infty} f(x)$ dersom de eksisterer.
@@ -164,6 +169,7 @@ $$\lim_{x \to -\infty} f(x) = 3 - 0 = 3$$
 ## Øvingsoppgaver
 ### oving-1: Faktoriser og forkort
 - nivå: lett
+- regel: typen
 
 #### a)
 Bestem $$\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$$
@@ -174,8 +180,12 @@ Bruk konjugatsetningen på telleren.
 ##### Løsning
 $$\lim_{x \to 2} \frac{(x - 2)(x + 2)}{x - 2} = \lim_{x \to 2} (x + 2) = 4$$
 
+##### Svar
+tall: 4
+
 ### oving-2: Grenseverdi når x går mot uendelig
 - nivå: middels
+- regel: nar
 
 #### a)
 Bestem $$\lim_{x \to \infty} \frac{4x^2 - x}{2x^2 + 5}$$
@@ -186,8 +196,12 @@ Del teller og nevner med $x^2$.
 ##### Løsning
 $$\lim_{x \to \infty} \frac{4 - \frac{1}{x}}{2 + \frac{5}{x^2}} = \frac{4 - 0}{2 + 0} = 2$$
 
+##### Svar
+tall: 2
+
 ### oving-3: Asymptote eller hull?
 - nivå: vanskelig
+- regel: typen, nar
 
 #### a)
 Finn alle asymptotene til $$f(x) = \frac{x^2 - 1}{x^2 - x - 2}$$ og forklar hva som skjer med grafen i $x = -1$.
@@ -200,3 +214,88 @@ $$f(x) = \frac{(x - 1)(x + 1)}{(x - 2)(x + 1)} = \frac{x - 1}{x - 2}, \quad x \n
 - $x = 2$: telleren er $1 \neq 0$ og nevneren er $0$, så $x = 2$ er en vertikal asymptote.
 - $x = -1$: faktoren forkortes bort. $f$ er ikke definert der, men $\lim_{x \to -1} f(x) = \frac{-2}{-3} = \frac{2}{3}$. Grafen har et hull i $\left(-1, \frac{2}{3}\right)$, ingen asymptote.
 - $\lim_{x \to \pm\infty} f(x) = 1$, så $y = 1$ er en horisontal asymptote.
+
+## Flervalg
+### flervalg-1
+- regel: sett-inn
+
+Bestem $\lim\limits_{x \to 3} \frac{x + 1}{x - 3}$ dersom den eksisterer.
+
+- [x] Grenseverdien eksisterer ikke.
+  Riktig. Telleren går mot 4 og nevneren mot 0. Fra venstre går brøken mot $-\infty$, fra høyre mot $\infty$.
+- [ ] $0$
+  Du har svart 0 fordi nevneren blir 0. Når telleren går mot $4 \neq 0$, blir brøken tallmessig stor, ikke liten.
+- [ ] $\infty$
+  Du har bare sett på høyre side. Fra venstre er nevneren negativ, og brøken går mot $-\infty$. Dessuten er $\infty$ ikke et tall.
+- [ ] $4$
+  Du har bare satt inn i telleren. Nevneren går mot 0, så du kan ikke sette inn $x = 3$.
+
+### flervalg-2
+- regel: typen
+
+Bestem $\lim\limits_{x \to 3} \frac{x^2 - 9}{x^2 - 3x}$.
+
+- [x] $2$
+  Riktig. $\frac{(x - 3)(x + 3)}{x(x - 3)} = \frac{x + 3}{x}$, som går mot $\frac{6}{3} = 2$.
+- [ ] $1$
+  Du har tolket $\frac{0}{0}$ som 1. Uttrykket sier ingenting før du har faktorisert og forkortet.
+- [ ] $0$
+  Du har tolket $\frac{0}{0}$ som 0. Faktoriser og forkort bort $(x - 3)$ først.
+- [ ] Grenseverdien eksisterer ikke.
+  Nevneren blir 0, men det gjør telleren også. Typen $\frac{0}{0}$ må omformes før du kan konkludere.
+
+### flervalg-3
+- regel: kvadratrot
+
+Bestem $\lim\limits_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}$.
+
+- [x] $\frac{1}{4}$
+  Riktig. $x - 4 = \left(\sqrt{x} - 2\right)\left(\sqrt{x} + 2\right)$, så brøken er $\frac{1}{\sqrt{x} + 2}$, som går mot $\frac{1}{2 + 2}$.
+- [ ] $1$
+  Du har ganget bare telleren med $\sqrt{x} + 2$. Da endrer du verdien av brøken. Gang teller og nevner med det samme.
+- [ ] $4$
+  Du har glemt at $\sqrt{x} + 2$ står i nevneren. Brøken er $\frac{1}{\sqrt{x} + 2}$, ikke $\sqrt{x} + 2$.
+- [ ] $0$
+  Du har tolket $\frac{0}{0}$ som 0. Bruk konjugatsetningen og forkort først.
+
+### flervalg-4
+- regel: nar
+
+Bestem $\lim\limits_{x \to \infty} \frac{6x^2 + x}{3x^3 - 2}$.
+
+- [x] $0$
+  Riktig. Del på $x^3$: $\frac{\frac{6}{x} + \frac{1}{x^2}}{3 - \frac{2}{x^3}} \to \frac{0}{3} = 0$. Nevneren har høyest grad.
+- [ ] $2$
+  Du har delt de ledende koeffisientene, $\frac{6}{3}$. Det gjelder bare når teller og nevner har samme grad. Her har nevneren grad 3.
+- [ ] $1$
+  Du har tolket «$\frac{\infty}{\infty}$» som 1. Del på høyeste potens av $x$ i nevneren.
+- [ ] $\infty$
+  Nevneren vokser raskere enn telleren, fordi $x^3$ har høyere grad enn $x^2$. Brøken går derfor mot 0.
+
+### flervalg-5
+- regel: eksponentialfunksjoner
+
+Bestem $\lim\limits_{x \to \infty} \left(4 + 2e^{-x}\right)$.
+
+- [x] $4$
+  Riktig. $e^{-x} \to 0$ når $x \to \infty$, så uttrykket går mot $4 + 0 = 4$.
+- [ ] $6$
+  Du har satt $e^{-x} = 1$. Det gjelder bare for $x = 0$. Når $x \to \infty$, går $e^{-x} \to 0$.
+- [ ] $-\infty$
+  $e^{-x}$ blir aldri negativ. Den er alltid positiv og går mot 0.
+- [ ] Grenseverdien eksisterer ikke.
+  Du har blandet $e^{-x}$ med $e^{x}$. Det er $e^{x}$ som vokser over alle grenser. $e^{-x} = \frac{1}{e^x} \to 0$.
+
+### flervalg-6
+- regel: typen
+
+Hvilke vertikale asymptoter har $f(x) = \frac{x^2 - 4}{x^2 - 2x}$?
+
+- [x] Bare $x = 0$
+  Riktig. $f(x) = \frac{(x - 2)(x + 2)}{x(x - 2)} = \frac{x + 2}{x}$ for $x \neq 2$. I $x = 2$ er grenseverdien 2, så grafen har et hull der, ikke en asymptote.
+- [ ] $x = 0$ og $x = 2$
+  Du har kalt hvert nullpunkt i nevneren en asymptote. Telleren er også 0 i $x = 2$, og faktoren forkortes bort. Der er det et hull.
+- [ ] Bare $x = 2$
+  $x = 2$ forkortes bort og gir et hull. I $x = 0$ er telleren $-4 \neq 0$, så der er asymptoten.
+- [ ] $x = -2$
+  $x = -2$ er et nullpunkt i telleren. Der er $f(x) = 0$. Asymptoter kommer fra nullpunkter i nevneren.

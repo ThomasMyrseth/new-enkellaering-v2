@@ -114,6 +114,7 @@ De fire funksjonstypene i 10. trinn har hver sin form på grafen og hver sin må
 - pdf: https://matematikk.net/res/eksamen/10-kl/opgLK20/ut_v22_del1.pdf
 - side: 8
 - løsningsforslag: https://matematikk.net/side/L%C3%B8sning_del_1_utrinn_V%C3%A5r_22
+- regel: lineaer-funksjon, eksponentialfunksjon, andregradsfunksjon, brokfunksjon
 
 #### a)
 Her er fire funksjonsuttrykk:
@@ -136,9 +137,16 @@ Bestem først hvilken type funksjon hvert uttrykk er. Sjekk så nullpunkter, sta
 - Graf C er $f(x)$: lineær med negativt stigningstall og konstantledd 2.
 - Graf D er $g(x)$: eksponentialfunksjon med $g(0) = 1$, og vekstfaktoren $0{,}5 < 1$ gjør at den synker.
 
+##### Svar
+[Graf A] uttrykk: x^2 - 4x + 3
+[Graf B] uttrykk: 24/x
+[Graf C] uttrykk: -3x + 2
+[Graf D] uttrykk: 0,5^x
+
 ## Øvingsoppgaver
 ### oving-7: Lineær eller eksponentiell?
 - nivå: middels
+- regel: lineaer-funksjon, eksponentialfunksjon
 
 #### a)
 Avgjør om hver tabell passer med en lineær funksjon eller en eksponentialfunksjon, og lag funksjonsuttrykket.
@@ -157,8 +165,14 @@ Regn ut differansen og forholdet mellom tall som står ved siden av hverandre.
 - B: hvert tall er det forrige ganget med 2, så den er eksponentiell: $B(x) = 5 \cdot 2^x$.
 - C: hvert tall er det forrige ganget med $\frac{48}{64} = 0{,}75$, så den er eksponentiell: $C(x) = 64 \cdot 0{,}75^x$.
 
+##### Svar
+[A] uttrykk: 3x + 5
+[B] uttrykk: 5 * 2^x
+[C] uttrykk: 64 * 0,75^x
+
 ### oving-8: Når går eksponentiell vekst forbi?
 - nivå: vanskelig
+- regel: lineaer-funksjon, eksponentialfunksjon
 
 #### a)
 Gitt $f(x) = 50x + 100$ og $g(x) = 10 \cdot 1{,}5^x$. For hvilket minste hele tall $x$ er $g(x) > f(x)$? Bruk tabell, regneark eller GeoGebra.
@@ -174,3 +188,105 @@ Lag en tabell med $x = 9, 10, 11$ og sammenlign. $1{,}5^{10} \approx 57{,}67$.
 | 11 | 650 | 865,0 |
 
 $g(x)$ går forbi $f(x)$ mellom $x = 10$ og $x = 11$. Det minste hele tallet er $x = 11$. Selv om $g$ starter mye lavere, vinner den eksponentielle veksten til slutt.
+
+##### Svar
+tall: 11
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-funksjon
+
+En tabell har $x = 0, 1, 2, 3$ og verdiene $80, 60, 40, 20$. Hvilket uttrykk passer?
+
+- [x] $-20x + 80$
+  Riktig. Differansen er $-20$ hver gang, så funksjonen er lineær. Startverdien ved $x = 0$ er $80$.
+- [ ] $80x - 20$
+  Du har byttet om stigningstall og startverdi. Med $x = 0$ gir uttrykket $-20$, men tabellen starter på $80$.
+- [ ] $80 \cdot 0{,}75^x$
+  $\frac{60}{80} = 0{,}75$, men $\frac{40}{60} \approx 0{,}67$. Forholdet er ikke likt, så funksjonen er ikke eksponentiell.
+- [ ] $20x + 80$
+  Fortegnet er feil. Verdiene synker, så stigningstallet er negativt: $-20$.
+
+### flervalg-2
+- regel: eksponentialfunksjon
+
+En tabell har $x = 0, 1, 2, 3$ og verdiene $3, 6, 12, 24$. Hvilket uttrykk passer?
+
+- [x] $3 \cdot 2^x$
+  Riktig. Hvert tall er det forrige ganget med $2$, og startverdien er $3$. Sjekk: $3 \cdot 2^3 = 24$.
+- [ ] $3 \cdot 0{,}5^x$
+  Du har delt i feil rekkefølge: $\frac{3}{6} = 0{,}5$. Del det neste tallet på det forrige: $\frac{6}{3} = 2$.
+- [ ] $2 \cdot 3^x$
+  Du har byttet om startverdi og vekstfaktor. Med $x = 0$ gir uttrykket $2$, men tabellen starter på $3$.
+- [ ] $3x + 3$
+  Den passer for $x = 0$ og $x = 1$, men $x = 2$ gir $9$, ikke $12$. Differansene er ikke like.
+
+### flervalg-3
+- regel: eksponentialfunksjon
+
+Funksjonen er $f(x) = 200 \cdot 1{,}1^x$. Regn ut $f(2)$.
+
+- [x] $242$
+  Riktig. Potensen først: $1{,}1^2 = 1{,}21$. Så $200 \cdot 1{,}21 = 242$.
+- [ ] $48\,400$
+  Du har ganget først og opphøyd etterpå: $220^2$. Bare $1{,}1$ skal opphøyes.
+- [ ] $240$
+  Du har lagt til $20$ to ganger, som ved lineær vekst. Andre gang er det $10$ prosent av $220$, altså $22$.
+- [ ] $440$
+  Du har regnet $200 \cdot 1{,}1 \cdot 2$. Eksponenten betyr at du ganger med $1{,}1$ to ganger, ikke med $2$.
+
+### flervalg-4
+- regel: andregradsfunksjon
+
+Hvilken tabell passer med en andregradsfunksjon? Alle har $x = 0, 1, 2, 3, 4$.
+
+- [x] $1, 2, 5, 10, 17$
+  Riktig. Differansene er $1, 3, 5, 7$. De øker med like mye hver gang, og det kjennetegner en andregradsfunksjon. Den er $x^2 + 1$.
+- [ ] $2, 5, 8, 11, 14$
+  Differansen er $3$ hele veien. Det er en lineær funksjon.
+- [ ] $1, 2, 4, 8, 16$
+  Hvert tall er det forrige ganget med $2$. Det er en eksponentialfunksjon, $2^x$.
+- [ ] $3, 3, 3, 3, 3$
+  Verdien endrer seg ikke. Det er en konstant funksjon, en vannrett linje.
+
+### flervalg-5
+- regel: brokfunksjon
+
+En tabell har $x = 1, 2, 3, 4$ og verdiene $24, 12, 8, 6$. Hvilket uttrykk passer?
+
+- [x] $\frac{24}{x}$
+  Riktig. Produktet er $24$ hver gang: $1 \cdot 24 = 2 \cdot 12 = 3 \cdot 8 = 4 \cdot 6$.
+- [ ] $-6x + 30$
+  Den gir $24$ for $x = 1$, men $18$ for $x = 2$. Tabellen synker ikke like mye hver gang.
+- [ ] $24 \cdot 0{,}5^x$
+  Den gir $12$ for $x = 1$. Tabellen har $24$ når $x = 1$.
+- [ ] $24x$
+  $24x$ blir større når $x$ øker. Tabellen synker, og produktet $x \cdot y$ er fast.
+
+### flervalg-6
+- regel: eksponentialfunksjon, brokfunksjon
+
+En graf ligger hele tiden over $x$-aksen, synker hele tiden og skjærer $y$-aksen i $(0, 4)$. Hvilket uttrykk passer?
+
+- [x] $4 \cdot 0{,}5^x$
+  Riktig. Startverdien er $4$, og vekstfaktoren $0{,}5 < 1$ gir nedgang. Grafen blir aldri null.
+- [ ] $\frac{4}{x}$
+  En brøkfunksjon er ikke definert for $x = 0$, så grafen skjærer aldri $y$-aksen.
+- [ ] $-2x + 4$
+  Linjen skjærer $y$-aksen i $(0, 4)$, men den krysser $x$-aksen i $x = 2$. Etter det ligger den under aksen.
+- [ ] $x^2 - 4x + 4$
+  Dette er en parabel med bunnpunkt i $(2, 0)$. Den snur og stiger igjen, så den synker ikke hele tiden.
+
+### flervalg-7
+- regel: eksponentialfunksjon, lineaer-funksjon
+
+Funksjonene er $f(x) = 100x$ og $g(x) = 2^x$. For hvilket minste hele tall $x \geq 1$ er $g(x) > f(x)$?
+
+- [x] $x = 10$
+  Riktig. $g(10) = 1024$ og $f(10) = 1000$. For $x = 9$ er $g(9) = 512$, som er mindre enn $f(9) = 900$.
+- [ ] $x = 9$
+  $g(9) = 512$, men $f(9) = 900$. Den eksponentielle funksjonen har ikke gått forbi ennå.
+- [ ] $x = 7$
+  Du har sammenlignet med $100$ i stedet for $100x$. $g(7) = 128$, men $f(7) = 700$.
+- [ ] Aldri, fordi $f(x)$ er størst i starten
+  Du har bare sett på de første verdiene. $g$ ganger med $2$ hver gang og går forbi $f$ når $x = 10$.

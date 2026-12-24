@@ -100,6 +100,7 @@ Sentralmål beskriver hva som er typisk i et datasett. Spredningsmål beskriver 
 ## Øvingsoppgaver
 ### oving-3: Dagsomsetning i en kiosk
 - nivå: middels
+- regel: gjennomsnitt, median, variasjonsbredde
 
 #### a)
 En kiosk hadde denne omsetningen i kroner de sju dagene i en uke:
@@ -115,8 +116,15 @@ Sorter tallene først for å finne medianen.
 $$\bar{x} = \frac{31\,500}{7} = 4500$$
 Sortert: 3200, 3800, 3800, 4200, 4500, 5100, 6900. Medianen er 4200, typetallet er 3800, og variasjonsbredden er $6900 - 3200 = 3700$ kroner.
 
+##### Svar
+[gjennomsnitt] tall: 4500
+[median] tall: 4200
+[typetall] tall: 3800
+[variasjonsbredde] tall: 3700
+
 ### oving-4: Overnattinger på et hotell
 - nivå: vanskelig
+- regel: gjennomsnitt-fra-en-frekvenstabell, median
 
 #### a)
 Et hotell registrerte hvor mange netter hver gjest overnattet en måned.
@@ -135,6 +143,10 @@ Antall gjester: $120 + 85 + 40 + 15 = 260$.
 $$\bar{x} = \frac{1 \cdot 120 + 2 \cdot 85 + 3 \cdot 40 + 5 \cdot 15}{260} = \frac{485}{260} \approx 1{,}87$$
 De 120 første gjestene har 1 natt, og gjest 121 til 205 har 2 netter. Gjest 130 og 131 har begge 2 netter, så medianen er 2.
 
+##### Svar
+[gjennomsnitt] tall: 1,87 ± 0,01
+[median] tall: 2
+
 #### b)
 Hvor stor andel av gjestene overnattet bare én natt?
 
@@ -144,3 +156,102 @@ Del antall gjester med én natt på totalt antall gjester.
 ##### Løsning
 $$\frac{120}{260} \approx 0{,}462$$
 Omtrent 46 % av gjestene overnattet én natt.
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnitt
+
+En verkstedlærling skiftet 8, 12, 10, 14 og 6 dekk fem dager på rad. Hvor mange dekk skiftet han i gjennomsnitt per dag?
+
+- [x] 10
+  Riktig. $\frac{8 + 12 + 10 + 14 + 6}{5} = \frac{50}{5} = 10$.
+- [ ] 12,5
+  Du har delt på 4. Det er 5 verdier, så du deler på 5.
+- [ ] 50
+  Det er summen. Gjennomsnittet er summen delt på antall verdier.
+- [ ] 8
+  Det er variasjonsbredden, $14 - 6$. Gjennomsnittet er summen delt på antall verdier.
+
+### flervalg-2
+- regel: gjennomsnitt
+
+En frisør hadde 5, 7, 7, 9, 7 og 13 kunder seks dager på rad. Hva er gjennomsnittet?
+
+- [x] 8
+  Riktig. $\frac{5 + 7 + 7 + 9 + 7 + 13}{6} = \frac{48}{6} = 8$.
+- [ ] 8,5
+  Du har tatt med 7 bare én gang. Alle verdiene skal med, også de like: summen er 48, og det er 6 verdier.
+- [ ] 9,6
+  Du har delt på 5. Det er 6 verdier, så $\frac{48}{6} = 8$.
+- [ ] 7
+  7 er typetallet og medianen. Gjennomsnittet er summen delt på antall verdier.
+
+### flervalg-3
+- regel: gjennomsnitt-fra-en-frekvenstabell
+
+Et verksted telte feil på 20 biler ved EU-kontroll. 4 biler hadde 0 feil, 6 hadde 1 feil, 7 hadde 2 feil og 3 hadde 3 feil. Hvor mange feil hadde bilene i gjennomsnitt?
+
+- [x] 1,45
+  Riktig. $\frac{0 \cdot 4 + 1 \cdot 6 + 2 \cdot 7 + 3 \cdot 3}{20} = \frac{29}{20} = 1{,}45$.
+- [ ] 7,25
+  Du har delt på antall kolonner, 4. Del på summen av frekvensene, altså 20 biler.
+- [ ] 1,5
+  Du har tatt gjennomsnittet av verdiene 0, 1, 2 og 3 uten frekvensene. Gang hver verdi med antall biler først.
+- [ ] 5
+  Du har tatt gjennomsnittet av frekvensene, $\frac{20}{4}$. Gang hver verdi med frekvensen, legg sammen og del på 20.
+
+### flervalg-4
+- regel: median
+
+Leveringstidene for fem pakker var 14, 9, 21, 11 og 17 minutter. Hva er medianen?
+
+- [x] 14 minutter
+  Riktig. Sortert: 9, 11, 14, 17, 21. Den midterste verdien er 14.
+- [ ] 21 minutter
+  Du har tatt den midterste verdien uten å sortere først. Sorter fra minst til størst.
+- [ ] 14,4 minutter
+  Det er gjennomsnittet, $\frac{72}{5}$. Medianen er den midterste verdien i sortert rekkefølge.
+- [ ] 12 minutter
+  Det er variasjonsbredden, $21 - 9$. Medianen er den midterste verdien.
+
+### flervalg-5
+- regel: median
+
+Temperaturen i et kjølerom ble målt seks ganger: 3, 8, 5, 10, 6 og 4 grader. Hva er medianen?
+
+- [x] 5,5 grader
+  Riktig. Sortert: 3, 4, 5, 6, 8, 10. Med $n = 6$ er de midterste verdi nummer 3 og 4: $\frac{5 + 6}{2} = 5{,}5$.
+- [ ] 7,5 grader
+  Du har tatt de to midterste uten å sortere, $\frac{5 + 10}{2}$. Sorter først.
+- [ ] 6 grader
+  Det er gjennomsnittet, $\frac{36}{6}$. Medianen er gjennomsnittet av de to midterste verdiene i sortert rekkefølge.
+- [ ] 5 grader
+  Du har tatt bare den ene av de to midterste verdiene. Med et partall antall verdier tar du gjennomsnittet av begge, 5 og 6.
+
+### flervalg-6
+- regel: variasjonsbredde
+
+Et budfirma målte leveringstider på 35, 22, 48, 30 og 15 minutter. Hva er variasjonsbredden?
+
+- [x] 33 minutter
+  Riktig. $48 - 15 = 33$ minutter.
+- [ ] 63 minutter
+  Du har lagt sammen største og minste verdi. Variasjonsbredden er største minus minste.
+- [ ] 20 minutter
+  Du har brukt den første verdien, 35, som største verdi. Finn den største og den minste verdien først: 48 og 15.
+- [ ] 30 minutter
+  Det er medianen. Variasjonsbredden er største verdi minus minste verdi.
+
+### flervalg-7
+- regel: median, gjennomsnitt
+
+Fem ansatte i en liten bedrift tjener 400 000, 420 000, 430 000, 450 000 og 1 800 000 kroner i året. Hvilket tall beskriver best hva en typisk ansatt tjener?
+
+- [x] Medianen, 430 000 kroner
+  Riktig. Den ene høye lønnen trekker gjennomsnittet opp, men påvirker medianen lite. Fire av fem tjener mellom 400 000 og 450 000 kroner.
+- [ ] Gjennomsnittet, 700 000 kroner
+  Gjennomsnittet er $\frac{3\,500\,000}{5} = 700\,000$, men det trekkes opp av én ekstrem verdi. Fire av fem tjener mye mindre. Bruk medianen når det finnes uteliggere.
+- [ ] Variasjonsbredden, 1 400 000 kroner
+  Variasjonsbredden er et spredningsmål. Den sier hvor mye lønningene varierer, ikke hva som er typisk.
+- [ ] Den største lønnen, 1 800 000 kroner
+  Bare én ansatt tjener så mye. En typisk lønn ligger midt i dataene, og medianen er 430 000 kroner.

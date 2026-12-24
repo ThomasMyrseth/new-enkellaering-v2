@@ -101,6 +101,7 @@ På koordinatform skriver vi en vektor som $[x, y]$. Da blir sum, differanse, le
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/R1_2026_V%C3%A5r_L%C3%98SNING
+- regel: vektorkjede, parallelle-vektorer, lengde
 
 #### a)
 I trekanten $OAB$ ligger $P$ på $OA$ slik at $OP$ er $\frac{3}{4}$ av $OA$, og $R$ ligger på $OB$ slik at $OR$ er $\frac{3}{4}$ av $OB$. La $\vec{a} = \overrightarrow{OA}$ og $\vec{b} = \overrightarrow{OB}$. Uttrykk $\overrightarrow{AB}$ og $\overrightarrow{PR}$ ved $\vec{a}$ og $\vec{b}$.
@@ -111,6 +112,10 @@ Gå via $O$: $\overrightarrow{PR} = \overrightarrow{PO} + \overrightarrow{OR}$.
 ##### Løsning
 $$\overrightarrow{AB} = \overrightarrow{AO} + \overrightarrow{OB} = \vec{b} - \vec{a}$$
 $$\overrightarrow{PR} = \overrightarrow{PO} + \overrightarrow{OR} = -\frac{3}{4}\vec{a} + \frac{3}{4}\vec{b} = \frac{3}{4}\left(\vec{b} - \vec{a}\right)$$
+
+##### Svar
+[AB] uttrykk: b - a
+[PR] uttrykk: (3/4)(b - a)
 
 #### b)
 Vis at $\overrightarrow{AB} \parallel \overrightarrow{PR}$.
@@ -131,6 +136,9 @@ $\left|\overrightarrow{AB}\right| = \frac{4}{3}\left|\overrightarrow{PR}\right|$
 ##### Løsning
 $$\left|\overrightarrow{AB}\right| = \frac{4}{3} \cdot \frac{3\sqrt{2}}{4} = \sqrt{2}$$
 
+##### Svar
+uttrykk: sqrt(2)
+
 ### eksamen-2: Posisjoner på en basketballbane
 - eksamen: R1 vår 2025
 - dato: 2025-05-19
@@ -139,6 +147,7 @@ $$\left|\overrightarrow{AB}\right| = \frac{4}{3} \cdot \frac{3\sqrt{2}}{4} = \sq
 - pdf: https://matematikk.net/res/eksamen/R1/LK20/R1_V25_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/R1_2025_V%C3%A5r_L%C3%98SNING
+- regel: vektor-mellom-to-punkter, lengde, parallelle-vektorer
 
 #### a)
 I et koordinatsystem over en basketballbane står Jonas i $J(0, 0)$, Nora i $N(-2, 1)$ og Ali i $A(2, 3)$. Enheten er meter. Hvor langt er det mellom Nora og Ali? Gi svaret eksakt.
@@ -151,6 +160,9 @@ $$\overrightarrow{NA} = [2 - (-2),\; 3 - 1] = [4, 2]$$
 $$\left|\overrightarrow{NA}\right| = \sqrt{16 + 4} = \sqrt{20} = 2\sqrt{5}$$
 Det er $2\sqrt{5}$ meter mellom dem.
 
+##### Svar
+uttrykk: 2sqrt(5)
+
 #### b)
 En ball ligger i punktet $(-3, a)$. Vektoren fra Jonas til ballen er parallell med vektoren fra Nora til Ali. Bestem $a$.
 
@@ -161,9 +173,13 @@ Sett $[-3, a] = t \cdot [4, 2]$ og finn $t$ fra førstekoordinaten.
 $$-3 = 4t \quad\Rightarrow\quad t = -\frac{3}{4}$$
 $$a = 2t = -\frac{3}{2}$$
 
+##### Svar
+tall: -1,5
+
 ## Øvingsoppgaver
 ### oving-1: Regn med koordinater
 - nivå: lett
+- regel: sum-og-multiplikasjon-med-tall, lengde
 
 #### a)
 $\vec{a} = [2, -1]$ og $\vec{b} = [3, 4]$. Regn ut $\vec{a} + 2\vec{b}$ og $\left|\vec{b}\right|$.
@@ -174,8 +190,14 @@ Gang hver koordinat i $\vec{b}$ med 2 før du legger sammen.
 ##### Løsning
 $$\vec{a} + 2\vec{b} = [2 + 6,\; -1 + 8] = [8, 7] \qquad \left|\vec{b}\right| = \sqrt{9 + 16} = 5$$
 
+##### Svar
+[a + 2b, x-koordinat] tall: 8
+[a + 2b, y-koordinat] tall: 7
+[lengden av b] tall: 5
+
 ### oving-2: Parallelle vektorer med parameter
 - nivå: middels
+- regel: parallelle-vektorer
 
 #### a)
 Bestem $t$ slik at $[t, 2]$ og $[3, t - 1]$ er parallelle.
@@ -185,3 +207,105 @@ To vektorer $[x_1, y_1]$ og $[x_2, y_2]$ er parallelle når $x_1 y_2 - x_2 y_1 =
 
 ##### Løsning
 $$t(t - 1) - 3 \cdot 2 = 0 \quad\Rightarrow\quad t^2 - t - 6 = 0 \quad\Rightarrow\quad t = 3 \;\text{eller}\; t = -2$$
+
+##### Svar
+løsninger: 3; -2
+
+## Flervalg
+### flervalg-1
+- regel: vektor-mellom-to-punkter
+
+Gitt $A(1, -2)$ og $B(4, 3)$. Hva er $\overrightarrow{AB}$?
+
+- [x] $[3, 5]$
+  Riktig. Slutt minus start: $[4 - 1,\; 3 - (-2)] = [3, 5]$.
+- [ ] $[-3, -5]$
+  Du har regnet start minus slutt. Det er $\overrightarrow{BA}$, som peker motsatt vei.
+- [ ] $[3, 1]$
+  Fortegnsfeil i andrekoordinaten. $3 - (-2) = 3 + 2 = 5$.
+- [ ] $[5, 1]$
+  Du har lagt sammen koordinatene. En vektor fra $A$ til $B$ er differansen $B - A$.
+
+### flervalg-2
+- regel: lengde
+
+Hva er lengden av $[-3, 4]$?
+
+- [x] $5$
+  Riktig. $\sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$.
+- [ ] $\sqrt{7}$
+  Du har regnet $(-3)^2 = -9$. Kvadratet er alltid positivt: $(-3)^2 = 9$.
+- [ ] $1$
+  Du har lagt sammen koordinatene, $-3 + 4$. Lengden er $\sqrt{x^2 + y^2}$.
+- [ ] $7$
+  Du har lagt sammen tallverdiene, $3 + 4$. Lengden er $\sqrt{3^2 + 4^2} = 5$.
+
+### flervalg-3
+- regel: sum-og-multiplikasjon-med-tall
+
+Regn ut $2[1, -3] - [4, -2]$.
+
+- [x] $[-2, -4]$
+  Riktig. $2[1, -3] = [2, -6]$, og $[2 - 4,\; -6 - (-2)] = [-2, -4]$.
+- [ ] $[-2, -8]$
+  Du har glemt å bytte fortegn på andrekoordinaten når du trakk fra. $-6 - (-2) = -6 + 2 = -4$.
+- [ ] $[-2, -1]$
+  Du har ganget bare førstekoordinaten med 2. $2[1, -3] = [2, -6]$.
+- [ ] $[6, -8]$
+  Du har lagt sammen i stedet for å trekke fra.
+
+### flervalg-4
+- regel: parallelle-vektorer
+
+For hvilken $k$ er $[6, k]$ parallell med $[2, -3]$?
+
+- [x] $k = -9$
+  Riktig. $[6, k] = t[2, -3]$ gir $t = 3$ fra førstekoordinaten, og da er $k = 3 \cdot (-3) = -9$.
+- [ ] $k = 9$
+  Fortegnsfeil. $t = 3$ og $k = t \cdot (-3) = -9$.
+- [ ] $k = -1$
+  Du har delt i stedet for å gange. $t = 3$, så $k = 3 \cdot (-3)$, ikke $\frac{-3}{3}$.
+- [ ] Ingen $k$, fordi $6 \neq 2$.
+  Du har konkludert ut fra bare den ene koordinaten. Parallelle vektorer trenger ikke være like, bare $[6, k] = t[2, -3]$ for et tall $t$.
+
+### flervalg-5
+- regel: vektorkjede
+
+La $\vec{a} = \overrightarrow{OA}$ og $\vec{b} = \overrightarrow{OB}$. Hva er $\overrightarrow{AB}$?
+
+- [x] $\vec{b} - \vec{a}$
+  Riktig. $\overrightarrow{AB} = \overrightarrow{AO} + \overrightarrow{OB} = -\vec{a} + \vec{b}$.
+- [ ] $\vec{a} - \vec{b}$
+  Det er $\overrightarrow{BA}$. Regelen er $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$, slutt minus start.
+- [ ] $\vec{a} + \vec{b}$
+  Du har glemt minustegnet når du går baklengs fra $A$ til $O$. $\overrightarrow{AO} = -\vec{a}$.
+- [ ] $-\vec{a} - \vec{b}$
+  Fra $O$ til $B$ går du forlengs, så $\overrightarrow{OB} = +\vec{b}$. Bare $\overrightarrow{AO} = -\vec{a}$ får minus.
+
+### flervalg-6
+- regel: parallelle-vektorer
+
+Ligger $A(1, 1)$, $B(3, 2)$ og $C(7, 4)$ på en rett linje?
+
+- [x] Ja, fordi $\overrightarrow{AC} = 3\,\overrightarrow{AB}$.
+  Riktig. $\overrightarrow{AB} = [2, 1]$ og $\overrightarrow{AC} = [6, 3] = 3[2, 1]$. Vektorene er parallelle og har felles punkt $A$.
+- [ ] Nei, fordi $\overrightarrow{AB} \neq \overrightarrow{AC}$.
+  Vektorene trenger ikke være like, bare parallelle. $[6, 3] = 3[2, 1]$.
+- [ ] Nei, fordi $\left|\overrightarrow{AB}\right| \neq \left|\overrightarrow{AC}\right|$.
+  Parallelle vektorer kan ha ulik lengde. Det som teller, er at den ene er et tall ganger den andre.
+- [ ] Det kan bare avgjøres ved å tegne punktene.
+  Du kan regne det ut. Sjekk om $\overrightarrow{AC} = t\,\overrightarrow{AB}$ for et tall $t$.
+
+### flervalg-7
+- regel: lengde
+
+Hva er den eksakte lengden av $[4, -2]$?
+
+- [x] $2\sqrt{5}$
+  Riktig. $\sqrt{4^2 + (-2)^2} = \sqrt{16 + 4} = \sqrt{20} = \sqrt{4 \cdot 5} = 2\sqrt{5}$.
+- [ ] $6$
+  Du har delt opp summen under rottegnet, $\sqrt{16} + \sqrt{4}$. Det er ikke lov: $\sqrt{16 + 4} = \sqrt{20}$.
+- [ ] $2\sqrt{3}$
+  Du har regnet $(-2)^2 = -4$ og fått $\sqrt{12}$. Kvadratet er positivt: $(-2)^2 = 4$.
+- [ ] $\sqrt{2}$
+  Du har lagt sammen koordinatene under rota, $\sqrt{4 - 2}$. Koordinatene skal kvadreres først.

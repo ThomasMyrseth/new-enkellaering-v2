@@ -89,6 +89,7 @@ Ved eksponentiell vekst endrer en størrelse seg med en fast prosent per tidsenh
 ## Øvingsoppgaver
 ### oving-1: Befolkningsvekst
 - nivå: lett
+- regel: eksponentiell-modell
 
 #### a)
 En by har 2000 innbyggere, og folketallet øker med 3 % per år. Lag en modell $f(x)$ for folketallet etter $x$ år, og finn når folketallet passerer 3000.
@@ -101,8 +102,13 @@ $$f(x) = 2000 \cdot 1{,}03^{x}$$
 $$1{,}03^{x} = 1{,}5 \quad\Rightarrow\quad x = \frac{\ln 1{,}5}{\ln 1{,}03} \approx 13{,}7$$
 Folketallet passerer 3000 etter omtrent 13,7 år, altså i løpet av det 14. året.
 
+##### Svar
+[f(x)] uttrykk: 2000 * 1,03^x
+[antall år] tall: 13,7 ± 0,1
+
 ### oving-2: Radioaktivt henfall
 - nivå: middels
+- regel: med-grunntall-e, doblingstid, vekstfart
 
 #### a)
 Et radioaktivt stoff har halveringstid 5 døgn. Ved $t = 0$ er det 80 mg av stoffet. Lag en modell $m(t) = 80e^{kt}$, og finn hvor mye som er igjen etter 12 døgn.
@@ -115,6 +121,9 @@ $$80e^{5k} = 40 \quad\Rightarrow\quad k = \frac{\ln \frac{1}{2}}{5} = -\frac{\ln
 $$m(12) = 80e^{-\frac{12\ln 2}{5}} \approx 15{,}2$$
 Etter 12 døgn er det omtrent 15,2 mg igjen.
 
+##### Svar
+tall: 15,2 ± 0,1
+
 #### b)
 Hvor raskt minker mengden etter 12 døgn?
 
@@ -124,3 +133,91 @@ Bruk $m'(t) = k \cdot m(t)$.
 ##### Løsning
 $$m'(12) = k \cdot m(12) \approx -0{,}139 \cdot 15{,}2 \approx -2{,}1$$
 Mengden minker med omtrent 2,1 mg per døgn etter 12 døgn.
+
+##### Svar
+tall: 2,1 ± 0,1
+
+## Flervalg
+### flervalg-1
+- regel: eksponentiell-modell
+
+En bil er verdt 500 000 kr, og verdien synker med 12 % per år. Hvilken modell gir verdien etter $x$ år?
+
+- [x] $f(x) = 500\,000 \cdot 0{,}88^{x}$
+  Riktig. En nedgang på 12 % gir vekstfaktoren $b = 1 - \frac{12}{100} = 0{,}88$.
+- [ ] $f(x) = 500\,000 \cdot 0{,}12^{x}$
+  $0{,}12$ er nedgangen, ikke det som blir igjen. Hvert år er 88 % igjen, så $b = 0{,}88$.
+- [ ] $f(x) = 500\,000 \cdot 1{,}12^{x}$
+  $1{,}12$ gir en økning på 12 %. Ved nedgang trekker du fra: $b = 1 - 0{,}12$.
+- [ ] $f(x) = 500\,000 - 60\,000x$
+  Det er en lineær modell der verdien synker med et fast beløp. Når den synker med en fast prosent, er modellen eksponentiell.
+
+### flervalg-2
+- regel: eksponentiell-modell
+
+En størrelse er gitt ved $f(x) = 40 \cdot 0{,}85^{x}$. Hva forteller tallet $0{,}85$?
+
+- [x] Størrelsen minker med 15 % per tidsenhet.
+  Riktig. $b = 0{,}85 = 1 - 0{,}15$, så 85 % blir igjen og 15 % forsvinner hver tidsenhet.
+- [ ] Størrelsen minker med 85 % per tidsenhet.
+  Det er 85 % som blir igjen. Nedgangen er $100\,\% - 85\,\% = 15\,\%$.
+- [ ] Størrelsen øker med 85 % per tidsenhet.
+  $b < 1$ gir nedgang. En økning på 85 % ville gitt $b = 1{,}85$.
+- [ ] Størrelsen minker med $0{,}85$ per tidsenhet.
+  Det beskriver lineær nedgang. $0{,}85$ er en faktor du ganger med hver tidsenhet.
+
+### flervalg-3
+- regel: med-grunntall-e
+
+Skriv $f(x) = 200 \cdot 1{,}05^{x}$ på formen $f(x) = 200e^{kx}$. Hva er $k$, avrundet til fire desimaler?
+
+- [x] $k = \ln 1{,}05 \approx 0{,}0488$
+  Riktig. $b = e^k$ gir $k = \ln b = \ln 1{,}05 \approx 0{,}0488$.
+- [ ] $k = 0{,}05$
+  Du har satt $k$ lik prosenten. $k$ er bare omtrent lik $\frac{p}{100}$. Det nøyaktige er $k = \ln 1{,}05$.
+- [ ] $k = 1{,}05$
+  $1{,}05$ er vekstfaktoren $b$. Sammenhengen er $b = e^k$, så $k = \ln b$.
+- [ ] $k = e^{1{,}05} \approx 2{,}86$
+  Du har brukt sammenhengen feil vei. $b = e^k$, så $k = \ln b$, ikke $e^b$.
+
+### flervalg-4
+- regel: vekstfart
+
+En bakteriekultur følger $f(t) = 300e^{0{,}2t}$. Hva er vekstfarten i det øyeblikket kulturen har 500 bakterier?
+
+- [x] 100 bakterier per tidsenhet
+  Riktig. $f'(t) = 0{,}2 \cdot f(t) = 0{,}2 \cdot 500 = 100$.
+- [ ] 60 bakterier per tidsenhet
+  Du har brukt startverdien. Vekstfarten er $k$ ganger størrelsen nå: $0{,}2 \cdot 500$, ikke $0{,}2 \cdot 300$.
+- [ ] Omtrent 611 bakterier per tidsenhet
+  Du har brukt vekstfaktoren $b = e^{0{,}2} \approx 1{,}22$ i stedet for $k = 0{,}2$. $f'(t) = k \cdot f(t)$.
+- [ ] $0{,}2$ bakterier per tidsenhet
+  $0{,}2$ er $k$. Vekstfarten er $k \cdot f(t)$, så du må gange med 500.
+
+### flervalg-5
+- regel: doblingstid
+
+En investering vokser etter $f(t) = a \cdot e^{0{,}07t}$, med $t$ i år. Hva er doblingstiden?
+
+- [x] Omtrent 9,9 år
+  Riktig. $T = \frac{\ln 2}{k} = \frac{\ln 2}{0{,}07} \approx 9{,}9$.
+- [ ] Omtrent 0,10 år
+  Du har snudd brøken. Doblingstiden er $\frac{\ln 2}{k}$, ikke $\frac{k}{\ln 2}$.
+- [ ] Omtrent 28,6 år
+  Du har brukt $2$ i stedet for $\ln 2$. $e^{kT} = 2$ gir $kT = \ln 2$.
+- [ ] Omtrent 14,3 år
+  Du har regnet $\frac{1}{0{,}07}$ og glemt $\ln 2$ i telleren.
+
+### flervalg-6
+- regel: doblingstid
+
+Mengden av et stoff er $m(t) = 50e^{-0{,}1t}$ gram. Hva er halveringstiden?
+
+- [x] Omtrent 6,9
+  Riktig. $T_{\text{halv}} = \frac{\ln 2}{-k} = \frac{\ln 2}{0{,}1} \approx 6{,}9$.
+- [ ] Omtrent $-6{,}9$
+  Du har glemt minustegnet foran $k$. Med $k = -0{,}1$ er $-k = 0{,}1$, og halveringstiden blir positiv.
+- [ ] $5$
+  Du har brukt $\frac{1}{2}$ i stedet for $\ln 2$, og regnet $\frac{0{,}5}{0{,}1}$. $e^{-0{,}1T} = \frac{1}{2}$ gir $0{,}1T = \ln 2$.
+- [ ] $10$
+  Du har regnet $\frac{1}{0{,}1}$ og glemt $\ln 2$ i telleren.

@@ -138,6 +138,7 @@ De tre sentralmålene svarer på spørsmålet «hva er typisk?» på hver sin m�
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: median, gjennomsnitt, variasjonsbredde, typetall
 
 #### a)
 Henrik teller hvor mange personer som sitter i hver bil som passerer en bom. Resultatene ser du nedenfor.
@@ -151,6 +152,12 @@ Sorter tallene først. Det er 10 tall, så medianen ligger mellom tall nummer 5 
 Sortert: $2, 2, 4, 4, 4, 6, 7, 8, 18, 25$.
 $$\text{median} = \frac{4 + 6}{2} = 5 \qquad \bar{x} = \frac{80}{10} = 8$$
 Variasjonsbredden er $25 - 2 = 23$, og typetallet er 4.
+
+##### Svar
+[median] tall: 5
+[gjennomsnitt] tall: 8
+[variasjonsbredde] tall: 23
+[typetall] tall: 4
 
 #### b)
 Bestem den relative frekvensen for verdien 4. Gi en praktisk tolkning.
@@ -171,6 +178,7 @@ $$\frac{3}{10} = 0{,}3$$
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: median, gjennomsnitt
 
 #### a)
 I et venterom er det 10 personer med disse aldrene:
@@ -197,6 +205,7 @@ Summen nå er 267. Med 11 personer og gjennomsnitt 25 må summen være $11 \cdot
 ## Øvingsoppgaver
 ### oving-1: Hvilket sentralmål passer?
 - nivå: lett
+- regel: gjennomsnitt, median
 
 #### a)
 Fem ansatte tjener 32 000, 34 000, 35 000, 36 000 og 150 000 kroner per måned. Regn ut gjennomsnittet og medianen. Hvilket sentralmål beskriver en typisk lønn best?
@@ -207,3 +216,116 @@ Se hva den høyeste lønnen gjør med gjennomsnittet.
 ##### Løsning
 $$\bar{x} = \frac{32\,000 + 34\,000 + 35\,000 + 36\,000 + 150\,000}{5} = 57\,400$$
 Medianen er 35 000 kroner. Fire av fem tjener langt under gjennomsnittet, så medianen beskriver en typisk lønn best.
+
+## Flervalg
+### flervalg-1
+- regel: gjennomsnitt
+
+Fem elever leste 2, 4, 4, 5 og 10 bøker i fjor. Hva er gjennomsnittet?
+
+- [x] 5 bøker
+  Riktig. $\bar{x} = \frac{2 + 4 + 4 + 5 + 10}{5} = \frac{25}{5} = 5$.
+- [ ] $6{,}25$ bøker
+  Du har delt på 4. Det er 5 observasjoner, så $n = 5$.
+- [ ] 4 bøker
+  4 er både medianen og typetallet. Gjennomsnittet er summen delt på antallet.
+- [ ] 25 bøker
+  25 er summen. Du må dele på antall observasjoner, 5.
+
+### flervalg-2
+- regel: gjennomsnitt
+
+Fire elever trente 2, 2, 2 og 8 timer en uke. Hva er gjennomsnittet?
+
+- [x] $3{,}5$ timer
+  Riktig. $\bar{x} = \frac{2 + 2 + 2 + 8}{4} = \frac{14}{4} = 3{,}5$.
+- [ ] 5 timer
+  Du har tatt med verdien 2 bare én gang, $\frac{2 + 8}{2}$. Alle observasjonene skal med i summen.
+- [ ] 14 timer
+  14 er summen. Du må dele på antall elever, 4.
+- [ ] 2 timer
+  2 er typetallet, verdien som forekommer flest ganger. Gjennomsnittet er summen delt på antallet.
+
+### flervalg-3
+- regel: median
+
+Finn medianen av tallene 12, 15, 9, 20, 11, 14 og 30.
+
+- [x] 14
+  Riktig. Sortert: 9, 11, 12, 14, 15, 20, 30. Plassen er $\frac{7 + 1}{2} = 4$, og tall nummer 4 er 14.
+- [ ] 20
+  20 står i midten av den usorterte lista. Sorter tallene først.
+- [ ] 4
+  4 er plassen til medianen. Medianen er verdien på den plassen.
+- [ ] Omtrent $15{,}9$
+  Det er gjennomsnittet, $\frac{111}{7}$. Medianen er tallet i midten av den sorterte rekken.
+
+### flervalg-4
+- regel: median
+
+Finn medianen av tallene 9, 11, 12, 14, 15, 18, 20 og 30.
+
+- [x] $14{,}5$
+  Riktig. $n = 8$ gir plassen $4{,}5$, midt mellom tall nummer 4 og 5: $\frac{14 + 15}{2} = 14{,}5$.
+- [ ] $4{,}5$
+  $4{,}5$ er plassen til medianen. Medianen er gjennomsnittet av tallene på plass 4 og 5.
+- [ ] 14
+  Du har bare tatt tall nummer 4. Med et partall antall observasjoner tar du gjennomsnittet av de to midterste.
+- [ ] Omtrent $16{,}1$
+  Det er gjennomsnittet, $\frac{129}{8}$. Medianen er verdien i midten.
+
+### flervalg-5
+- regel: typetall
+
+Sju personer bruker skostørrelse 38, 40, 39, 40, 42, 40 og 38. Hva er typetallet?
+
+- [x] 40
+  Riktig. Størrelse 40 forekommer tre ganger, oftere enn noen annen størrelse.
+- [ ] 3
+  3 er frekvensen, altså hvor mange ganger 40 forekommer. Typetallet er selve verdien.
+- [ ] 38
+  38 forekommer to ganger, men 40 forekommer tre ganger.
+- [ ] Omtrent $39{,}6$
+  Det er gjennomsnittet. Typetallet er den verdien som forekommer flest ganger.
+
+### flervalg-6
+- regel: typetall
+
+17 elever oppgir favorittfargen sin: 8 sier blå, 5 sier rød og 4 sier grønn. Hvilket sentralmål kan du bruke?
+
+- [x] Bare typetallet, som er blå
+  Riktig. Farger er kategorier. Du kan bare telle hvilken kategori som forekommer oftest.
+- [ ] Gjennomsnittet
+  Du kan ikke legge sammen farger. Gir du fargene tall, er tallene bare navnelapper.
+- [ ] Medianen
+  Farger har ingen naturlig rekkefølge, så du kan ikke sortere dem og finne den midterste.
+- [ ] Alle tre sentralmålene
+  Gjennomsnitt og median krever tall som kan regnes med eller sorteres. For kategorier fungerer bare typetallet.
+
+### flervalg-7
+- regel: variasjonsbredde
+
+Finn variasjonsbredden for tallene 12, 15, 9, 20, 11, 14 og 30.
+
+- [x] 21
+  Riktig. Den største verdien er 30 og den minste er 9, så $30 - 9 = 21$.
+- [ ] 18
+  Du har brukt den første og den siste verdien i den usorterte lista, $30 - 12$. Finn den største og den minste verdien.
+- [ ] 39
+  Du har lagt sammen den største og den minste verdien. Variasjonsbredden er differansen.
+- [ ] Fra 9 til 30
+  Variasjonsbredden er ett tall, differansen mellom største og minste verdi.
+
+### flervalg-8
+- regel: median, gjennomsnitt
+
+Fem boliger ble solgt for 3,1, 3,4, 3,6, 3,8 og 12 millioner kroner. Hvilket mål beskriver en typisk boligpris best?
+
+- [x] Medianen, 3,6 millioner kroner
+  Riktig. Medianen påvirkes ikke av den ene svært dyre boligen. Fire av fem boliger kostet under 4 millioner.
+- [ ] Gjennomsnittet, 5,18 millioner kroner
+  Gjennomsnittet trekkes opp av boligen til 12 millioner. Fire av fem boliger kostet mye mindre.
+- [ ] Variasjonsbredden, 8,9 millioner kroner
+  Variasjonsbredden er et spredningsmål. Den sier hvor langt prisene strekker seg, ikke hva som er typisk.
+- [ ] Typetallet
+  Alle prisene er ulike, så det finnes ikke noe typetall her.

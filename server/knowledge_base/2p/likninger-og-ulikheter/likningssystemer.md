@@ -133,6 +133,7 @@ Et likningssystem er to likninger med to ukjente som skal stemme samtidig. Løsn
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: addisjonsmetoden, grafisk-losning
 
 #### a)
 Løs likningssystemet ved regning.
@@ -146,6 +147,10 @@ $$5x = 15 \quad\Rightarrow\quad x = 3$$
 Satt inn i den første: $2 \cdot 3 + y = 7$, så $y = 1$.
 
 Løsningen er $x = 3$ og $y = 1$.
+
+##### Svar
+[x] tall: 3
+[y] tall: 1
 
 #### b)
 Løs likningssystemet grafisk.
@@ -165,6 +170,7 @@ Linjen $y = -2x + 7$ går gjennom $(0, 7)$ og $(3, 1)$. Linjen $y = 3x - 8$ går
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V25_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/2P_2025_V%C3%A5r_L%C3%98SNING
+- regel: innsettingsmetoden
 
 #### a)
 Emil har tre små og to store kasser. Til sammen veier de 41 kg. En stor kasse veier 8 kg mer enn en liten. Hvor mye veier en liten og en stor kasse?
@@ -176,6 +182,10 @@ La $x$ være vekten av en liten kasse. Da veier en stor kasse $x + 8$.
 $$3x + 2(x + 8) = 41 \quad\Rightarrow\quad 5x + 16 = 41 \quad\Rightarrow\quad x = 5$$
 En liten kasse veier 5 kg, og en stor kasse veier 13 kg. Prøve: $3 \cdot 5 + 2 \cdot 13 = 41$.
 
+##### Svar
+[liten kasse (kg)] tall: 5
+[stor kasse (kg)] tall: 13
+
 ### eksamen-4: Boller og kakao
 - eksamen: 2P vår 2024
 - dato: 2024-05-24
@@ -185,6 +195,7 @@ En liten kasse veier 5 kg, og en stor kasse veier 13 kg. Prøve: $3 \cdot 5 + 2 
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: innsettingsmetoden
 
 #### a)
 En klasse kjøpte 20 boller og 20 kopper kakao. Til sammen betalte de 700 kroner. En kopp kakao kostet 5 kroner mer enn en bolle. Hva kostet en bolle, og hva kostet en kopp kakao?
@@ -196,9 +207,14 @@ La $x$ være prisen for en bolle. Skriv prisen for kakao med $x$.
 $$20x + 20(x + 5) = 700 \quad\Rightarrow\quad 40x + 100 = 700 \quad\Rightarrow\quad x = 15$$
 En bolle kostet 15 kroner, og en kopp kakao kostet 20 kroner.
 
+##### Svar
+[bolle (kr)] tall: 15
+[kakao (kr)] tall: 20
+
 ## Øvingsoppgaver
 ### oving-3: Kinobilletter
 - nivå: middels
+- regel: addisjonsmetoden
 
 #### a)
 Tre voksenbilletter og to barnebilletter koster 620 kroner. To voksenbilletter og fire barnebilletter koster 600 kroner. Hva koster hver billett?
@@ -212,3 +228,92 @@ Den første likningen ganget med 2 gir $6v + 4b = 1240$. Vi trekker fra den andr
 $$4v = 640 \quad\Rightarrow\quad v = 160$$
 $$3 \cdot 160 + 2b = 620 \quad\Rightarrow\quad b = 70$$
 En voksenbillett koster 160 kroner, og en barnebillett koster 70 kroner.
+
+##### Svar
+[voksenbillett (kr)] tall: 160
+[barnebillett (kr)] tall: 70
+
+## Flervalg
+### flervalg-1
+- regel: innsettingsmetoden
+
+Løs likningssystemet $y = 2x + 1$ og $3x + y = 21$.
+
+- [x] $x = 4$ og $y = 9$
+  Riktig. $3x + (2x + 1) = 21$ gir $5x = 20$, så $x = 4$ og $y = 2 \cdot 4 + 1 = 9$.
+- [ ] $x = 4{,}4$ og $y = 9{,}8$
+  Du har lagt til 1 i stedet for å trekke fra, og fått $5x = 22$. Trekk 1 fra begge sider: $5x = 20$.
+- [ ] $x = 20$ og $y = 41$
+  Du har glemt å dele på 5. $5x = 20$ gir $x = 4$.
+- [ ] Bare $x = 4$
+  Løsningen er et tallpar. Sett $x = 4$ inn i $y = 2x + 1$ for å finne $y$ også.
+
+### flervalg-2
+- regel: innsettingsmetoden
+
+Løs likningssystemet $y = 7 - 2x$ og $3x - y = 8$.
+
+- [x] $x = 3$ og $y = 1$
+  Riktig. $3x - (7 - 2x) = 8$ gir $3x - 7 + 2x = 8$, så $5x = 15$ og $x = 3$. Da er $y = 7 - 6 = 1$.
+- [ ] $x = 15$ og $y = -23$
+  Du har glemt å snu fortegnet inne i parentesen. $-(7 - 2x)$ blir $-7 + 2x$, ikke $-7 - 2x$.
+- [ ] $x = 3$ og $y = 13$
+  $x$ er riktig, men du har regnet $y = 7 + 2 \cdot 3$. Riktig er $y = 7 - 2 \cdot 3 = 1$.
+- [ ] Bare $x = 3$
+  Løsningen er et tallpar. Sett $x = 3$ inn for å finne $y$ også.
+
+### flervalg-3
+- regel: addisjonsmetoden
+
+Løs likningssystemet $x + 2y = 11$ og $3x - 2y = 1$.
+
+- [x] $x = 3$ og $y = 4$
+  Riktig. Legg sammen likningene: $4x = 12$, så $x = 3$. Da gir $3 + 2y = 11$ at $y = 4$.
+- [ ] $x = 5$ og $y = 3$
+  Tallparet passer i den første likningen, men i den andre gir det $15 - 6 = 9$, ikke 1. Sett prøve i begge likningene.
+- [ ] $x = 3$ og $y = 8$
+  Du har glemt å dele på 2. $2y = 8$ gir $y = 4$.
+- [ ] $x = 12$ og $y = -0{,}5$
+  Du har glemt å dele på 4. $4x = 12$ gir $x = 3$.
+
+### flervalg-4
+- regel: addisjonsmetoden
+
+Tre voksenbilletter og to barnebilletter koster 620 kroner. To voksenbilletter og fire barnebilletter koster 600 kroner. Hva koster billettene?
+
+- [x] Voksen 160 kroner og barn 70 kroner
+  Riktig. Gang den første likningen med 2: $6v + 4b = 1240$. Trekk fra $2v + 4b = 600$: $4v = 640$, så $v = 160$ og $b = 70$.
+- [ ] Voksen 140 kroner og barn 100 kroner
+  Prisene passer i den første likningen, men to voksne og fire barn blir da 680 kroner. Sett prøve i begge likningene.
+- [ ] Voksen 5 kroner og barn 302,50 kroner
+  Du har ganget bare venstre side med 2 og fått $6v + 4b = 620$. Gang begge sidene: $6v + 4b = 1240$.
+- [ ] Voksen 70 kroner og barn 160 kroner
+  Du har byttet om prisene. Skriv ned hva hver bokstav står for før du regner.
+
+### flervalg-5
+- regel: grafisk-losning
+
+Du løser systemet $x + y = 6$ og $y - x = 2$ grafisk med linjene $y = -x + 6$ og $y = x + 2$. Hva er løsningen?
+
+- [x] $x = 2$ og $y = 4$
+  Riktig. Linjene skjærer hverandre i $(2, 4)$. Kontroll: $2 + 4 = 6$ og $4 - 2 = 2$.
+- [ ] $x = 4$ og $y = 2$
+  Du har byttet om koordinatene. Den første koordinaten er $x$. Kontroll: $2 - 4 = -2$, ikke 2.
+- [ ] $x = 0$ og $y = 6$
+  $(0, 6)$ er der den ene linjen skjærer $y$-aksen. Løsningen er der de to linjene skjærer hverandre.
+- [ ] Bare $x = 2$
+  Svaret skal ha både $x$ og $y$. Les av begge koordinatene til skjæringspunktet.
+
+### flervalg-6
+- regel: grafisk-losning
+
+Hvor mange løsninger har systemet $y = 2x + 1$ og $y = 2x - 3$?
+
+- [x] Ingen løsning
+  Riktig. Linjene har samme stigningstall, 2, men ulike konstantledd. De er parallelle og skjærer aldri hverandre.
+- [ ] Uendelig mange løsninger
+  Like stigningstall og like konstantledd gir samme linje. Her er konstantleddene ulike, så linjene er parallelle.
+- [ ] To løsninger, $(0, 1)$ og $(0, -3)$
+  Dette er punktene der linjene skjærer $y$-aksen. Løsningen er et punkt som ligger på begge linjene.
+- [ ] Én løsning, $x = -1$ og $y = -1$
+  Du har fått feil fortegn da du flyttet $2x$. $2x + 1 = 2x - 3$ gir $1 = -3$, som aldri stemmer.

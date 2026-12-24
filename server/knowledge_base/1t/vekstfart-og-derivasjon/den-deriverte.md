@@ -1,6 +1,8 @@
 ---
 tittel: Den deriverte og tangenter
 rekkefølge: 2
+video-potensregelen: https://www.youtube.com/watch?v=Kul1RHwK6pE
+video-tangenten-i-a-f-a: https://www.youtube.com/watch?v=3CSe9_cRIt8
 ---
 Den deriverte $f'(a)$ er den momentane vekstfarten i $x = a$. Vi finner den som grenseverdien av gjennomsnittlig vekstfart når intervallet krymper mot null, og den er stigningstallet til tangenten.
 
@@ -136,6 +138,7 @@ Den deriverte $f'(a)$ er den momentane vekstfarten i $x = a$. Vi finner den som 
 - pdf: https://matematikk.net/res/eksamen/1T/oppgave/LK20/1T_V24_LK20.pdf
 - side: 20
 - løsningsforslag: https://matematikk.net/side/1T_2024_v%C3%A5r_LK20_L%C3%98SNING
+- regel: tangenten-i-a-f-a
 
 #### a)
 Grafen til den deriverte $f'$ av en funksjon $f$ er en rett linje gjennom $(0, -1)$ og $(1, 1)$. Punktet $P(2, 3)$ ligger på grafen til $f$. Bestem likningen for tangenten til grafen til $f$ i $P$, og argumenter for at svaret er riktig.
@@ -148,9 +151,13 @@ Linjen har stigningstall $\frac{1 - (-1)}{1 - 0} = 2$ og konstantledd $-1$, så 
 $$y - 3 = 3(x - 2) \quad\Rightarrow\quad y = 3x - 3$$
 Tangenten går gjennom $P$ fordi $3 \cdot 2 - 3 = 3$, og den har samme stigningstall som grafen til $f$ i $P$.
 
+##### Svar
+uttrykk: 3x - 3
+
 ## Øvingsoppgaver
 ### oving-2: Derivasjon med definisjonen
 - nivå: middels
+- regel: definisjonen-av-den-deriverte
 
 #### a)
 Bruk definisjonen av den deriverte til å finne $f'(x)$ når $f(x) = x^2 - 3x$.
@@ -162,8 +169,12 @@ Regn ut $f(x + h) - f(x)$, forkort med $h$ og la $h$ gå mot 0.
 $$f(x + h) - f(x) = (x + h)^2 - 3(x + h) - x^2 + 3x = 2xh + h^2 - 3h$$
 $$f'(x) = \lim_{h \to 0} \frac{2xh + h^2 - 3h}{h} = \lim_{h \to 0} (2x + h - 3) = 2x - 3$$
 
+##### Svar
+uttrykk: 2x - 3
+
 ### oving-3: Likningen for en tangent
 - nivå: middels
+- regel: tangenten-i-a-f-a, potensregelen
 
 #### a)
 Finn likningen for tangenten til grafen til $f(x) = x^3 - 2x$ i punktet der $x = 1$.
@@ -174,3 +185,91 @@ Regn ut $f(1)$ og $f'(1)$.
 ##### Løsning
 $$f(1) = 1 - 2 = -1, \qquad f'(x) = 3x^2 - 2, \qquad f'(1) = 1$$
 $$y - (-1) = 1 \cdot (x - 1) \quad\Rightarrow\quad y = x - 2$$
+
+##### Svar
+uttrykk: x - 2
+
+## Flervalg
+### flervalg-1
+- regel: definisjonen-av-den-deriverte
+
+$f(x) = 3x^2$. Hva er $f(x + h) - f(x)$, forenklet?
+
+- [x] $6xh + 3h^2$
+  Riktig. $3(x + h)^2 - 3x^2 = 3x^2 + 6xh + 3h^2 - 3x^2 = 6xh + 3h^2$.
+- [ ] $3h^2$
+  Du har regnet $(x + h)^2 = x^2 + h^2$. Kvadratsetningen gir $(x + h)^2 = x^2 + 2xh + h^2$.
+- [ ] $6xh + h^2$
+  Du har ikke ganget 3 inn i alle leddene. $3(x^2 + 2xh + h^2) = 3x^2 + 6xh + 3h^2$.
+- [ ] $3x^2 + 6xh + 3h^2$
+  Det er bare $f(x + h)$. Trekk fra $f(x) = 3x^2$, så forsvinner leddet uten $h$.
+
+### flervalg-2
+- regel: definisjonen-av-den-deriverte
+
+Hva er $\lim_{h \to 0} \frac{2xh + h^2 + 5h}{h}$?
+
+- [x] $2x + 5$
+  Riktig. Forkort med $h$ først: $\frac{2xh + h^2 + 5h}{h} = 2x + h + 5$. Når $h$ går mot 0, får du $2x + 5$.
+- [ ] Grenseverdien finnes ikke, fordi vi får $\frac{0}{0}$.
+  Du har satt $h = 0$ før du forkortet. Forkort med $h$ først, så forsvinner problemet.
+- [ ] $2x + h + 5$
+  Du har forkortet riktig, men ikke latt $h$ gå mot 0. Leddet $h$ forsvinner i grenseverdien.
+- [ ] $2x$
+  Du har mistet leddet $\frac{5h}{h} = 5$. Alle tre leddene i telleren skal deles på $h$.
+
+### flervalg-3
+- regel: potensregelen
+
+Hva er den deriverte av $f(x) = x^5$?
+
+- [x] $f'(x) = 5x^4$
+  Riktig. Flytt eksponenten ned foran, og trekk 1 fra den: $(x^5)' = 5x^{5 - 1} = 5x^4$.
+- [ ] $f'(x) = x^4$
+  Du har trukket 1 fra eksponenten, men glemt å flytte 5 ned foran.
+- [ ] $f'(x) = 5x^5$
+  Du har flyttet 5 ned foran, men glemt å trekke 1 fra eksponenten.
+- [ ] $f'(x) = 5x^6$
+  Du har lagt til 1 i eksponenten. Ved derivasjon trekker du 1 fra: $5x^4$.
+
+### flervalg-4
+- regel: konstant-og-sum, potensregelen
+
+Hva er den deriverte av $f(x) = 2x^3 - 4x^2 + x - 9$?
+
+- [x] $f'(x) = 6x^2 - 8x + 1$
+  Riktig. Deriver ledd for ledd: $2 \cdot 3x^2 - 4 \cdot 2x + 1 - 0 = 6x^2 - 8x + 1$.
+- [ ] $f'(x) = 6x^2 - 8x - 8$
+  Du har latt konstantleddet $-9$ bli stående. Den deriverte av en konstant er 0.
+- [ ] $f'(x) = 6x^2 - 8x$
+  Du har derivert $x$ til 0. Men $x = x^1$, så $(x)' = 1 \cdot x^0 = 1$.
+- [ ] $f'(x) = 6x^3 - 8x^2 + 1$
+  Du har ganget med eksponenten, men glemt å trekke 1 fra den. $(2x^3)' = 6x^2$.
+
+### flervalg-5
+- regel: konstant-og-sum, potensregelen
+
+Hva er den deriverte av $f(x) = x^2 \cdot x^4$?
+
+- [x] $f'(x) = 6x^5$
+  Riktig. Skriv om først: $x^2 \cdot x^4 = x^6$, så $f'(x) = 6x^5$.
+- [ ] $f'(x) = 8x^4$
+  Du har derivert faktor for faktor: $2x \cdot 4x^3$. Det går bare for summer, ikke for produkter. Skriv om til $x^6$ først.
+- [ ] $f'(x) = 8x^7$
+  Du har ganget eksponentene: $x^2 \cdot x^4 = x^8$. Ved ganging legger du dem sammen: $x^{2 + 4} = x^6$.
+- [ ] $f'(x) = 2x + 4x^3$
+  Du har derivert produktet som om det var en sum. $x^2 \cdot x^4 = x^6$, og $(x^6)' = 6x^5$.
+
+### flervalg-6
+- regel: tangenten-i-a-f-a
+
+Hva er likningen for tangenten til grafen til $f(x) = x^2 + 1$ i punktet der $x = 2$?
+
+- [x] $y = 4x - 3$
+  Riktig. $f(2) = 5$, $f'(x) = 2x$ og $f'(2) = 4$. Det gir $y - 5 = 4(x - 2)$, altså $y = 4x - 3$.
+- [ ] $y = 2x^2 - 4x + 5$
+  Du har satt inn uttrykket $f'(x) = 2x$ i stedet for tallet $f'(2) = 4$: $y - 5 = 2x(x - 2)$. En tangent er en rett linje.
+- [ ] $y = 5x - 6$
+  Du har byttet om $f(2)$ og $f'(2)$. Punktet er $(2, f(2)) = (2, 5)$, og stigningstallet er $f'(2) = 4$.
+- [ ] $y = 4x + 5$
+  Du har brukt $f(2) = 5$ som konstantledd. Linjen skal gå gjennom $(2, 5)$, og $4 \cdot 2 + 5 = 13 \neq 5$. Bruk $y - 5 = 4(x - 2)$.

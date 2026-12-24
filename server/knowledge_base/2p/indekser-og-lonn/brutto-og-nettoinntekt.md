@@ -116,6 +116,7 @@ Bruttolønn er lønnen før trekk. Nettolønn er det som kommer inn på kontoen 
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V24_LK20.pdf
 - side: 25
 - løsningsforslag: https://matematikk.net/side/2P_2024_V%C3%A5r_L%C3%98SNING
+- regel: nettolonn, trekk-i-prosent-av-brutto
 
 #### a)
 Martin har en bruttolønn på 48 000 kroner per måned. Han betaler 1,5 % av bruttolønnen i fagforeningskontingent og 2 % til pensjonssparing, og han har et skattetrekk på 30 % av bruttolønnen.
@@ -142,6 +143,7 @@ Martin har $31\,920 - 29\,000 = 2\,920$ kroner igjen hver måned. Han har råd, 
 ## Øvingsoppgaver
 ### oving-4: Fra brutto til netto
 - nivå: lett
+- regel: nettolonn, trekk-i-prosent-av-brutto
 
 #### a)
 Nora tjener 40 000 kroner brutto per måned. Hun har 28 % skattetrekk og betaler 2 % til pensjon. Hvor mye får hun utbetalt?
@@ -153,8 +155,12 @@ Regn ut hvert trekk av bruttolønnen og trekk dem fra.
 $$40\,000 - 40\,000 \cdot 0{,}28 - 40\,000 \cdot 0{,}02 = 40\,000 - 11\,200 - 800 = 28\,000$$
 Nora får utbetalt 28 000 kroner.
 
+##### Svar
+tall: 28000
+
 ### oving-5: Feriepenger
 - nivå: middels
+- regel: feriepenger
 
 #### a)
 Feriepengegrunnlaget til Petter var 520 000 kroner i fjor. Hvor mye får han i feriepenger med satsen 10,2 %?
@@ -165,3 +171,105 @@ Feriepengene er en prosent av grunnlaget.
 ##### Løsning
 $$520\,000 \cdot 0{,}102 = 53\,040$$
 Petter får 53 040 kroner i feriepenger.
+
+##### Svar
+tall: 53040
+
+## Flervalg
+### flervalg-1
+- regel: nettolonn
+
+Emil har 30 000 kroner i bruttolønn per måned. Han har 8 000 kroner i skattetrekk, 600 kroner i pensjonstrekk og 400 kroner i fagforeningskontingent. Hva er nettolønnen?
+
+- [x] 21 000 kroner
+  Riktig. $30\,000 - 8000 - 600 - 400 = 21\,000$.
+- [ ] 22 000 kroner
+  Du har bare trukket fra skatten. Pensjon og fagforening skal også trekkes fra.
+- [ ] 21 400 kroner
+  Du har glemt fagforeningskontingenten. Skriv opp alle trekkene før du regner.
+- [ ] 39 000 kroner
+  Du har lagt trekkene til bruttolønnen. Trekk skal trekkes fra.
+
+### flervalg-2
+- regel: trekk-i-prosent-av-brutto
+
+Lise har 36 000 kroner brutto per måned og 25 % skattetrekk. Hvor stort er skattetrekket?
+
+- [x] 9 000 kroner
+  Riktig. $36\,000 \cdot \frac{25}{100} = 36\,000 \cdot 0{,}25 = 9000$.
+- [ ] 900 kroner
+  Du har brukt $0{,}025$, som er 2,5 %. 25 % er $0{,}25$.
+- [ ] 27 000 kroner
+  27 000 kroner er det som er igjen etter skatt. Spørsmålet spør etter selve trekket.
+- [ ] 45 000 kroner
+  Du har ganget med $1{,}25$. Trekket er 25 % av bruttolønnen, altså $36\,000 \cdot 0{,}25$.
+
+### flervalg-3
+- regel: trekk-i-prosent-av-brutto
+
+Amir har 40 000 kroner brutto per måned og betaler 1,5 % av bruttolønnen i fagforeningskontingent. Hvor mye betaler han?
+
+- [x] 600 kroner
+  Riktig. $40\,000 \cdot \frac{1{,}5}{100} = 40\,000 \cdot 0{,}015 = 600$.
+- [ ] 6 000 kroner
+  Du har brukt $0{,}15$, som er 15 %. 1,5 % er $\frac{1{,}5}{100} = 0{,}015$.
+- [ ] 60 kroner
+  Du har brukt $0{,}0015$, som er 0,15 %. Del 1,5 på 100, ikke på 1000.
+- [ ] 39 400 kroner
+  39 400 kroner er det som er igjen etter trekket. Spørsmålet spør etter selve kontingenten.
+
+### flervalg-4
+- regel: nettolonn, trekk-i-prosent-av-brutto
+
+Hanna har 50 000 kroner brutto per måned. Hun har 30 % skattetrekk og 2 % pensjonstrekk, begge av bruttolønnen. Hva er nettolønnen?
+
+- [x] 34 000 kroner
+  Riktig. $50\,000 - 50\,000 \cdot 0{,}30 - 50\,000 \cdot 0{,}02 = 50\,000 - 15\,000 - 1000 = 34\,000$.
+- [ ] 34 300 kroner
+  Du har regnet pensjonstrekket av beløpet etter skatt, $35\,000 \cdot 0{,}02 = 700$. Begge trekkene skal regnes av bruttolønnen.
+- [ ] 35 000 kroner
+  Du har glemt pensjonstrekket på $50\,000 \cdot 0{,}02 = 1000$ kroner.
+- [ ] 16 000 kroner
+  16 000 kroner er summen av trekkene. Nettolønnen er det som er igjen.
+
+### flervalg-5
+- regel: feriepenger
+
+Feriepengegrunnlaget til Jonas var 400 000 kroner i fjor. Hvor mye får han i feriepenger med satsen 10,2 %?
+
+- [x] 40 800 kroner
+  Riktig. $0{,}102 \cdot 400\,000 = 40\,800$.
+- [ ] 4 080 000 kroner
+  Du har ganget med 10,2 i stedet for $0{,}102$. Gjør prosenten om til desimaltall først.
+- [ ] 4 080 kroner
+  Du har brukt $0{,}0102$, som er 1,02 %. 10,2 % er $\frac{10{,}2}{100} = 0{,}102$.
+- [ ] 48 000 kroner
+  Du har brukt satsen 12 %, som gjelder ved fem ukers ferie. Den vanlige satsen er 10,2 %.
+
+### flervalg-6
+- regel: feriepenger
+
+Sara tjente 350 000 kroner i fjor og tjener 380 000 kroner i år. Hvor mye får hun i feriepenger i år med satsen 10,2 %?
+
+- [x] 35 700 kroner
+  Riktig. Feriepengene regnes av fjorårets grunnlag: $0{,}102 \cdot 350\,000 = 35\,700$.
+- [ ] 38 760 kroner
+  Du har brukt årets lønn. Feriepengene som utbetales i år, regnes av det hun tjente i fjor.
+- [ ] 74 460 kroner
+  Du har regnet feriepenger av begge årene. Bare fjorårets grunnlag teller.
+- [ ] 3 570 000 kroner
+  Du har ganget med 10,2 i stedet for $0{,}102$.
+
+### flervalg-7
+- regel: nettolonn
+
+Mia har 42 000 kroner brutto og 29 500 kroner netto per måned. Utgiftene hennes er 31 000 kroner per måned. Hvordan går budsjettet hennes?
+
+- [x] Hun får et underskudd på 1 500 kroner per måned.
+  Riktig. Utgiftene sammenlignes med nettolønnen: $29\,500 - 31\,000 = -1500$.
+- [ ] Hun får et overskudd på 11 000 kroner per måned.
+  Du har trukket utgiftene fra bruttolønnen. Det er bare nettolønnen hun har til utgifter.
+- [ ] Hun får et overskudd på 12 500 kroner per måned.
+  12 500 kroner er forskjellen mellom brutto og netto, altså trekkene. Sammenlign utgiftene med nettolønnen.
+- [ ] Hun går i balanse.
+  Nettolønnen er 1 500 kroner lavere enn utgiftene, så budsjettet går ikke i balanse.

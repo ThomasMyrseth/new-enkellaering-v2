@@ -109,6 +109,7 @@ Et tall på standardform skrives som et tall mellom 1 og 10 ganget med en tierpo
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v24-LK20.pdf
 - side: 14
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: gange-tall-pa-standardform, standardform
 
 #### a)
 I en by bor det omtrent 300 000 mennesker. Hver person bruker i gjennomsnitt 180 liter vann per døgn. Omtrent hvor mange liter vann blir dette på én måned med 30 døgn? Skriv svaret på standardform.
@@ -120,6 +121,9 @@ Skriv hvert tall på standardform, og gang sammen tallene og tierpotensene hver 
 $$3 \cdot 10^5 \cdot 1{,}8 \cdot 10^2 \cdot 3 \cdot 10^1 = (3 \cdot 1{,}8 \cdot 3) \cdot 10^{8} = 16{,}2 \cdot 10^8 = 1{,}62 \cdot 10^9$$
 Det blir omtrent $1{,}6 \cdot 10^9$ liter.
 
+##### Svar
+tall: 1620000000 ± 30000000
+
 ### eksamen-3: Et tårn av papirark
 - eksamen: 2P-Y vår 2025
 - dato: 2025-05-19
@@ -129,6 +133,7 @@ Det blir omtrent $1{,}6 \cdot 10^9$ liter.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v25-LK20.pdf
 - side: 23
 - løsningsforslag: https://matematikk.net/side/2PY_2025_v%C3%A5r_L%C3%98SNING
+- regel: dele-tall-pa-standardform
 
 #### a)
 Mount Everest er 8849 m høyt. Et papirark er 0,1 mm tykt. Omtrent hvor mange ark må du stable for at stabelen skal bli like høy som fjellet? Skriv svaret på standardform.
@@ -141,6 +146,9 @@ $8849\text{ m} = 8\,849\,000\text{ mm} = 8{,}849 \cdot 10^6\text{ mm}$.
 $$\frac{8{,}849 \cdot 10^6}{1 \cdot 10^{-1}} = 8{,}849 \cdot 10^7$$
 Du trenger omtrent $8{,}8 \cdot 10^7$ ark.
 
+##### Svar
+tall: 88490000 ± 500000
+
 ### eksamen-4: Regn ut uten kalkulator
 - eksamen: 2P-Y vår 2026
 - dato: 2026-05-21
@@ -150,6 +158,7 @@ Du trenger omtrent $8{,}8 \cdot 10^7$ ark.
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v26-LK20.pdf
 - side: 4
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: gange-tall-pa-standardform
 
 #### a)
 Regn ut $$4\,000\,000 \cdot 0{,}000\,015$$
@@ -160,9 +169,13 @@ Skriv begge tallene på standardform.
 ##### Løsning
 $$4 \cdot 10^6 \cdot 1{,}5 \cdot 10^{-5} = 6 \cdot 10^1 = 60$$
 
+##### Svar
+tall: 60
+
 ## Øvingsoppgaver
 ### oving-4: Gang to tall på standardform
 - nivå: lett
+- regel: gange-tall-pa-standardform, standardform
 
 #### a)
 Regn ut $\left(3 \cdot 10^4\right) \cdot \left(5 \cdot 10^{-7}\right)$, og skriv svaret på standardform.
@@ -172,3 +185,119 @@ Gang $3 \cdot 5$ og legg sammen eksponentene. Juster hvis faktoren blir 10 eller
 
 ##### Løsning
 $$15 \cdot 10^{-3} = 1{,}5 \cdot 10^{-2}$$
+
+##### Svar
+tall: 0,015
+
+## Flervalg
+### flervalg-1
+- regel: standardform
+
+Hvordan skrives $62\,000$ på standardform?
+
+- [x] $6{,}2 \cdot 10^4$
+  Riktig. Kommaet flyttes 4 plasser mot venstre: $6{,}2 \cdot 10\,000 = 62\,000$.
+- [ ] $6{,}2 \cdot 10^3$
+  Du har telt nullene. Tell plassene kommaet flyttes: fra $62\,000$ til $6{,}2$ er 4 plasser.
+- [ ] $62 \cdot 10^3$
+  Verdien er riktig, men 62 er større enn 10. På standardform må faktoren være fra 1 til under 10.
+- [ ] $6{,}2 \cdot 10^{-4}$
+  Negativ eksponent gir et tall mellom 0 og 1. $62\,000$ er et stort tall, så eksponenten er positiv.
+
+### flervalg-2
+- regel: standardform
+
+Hvordan skrives $0{,}0035$ på standardform?
+
+- [x] $3{,}5 \cdot 10^{-3}$
+  Riktig. Kommaet flyttes 3 plasser mot høyre, så eksponenten er $-3$.
+- [ ] $3{,}5 \cdot 10^{3}$
+  $3{,}5 \cdot 10^3 = 3500$. Tallet er mindre enn 1, så eksponenten må være negativ.
+- [ ] $3{,}5 \cdot 10^{-2}$
+  Du har telt nullene etter kommaet. Kommaet må flyttes 3 plasser for å stå etter 3-tallet.
+- [ ] $35 \cdot 10^{-4}$
+  Verdien er riktig, men 35 er større enn 10. På standardform må faktoren være fra 1 til under 10.
+
+### flervalg-3
+- regel: standardform
+
+Hvilket av tallene er skrevet på standardform?
+
+- [x] $5{,}5 \cdot 10^6$
+  Riktig. Faktoren $5{,}5$ ligger fra 1 til under 10, og eksponenten er et helt tall.
+- [ ] $55 \cdot 10^5$
+  Verdien er den samme, men 55 er større enn 10. Faktoren må være fra 1 til under 10.
+- [ ] $0{,}55 \cdot 10^7$
+  Verdien er den samme, men $0{,}55$ er mindre enn 1. Faktoren må være fra 1 til under 10.
+- [ ] $10 \cdot 10^5$
+  Faktoren må være mindre enn 10. Riktig skrivemåte er $1 \cdot 10^6$.
+
+### flervalg-4
+- regel: gange-tall-pa-standardform
+
+Hva er $\left(2 \cdot 10^3\right) \cdot \left(4 \cdot 10^5\right)$?
+
+- [x] $8 \cdot 10^8$
+  Riktig. Gang faktorene og legg sammen eksponentene: $(2 \cdot 4) \cdot 10^{3 + 5} = 8 \cdot 10^8$.
+- [ ] $8 \cdot 10^{15}$
+  Du har ganget eksponentene. Ved ganging av tierpotenser legger du dem sammen: $3 + 5 = 8$.
+- [ ] $6 \cdot 10^8$
+  Du har lagt sammen faktorene. Faktorene skal ganges: $2 \cdot 4 = 8$.
+- [ ] $8 \cdot 10^{-2}$
+  Du har trukket fra eksponentene. Det gjør du ved deling. Ved ganging legger du sammen: $3 + 5$.
+
+### flervalg-5
+- regel: gange-tall-pa-standardform, standardform
+
+Hva er $\left(6 \cdot 10^5\right) \cdot \left(4 \cdot 10^2\right)$ på standardform?
+
+- [x] $2{,}4 \cdot 10^8$
+  Riktig. $24 \cdot 10^7$, og $24 = 2{,}4 \cdot 10$, så svaret blir $2{,}4 \cdot 10^8$.
+- [ ] $2{,}4 \cdot 10^6$
+  Du har justert feil vei. Når faktoren blir mindre ($24 \to 2{,}4$), må eksponenten bli større: $10^7 \to 10^8$.
+- [ ] $2{,}4 \cdot 10^7$
+  Du har flyttet kommaet i faktoren, men glemt å øke eksponenten. $24 \cdot 10^7 = 2{,}4 \cdot 10^8$.
+- [ ] $1 \cdot 10^8$
+  Du har lagt sammen faktorene, $6 + 4 = 10$. Faktorene skal ganges: $6 \cdot 4 = 24$.
+
+### flervalg-6
+- regel: dele-tall-pa-standardform
+
+Hva er $\frac{8 \cdot 10^9}{2 \cdot 10^3}$?
+
+- [x] $4 \cdot 10^6$
+  Riktig. Del faktorene og trekk fra eksponentene: $\frac{8}{2} \cdot 10^{9 - 3} = 4 \cdot 10^6$.
+- [ ] $4 \cdot 10^3$
+  Du har delt eksponentene, $9 : 3$. Ved deling av tierpotenser trekker du fra: $9 - 3 = 6$.
+- [ ] $4 \cdot 10^{12}$
+  Du har lagt sammen eksponentene. Det gjør du ved ganging. Ved deling trekker du fra: $9 - 3$.
+- [ ] $6 \cdot 10^6$
+  Du har trukket fra faktorene, $8 - 2$. Faktorene skal deles: $\frac{8}{2} = 4$.
+
+### flervalg-7
+- regel: dele-tall-pa-standardform
+
+Hva er $\frac{6 \cdot 10^3}{2 \cdot 10^{-2}}$?
+
+- [x] $3 \cdot 10^5$
+  Riktig. $\frac{6}{2} \cdot 10^{3 - (-2)} = 3 \cdot 10^5$. Å trekke fra et negativt tall er det samme som å legge til.
+- [ ] $3 \cdot 10^1$
+  Du har regnet $3 - 2$. Eksponenten i nevneren er $-2$, så det blir $3 - (-2) = 5$.
+- [ ] $3 \cdot 10^{-5}$
+  Du har trukket fra i feil rekkefølge. Det er telleren minus nevneren: $3 - (-2) = 5$.
+- [ ] $12 \cdot 10^1$
+  Du har ganget faktorene og lagt sammen eksponentene. Ved deling deler du faktorene og trekker fra eksponentene.
+
+### flervalg-8
+- regel: gange-tall-pa-standardform, standardform
+
+En by har $20\,000$ innbyggere. Hver bruker 150 liter vann per døgn. Hvor mye vann bruker byen per døgn?
+
+- [x] $3 \cdot 10^6$ liter
+  Riktig. $\left(2 \cdot 10^4\right) \cdot \left(1{,}5 \cdot 10^2\right) = 3 \cdot 10^6$, altså $3\,000\,000$ liter.
+- [ ] $3 \cdot 10^8$ liter
+  Du har ganget eksponentene, $4 \cdot 2$. Ved ganging legger du dem sammen: $4 + 2 = 6$.
+- [ ] $3{,}5 \cdot 10^6$ liter
+  Du har lagt sammen faktorene, $2 + 1{,}5$. Faktorene skal ganges: $2 \cdot 1{,}5 = 3$.
+- [ ] $3 \cdot 10^5$ liter
+  Du har skrevet $20\,000$ som $2 \cdot 10^3$ ved å telle nullene feil. Kommaet flyttes 4 plasser, så det er $2 \cdot 10^4$.

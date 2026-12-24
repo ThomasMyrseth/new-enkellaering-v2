@@ -130,6 +130,7 @@ Et plan er bestemt av et punkt og en normalvektor. En kuleflate er alle punkter 
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V26_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/R2_2026_v%C3%A5r_L%C3%98SNING
+- regel: likning-for-plan, kuleflate, tangentplan
 
 #### a)
 Et plan $\alpha$ er gitt ved $2x + y - 2z = 1$. Punktene $A(1, 1, 1)$, $B(0, 3, 1)$ og $C(1, 3, 2)$ ligger i planet. Avgjør om $D(3, 1, 2)$ ligger i $\alpha$.
@@ -174,6 +175,11 @@ Innsatt i planet:
 $$2(2 + 2t) + t - 2(-3 - 2t) = 1 \quad\Rightarrow\quad 9t + 10 = 1 \quad\Rightarrow\quad t = -1$$
 $$P = (0, -1, -1)$$
 
+##### Svar
+[x-koordinaten til P] tall: 0
+[y-koordinaten til P] tall: -1
+[z-koordinaten til P] tall: -1
+
 #### e)
 Bestem konstanten $k$.
 
@@ -184,6 +190,9 @@ $P$ ligger på kuleflaten.
 $$0 + 1 + 1 - 0 + 6 \cdot (-1) + k = 0 \quad\Rightarrow\quad k = 4$$
 Kontroll: $r^2 = 13 - 4 = 9$, og $|SP| = |[-2, -1, 2]| = 3$.
 
+##### Svar
+tall: 4
+
 ### eksamen-4: Avstand fra kuleflate til plan
 - eksamen: R2 vår 2024
 - dato: 2024-05-27
@@ -193,6 +202,7 @@ Kontroll: $r^2 = 13 - 4 = 9$, og $|SP| = |[-2, -1, 2]| = 3$.
 - pdf: https://matematikk.net/res/eksamen/R2/LK20/R2_V24_LK20.pdf
 - side: 13
 - løsningsforslag: https://matematikk.net/side/R2_2024_v%C3%A5r_L%C3%98SNING
+- regel: kuleflate, avstand-fra-punkt-til-plan
 
 #### a)
 Punktene $A(2, 1, 0)$ og $B(0, 3, 4)$ er endepunktene til en diameter i en kuleflate. Planet $\gamma$ er gitt ved $2x - y + 2z = 18$. Finn den minste avstanden fra kuleflaten til planet.
@@ -204,6 +214,9 @@ Finn sentrum og radius. Trekk radien fra avstanden mellom sentrum og planet.
 $$S = \left(\frac{2 + 0}{2}, \frac{1 + 3}{2}, \frac{0 + 4}{2}\right) = (1, 2, 2) \qquad r = \frac{1}{2}|[-2, 2, 4]| = \frac{\sqrt{24}}{2} = \sqrt{6}$$
 $$\text{avstand}(S, \gamma) = \frac{|2 - 2 + 4 - 18|}{\sqrt{4 + 1 + 4}} = \frac{14}{3}$$
 $$\frac{14}{3} - \sqrt{6} \approx 2{,}22$$
+
+##### Svar
+uttrykk: 14/3 - sqrt(6)
 
 #### b)
 Et plan $\alpha$ er parallelt med $\gamma$ og har samme avstand til kuleflaten, men ligger på den andre siden av kulen. Bestem en likning for $\alpha$.
@@ -219,6 +232,7 @@ $$\alpha: \; 2x - y + 2z = -10$$
 ## Øvingsoppgaver
 ### oving-3: Plan gjennom tre punkter
 - nivå: middels
+- regel: likning-for-plan
 
 #### a)
 Finn en likning for planet gjennom $A(1, 0, 0)$, $B(0, 2, 0)$ og $C(0, 0, 3)$.
@@ -232,6 +246,7 @@ $$6(x - 1) + 3y + 2z = 0 \quad\Rightarrow\quad 6x + 3y + 2z = 6$$
 
 ### oving-4: Skjæring mellom linje og plan
 - nivå: vanskelig
+- regel: likning-for-plan, avstand-fra-punkt-til-plan
 
 #### a)
 Finn skjæringspunktet mellom linja $\ell: (x, y, z) = (1 + t,\; 2 - t,\; 3 + 2t)$ og planet $6x + 3y + 2z = 6$, og finn avstanden fra origo til planet.
@@ -243,3 +258,122 @@ Sett parameterframstillingen inn i likningen for planet.
 $$6(1 + t) + 3(2 - t) + 2(3 + 2t) = 6 \quad\Rightarrow\quad 18 + 7t = 6 \quad\Rightarrow\quad t = -\frac{12}{7}$$
 $$\left(1 - \frac{12}{7},\; 2 + \frac{12}{7},\; 3 - \frac{24}{7}\right) = \left(-\frac{5}{7}, \frac{26}{7}, -\frac{3}{7}\right)$$
 $$\text{avstand}(O, \text{planet}) = \frac{|0 - 6|}{\sqrt{36 + 9 + 4}} = \frac{6}{7}$$
+
+##### Svar
+[x] uttrykk: -5/7
+[y] uttrykk: 26/7
+[z] uttrykk: -3/7
+[avstand fra origo] uttrykk: 6/7
+
+## Flervalg
+### flervalg-1
+- regel: likning-for-plan
+
+Hva er likningen for planet gjennom $(2, -1, 3)$ med normalvektor $[1, 4, -2]$?
+
+- [x] $x + 4y - 2z + 8 = 0$
+  Riktig. $(x - 2) + 4(y + 1) - 2(z - 3) = x - 2 + 4y + 4 - 2z + 6 = x + 4y - 2z + 8$.
+- [ ] $x + 4y - 2z = 0$
+  Fortegnsfeil: $y_0 = -1$ gir $y - (-1) = y + 1$, ikke $y - 1$. Kontroller med punktet: $2 - 4 - 6 = -8 \neq 0$.
+- [ ] $2x - y + 3z + 8 = 0$
+  Du har byttet om punktet og normalvektoren. Koeffisientene foran $x$, $y$ og $z$ skal være normalvektoren $[1, 4, -2]$.
+- [ ] $x + 4y - 2z - 8 = 0$
+  Konstanten har feil fortegn. Sett inn punktet: $2 - 4 - 6 - 8 \neq 0$, så punktet ligger ikke i dette planet.
+
+### flervalg-2
+- regel: likning-for-plan
+
+Hvilken vektor er en normalvektor til planet $3x - z = 5$?
+
+- [x] $[3, 0, -1]$
+  Riktig. Koeffisientene foran $x$, $y$ og $z$ er $3$, $0$ og $-1$.
+- [ ] $[3, -1, 0]$
+  Du har hoppet over $y$. Planet har ikke noe $y$-ledd, så $b = 0$, og $-1$ hører til $z$.
+- [ ] $[3, -1, 5]$
+  Konstanten på høyre side er ikke en del av normalvektoren. Bare koeffisientene foran $x$, $y$ og $z$ teller.
+- [ ] $[3, 0, 1]$
+  Du har mistet minustegnet foran $z$.
+
+### flervalg-3
+- regel: avstand-fra-punkt-til-plan
+
+Finn avstanden fra $(1, 2, -1)$ til planet $2x + y - 2z = 1$.
+
+- [x] $\frac{5}{3}$
+  Riktig. Med $2x + y - 2z - 1 = 0$ blir avstanden $\frac{|2 + 2 + 2 - 1|}{\sqrt{4 + 1 + 4}} = \frac{5}{3}$.
+- [ ] $\frac{7}{3}$
+  Du har brukt $d = 1$. Planet må stå på formen $2x + y - 2z - 1 = 0$, så $d = -1$.
+- [ ] $5$
+  Du har glemt å dele på lengden av normalvektoren, $\sqrt{4 + 1 + 4} = 3$.
+- [ ] $\frac{5}{9}$
+  Du har delt på $a^2 + b^2 + c^2 = 9$. Nevneren er kvadratroten, $\sqrt{9} = 3$.
+
+### flervalg-4
+- regel: avstand-fra-punkt-til-plan
+
+Finn avstanden fra origo til planet $x + 2y + 2z = 6$.
+
+- [x] $2$
+  Riktig. $\frac{|0 + 0 + 0 - 6|}{\sqrt{1 + 4 + 4}} = \frac{6}{3} = 2$.
+- [ ] $6$
+  Du har glemt å dele på lengden av normalvektoren, $\sqrt{1 + 4 + 4} = 3$.
+- [ ] $\frac{2}{3}$
+  Du har delt på $1 + 4 + 4 = 9$. Nevneren er $\sqrt{a^2 + b^2 + c^2} = 3$.
+- [ ] $\frac{6}{\sqrt{5}}$
+  Du har glemt $z$-koeffisienten i nevneren. Normalvektoren er $[1, 2, 2]$, med lengde 3.
+
+### flervalg-5
+- regel: kuleflate
+
+Hva er sentrum og radius til kuleflaten $(x - 2)^2 + (y + 1)^2 + z^2 = 16$?
+
+- [x] Sentrum $(2, -1, 0)$ og radius $4$
+  Riktig. $(y + 1)^2 = (y - (-1))^2$ gir $y_0 = -1$, og $r^2 = 16$ gir $r = 4$.
+- [ ] Sentrum $(-2, 1, 0)$ og radius $4$
+  Fortegnsfeil i sentrum. $(x - 2)^2$ betyr $x_0 = 2$, og $(y + 1)^2$ betyr $y_0 = -1$.
+- [ ] Sentrum $(2, -1, 0)$ og radius $16$
+  Høyre side er $r^2$. Radien er $\sqrt{16} = 4$.
+- [ ] Sentrum $(-2, 1, 0)$ og radius $16$
+  Både sentrum og radius er feil. $(x - 2)^2$ gir $x_0 = 2$, og høyre side er $r^2$, så $r = 4$.
+
+### flervalg-6
+- regel: kuleflate
+
+Kuleflaten er $x^2 + y^2 + z^2 - 2x + 4z - 4 = 0$. Finn sentrum og radius.
+
+- [x] Sentrum $(1, 0, -2)$ og radius $3$
+  Riktig. $(x - 1)^2 - 1 + y^2 + (z + 2)^2 - 4 - 4 = 0$ gir $(x - 1)^2 + y^2 + (z + 2)^2 = 9$.
+- [ ] Sentrum $(-1, 0, 2)$ og radius $3$
+  Fortegnsfeil. $-2x$ gir $(x - 1)^2$, så $x_0 = 1$, og $+4z$ gir $(z + 2)^2$, så $z_0 = -2$.
+- [ ] Sentrum $(1, 0, -2)$ og radius $2$
+  Du har glemt å legge til kvadratene $1$ og $4$ på høyre side. Da blir $r^2 = 4 + 1 + 4 = 9$.
+- [ ] Sentrum $(1, 0, -2)$ og radius $9$
+  $9$ er $r^2$. Radien er $\sqrt{9} = 3$.
+
+### flervalg-7
+- regel: tangentplan
+
+En kule har sentrum i origo og radius $2$. For hvilke $d$ tangerer planet $x + 2y + 2z = d$ kulen?
+
+- [x] $d = 6$ eller $d = -6$
+  Riktig. Avstanden fra origo er $\frac{|d|}{3}$. Den skal være lik $r = 2$, så $|d| = 6$.
+- [ ] $d = 2$ eller $d = -2$
+  Du har glemt å dele på lengden av normalvektoren, $\sqrt{1 + 4 + 4} = 3$.
+- [ ] $d = 12$ eller $d = -12$
+  Du har satt avstanden lik $r^2 = 4$. Avstanden skal være lik radien $r = 2$.
+- [ ] Bare $d = 6$
+  $|d| = 6$ har to løsninger. Det finnes ett tangentplan på hver side av kulen.
+
+### flervalg-8
+- regel: tangentplan, avstand-fra-punkt-til-plan
+
+En kule har sentrum $(1, 0, 2)$ og radius $3$. Hvordan ligger planet $2x - y + 2z = 0$ i forhold til kulen?
+
+- [x] Planet skjærer kulen i en sirkel.
+  Riktig. Avstanden fra sentrum er $\frac{|2 - 0 + 4|}{\sqrt{4 + 1 + 4}} = \frac{6}{3} = 2$, og $2 < 3$.
+- [ ] Planet har ingen felles punkter med kulen.
+  Du har glemt å dele på lengden av normalvektoren. Telleren er 6, men avstanden er $\frac{6}{3} = 2$, som er mindre enn radien.
+- [ ] Planet tangerer kulen.
+  Planet tangerer bare når avstanden er nøyaktig lik $r = 3$. Her er avstanden 2.
+- [ ] Planet går gjennom sentrum.
+  Da måtte telleren vært 0. Sentrum gir $2 \cdot 1 - 0 + 2 \cdot 2 = 6$.

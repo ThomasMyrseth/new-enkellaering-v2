@@ -122,6 +122,7 @@ To figurer er kongruente når de har samme form og samme størrelse, slik at den
 ## Øvingsoppgaver
 ### oving-5: Formlik eller kongruent?
 - nivå: middels
+- regel: kongruente-figurer, side-side-side
 
 #### a)
 Trekant 1 har sidene 3 cm, 4 cm og 5 cm. Trekant 2 har sidene 6 cm, 8 cm og 10 cm. Er trekantene formlike, kongruente eller ingen av delene?
@@ -144,6 +145,7 @@ Sortert er sidene 3 cm, 4 cm og 5 cm, akkurat som i trekant 1. Etter regelen sid
 
 ### oving-6: Største areal med fast omkrets
 - nivå: vanskelig
+- regel: kongruente-figurer
 
 #### a)
 Et rektangel skal ha omkrets 24 cm. Finn arealet når lengden er 2 cm, 4 cm, 6 cm og 8 cm. Hvilken lengde ser ut til å gi størst areal?
@@ -163,6 +165,10 @@ Bredden er $12 - l$.
 
 Lengde 6 cm gir størst areal, 36 cm². Da er rektangelet et kvadrat.
 
+##### Svar
+[lengde (cm)] tall: 6
+[areal (cm²)] tall: 36
+
 #### b)
 Kall lengden $x$. Vis at arealet kan skrives som $A = 36 - (x - 6)^2$, og forklar hvorfor kvadratet gir størst areal.
 
@@ -173,3 +179,88 @@ Skriv arealet som $x(12 - x)$. Regn ut $(x - 6)^2 = (x - 6)(x - 6)$ ved å gange
 $$A = x(12 - x) = 12x - x^2$$
 $$36 - (x - 6)^2 = 36 - (x^2 - 12x + 36) = 12x - x^2$$
 Uttrykkene er like. Leddet $(x - 6)^2$ er aldri negativt, så arealet er størst når $(x - 6)^2 = 0$, altså når $x = 6$. Da er $A = 36$ cm², og rektangelet er et kvadrat.
+
+## Flervalg
+### flervalg-1
+- regel: kongruente-figurer
+
+Et rektangel er 2 cm ganger 8 cm. Et kvadrat har sider på 4 cm. Hvilken påstand stemmer?
+
+- [x] De har samme areal, men er ikke kongruente.
+  Riktig. Begge har arealet 16 cm², men formen er ulik. Kongruente figurer har like store sider og vinkler.
+- [ ] De er kongruente, fordi de har samme areal.
+  Samme areal er ikke nok. Kongruente figurer passer nøyaktig oppå hverandre, og et smalt rektangel passer ikke oppå et kvadrat.
+- [ ] De er formlike, fordi de har samme areal.
+  Formlike figurer har like vinkler og samme forhold mellom sidene. $\frac{8}{2} = 4$, men $\frac{4}{4} = 1$, så de er ikke formlike.
+- [ ] De er kongruente, fordi de har samme omkrets.
+  Omkretsene er ulike: rektangelet har 20 cm og kvadratet 16 cm. Og selv lik omkrets hadde ikke vært nok.
+
+### flervalg-2
+- regel: kongruente-figurer
+
+To trekanter er formlike med forholdet $k$ mellom sidene. For hvilken verdi av $k$ er de også kongruente?
+
+- [x] $k = 1$
+  Riktig. Med $k = 1$ er alle samsvarende sider like lange, og trekantene passer oppå hverandre.
+- [ ] $k = 2$
+  Da er den ene trekanten dobbelt så stor. De har samme form, men ikke samme størrelse.
+- [ ] $k = 0{,}5$
+  Da er den ene trekanten halvparten så stor. De er formlike, men ikke kongruente.
+- [ ] $k = 0$
+  Med $k = 0$ blir alle sidene 0, og da er det ingen trekant.
+
+### flervalg-3
+- regel: side-side-side
+
+Trekant $ABC$ har sidene 5 cm, 7 cm og 9 cm. Hvilken trekant er kongruent med $ABC$?
+
+- [x] En trekant med sidene 9 cm, 5 cm og 7 cm
+  Riktig. Sortert er sidene 5, 7 og 9 cm, de samme som i $ABC$. Etter side-side-side er trekantene kongruente.
+- [ ] En trekant med sidene 5 cm, 7 cm og 8 cm
+  To like sider er ikke nok. Den tredje siden er 8 cm, ikke 9 cm.
+- [ ] En trekant med sidene 10 cm, 14 cm og 18 cm
+  Alle sidene er doblet. Trekantene er formlike med $k = 2$, men ikke kongruente.
+- [ ] En trekant med sidene 6 cm, 7 cm og 8 cm
+  Omkretsen er den samme, 21 cm, men sidene er ulike. Alle tre sidene må være like lange.
+
+### flervalg-4
+- regel: side-vinkel-side
+
+I trekant $ABC$ er $AB = 6$ cm, $AC = 4$ cm og $\angle A = 50^\circ$. Hvilke opplysninger om trekant $DEF$ gjør at den er kongruent med $ABC$?
+
+- [x] $DE = 6$ cm, $DF = 4$ cm og $\angle D = 50^\circ$
+  Riktig. Vinkelen $D$ ligger mellom sidene $DE$ og $DF$, akkurat som $A$ ligger mellom $AB$ og $AC$.
+- [ ] $DE = 6$ cm, $DF = 4$ cm og $\angle F = 50^\circ$
+  Vinkelen $F$ ligger ikke mellom de to sidene. Da blir det en annen trekant, der den tredje siden er mye lengre.
+- [ ] $DE = 6$ cm og $DF = 4$ cm
+  To sider er ikke nok. Vinkelen mellom dem kan være hva som helst, og da blir den tredje siden ulik.
+- [ ] $DE = 12$ cm, $DF = 8$ cm og $\angle D = 50^\circ$
+  Sidene er doblet. Trekantene er formlike med $k = 2$, men ikke kongruente.
+
+### flervalg-5
+- regel: vinkel-side-vinkel
+
+I trekant $ABC$ er $\angle B = 60^\circ$, $BC = 5$ cm og $\angle C = 50^\circ$. Hvilke opplysninger om trekant $DEF$ gjør at den er kongruent med $ABC$?
+
+- [x] $\angle E = 60^\circ$, $EF = 5$ cm og $\angle F = 50^\circ$
+  Riktig. Siden $EF$ ligger mellom de to like vinklene, akkurat som $BC$ ligger mellom $B$ og $C$.
+- [ ] $\angle E = 60^\circ$, $DE = 5$ cm og $\angle F = 50^\circ$
+  Siden $DE$ ligger ikke mellom vinklene $E$ og $F$. Den svarer ikke til $BC$, så trekantene blir ulike.
+- [ ] $\angle D = 70^\circ$, $\angle E = 60^\circ$ og $\angle F = 50^\circ$
+  Like vinkler gir bare formlike trekanter. Minst én samsvarende side må også være like lang.
+- [ ] $\angle E = 60^\circ$, $EF = 10$ cm og $\angle F = 50^\circ$
+  Siden er dobbelt så lang. Trekantene er formlike med $k = 2$, men ikke kongruente.
+
+### flervalg-6
+- regel: kongruente-figurer
+
+Trekant 2 er et speilbilde av trekant 1. Er trekantene kongruente?
+
+- [x] Ja, fordi alle samsvarende sider og vinkler er like store.
+  Riktig. Du kan snu arket og legge trekantene nøyaktig oppå hverandre.
+- [ ] Nei, fordi de vender motsatt vei.
+  Det spiller ingen rolle hvilken vei figuren vender. Du kan snu den, og da passer den oppå.
+- [ ] Nei, de er formlike, men ikke kongruente.
+  Et speilbilde har like lange sider, så $k = 1$. Da er trekantene kongruente.
+- [ ] Bare hvis trekanten er likebeint.
+  Alle speilbilder er kongruente med originalen, uansett form. Sidene og vinklene endrer seg ikke.

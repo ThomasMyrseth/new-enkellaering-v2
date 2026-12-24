@@ -87,6 +87,7 @@ Kjenner du én side og én vinkel, eller to sider, kan du finne resten av den re
 ## Øvingsoppgaver
 ### oving-3: Vinkel på en rampe
 - nivå: middels
+- regel: finn-en-vinkel
 
 #### a)
 En rampe er 4,5 m lang og går 0,5 m opp. Hvor stor vinkel danner rampen med bakken?
@@ -97,8 +98,12 @@ Rampen er hypotenusen, og høyden er motstående katet. Bruk $\sin^{-1}$.
 ##### Løsning
 $$v = \sin^{-1}\left(\frac{0{,}5}{4{,}5}\right) \approx 6{,}4^\circ$$
 
+##### Svar
+tall: 6,4 ± 0,05
+
 ### oving-4: Takhøyde og sperrelengde
 - nivå: middels
+- regel: finn-hypotenusen
 
 #### a)
 Et saltak har takvinkel $35^\circ$. Den vannrette avstanden fra veggen til mønet er 4 m. Hvor høyt er mønet over veggen, og hvor lang er sperren?
@@ -109,3 +114,92 @@ Høyden er motstående katet, og den vannrette avstanden er hosliggende katet. S
 ##### Løsning
 $$h = 4 \cdot \tan 35^\circ \approx 2{,}80 \text{ m}$$
 $$\text{sperre} = \frac{4}{\cos 35^\circ} \approx 4{,}88 \text{ m}$$
+
+##### Svar
+[høyde (m)] tall: 2,80 ± 0,01
+[sperre (m)] tall: 4,88 ± 0,01
+
+## Flervalg
+### flervalg-1
+- regel: finn-en-side
+
+En takspærre er 4,2 m lang og har takvinkel $30^\circ$. Hvor høyt over veggen er mønet?
+
+- [x] 2,1 m
+  Riktig. Høyden ligger rett overfor takvinkelen: $4{,}2 \cdot \sin 30^\circ = 4{,}2 \cdot 0{,}5 = 2{,}1$ m.
+- [ ] 3,64 m
+  Du har byttet om sinus og cosinus. $4{,}2 \cdot \cos 30^\circ$ er den vannrette lengden, ikke høyden.
+- [ ] 8,4 m
+  Du har delt på $\sin 30^\circ$. Sperren er hypotenusen, så høyden er $4{,}2 \cdot \sin 30^\circ$.
+- [ ] 2,42 m
+  Du har brukt tangens. Sperren er hypotenusen, så du bruker sinus.
+
+### flervalg-2
+- regel: finn-en-side
+
+En stige på 4 m danner $75^\circ$ med bakken. Hvor langt fra veggen står foten av stigen, omtrent?
+
+- [x] 1,04 m
+  Riktig. Avstanden langs bakken er hosliggende katet: $4 \cdot \cos 75^\circ \approx 1{,}04$ m.
+- [ ] 3,86 m
+  Du har brukt sinus. Det gir høyden opp på veggen. Avstanden langs bakken ligger inntil vinkelen.
+- [ ] 14,93 m
+  Du har brukt tangens. Stigen er hypotenusen, så du bruker cosinus.
+- [ ] 15,45 m
+  Du har delt på $\cos 75^\circ$. Avstanden er en katet, så den må være kortere enn stigen.
+
+### flervalg-3
+- regel: finn-hypotenusen
+
+En rampe skal dekke 2,5 m langs bakken og ha vinkelen $10^\circ$. Hvor lang må rampen være, omtrent?
+
+- [x] 2,54 m
+  Riktig. $c = \frac{2{,}5}{\cos 10^\circ} \approx 2{,}54$ m.
+- [ ] 2,46 m
+  Du har ganget i stedet for å dele. Da blir hypotenusen kortere enn kateten, og det er umulig.
+- [ ] 14,40 m
+  Du har delt på $\sin 10^\circ$. 2,5 m ligger langs bakken, inntil vinkelen, så du bruker cosinus.
+- [ ] 0,44 m
+  Det er høyden på rampen, $2{,}5 \cdot \tan 10^\circ$. Rampen selv er hypotenusen: $\frac{2{,}5}{\cos 10^\circ}$.
+
+### flervalg-4
+- regel: finn-en-vinkel
+
+Et tak stiger 2 m over en vannrett lengde på 5 m. Hvor stor er takvinkelen, omtrent?
+
+- [x] $21{,}8^\circ$
+  Riktig. Du kjenner begge katetene, så bruk tangens: $v = \tan^{-1}\left(\frac{2}{5}\right) \approx 21{,}8^\circ$.
+- [ ] $23{,}6^\circ$
+  Du har brukt $\sin^{-1}$. Den vannrette lengden er en katet, ikke hypotenusen. Bruk $\tan^{-1}$.
+- [ ] $0{,}4^\circ$
+  0,4 er forholdet $\frac{2}{5}$, ikke vinkelen. Bruk $\tan^{-1}$ for å gå fra forholdet til vinkelen.
+- [ ] $66{,}4^\circ$
+  Du har brukt $\cos^{-1}$. Med to kateter bruker du $\tan^{-1}$.
+
+### flervalg-5
+- regel: finn-en-vinkel
+
+En rampe er 6 m lang og går 0,6 m opp. Hvor stor vinkel danner den med bakken, omtrent?
+
+- [x] $5{,}7^\circ$
+  Riktig. Rampen er hypotenusen, og høyden er motstående katet: $v = \sin^{-1}\left(\frac{0{,}6}{6}\right) \approx 5{,}7^\circ$.
+- [ ] $84{,}3^\circ$
+  Du har brukt $\cos^{-1}$. Høyden ligger rett overfor vinkelen ved bakken, så du bruker $\sin^{-1}$.
+- [ ] $0{,}1^\circ$
+  0,1 er forholdet $\frac{0{,}6}{6}$, ikke vinkelen. Bruk $\sin^{-1}$ på forholdet.
+- [ ] 0,0017
+  Du har trykket sin i stedet for $\sin^{-1}$. Da får du et lite desimaltall, ikke en vinkel.
+
+### flervalg-6
+- regel: vinkelsum-i-en-trekant
+
+En rampe danner $8{,}5^\circ$ med bakken. Hvor stor er vinkelen øverst ved rampen, mellom rampen og den loddrette siden?
+
+- [x] $81{,}5^\circ$
+  Riktig. $180^\circ - 90^\circ - 8{,}5^\circ = 81{,}5^\circ$.
+- [ ] $171{,}5^\circ$
+  Du har glemt den rette vinkelen. Trekanten har en vinkel på $90^\circ$, så du trekker fra den også.
+- [ ] $98{,}5^\circ$
+  Du har lagt sammen $90^\circ$ og $8{,}5^\circ$. Den tredje vinkelen er det som mangler opp til $180^\circ$.
+- [ ] $90^\circ$
+  En trekant kan bare ha én rett vinkel. De to spisse vinklene er $90^\circ$ til sammen.

@@ -99,6 +99,7 @@ Hvilket tilbud som lønner seg, avhenger ofte av hvordan du bruker det: hvor man
 - pdf: https://matematikk.net/res/eksamen/2PY/LK20/2py-v26-LK20.pdf
 - side: 9
 - løsningsforslag: https://matematikk.net/side/Eksamensoppgaver
+- regel: fast-del-og-variabel-del, billigst-i-et-omrade
 
 #### a)
 Et treningssenter tilbyr tre medlemskap:
@@ -117,6 +118,11 @@ Månedsavgiften er den faste delen, og prisen per time ganges med $x$.
 ##### Løsning
 $$B(x) = 60x + 200 \qquad S(x) = 30x + 400 \qquad P(x) = 900$$
 
+##### Svar
+[B(x)] uttrykk: 60x + 200
+[S(x)] uttrykk: 30x + 400
+[P(x)] uttrykk: 900
+
 #### b)
 Hvor mange timer må et medlem trene per måned for at standard medlemskap skal lønne seg?
 
@@ -131,6 +137,7 @@ Standard lønner seg når medlemmet trener fra 7 til 16 timer per måned. Kontro
 ## Øvingsoppgaver
 ### oving-1: Medlemskort på kino
 - nivå: lett
+- regel: lonner-seg-fra
 
 #### a)
 Et medlemskort på kino koster 249 kroner per år og gir 30 kroner rabatt på hver billett. Hvor mange ganger må du gå på kino i løpet av et år for at kortet skal lønne seg?
@@ -142,8 +149,12 @@ Hvor mange rabatter på 30 kroner trengs for å dekke 249 kroner?
 $$\frac{249}{30} = 8{,}3$$
 Etter 8 kinobesøk har du spart 240 kroner, som er mindre enn 249. Kortet lønner seg hvis du går 9 ganger eller mer.
 
+##### Svar
+tall: 9
+
 ### oving-2: Elbil eller bensinbil?
 - nivå: vanskelig
+- regel: lonner-seg-fra, fast-del-og-variabel-del
 
 #### a)
 En elbil koster 250 000 kroner, og energien koster 0,25 kroner per km. En bensinbil koster 200 000 kroner, og drivstoffet koster 1,20 kroner per km. Etter hvor mange kilometer har elbilen blitt billigst totalt? Hvor mange år tar det med 10 000 km og med 20 000 km per år? Hvilke premisser bygger svaret på?
@@ -156,3 +167,102 @@ $$0{,}25x + 250\,000 = 1{,}20x + 200\,000 \quad\Rightarrow\quad 0{,}95x = 50\,00
 Elbilen er billigst totalt etter omtrent 52 600 km. Det tar omtrent 5,3 år med 10 000 km per år og 2,6 år med 20 000 km per år.
 
 Svaret bygger på at prisene per kilometer er faste, og at det ikke er andre forskjeller i kostnadene. Service, forsikring, bompenger og bruktverdi er ikke med. Endrer strømprisen eller bensinprisen seg, flytter grensen seg.
+
+## Flervalg
+### flervalg-1
+- regel: fast-del-og-variabel-del
+
+En bildelingstjeneste koster 100 kroner i måneden pluss 3 kroner per kilometer. Hvilket uttrykk gir kostnaden for $x$ km i en måned?
+
+- [x] $K(x) = 3x + 100$
+  Riktig. Månedsavgiften 100 er den faste delen, og 3 kroner per km er prisen per enhet.
+- [ ] $K(x) = 100x + 3$
+  Du har byttet om den faste delen og prisen per enhet. Det du betaler uansett, 100 kroner, er $b$.
+- [ ] $K(x) = 103x$
+  Du har lagt sammen månedsavgiften og kilometerprisen. Månedsavgiften betales én gang, ikke per km.
+- [ ] $K(x) = 3x$
+  Du har glemt den faste delen. Månedsavgiften på 100 kroner kommer i tillegg.
+
+### flervalg-2
+- regel: fast-del-og-variabel-del
+
+Kostnaden er $K(x) = 3x + 100$ kroner for $x$ km. Hva koster en måned der du kjører 200 km?
+
+- [x] 700 kroner
+  Riktig. $K(200) = 3 \cdot 200 + 100 = 600 + 100 = 700$.
+- [ ] 20 003 kroner
+  Du har byttet om tallene og regnet $100 \cdot 200 + 3$. Det er kilometerprisen, 3, som ganges med 200.
+- [ ] 20 600 kroner
+  Du har ganget med 103. Månedsavgiften betales bare én gang: $3 \cdot 200 + 100$.
+- [ ] 600 kroner
+  Du har glemt den faste delen. Legg til månedsavgiften: $600 + 100$.
+
+### flervalg-3
+- regel: lonner-seg-fra
+
+Abonnement A koster $2x + 100$ kroner og abonnement B koster $x + 250$ kroner for $x$ minutter. Ved hvor mange minutter koster de like mye?
+
+- [x] 150 minutter
+  Riktig. $2x + 100 = x + 250$ gir $x = 250 - 100 = 150$.
+- [ ] 350 minutter
+  Du har lagt sammen de faste delene. Når du flytter 100 over til den andre siden, skifter det fortegn: $250 - 100$.
+- [ ] 50 minutter
+  Du har lagt sammen prisene per minutt, $2 + 1 = 3$. Når du samler $x$ på én side, får du $2x - x = x$.
+- [ ] $-150$ minutter
+  Du har trukket fra i feil rekkefølge, $100 - 250$. Et negativt antall minutter er ikke rimelig.
+
+### flervalg-4
+- regel: lonner-seg-fra
+
+Abonnement A koster $2x + 100$ kroner og abonnement B koster $x + 250$ kroner for $x$ minutter. De koster like mye ved 150 minutter. Når lønner B seg?
+
+- [x] Når du ringer mer enn 150 minutter
+  Riktig. B har lavest pris per minutt, så B blir billigst etter krysset. Sjekk: ved 200 minutter koster A 500 og B 450.
+- [ ] Når du ringer mindre enn 150 minutter
+  Det er motsatt. Ved 100 minutter koster A 300 og B 350, så A er billigst der.
+- [ ] Når du ringer mer enn 250 minutter
+  250 er den faste delen til B. Grensen er der kostnadene er like, ved 150 minutter.
+- [ ] Alltid, fordi B har lavest pris per minutt
+  B har høyest fast del, så A er billigst når du ringer lite. B lønner seg først etter 150 minutter.
+
+### flervalg-5
+- regel: billigst-i-et-omrade
+
+Tre tilbud koster $K_1(x) = 50x$, $K_2(x) = 25x + 100$ og $K_3(x) = 400$ kroner for $x$ timer. Når er tilbud 2 billigst?
+
+- [x] Når $4 < x < 12$
+  Riktig. $25x + 100 < 50x$ gir $x > 4$, og $25x + 100 < 400$ gir $x < 12$. Begge må gjelde.
+- [ ] Når $x > 4$
+  Du har løst bare den ene ulikheten. Over 12 timer er tilbud 3 billigere, så løs $K_2(x) < K_3(x)$ også.
+- [ ] Når $x < 12$
+  Du har løst bare den ene ulikheten. Under 4 timer er tilbud 1 billigere, så løs $K_2(x) < K_1(x)$ også.
+- [ ] Når $4 < x < 8$
+  $K_1$ og $K_3$ krysser ved $x = 8$, men der er $K_2$ billigere enn begge. Grensen mot tilbud 3 er ved $x = 12$.
+
+### flervalg-6
+- regel: lonner-seg-fra
+
+Et kinokort koster 199 kroner per år og gir 25 kroner rabatt på hver billett. Hvor mange ganger må du minst gå på kino for at kortet skal lønne seg?
+
+- [x] 8 ganger
+  Riktig. $\frac{199}{25} \approx 7{,}96$. Med 8 besøk sparer du $8 \cdot 25 = 200$ kroner, som er mer enn 199.
+- [ ] 7 ganger
+  Du har rundet ned. Med 7 besøk sparer du bare $7 \cdot 25 = 175$ kroner, som er mindre enn 199.
+- [ ] 174 ganger
+  Du har trukket fra $199 - 25$. Du må finne hvor mange rabatter på 25 kroner som dekker 199 kroner: $\frac{199}{25}$.
+- [ ] 4975 ganger
+  Du har ganget $199 \cdot 25$. Del prisen på kortet på rabatten per billett: $\frac{199}{25}$.
+
+### flervalg-7
+- regel: billigst-i-et-omrade
+
+Et tilbud er billigst når $x < 8{,}7$, der $x$ er antall hele timer. Hva er det største antall timer der tilbudet er billigst?
+
+- [x] 8 timer
+  Riktig. 8 er det største hele tallet som er mindre enn 8,7.
+- [ ] 9 timer
+  Du har rundet av til nærmeste hele tall. Men $9 > 8{,}7$, så ulikheten stemmer ikke for 9.
+- [ ] 8,7 timer
+  Ulikheten er streng, og $x$ er hele timer. Det største hele tallet under 8,7 er 8.
+- [ ] 7 timer
+  7 timer stemmer, men 8 timer stemmer også, fordi $8 < 8{,}7$. Det største antallet er 8.

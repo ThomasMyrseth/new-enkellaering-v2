@@ -71,6 +71,7 @@ Den andrederiverte forteller hvordan grafen krummer. Et vendepunkt er der krumni
 ## Øvingsoppgaver
 ### oving-2: Full drøfting av et tredjegradspolynom
 - nivå: middels
+- regel: vendepunkt
 
 #### a)
 Finn topp-, bunn- og vendepunktet til $f(x) = x^3 - 6x^2 + 9x + 1$.
@@ -84,8 +85,17 @@ $f'$ skifter fra $+$ til $-$ i $x = 1$ og fra $-$ til $+$ i $x = 3$. $f''$ skift
 $$f(1) = 5 \qquad f(3) = 1 \qquad f(2) = 3$$
 Toppunkt $(1, 5)$, bunnpunkt $(3, 1)$ og vendepunkt $(2, 3)$.
 
+##### Svar
+[toppunkt x] tall: 1
+[toppunkt y] tall: 5
+[bunnpunkt x] tall: 3
+[bunnpunkt y] tall: 1
+[vendepunkt x] tall: 2
+[vendepunkt y] tall: 3
+
 ### oving-3: Vendetangent
 - nivå: vanskelig
+- regel: vendepunkt, vendetangent
 
 #### a)
 Finn vendepunktet og likningen for vendetangenten til $f(x) = x e^{-x}$.
@@ -98,3 +108,93 @@ $$f''(x) = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$$
 $f''$ skifter fortegn i $x = 2$, så vendepunktet er $\left(2, 2e^{-2}\right)$.
 $$f'(2) = -e^{-2}$$
 $$y = -e^{-2}(x - 2) + 2e^{-2} = -e^{-2}x + 4e^{-2}$$
+
+##### Svar
+[vendepunkt x] tall: 2
+[vendepunkt y] uttrykk: 2e^(-2)
+[vendetangent y =] uttrykk: -e^(-2)x + 4e^(-2)
+
+## Flervalg
+### flervalg-1
+- regel: krumning
+
+Hvor har grafen til $f(x) = x^3 - 3x^2$ hul side opp?
+
+- [x] For $x > 1$
+  Riktig. $f''(x) = 6x - 6$, som er positiv for $x > 1$.
+- [ ] For $x < 1$
+  Der er $f''(x) < 0$, og grafen har hul side ned. Du har byttet om fortegnene.
+- [ ] For $x < 0$ og for $x > 2$
+  Der er $f'(x) > 0$, så der vokser $f$. Krumning avgjøres av $f''$, ikke $f'$.
+- [ ] For $x > 3$
+  Der er $f(x) > 0$, altså over $x$-aksen. Krumning avgjøres av fortegnet til $f''(x)$.
+
+### flervalg-2
+- regel: krumning
+
+Hva gjelder for grafen til $f(x) = e^{-x}$?
+
+- [x] Den avtar overalt og har hul side opp overalt.
+  Riktig. $f'(x) = -e^{-x} < 0$, så $f$ avtar. $f''(x) = e^{-x} > 0$, så grafen har hul side opp.
+- [ ] Den avtar overalt og har hul side ned overalt.
+  Du har blandet krumning med vekst. At $f$ avtar, sier ingenting om krumningen. $f''(x) = e^{-x} > 0$ gir hul side opp.
+- [ ] Den vokser overalt og har hul side opp overalt.
+  $f'(x) = -e^{-x}$ er negativ for alle $x$. Husk den indre deriverte $-1$.
+- [ ] Den vokser overalt og har hul side ned overalt.
+  Både fortegnet til $f'$ og til $f''$ er feil. $f'(x) = -e^{-x} < 0$ og $f''(x) = e^{-x} > 0$.
+
+### flervalg-3
+- regel: vendepunkt
+
+Finn vendepunktet til $f(x) = x^3 - 6x^2 + 4$.
+
+- [x] $(2, -12)$
+  Riktig. $f''(x) = 6x - 12$ skifter fortegn i $x = 2$, og $f(2) = 8 - 24 + 4 = -12$.
+- [ ] $(2, 0)$
+  Du har satt $x = 2$ inn i $f''$. Den er alltid 0 i et vendepunkt. $y$-koordinaten er $f(2) = -12$.
+- [ ] $(4, -28)$
+  Det er bunnpunktet, der $f'(x) = 0$. Vendepunktet finner du der $f''$ skifter fortegn.
+- [ ] $(0, 4)$
+  Det er toppunktet, der $f'(x) = 0$. Vendepunktet finner du der $f''$ skifter fortegn.
+
+### flervalg-4
+- regel: vendepunkt
+
+I hvilke $x$-verdier har $f(x) = x^4 - 4x^3$ vendepunkter?
+
+- [x] $x = 0$ og $x = 2$
+  Riktig. $f''(x) = 12x^2 - 24x = 12x(x - 2)$ skifter fortegn i både $x = 0$ og $x = 2$.
+- [ ] $x = 0$ og $x = 3$
+  Det er nullpunktene til $f'(x) = 4x^2(x - 3)$. Vendepunkter finner du fra $f''$.
+- [ ] Bare $x = 2$
+  $f''$ skifter også fortegn i $x = 0$, fra $+$ til $-$. Der har grafen et terrassepunkt, som er et vendepunkt med vannrett tangent.
+- [ ] $x = 1$
+  Du har løst $f'''(x) = 0$. Det gir toppunktet til $f''$, ikke vendepunktene til $f$.
+
+### flervalg-5
+- regel: vendetangent
+
+$f(x) = x^3 - 3x^2 + 1$ har vendepunkt i $x = 1$. Finn vendetangenten.
+
+- [x] $y = -3x + 2$
+  Riktig. $f(1) = -1$ og $f'(1) = 3 - 6 = -3$. $y = -3(x - 1) - 1 = -3x + 2$.
+- [ ] $y = -1$
+  Du har brukt $f''(1) = 0$ som stigningstall. Stigningstallet til tangenten er $f'(1) = -3$.
+- [ ] $y = -3x - 1$
+  Du har glemt $(x - a)$ og skrevet $f'(1) \cdot x + f(1)$. Riktig er $-3(x - 1) - 1$.
+- [ ] $y = 3x - 4$
+  Fortegnsfeil i $f'(1)$. $f'(x) = 3x^2 - 6x$ gir $f'(1) = 3 - 6 = -3$.
+
+### flervalg-6
+- regel: vendepunkt
+
+En vekstmodell $N(t)$ har vendepunkt i $(10, 500)$ og vokser hele tiden. Hva betyr vendepunktet?
+
+- [x] Veksten er størst når $t = 10$.
+  Riktig. I et vendepunkt har $N'$ et ekstremalpunkt. Her vokser $N$ raskest ved $t = 10$.
+- [ ] $N$ er størst når $t = 10$.
+  Du har blandet vendepunkt med toppunkt. $N$ vokser hele tiden, så $N$ er ikke størst ved $t = 10$.
+- [ ] Veksten er 0 når $t = 10$.
+  Veksten er 0 i et toppunkt eller bunnpunkt for $N$. I vendepunktet er det $N''$ som er 0.
+- [ ] $N''$ er størst når $t = 10$.
+  I vendepunktet er $N''(10) = 0$. Det er $N'$, vekstfarten, som er størst der.

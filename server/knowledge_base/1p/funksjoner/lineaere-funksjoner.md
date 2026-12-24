@@ -1,6 +1,7 @@
 ---
 tittel: Lineære funksjoner
 rekkefølge: 1
+video-lineaer-funksjon: https://www.youtube.com/watch?v=KBEURyPlYCQ
 ---
 En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller hvor mye funksjonsverdien endrer seg når $x$ øker med 1, og konstantleddet er verdien når $x = 0$.
 
@@ -114,6 +115,7 @@ En lineær funksjon har en graf som er en rett linje. Stigningstallet forteller 
 - pdf: https://matematikk.net/res/eksamen/1P/eks/LK20/1P_V26_LK20.pdf
 - side: 15
 - løsningsforslag: https://matematikk.net/side/1P_2026_V%C3%A5r_LK20_L%C3%98SNING
+- regel: stigningstall-gjennom-to-punkter, konstantledd, lineaer-funksjon
 
 #### a)
 Et kanoutleie tar en fast avgift og i tillegg en pris per time. Kari leide en kano i 3 timer og betalte 450 kroner. Per leide en kano i 7 timer og betalte 850 kroner.
@@ -128,6 +130,10 @@ $$\text{pris per time} = \frac{850 - 450}{7 - 3} = \frac{400}{4} = 100$$
 $$\text{fast avgift} = 450 - 3 \cdot 100 = 150$$
 Den faste avgiften er 150 kroner, og prisen per time er 100 kroner.
 
+##### Svar
+[fast avgift] tall: 150
+[pris per time] tall: 100
+
 #### b)
 Sett opp en lineær modell for den totale prisen $K(x)$ når kanoen leies i $x$ timer.
 
@@ -136,6 +142,9 @@ Stigningstallet er prisen per time, og konstantleddet er den faste avgiften.
 
 ##### Løsning
 $$K(x) = 100x + 150$$
+
+##### Svar
+uttrykk: 100x + 150
 
 #### c)
 Lise betalte 1150 kroner. Hvor mange timer leide hun kanoen?
@@ -147,6 +156,9 @@ Løs likningen $K(x) = 1150$.
 $$100x + 150 = 1150 \quad\Rightarrow\quad 100x = 1000 \quad\Rightarrow\quad x = 10$$
 Lise leide kanoen i 10 timer.
 
+##### Svar
+tall: 10
+
 ### eksamen-2: Fotlengde og skostørrelse
 - eksamen: 1P høst 2024
 - dato: 2024-11-20
@@ -156,6 +168,7 @@ Lise leide kanoen i 10 timer.
 - pdf: https://www.matematikk.net/res/eksamen/1P/eks/LK20/1P_H24_LK20.pdf
 - side: 17
 - løsningsforslag: https://matematikk.net/side/1P_2024_h%C3%B8st_LK20_L%C3%98SNING
+- regel: stigningstall-gjennom-to-punkter, lineaer-funksjon
 
 #### a)
 Det er en lineær sammenheng mellom fotlengden $x$ cm og europeisk skostørrelse $y$. En fot på 22 cm har størrelse 35, og en fot på 28 cm har størrelse 44.
@@ -170,6 +183,9 @@ $$a = \frac{44 - 35}{28 - 22} = \frac{9}{6} = 1{,}5$$
 $$35 = 1{,}5 \cdot 22 + b = 33 + b \quad\Rightarrow\quad b = 2$$
 $$y = 1{,}5x + 2$$
 
+##### Svar
+uttrykk: 1,5x + 2
+
 #### b)
 Hvor lang fot har en person som bruker størrelse 41?
 
@@ -180,9 +196,13 @@ Sett $y = 41$ og løs for $x$.
 $$1{,}5x + 2 = 41 \quad\Rightarrow\quad 1{,}5x = 39 \quad\Rightarrow\quad x = 26$$
 Foten er 26 cm lang.
 
+##### Svar
+tall: 26
+
 ## Øvingsoppgaver
 ### oving-1: Funksjonsverdi og nullpunkt
 - nivå: lett
+- regel: lineaer-funksjon, nullpunkt
 
 #### a)
 Funksjonen $f$ er gitt ved $f(x) = -2x + 5$. Finn $f(3)$ og nullpunktet til $f$.
@@ -193,3 +213,92 @@ Sett inn $x = 3$. For nullpunktet løser du $f(x) = 0$.
 ##### Løsning
 $$f(3) = -2 \cdot 3 + 5 = -1$$
 $$-2x + 5 = 0 \quad\Rightarrow\quad x = \frac{5}{2} = 2{,}5$$
+
+##### Svar
+[f(3)] tall: -1
+[nullpunkt] tall: 2,5
+
+## Flervalg
+### flervalg-1
+- regel: lineaer-funksjon
+
+En tank inneholder 300 liter vann. Den tappes med 15 liter per minutt. Hvilken funksjon gir antall liter $f(x)$ etter $x$ minutter?
+
+- [x] $f(x) = -15x + 300$
+  Riktig. Startverdien er 300, og vannmengden minker med 15 liter per minutt, så $a = -15$.
+- [ ] $f(x) = 15x + 300$
+  Du har glemt minustegnet. Når tanken tappes, minker vannmengden, så stigningstallet er negativt.
+- [ ] $f(x) = 300x - 15$
+  Du har byttet om tallene. Endringen per minutt ganges med $x$, og startverdien står alene.
+- [ ] $f(x) = -15x$
+  Du har glemt startverdien. Ved $x = 0$ er det 300 liter i tanken.
+
+### flervalg-2
+- regel: stigningstall-gjennom-to-punkter
+
+Finn stigningstallet til linja gjennom $(2, 11)$ og $(5, 20)$.
+
+- [x] $3$
+  Riktig. $a = \frac{20 - 11}{5 - 2} = \frac{9}{3} = 3$.
+- [ ] $-3$
+  Du har trukket fra i ulik rekkefølge i teller og nevner. Starter du med punkt 2 i telleren, må du også gjøre det i nevneren.
+- [ ] $\frac{1}{3}$
+  Du har delt endringen i $x$ på endringen i $y$. Stigningstallet er $\frac{y_2 - y_1}{x_2 - x_1}$.
+- [ ] $9$
+  Du har glemt å dele på endringen i $x$. $y$ øker med 9 når $x$ øker med 3.
+
+### flervalg-3
+- regel: stigningstall-gjennom-to-punkter
+
+En linje går gjennom $(0, 40)$ og $(6, 10)$. Hva er stigningstallet?
+
+- [x] $-5$
+  Riktig. $a = \frac{10 - 40}{6 - 0} = \frac{-30}{6} = -5$.
+- [ ] $5$
+  Du har mistet minustegnet. $y$ minker fra 40 til 10, så stigningstallet er negativt.
+- [ ] $-0{,}2$
+  Du har delt endringen i $x$ på endringen i $y$. Riktig er $\frac{-30}{6}$.
+- [ ] $-30$
+  Du har glemt å dele på endringen i $x$, som er 6.
+
+### flervalg-4
+- regel: konstantledd
+
+Prisen for å leie en kanohenger i $x$ timer er $K(x) = 200x + 800$ kroner. Hva betyr tallet 800?
+
+- [x] En fast pris du betaler uansett hvor mange timer du leier
+  Riktig. $b = K(0) = 800$. Det er den faste delen av prisen.
+- [ ] Prisen øker med 800 kroner per time
+  Du har tolket $b$ som en endring. Det er $a = 200$ som er prisen per time.
+- [ ] Hvor mange timer du kan leie for 0 kroner
+  Det ville vært nullpunktet. 800 er verdien av $K$ når $x = 0$.
+- [ ] Prisen for å leie i 4 timer
+  4 timer koster $200 \cdot 4 + 800 = 1600$ kroner. 800 er prisen ved $x = 0$.
+
+### flervalg-5
+- regel: konstantledd
+
+En linje har stigningstallet $3$ og går gjennom punktet $(2, 11)$. Hva er konstantleddet $b$?
+
+- [x] $5$
+  Riktig. $11 = 3 \cdot 2 + b$, så $b = 11 - 6 = 5$.
+- [ ] $11$
+  Du har brukt $y$-verdien til punktet som $b$. $b$ er bare lik $y$ når $x = 0$.
+- [ ] $17$
+  Du har lagt til $3 \cdot 2$ i stedet for å trekke fra. $b = 11 - 3 \cdot 2$.
+- [ ] $8$
+  Du har trukket fra bare stigningstallet. Du må trekke fra $a \cdot x = 3 \cdot 2 = 6$.
+
+### flervalg-6
+- regel: nullpunkt
+
+Finn nullpunktet til $f(x) = -4x + 20$.
+
+- [x] $x = 5$
+  Riktig. $-4x + 20 = 0$ gir $x = -\frac{20}{-4} = 5$. Sjekk: $f(5) = -20 + 20 = 0$.
+- [ ] $x = -5$
+  Du har mistet et minustegn. Sett inn for å sjekke: $f(-5) = 20 + 20 = 40$, ikke 0.
+- [ ] $x = 20$
+  20 er konstantleddet, der linja krysser $y$-aksen. Nullpunktet er der linja krysser $x$-aksen.
+- [ ] $x = 0{,}2$
+  Du har delt $a$ på $b$. Nullpunktet er $x = -\frac{b}{a} = -\frac{20}{-4}$.

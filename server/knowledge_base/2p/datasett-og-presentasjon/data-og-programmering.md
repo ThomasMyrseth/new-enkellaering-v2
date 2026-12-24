@@ -128,6 +128,7 @@ Med et kort Python-program kan du regne ut statistikk for store datasett. På ek
 - pdf: https://matematikk.net/res/eksamen/2P/L20/2P_V26_LK20.pdf
 - side: 18
 - løsningsforslag: https://matematikk.net/side/2P_2026_V%C3%A5r_L%C3%98SNING
+- regel: antall-og-sum-i-en-liste
 
 #### a)
 Marius har laget programmet nedenfor. Når det kjøres, skrives `Resultat: 12.0` ut. Hva forteller verdien?
@@ -151,6 +152,7 @@ Verdien 12 er gjennomsnittet av tallene i lista.
 ## Øvingsoppgaver
 ### oving-4: Tell verdier over en grense
 - nivå: vanskelig
+- regel: telle-verdier-som-oppfyller-et-krav, relativ-frekvens
 
 #### a)
 Lista `T = [12, 5, 8, 17, 3, 9, 14, 6, 11, 15]` viser hvor mange minutter ti elever brukte på skoleveien. Skriv et program som teller hvor mange elever som brukte mer enn 10 minutter, og regner ut den relative frekvensen. Hva skrives ut?
@@ -168,3 +170,115 @@ for t in T:
 print(antall, antall / len(T))
 ```
 Programmet skriver ut `5 0.5`. Fem elever brukte mer enn 10 minutter, som er en relativ frekvens på 0,5, altså 50 %.
+
+##### Svar
+[antall elever] tall: 5
+[relativ frekvens (desimaltall)] tall: 0,5
+
+## Flervalg
+### flervalg-1
+- regel: antall-og-sum-i-en-liste
+
+Hva skriver programmet ut?
+
+```python
+L = [3, 8, 5, 6, 8]
+print(sum(L) / len(L))
+```
+
+- [x] `6.0`
+  Riktig. `sum(L)` er 30 og `len(L)` er 5, så programmet skriver ut $\frac{30}{5} = 6$, altså `6.0`.
+- [ ] `7.5`
+  Du har talt 8 bare én gang og fått `len(L)` lik 4. `len(L)` teller alle tallene, også de som står flere ganger.
+- [ ] `30`
+  30 er summen. Programmet deler summen på antallet.
+- [ ] `5`
+  5 er antallet, `len(L)`. Programmet deler summen på antallet.
+
+### flervalg-2
+- regel: antall-og-sum-i-en-liste
+
+`L = [4, 4, 9, 2, 4]`. Hva er `len(L)`?
+
+- [x] 5
+  Riktig. Lista har fem tall, og `len(L)` teller alle.
+- [ ] 3
+  Du har bare talt de ulike tallene, 4, 9 og 2. `len(L)` teller hvert tall, også når det står flere ganger.
+- [ ] 23
+  23 er summen, `sum(L)`. `len(L)` gir antall tall.
+- [ ] 4
+  4 er tallet som står flest ganger. `len(L)` gir antall tall i lista.
+
+### flervalg-3
+- regel: telle-verdier-som-oppfyller-et-krav
+
+Hva skriver programmet ut?
+
+```python
+L = [10, 12, 3, 15, 9, 11]
+antall = 0
+for x in L:
+    if x > 10:
+        antall = antall + 1
+print(antall)
+```
+
+- [x] `3`
+  Riktig. Bare 12, 15 og 11 er større enn 10. Tallet 10 er ikke større enn 10.
+- [ ] `4`
+  Du har tatt med 10. `x > 10` betyr strengt større enn 10. «Minst 10» ville vært `x >= 10`.
+- [ ] `38`
+  Du har lagt sammen tallene som er større enn 10. Telleren øker med 1 for hvert tall, ikke med tallet selv.
+- [ ] `1`
+  Det er svaret hvis `antall = 0` står inne i løkka. Her står den før løkka, så telleren starter bare én gang.
+
+### flervalg-4
+- regel: telle-verdier-som-oppfyller-et-krav
+
+Et program skal telle hvor mange tall i lista som er **minst** 10. Hvilken betingelse skal stå i `if`-setningen?
+
+- [x] `x >= 10`
+  Riktig. «Minst 10» betyr 10 eller mer, så 10 skal også telles.
+- [ ] `x > 10`
+  Da teller du bare tall som er større enn 10. Tallet 10 blir ikke med.
+- [ ] `x <= 10`
+  Da teller du tallene som er høyst 10. Det er motsatt vei.
+- [ ] `x == 10`
+  Da teller du bare tall som er akkurat 10. «Minst 10» tar med alle tall fra 10 og oppover.
+
+### flervalg-5
+- regel: relativ-frekvens
+
+Hva skriver programmet ut?
+
+```python
+L = [7, 12, 3, 15, 9, 11]
+antall = 0
+for x in L:
+    if x >= 10:
+        antall = antall + 1
+print(antall / len(L))
+```
+
+- [x] `0.5`
+  Riktig. Telleren blir 3, og lista har 6 tall: $\frac{3}{6} = 0{,}5$.
+- [ ] `1.0`
+  Du har delt på antall tall som ikke oppfyller kravet, 3. Programmet deler på alle tallene, `len(L)`.
+- [ ] `3`
+  3 er telleren. Programmet deler telleren på antall tall i lista.
+- [ ] `50`
+  50 % er det samme som $0{,}5$, men Python ganger ikke med 100. Programmet skriver ut desimaltallet.
+
+### flervalg-6
+- regel: relativ-frekvens
+
+Et program finner at 4 av de 20 tallene i en liste oppfyller et krav. Hva er den relative frekvensen?
+
+- [x] $0{,}2$
+  Riktig. $\frac{4}{20} = 0{,}2$, altså 20 %.
+- [ ] $0{,}25$
+  Du har delt på de 16 tallene som ikke oppfyller kravet. Del på alle, `len(L)` = 20.
+- [ ] 5
+  Du har delt 20 på 4. Telleren står over brøkstreken: $\frac{4}{20}$.
+- [ ] 4
+  4 er frekvensen. Den relative frekvensen er frekvensen delt på antall tall.
