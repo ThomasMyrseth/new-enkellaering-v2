@@ -6,7 +6,7 @@ import { Check, Lock, Pencil, Play, Text } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/pensum/Markdown";
-import { bulletItems } from "@/components/pensum/ChapterOverview";
+import { BulletList, FigureCard, bulletItems } from "@/components/pensum/ChapterOverview";
 import { McItem, type McInfo } from "@/components/kurs/McPanel";
 import { SelfItem, TaskItem, type PartInfo } from "@/components/kurs/TaskPanel";
 import { Bar, Card, Crumbs, ErrorCard, Gate, TAP, YELLOW, muted, useKursSession } from "@/components/kurs/ui";
@@ -30,12 +30,14 @@ import {
 } from "@/lib/kursFlow";
 import { cn } from "@/lib/utils";
 import type { KursLesson, RatingRow, ResultRow } from "@/types/kurs";
-import type { RuleItem } from "@/types/pensum";
+import type { Figure, RuleItem } from "@/types/pensum";
 
 type Props = {
     subject: { id: string; name: string };
     chapter: { id: string; title: string };
-    topic: { id: string; title: string; rules: RuleItem[]; rules_md: string };
+    topic: { id: string; title: string; rules: RuleItem[]; rules_md: string; intro_md: string; key_points_md: string };
+    /** The chapter's interactive figures, shown on every lesson of the chapter as on the Pensumhjelp topic page. */
+    figures: Figure[];
 };
 
 type Info = McInfo & PartInfo;
@@ -58,7 +60,7 @@ function readState(key: string | null): FlowState {
     }
 }
 
-export function LessonView({ subject, chapter, topic }: Props) {
+export function LessonView({ subject, chapter, topic, figures }: Props) {
     const session = useKursSession();
     const router = useRouter();
     const topicRef = `${subject.id}/${chapter.id}/${topic.id}`;
@@ -190,7 +192,37 @@ export function LessonView({ subject, chapter, topic }: Props) {
                 ]}
             />
             <h1 className="text-[clamp(26px,5vw,40px)] font-semibold tracking-tight">{topic.title}</h1>
+            {topic.intro_md && <Markdown className="max-w-3xl text-stone-700 dark:text-stone-300">{topic.intro_md}</Markdown>}
         </>
+    );
+    // Read-only extras below the path: not steps, nothing saved, so a finished lesson stays finished.
+    const extras = (
+        <div className="mt-6 flex flex-col gap-6">
+            {topic.key_points_md && (
+                <section aria-labelledby="keypoints-heading" className="flex flex-col gap-3">
+                    <div>
+                        <h2 id="keypoints-heading" className="text-xl font-semibold">
+                            Nøkkelpunkter
+                        </h2>
+                        <p className={cn("text-sm", muted)}>Valgfritt: korte tips for hele temaet.</p>
+                    </div>
+                    <BulletList md={topic.key_points_md} className="bg-white dark:bg-stone-950" />
+                </section>
+            )}
+            {figures.length > 0 && (
+                <section aria-labelledby="figures-heading" className="flex flex-col gap-3">
+                    <div>
+                        <h2 id="figures-heading" className="text-xl font-semibold">
+                            {figures.length === 1 ? "Utforsk figuren" : "Utforsk figurene"}
+                        </h2>
+                        <p className={cn("text-sm", muted)}>Valgfritt: prøv selv ved å endre verdiene i figuren.</p>
+                    </div>
+                    {figures.map((fig) => (
+                        <FigureCard key={fig.id} figure={fig} inline />
+                    ))}
+                </section>
+            )}
+        </div>
     );
 
     if (!session.ready || (learner && !lesson && !error)) {
@@ -214,6 +246,7 @@ export function LessonView({ subject, chapter, topic }: Props) {
             <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-2">
                 {header}
                 <Markdown>{topic.rules_md}</Markdown>
+                {extras}
             </div>
         );
     }
@@ -239,7 +272,7 @@ export function LessonView({ subject, chapter, topic }: Props) {
                     <Strip flow={flow} counted={!!lesson} onGo={(to) => act({ t: "go", to })} />
                     <div>
                         <p className={cn("text-sm", muted)}>{kicker}</p>
-                        <h2 id="step-heading" ref={heading} tabIndex={-1} className="text-[clamp(24px,3vw,32px)] font-semibold leading-tight focus:outline-none">
+                        <h2 id="step-heading" ref={heading} tabIndex={-1} className="scroll-mt-24 text-[clamp(24px,3vw,32px)] font-semibold leading-tight focus:outline-none md:scroll-mt-10">
                             <Txt s={station.name} />
                         </h2>
                     </div>
@@ -288,6 +321,7 @@ export function LessonView({ subject, chapter, topic }: Props) {
                         ))}
                 </section>
             </div>
+            {extras}
             {!barHidden && <BottomBar bar={bar} onAct={act} />}
         </div>
     );

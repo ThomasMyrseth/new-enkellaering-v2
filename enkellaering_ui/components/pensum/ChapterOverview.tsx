@@ -24,7 +24,7 @@ export function bulletItems(md: string) {
 }
 
 /** `videos[i]` belongs to bullet i: bulletItems and the backend's parse_rules both split on top-level "- " lines. */
-function BulletList({ md, className, videos }: { md: string; className?: string; videos?: (string | null | undefined)[] }) {
+export function BulletList({ md, className, videos }: { md: string; className?: string; videos?: (string | null | undefined)[] }) {
     const items = bulletItems(md);
     if (!items.length) return <Markdown>{md}</Markdown>;
     return (
@@ -107,8 +107,9 @@ export function TopicSection({ topic, onSendToChat, headingAs: H = "h4" }: { top
     );
 }
 
-/** `standalone`: the figure's own page, so the title is the page heading and there is nothing to open. */
-export function FigureCard({ figure, standalone = false }: { figure: Figure; standalone?: boolean }) {
+/** `standalone`: the figure's own page, so the title is the page heading and there is nothing to open.
+ *  `inline`: shown inside a Kurs lesson, where the Pensumhjelp links would lead the student out of the course. */
+export function FigureCard({ figure, standalone = false, inline = false }: { figure: Figure; standalone?: boolean; inline?: boolean }) {
     const href = kbHref(figure.ref);
     return (
         <div className="flex flex-col gap-3 rounded-lg border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-950">
@@ -118,16 +119,18 @@ export function FigureCard({ figure, standalone = false }: { figure: Figure; sta
                 ) : (
                     <span className="font-semibold">{figure.title}</span>
                 )}
-                <div className="flex gap-2">
-                    {!standalone && (
-                        <Button asChild variant="outline" size="sm" className="max-lg:h-10">
-                            <Link href={href}>Åpne figur</Link>
+                {!inline && (
+                    <div className="flex gap-2">
+                        {!standalone && (
+                            <Button asChild variant="outline" size="sm" className="max-lg:h-10">
+                                <Link href={href}>Åpne figur</Link>
+                            </Button>
+                        )}
+                        <Button variant="outline" size="sm" className="max-lg:h-10" onClick={() => copyLink(href)}>
+                            <Link2 /> Del lenke
                         </Button>
-                    )}
-                    <Button variant="outline" size="sm" className="max-lg:h-10" onClick={() => copyLink(href)}>
-                        <Link2 /> Del lenke
-                    </Button>
-                </div>
+                    </div>
+                )}
             </div>
             <iframe
                 title={figure.title}
