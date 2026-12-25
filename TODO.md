@@ -27,6 +27,7 @@ Follow-ups that are known but not done yet. Add new ones as you find them, and r
 
 - [ ] `scripts/alembic-local.sh check` fails on a drift that predates the Kurs work: the local DB has a column comment on `classes.pensum` («Rules the teacher ticked for this lesson: …») that `server/db/models/classes.py` lacks, so autogenerate would drop it. Add the comment to the model (or drop it in a migration) so `check` is clean and can gate migrations.
 - [ ] `server/.env.local` holds a live `RESEND_API_KEY`, so local Kurs signups send real emails. Use Resend's test key locally, or test only with `delivered@resend.dev`.
+- [ ] Vercel's Data Cache keeps backend answers for public pages (`lib/pensum.ts` `getPublic`, `revalidate: 3600`) across deploys, and serves a stale copy to the first visitor after it expires. After the 2026-12-24 backend deploy, Kurs and Pensumhjelp showed rules without explanations until each page had been visited once. After a backend deploy that changes the KB, purge the Data Cache in Vercel (Project → Settings → Caches), or add a tag (`next: { tags: ["pensum"] }`) and a protected revalidate route that `scripts/deploy-backend.sh` calls.
 
 ## Pensumhjelp (AI curriculum assistant)
 
